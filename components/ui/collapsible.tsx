@@ -1,39 +1,25 @@
-"use client"
-
-import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
+import * as React from "react"
+import {
+  Collapsible,
+  CollapsiblePanel as CollapsiblePanelPrimitive,
+  CollapsibleTrigger,
+} from "@ui-sdk/react/collapsible"
 import { cn } from "cn"
-
-function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
-  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
-}
-
-function CollapsibleTrigger({
-  ...props
-}: CollapsiblePrimitive.Trigger.Props) {
-  return (
-    <CollapsiblePrimitive.Trigger
-      data-slot="collapsible-trigger"
-      {...props}
-    />
-  )
-}
 
 function CollapsibleContent({
   className,
-  children,
   ...props
-}: CollapsiblePrimitive.Panel.Props) {
+}: Omit<React.ComponentProps<typeof CollapsiblePanelPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <CollapsiblePrimitive.Panel
-      data-slot="collapsible-content"
+    <CollapsiblePanelPrimitive
       className={cn(
-        "h-[var(--collapsible-panel-height)] overflow-hidden text-sm transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0",
+        "h-(--collapsible-panel-height) overflow-hidden text-sm transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
         className
       )}
       {...props}
-    >
-      {children}
-    </CollapsiblePrimitive.Panel>
+    />
   )
 }
 

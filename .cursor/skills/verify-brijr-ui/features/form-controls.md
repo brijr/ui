@@ -30,7 +30,7 @@ Preconditions:
 
 ## Gotchas
 
-- Base UI checkbox/switch on this page have no accessible name — address them with `--role checkbox` / `--role switch` only (one of each).
+- The checkbox and switch are UI SDK parts named by their labels: `--role checkbox --name "Email me about product updates"` and `--role switch --name "Preview unpublished changes"`. `--role checkbox` / `--role switch` alone also still match (one of each).
 - Do not use `getByLabel` against the native `id` for checkbox/switch; the interactive node is a `role=checkbox|switch` span.
 - The disabled textbox named `Disabled` must remain non-editable; attempting to fill it should fail or leave the value `Can't edit this`.
 - Card footer `Save` / `Cancel` buttons are visual samples only — they do not persist form data.

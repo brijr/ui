@@ -1,15 +1,33 @@
-"use client"
-
 import * as React from "react"
-import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
-import { Menu as MenuPrimitive } from "@base-ui/react/menu"
+import {
+  Menu,
+  MenuCheckboxItem as MenuCheckboxItemPrimitive,
+  MenuContent as MenuContentPrimitive,
+  MenuGroup,
+  MenuGroupLabel as MenuGroupLabelPrimitive,
+  MenuItem as MenuItemPrimitive,
+  MenuItemIndicator,
+  MenuRadioGroup,
+  MenuRadioItem as MenuRadioItemPrimitive,
+  MenuSeparator as MenuSeparatorPrimitive,
+  MenuShortcut as MenuShortcutPrimitive,
+  MenuSub,
+  MenuSubContent as MenuSubContentPrimitive,
+  MenuSubTrigger as MenuSubTriggerPrimitive,
+  MenuTrigger as MenuTriggerPrimitive,
+} from "@ui-sdk/react/menu"
+import { Menubar as MenubarPrimitive } from "@ui-sdk/react/menubar"
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "cn"
 
-function Menubar({ className, ...props }: MenubarPrimitive.Props) {
+function Menubar({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof MenubarPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
     <MenubarPrimitive
-      data-slot="menubar"
       className={cn(
         "flex h-9 items-center gap-1 rounded-lg border bg-background p-1 shadow-xs",
         className
@@ -19,20 +37,24 @@ function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   )
 }
 
-function MenubarMenu({ ...props }: MenuPrimitive.Root.Props) {
-  return <MenuPrimitive.Root data-slot="menubar-menu" {...props} />
-}
+const MenubarMenu = Menu
 
-function MenubarGroup({ ...props }: MenuPrimitive.Group.Props) {
-  return <MenuPrimitive.Group data-slot="menubar-group" {...props} />
-}
+const MenubarGroup = MenuGroup
 
-function MenubarTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {
+const MenubarRadioGroup = MenuRadioGroup
+
+const MenubarSub = MenuSub
+
+function MenubarTrigger({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof MenuTriggerPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <MenuPrimitive.Trigger
-      data-slot="menubar-trigger"
+    <MenuTriggerPrimitive
       className={cn(
-        "flex items-center rounded-md px-2 py-1 text-sm font-medium outline-none select-none data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground",
+        "flex items-center rounded-md px-2 py-1 text-sm font-medium outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground",
         className
       )}
       {...props}
@@ -45,27 +67,19 @@ function MenubarContent({
   align = "start",
   sideOffset = 6,
   ...props
-}: MenuPrimitive.Popup.Props & {
-  align?: MenuPrimitive.Positioner.Props["align"]
-  sideOffset?: MenuPrimitive.Positioner.Props["sideOffset"]
+}: Omit<React.ComponentProps<typeof MenuContentPrimitive>, "className"> & {
+  className?: string
 }) {
   return (
-    <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner
-        className="z-50"
-        align={align}
-        sideOffset={sideOffset}
-      >
-        <MenuPrimitive.Popup
-          data-slot="menubar-content"
-          className={cn(
-            "min-w-48 origin-(--transform-origin) overflow-hidden rounded-xl border bg-popover p-1 text-popover-foreground shadow-md outline-none transition-[transform,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
-            className
-          )}
-          {...props}
-        />
-      </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
+    <MenuContentPrimitive
+      align={align}
+      sideOffset={sideOffset}
+      className={cn(
+        "min-w-48 origin-(--transform-origin) overflow-hidden rounded-xl border bg-popover p-1 text-popover-foreground shadow-md transition-[opacity,scale] duration-150 outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -73,18 +87,19 @@ function MenubarItem({
   className,
   inset,
   variant = "default",
+  destructive,
   ...props
-}: MenuPrimitive.Item.Props & {
+}: Omit<React.ComponentProps<typeof MenuItemPrimitive>, "className"> & {
+  className?: string
   inset?: boolean
   variant?: "default" | "destructive"
 }) {
   return (
-    <MenuPrimitive.Item
-      data-slot="menubar-item"
+    <MenuItemPrimitive
       data-inset={inset}
-      data-variant={variant}
+      destructive={destructive ?? variant === "destructive"}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[variant=destructive]:data-highlighted:bg-destructive/10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none select-none data-destructive:text-destructive data-highlighted:bg-accent data-highlighted:text-accent-foreground data-destructive:data-highlighted:bg-destructive/10 data-[inset]:pl-8 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
@@ -96,29 +111,26 @@ function MenubarCheckboxItem({
   className,
   children,
   ...props
-}: MenuPrimitive.CheckboxItem.Props) {
+}: Omit<
+  React.ComponentProps<typeof MenuCheckboxItemPrimitive>,
+  "className" | "children"
+> & {
+  className?: string
+  children?: React.ReactNode
+}) {
   return (
-    <MenuPrimitive.CheckboxItem
-      data-slot="menubar-checkbox-item"
+    <MenuCheckboxItemPrimitive
       className={cn(
         "relative flex cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-8 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
-        <MenuPrimitive.CheckboxItemIndicator>
-          <CheckIcon className="size-4" />
-        </MenuPrimitive.CheckboxItemIndicator>
-      </span>
+      <MenuItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
+        <CheckIcon className="size-4" />
+      </MenuItemIndicator>
       {children}
-    </MenuPrimitive.CheckboxItem>
-  )
-}
-
-function MenubarRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
-  return (
-    <MenuPrimitive.RadioGroup data-slot="menubar-radio-group" {...props} />
+    </MenuCheckboxItemPrimitive>
   )
 }
 
@@ -126,23 +138,26 @@ function MenubarRadioItem({
   className,
   children,
   ...props
-}: MenuPrimitive.RadioItem.Props) {
+}: Omit<
+  React.ComponentProps<typeof MenuRadioItemPrimitive>,
+  "className" | "children"
+> & {
+  className?: string
+  children?: React.ReactNode
+}) {
   return (
-    <MenuPrimitive.RadioItem
-      data-slot="menubar-radio-item"
+    <MenuRadioItemPrimitive
       className={cn(
         "relative flex cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-8 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
     >
-      <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
-        <MenuPrimitive.RadioItemIndicator>
-          <CircleIcon className="size-2 fill-current" />
-        </MenuPrimitive.RadioItemIndicator>
-      </span>
+      <MenuItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
+        <CircleIcon className="size-2 fill-current" />
+      </MenuItemIndicator>
       {children}
-    </MenuPrimitive.RadioItem>
+    </MenuRadioItemPrimitive>
   )
 }
 
@@ -164,13 +179,34 @@ function MenubarLabel({
   )
 }
 
+function MenubarGroupLabel({
+  className,
+  inset,
+  ...props
+}: Omit<React.ComponentProps<typeof MenuGroupLabelPrimitive>, "className"> & {
+  className?: string
+  inset?: boolean
+}) {
+  return (
+    <MenuGroupLabelPrimitive
+      data-inset={inset}
+      className={cn(
+        "px-2 py-1.5 text-sm font-medium data-[inset]:pl-8",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 function MenubarSeparator({
   className,
   ...props
-}: MenuPrimitive.Separator.Props) {
+}: Omit<React.ComponentProps<typeof MenuSeparatorPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <MenuPrimitive.Separator
-      data-slot="menubar-separator"
+    <MenuSeparatorPrimitive
       className={cn("-mx-1 my-1 h-px bg-border", className)}
       {...props}
     />
@@ -180,10 +216,11 @@ function MenubarSeparator({
 function MenubarShortcut({
   className,
   ...props
-}: React.ComponentProps<"span">) {
+}: Omit<React.ComponentProps<typeof MenuShortcutPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <span
-      data-slot="menubar-shortcut"
+    <MenuShortcutPrimitive
       className={cn(
         "ml-auto text-xs tracking-widest text-muted-foreground",
         className
@@ -193,49 +230,50 @@ function MenubarShortcut({
   )
 }
 
-function MenubarSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {
-  return <MenuPrimitive.SubmenuRoot data-slot="menubar-sub" {...props} />
-}
-
 function MenubarSubTrigger({
   className,
   inset,
   children,
   ...props
-}: MenuPrimitive.SubmenuTrigger.Props & { inset?: boolean }) {
+}: Omit<
+  React.ComponentProps<typeof MenuSubTriggerPrimitive>,
+  "className" | "children"
+> & {
+  className?: string
+  children?: React.ReactNode
+  inset?: boolean
+}) {
   return (
-    <MenuPrimitive.SubmenuTrigger
-      data-slot="menubar-sub-trigger"
+    <MenuSubTriggerPrimitive
       data-inset={inset}
       className={cn(
-        "flex cursor-default items-center rounded-md px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[popup-open]:bg-accent data-[popup-open]:text-accent-foreground data-[inset]:pl-8",
+        "flex cursor-default items-center rounded-md px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[inset]:pl-8 data-open:bg-accent data-open:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
         className
       )}
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto size-4" />
-    </MenuPrimitive.SubmenuTrigger>
+      <ChevronRightIcon aria-hidden="true" className="ml-auto size-4" />
+    </MenuSubTriggerPrimitive>
   )
 }
 
 function MenubarSubContent({
   className,
+  sideOffset = 4,
   ...props
-}: MenuPrimitive.Popup.Props) {
+}: Omit<React.ComponentProps<typeof MenuSubContentPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner className="z-50" sideOffset={4}>
-        <MenuPrimitive.Popup
-          data-slot="menubar-sub-content"
-          className={cn(
-            "min-w-32 origin-(--transform-origin) overflow-hidden rounded-xl border bg-popover p-1 text-popover-foreground shadow-md outline-none transition-[transform,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
-            className
-          )}
-          {...props}
-        />
-      </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
+    <MenuSubContentPrimitive
+      sideOffset={sideOffset}
+      className={cn(
+        "min-w-32 origin-(--transform-origin) overflow-hidden rounded-xl border bg-popover p-1 text-popover-foreground shadow-md transition-[opacity,scale] duration-150 outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -247,17 +285,13 @@ export {
   MenubarItem,
   MenubarSeparator,
   MenubarLabel,
+  MenubarGroupLabel,
   MenubarCheckboxItem,
   MenubarRadioGroup,
   MenubarRadioItem,
-  MenubarPortal,
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarGroup,
   MenubarSub,
   MenubarShortcut,
-}
-
-function MenubarPortal({ ...props }: MenuPrimitive.Portal.Props) {
-  return <MenuPrimitive.Portal data-slot="menubar-portal" {...props} />
 }

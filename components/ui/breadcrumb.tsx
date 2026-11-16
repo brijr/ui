@@ -1,5 +1,5 @@
 import * as React from "react"
-import { useRender } from "@base-ui/react/use-render"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 import { cn } from "cn"
 
@@ -34,16 +34,16 @@ function BreadcrumbLink({
   className,
   render,
   ...props
-}: useRender.ComponentProps<"a">) {
-  return useRender({
-    defaultTagName: "a",
-    render,
-    props: {
+}: Omit<PartProps<"a">, "className"> & { className?: string }) {
+  return renderElement(
+    "a",
+    {
       "data-slot": "breadcrumb-link",
       className: cn("transition-colors hover:text-foreground", className),
       ...props,
     },
-  })
+    render
+  )
 }
 
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {

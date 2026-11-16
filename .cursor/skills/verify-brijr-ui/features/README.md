@@ -13,7 +13,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 ## Driving conventions
 
 - Start every recipe from `/` unless the feature says otherwise.
-- Prefer ARIA roles and accessible names. For Base UI checkbox/switch on the lab, use `role` only (one checkbox, one switch).
+- Prefer ARIA roles and accessible names. The lab checkbox and switch are named by their labels (`Email me about product updates`, `Preview unpublished changes`).
 - Treat every command as literal. Keep quoted names and flags unchanged.
 - Run browser actions through `$BIN browser …`.
 - Run registry HTTP through `$BIN http get …`.

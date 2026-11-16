@@ -40,7 +40,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
-import { buttonVariants } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Collapsible,
   CollapsibleContent,
@@ -79,8 +79,9 @@ import {
 } from "@/components/ui/hover-card"
 import {
   InputOTP,
-  InputOTPInput,
+  InputOTPGroup,
   InputOTPSeparator,
+  InputOTPSlot,
 } from "@/components/ui/input-otp"
 import { Label } from "@/components/ui/label"
 import {
@@ -171,7 +172,12 @@ export function LabGallery() {
             <ItalicIcon />
             Italic
           </Toggle>
-          <ToggleGroup defaultValue={["bold"]} variant="outline">
+          <ToggleGroup
+            multiple
+            defaultValue={["bold"]}
+            variant="outline"
+            aria-label="Text formatting"
+          >
             <ToggleGroupItem value="bold" aria-label="Bold">
               <BoldIcon />
             </ToggleGroupItem>
@@ -188,7 +194,7 @@ export function LabGallery() {
       <LabSection title="Tabs">
         <div className={s.spanAll}>
           <Tabs defaultValue="overview" className="max-w-md">
-            <TabsList>
+            <TabsList aria-label="Project sections">
               <TabsTrigger value="overview">Overview</TabsTrigger>
               <TabsTrigger value="activity">Activity</TabsTrigger>
               <TabsTrigger value="settings">Settings</TabsTrigger>
@@ -238,7 +244,11 @@ export function LabGallery() {
               <SelectItem value="vite">Vite</SelectItem>
             </SelectContent>
           </Select>
-          <RadioGroup defaultValue="comfortable" className="gap-2">
+          <RadioGroup
+            defaultValue="comfortable"
+            aria-label="Density"
+            className="gap-2"
+          >
             <div className="flex items-center gap-2">
               <RadioGroupItem value="default" id="r-default" />
               <Label htmlFor="r-default">Default</Label>
@@ -257,8 +267,8 @@ export function LabGallery() {
 
       <LabSection title="Slider & Progress">
         <div className={cn(s.spanAll, "flex max-w-md flex-col gap-6")}>
-          <Slider defaultValue={40} />
-          <Progress value={66} />
+          <Slider defaultValue={40} aria-label="Volume" />
+          <Progress value={66} aria-label="Upload progress" />
         </div>
       </LabSection>
 
@@ -295,14 +305,14 @@ export function LabGallery() {
       <LabSection title="Overlays">
         <div className={cn(s.spanAll, "flex flex-wrap items-center gap-3")}>
           <Tooltip>
-            <TooltipTrigger className={buttonVariants({ variant: "outline" })}>
+            <TooltipTrigger render={<Button variant="outline" />}>
               Tooltip
             </TooltipTrigger>
             <TooltipContent>Supplementary detail</TooltipContent>
           </Tooltip>
 
           <Popover>
-            <PopoverTrigger className={buttonVariants({ variant: "outline" })}>
+            <PopoverTrigger render={<Button variant="outline" />}>
               Popover
             </PopoverTrigger>
             <PopoverContent>
@@ -315,7 +325,8 @@ export function LabGallery() {
 
           <HoverCard>
             <HoverCardTrigger
-              className={buttonVariants({ variant: "outline" })}
+              href="#hover-card"
+              className={cn(buttonVariants({ variant: "outline" }))}
             >
               Hover card
             </HoverCardTrigger>
@@ -325,9 +336,7 @@ export function LabGallery() {
           </HoverCard>
 
           <DropdownMenu>
-            <DropdownMenuTrigger
-              className={buttonVariants({ variant: "outline" })}
-            >
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
               Menu <ChevronDownIcon />
             </DropdownMenuTrigger>
             <DropdownMenuContent>
@@ -346,7 +355,7 @@ export function LabGallery() {
       <LabSection title="Dialog, Alert & Sheet">
         <div className={cn(s.spanAll, "flex flex-wrap items-center gap-3")}>
           <Dialog>
-            <DialogTrigger className={buttonVariants({ variant: "outline" })}>
+            <DialogTrigger render={<Button variant="outline" />}>
               Open dialog
             </DialogTrigger>
             <DialogContent>
@@ -357,18 +366,16 @@ export function LabGallery() {
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
-                <DialogClose className={buttonVariants({ variant: "ghost" })}>
+                <DialogClose render={<Button variant="ghost" />}>
                   Cancel
                 </DialogClose>
-                <DialogClose className={buttonVariants()}>Save</DialogClose>
+                <DialogClose render={<Button />}>Save</DialogClose>
               </DialogFooter>
             </DialogContent>
           </Dialog>
 
           <AlertDialog>
-            <AlertDialogTrigger
-              className={buttonVariants({ variant: "outline" })}
-            >
+            <AlertDialogTrigger render={<Button variant="outline" />}>
               Delete
             </AlertDialogTrigger>
             <AlertDialogContent>
@@ -386,7 +393,7 @@ export function LabGallery() {
           </AlertDialog>
 
           <Sheet>
-            <SheetTrigger className={buttonVariants({ variant: "outline" })}>
+            <SheetTrigger render={<Button variant="outline" />}>
               Open sheet
             </SheetTrigger>
             <SheetContent>
@@ -397,7 +404,7 @@ export function LabGallery() {
                 </SheetDescription>
               </SheetHeader>
               <SheetFooter>
-                <SheetClose className={buttonVariants({ variant: "outline" })}>
+                <SheetClose render={<Button variant="outline" />}>
                   Close
                 </SheetClose>
               </SheetFooter>
@@ -409,7 +416,10 @@ export function LabGallery() {
       <LabSection title="Context menu & Collapsible">
         <div className={cn(s.spanAll, "flex flex-wrap items-start gap-6")}>
           <ContextMenu>
-            <ContextMenuTrigger className="flex h-20 w-64 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground">
+            <ContextMenuTrigger
+              tabIndex={0}
+              className="flex h-20 w-64 items-center justify-center rounded-lg border border-dashed text-sm text-muted-foreground"
+            >
               Right click here
             </ContextMenuTrigger>
             <ContextMenuContent>
@@ -421,9 +431,7 @@ export function LabGallery() {
           </ContextMenu>
 
           <Collapsible className="w-64">
-            <CollapsibleTrigger
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
+            <CollapsibleTrigger render={<Button variant="outline" size="sm" />}>
               Toggle details
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -437,7 +445,7 @@ export function LabGallery() {
 
       <LabSection title="Navigation & Menubar">
         <div className={cn(s.spanAll, "flex flex-wrap items-start gap-6")}>
-          <NavigationMenu>
+          <NavigationMenu aria-label="Main">
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Products</NavigationMenuTrigger>
@@ -452,7 +460,7 @@ export function LabGallery() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <Menubar>
+          <Menubar aria-label="Application">
             <MenubarMenu>
               <MenubarTrigger>File</MenubarTrigger>
               <MenubarContent>
@@ -493,25 +501,27 @@ export function LabGallery() {
             </BreadcrumbList>
           </Breadcrumb>
 
-          <Pagination>
+          <Pagination pageCount={10} defaultPage={2}>
             <PaginationContent>
-              <PaginationItem>
-                <PaginationPrevious href="#" />
-              </PaginationItem>
-              <PaginationItem>
-                <PaginationLink href="#">1</PaginationLink>
-              </PaginationItem>
-              <PaginationItem>
-                <PaginationLink href="#" isActive>
-                  2
-                </PaginationLink>
-              </PaginationItem>
-              <PaginationItem>
-                <PaginationEllipsis />
-              </PaginationItem>
-              <PaginationItem>
-                <PaginationNext href="#" />
-              </PaginationItem>
+              {({ items }) => (
+                <>
+                  <PaginationItem>
+                    <PaginationPrevious />
+                  </PaginationItem>
+                  {items.map((item) => (
+                    <PaginationItem key={item}>
+                      {typeof item === "number" ? (
+                        <PaginationLink page={item} />
+                      ) : (
+                        <PaginationEllipsis />
+                      )}
+                    </PaginationItem>
+                  ))}
+                  <PaginationItem>
+                    <PaginationNext />
+                  </PaginationItem>
+                </>
+              )}
             </PaginationContent>
           </Pagination>
         </div>
@@ -544,14 +554,18 @@ export function LabGallery() {
 
       <LabSection title="OTP, Scroll area & Ratio">
         <div className={cn(s.spanAll, "flex flex-wrap items-start gap-8")}>
-          <InputOTP length={6}>
-            <InputOTPInput />
-            <InputOTPInput />
-            <InputOTPInput />
+          <InputOTP maxLength={6} aria-label="Verification code">
+            <InputOTPGroup>
+              <InputOTPSlot index={0} />
+              <InputOTPSlot index={1} />
+              <InputOTPSlot index={2} />
+            </InputOTPGroup>
             <InputOTPSeparator />
-            <InputOTPInput />
-            <InputOTPInput />
-            <InputOTPInput />
+            <InputOTPGroup>
+              <InputOTPSlot index={3} />
+              <InputOTPSlot index={4} />
+              <InputOTPSlot index={5} />
+            </InputOTPGroup>
           </InputOTP>
 
           <ScrollArea className="h-28 w-48 rounded-lg border p-3">

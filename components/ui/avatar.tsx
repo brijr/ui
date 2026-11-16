@@ -1,12 +1,19 @@
-"use client"
-
-import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
+import * as React from "react"
+import {
+  Avatar as AvatarPrimitive,
+  AvatarFallback as AvatarFallbackPrimitive,
+  AvatarImage as AvatarImagePrimitive,
+} from "@ui-sdk/react/avatar"
 import { cn } from "cn"
 
-function Avatar({ className, ...props }: AvatarPrimitive.Root.Props) {
+function Avatar({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof AvatarPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <AvatarPrimitive.Root
-      data-slot="avatar"
+    <AvatarPrimitive
       className={cn(
         "relative flex size-8 shrink-0 overflow-hidden rounded-full",
         className
@@ -16,10 +23,14 @@ function Avatar({ className, ...props }: AvatarPrimitive.Root.Props) {
   )
 }
 
-function Avatar_Image({ className, ...props }: AvatarPrimitive.Image.Props) {
+function AvatarImage({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof AvatarImagePrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <AvatarPrimitive.Image
-      data-slot="avatar-image"
+    <AvatarImagePrimitive
       className={cn("aspect-square size-full", className)}
       {...props}
     />
@@ -29,10 +40,11 @@ function Avatar_Image({ className, ...props }: AvatarPrimitive.Image.Props) {
 function AvatarFallback({
   className,
   ...props
-}: AvatarPrimitive.Fallback.Props) {
+}: Omit<React.ComponentProps<typeof AvatarFallbackPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <AvatarPrimitive.Fallback
-      data-slot="avatar-fallback"
+    <AvatarFallbackPrimitive
       className={cn(
         "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground",
         className
@@ -42,4 +54,4 @@ function AvatarFallback({
   )
 }
 
-export { Avatar, Avatar_Image as AvatarImage, AvatarFallback }
+export { Avatar, AvatarImage, AvatarFallback }

@@ -88,7 +88,7 @@ Stable handles from this app:
 
 - Heading level 1: `brijr/ui`
 - Theme: `button` named `Toggle dark mode`; also keyboard `d` when focus is not in an editable field
-- Form: textboxes `Display name`, `Email` (`aria-invalid=true`), `Notes`; `checkbox` and `switch` (Base UI — no accessible name; use role only, one of each on the lab)
+- Form: textboxes `Display name`, `Email` (`aria-invalid=true`), `Notes`; `checkbox` named `Email me about product updates` and `switch` named `Preview unpublished changes` (UI SDK; the `<Label htmlFor>` names them)
 - Install: links named after registry items (`button`, `input`, …) to `/r/<name>.json`
 - Section headings (h2): `Color`, `Type`, `Radius`, `Button`, `Badge`, `Form`, `Card`, `Install`
 

@@ -5,18 +5,23 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A button primitive built on Base UI.",
+      "description": "A button primitive built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
       "files": [{ "path": "button.tsx", "type": "registry:ui" }]
     },
     {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "A text input primitive built on Base UI.",
+      "description": "A text input primitive built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "input.tsx", "type": "registry:ui" }]
     },
     {
@@ -25,7 +30,7 @@
       "title": "Label",
       "description": "A form label.",
       "author": "brijr",
-      "dependencies": ["cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "label.tsx", "type": "registry:ui" }]
     },
     {
@@ -34,7 +39,7 @@
       "title": "Textarea",
       "description": "A multiline text field.",
       "author": "brijr",
-      "dependencies": ["cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "textarea.tsx", "type": "registry:ui" }]
     },
     {
@@ -52,7 +57,12 @@
       "title": "Badge",
       "description": "A small status or category label.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
       "files": [{ "path": "badge.tsx", "type": "registry:ui" }]
     },
     {
@@ -61,34 +71,34 @@
       "title": "Separator",
       "description": "A visual divider.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "separator.tsx", "type": "registry:ui" }]
     },
     {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "A checkbox primitive built on Base UI.",
+      "description": "A checkbox primitive built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "checkbox.tsx", "type": "registry:ui" }]
     },
     {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "A switch primitive built on Base UI.",
+      "description": "A switch primitive built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "switch.tsx", "type": "registry:ui" }]
     },
     {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "A stack of collapsible panels built on Base UI.",
+      "description": "A stack of collapsible panels built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "accordion.tsx", "type": "registry:ui" }]
     },
     {
@@ -106,8 +116,8 @@
       "title": "Alert Dialog",
       "description": "A modal dialog that interrupts to confirm an action.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
-      "registryDependencies": ["button"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/button"],
       "files": [{ "path": "alert-dialog.tsx", "type": "registry:ui" }]
     },
     {
@@ -123,9 +133,9 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "An image with a text fallback, built on Base UI.",
+      "description": "An image with a text fallback, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "avatar.tsx", "type": "registry:ui" }]
     },
     {
@@ -134,80 +144,81 @@
       "title": "Breadcrumb",
       "description": "A navigation trail showing the current location.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "breadcrumb.tsx", "type": "registry:ui" }]
     },
     {
       "name": "collapsible",
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "A single panel that expands and collapses, built on Base UI.",
+      "description": "A single panel that expands and collapses, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "collapsible.tsx", "type": "registry:ui" }]
     },
     {
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "A menu triggered by right click, built on Base UI.",
+      "description": "A menu triggered by right click, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "context-menu.tsx", "type": "registry:ui" }]
     },
     {
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "A modal overlay for focused tasks, built on Base UI.",
+      "description": "A modal overlay for focused tasks, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "dialog.tsx", "type": "registry:ui" }]
     },
     {
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "A menu of actions triggered by a button, built on Base UI.",
+      "description": "A menu of actions triggered by a button, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "dropdown-menu.tsx", "type": "registry:ui" }]
     },
     {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "A preview card shown on hover, built on Base UI.",
+      "description": "A preview card shown on hover, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "hover-card.tsx", "type": "registry:ui" }]
     },
     {
       "name": "input-otp",
       "type": "registry:ui",
       "title": "Input OTP",
-      "description": "A one-time password field, built on Base UI.",
+      "description": "A one-time password field, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "input-otp.tsx", "type": "registry:ui" }]
     },
     {
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "A horizontal set of menus, built on Base UI.",
+      "description": "A horizontal set of menus, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "menubar.tsx", "type": "registry:ui" }]
     },
     {
       "name": "navigation-menu",
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "A site navigation menu with panels, built on Base UI.",
+      "description": "A site navigation menu with panels, built on UI SDK.",
       "author": "brijr",
       "dependencies": [
-        "@base-ui/react",
+        "@ui-sdk/react",
+        "@ui-sdk/core",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -220,62 +231,68 @@
       "title": "Pagination",
       "description": "Controls for navigating between pages of content.",
       "author": "brijr",
-      "dependencies": ["cn", "lucide-react"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/button"],
       "files": [{ "path": "pagination.tsx", "type": "registry:ui" }]
     },
     {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
-      "description": "A floating panel anchored to a trigger, built on Base UI.",
+      "description": "A floating panel anchored to a trigger, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "popover.tsx", "type": "registry:ui" }]
     },
     {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "A bar that shows task completion, built on Base UI.",
+      "description": "A bar that shows task completion, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "progress.tsx", "type": "registry:ui" }]
     },
     {
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "A set of mutually exclusive options, built on Base UI.",
+      "description": "A set of mutually exclusive options, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "radio-group.tsx", "type": "registry:ui" }]
     },
     {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "A scrollable region with custom scrollbars, built on Base UI.",
+      "description": "A scrollable region with custom scrollbars, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "scroll-area.tsx", "type": "registry:ui" }]
     },
     {
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "A dropdown for choosing one option, built on Base UI.",
+      "description": "A dropdown for choosing one option, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "select.tsx", "type": "registry:ui" }]
     },
     {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "A dialog that slides in from an edge, built on Base UI.",
+      "description": "A dialog that slides in from an edge, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "sheet.tsx", "type": "registry:ui" }]
     },
     {
@@ -291,9 +308,9 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "A control for selecting a value from a range, built on Base UI.",
+      "description": "A control for selecting a value from a range, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "slider.tsx", "type": "registry:ui" }]
     },
     {
@@ -309,37 +326,47 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Toggle between related panels, built on Base UI.",
+      "description": "Toggle between related panels, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "tabs.tsx", "type": "registry:ui" }]
     },
     {
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "A two-state button, built on Base UI.",
+      "description": "A two-state button, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
       "files": [{ "path": "toggle.tsx", "type": "registry:ui" }]
     },
     {
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "A group of toggles that share state, built on Base UI.",
+      "description": "A group of toggles that share state, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
-      "registryDependencies": ["toggle"],
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": ["brijr/ui/toggle"],
       "files": [{ "path": "toggle-group.tsx", "type": "registry:ui" }]
     },
     {
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "A small popup with supplementary info, built on Base UI.",
+      "description": "A small popup with supplementary info, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@base-ui/react", "cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "tooltip.tsx", "type": "registry:ui" }]
     }
   ]

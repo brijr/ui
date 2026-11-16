@@ -1,25 +1,54 @@
-"use client"
-
-import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
+import * as React from "react"
+import {
+  OTPInput as OTPInputPrimitive,
+  OTPInputGroup as OTPInputGroupPrimitive,
+  OTPInputSeparator as OTPInputSeparatorPrimitive,
+  OTPInputSlot as OTPInputSlotPrimitive,
+} from "@ui-sdk/react/otp-input"
 import { MinusIcon } from "lucide-react"
 import { cn } from "cn"
 
-function InputOTP({ className, ...props }: OTPFieldPrimitive.Root.Props) {
+function InputOTP({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof OTPInputPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <OTPFieldPrimitive.Root
-      data-slot="input-otp"
+    <OTPInputPrimitive
+      className={cn(
+        "group/input-otp flex w-fit items-center gap-2 has-disabled:cursor-not-allowed",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function InputOTPGroup({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof OTPInputGroupPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <OTPInputGroupPrimitive
       className={cn("flex items-center gap-2", className)}
       {...props}
     />
   )
 }
 
-function InputOTPInput({ className, ...props }: OTPFieldPrimitive.Input.Props) {
+function InputOTPSlot({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof OTPInputSlotPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
-    <OTPFieldPrimitive.Input
-      data-slot="input-otp-input"
+    <OTPInputSlotPrimitive
       className={cn(
-        "h-9 w-9 rounded-lg border border-input bg-transparent text-center text-sm shadow-xs transition-all outline-none focus-visible:z-10 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:bg-input/30",
+        "relative flex size-9 items-center justify-center rounded-lg border border-input bg-transparent text-sm shadow-xs transition-all outline-none group-has-[[aria-invalid=true]]/input-otp:border-destructive data-[fake-caret]:after:absolute data-[fake-caret]:after:h-4 data-[fake-caret]:after:w-px data-[fake-caret]:after:animate-caret-blink data-[fake-caret]:after:bg-foreground motion-reduce:data-[fake-caret]:after:animate-none dark:bg-input/30 data-disabled:opacity-50 data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 group-has-[[aria-invalid=true]]/input-otp:data-active:ring-destructive/20",
         className
       )}
       {...props}
@@ -31,16 +60,20 @@ function InputOTPSeparator({
   className,
   children,
   ...props
-}: OTPFieldPrimitive.Separator.Props) {
+}: Omit<
+  React.ComponentProps<typeof OTPInputSeparatorPrimitive>,
+  "className"
+> & {
+  className?: string
+}) {
   return (
-    <OTPFieldPrimitive.Separator
-      data-slot="input-otp-separator"
+    <OTPInputSeparatorPrimitive
       className={cn("text-muted-foreground", className)}
       {...props}
     >
       {children ?? <MinusIcon className="size-4" />}
-    </OTPFieldPrimitive.Separator>
+    </OTPInputSeparatorPrimitive>
   )
 }
 
-export { InputOTP, InputOTPInput, InputOTPSeparator }
+export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }

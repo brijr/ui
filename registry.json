@@ -8,24 +8,23 @@
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "base",
       "type": "registry:base",
+      "extends": "none",
       "title": "brijr/ui",
       "description": "Design tokens, dependencies, and config for this component registry.",
       "author": "brijr",
       "dependencies": [
-        "@base-ui/react",
+        "@ui-sdk/react",
+        "@ui-sdk/core",
         "class-variance-authority",
         "cn",
         "lucide-react",
-        "next-themes",
         "shadcn",
         "tw-animate-css"
       ],
-      "registryDependencies": ["utils"],
+      "registryDependencies": ["brijr/ui/utils"],
       "config": {
         "style": "brijr",
         "iconLibrary": "lucide",
-        "rsc": true,
-        "tsx": true,
         "tailwind": {
           "baseColor": "neutral",
           "cssVariables": true
