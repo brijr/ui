@@ -38,7 +38,10 @@
           "radius-xl": "calc(var(--radius) * 1.4)",
           "radius-2xl": "calc(var(--radius) * 1.8)",
           "radius-3xl": "calc(var(--radius) * 2.2)",
-          "radius-4xl": "calc(var(--radius) * 2.6)"
+          "radius-4xl": "calc(var(--radius) * 2.6)",
+          "radius-xs": "calc(var(--radius) * 0.4)",
+          "default-transition-duration": "var(--duration-state)",
+          "default-transition-timing-function": "var(--easing-state)"
         },
         "light": {
           "background": "oklch(1 0 0)",
@@ -52,13 +55,13 @@
           "secondary": "oklch(0.97 0 0)",
           "secondary-foreground": "oklch(0.205 0 0)",
           "muted": "oklch(0.97 0 0)",
-          "muted-foreground": "oklch(0.556 0 0)",
+          "muted-foreground": "oklch(0.53 0 0)",
           "accent": "oklch(0.97 0 0)",
           "accent-foreground": "oklch(0.205 0 0)",
-          "destructive": "oklch(0.577 0.245 27.325)",
+          "destructive": "oklch(0.51 0.22 27.325)",
           "border": "oklch(0.922 0 0)",
           "input": "oklch(0.922 0 0)",
-          "ring": "oklch(0.708 0 0)",
+          "ring": "oklch(0.205 0 0)",
           "chart-1": "oklch(0.87 0 0)",
           "chart-2": "oklch(0.556 0 0)",
           "chart-3": "oklch(0.439 0 0)",
@@ -72,7 +75,19 @@
           "sidebar-accent": "oklch(0.97 0 0)",
           "sidebar-accent-foreground": "oklch(0.205 0 0)",
           "sidebar-border": "oklch(0.922 0 0)",
-          "sidebar-ring": "oklch(0.708 0 0)"
+          "sidebar-ring": "oklch(0.708 0 0)",
+          "duration-state": "150ms",
+          "duration-popup": "150ms",
+          "duration-popup-exit": "120ms",
+          "duration-overlay": "200ms",
+          "duration-overlay-exit": "150ms",
+          "duration-layout": "200ms",
+          "easing-state": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "easing-enter": "cubic-bezier(0.32, 0.72, 0, 1)",
+          "easing-move": "cubic-bezier(0.645, 0.045, 0.355, 1)",
+          "elevation-control": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+          "elevation-popup": "0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.06), 0 8px 20px -6px rgb(0 0 0 / 0.12)",
+          "elevation-overlay": "0 0 0 1px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 48px -12px rgb(0 0 0 / 0.2)"
         },
         "dark": {
           "background": "oklch(0.145 0 0)",
@@ -92,7 +107,7 @@
           "destructive": "oklch(0.704 0.191 22.216)",
           "border": "oklch(1 0 0 / 10%)",
           "input": "oklch(1 0 0 / 15%)",
-          "ring": "oklch(0.556 0 0)",
+          "ring": "oklch(0.87 0 0)",
           "chart-1": "oklch(0.87 0 0)",
           "chart-2": "oklch(0.556 0 0)",
           "chart-3": "oklch(0.439 0 0)",
@@ -105,12 +120,21 @@
           "sidebar-accent": "oklch(0.269 0 0)",
           "sidebar-accent-foreground": "oklch(0.985 0 0)",
           "sidebar-border": "oklch(1 0 0 / 10%)",
-          "sidebar-ring": "oklch(0.556 0 0)"
+          "sidebar-ring": "oklch(0.556 0 0)",
+          "elevation-control": "0 0 #0000",
+          "elevation-popup": "0 0 0 1px rgb(255 255 255 / 0.1)",
+          "elevation-overlay": "0 0 0 1px rgb(255 255 255 / 0.1)"
         }
       },
       "css": {
         "@import \"tw-animate-css\"": {},
         "@import \"shadcn/tailwind.css\"": {},
+        ":root": {
+          "color-scheme": "light"
+        },
+        ".dark": {
+          "color-scheme": "dark"
+        },
         "@layer base": {
           "*": {
             "@apply border-border outline-ring/50": {}
@@ -120,6 +144,30 @@
           },
           "html": {
             "@apply font-sans": {}
+          },
+          "button, a, input, select, textarea, summary, label, [role=\"button\"]": {
+            "touch-action": "manipulation"
+          },
+          "[data-slot=\"button\"]:not([data-pending]) [data-show=\"pending\"], [data-slot=\"button\"][data-pending] [data-show=\"idle\"]": {
+            "display": "none"
+          },
+          "[data-slot=\"button\"] > span[data-show=\"idle\"]:first-child, [data-slot=\"button\"] > span[data-show=\"idle\"]:first-child + span[data-show=\"pending\"]": {
+            "grid-area": "1 / 1",
+            "justify-self": "center"
+          },
+          "[data-slot=\"button\"]:not([data-pending]) > span[data-show=\"idle\"]:first-child + span[data-show=\"pending\"], [data-slot=\"button\"][data-pending] > span[data-show=\"idle\"]:first-child:has(+ span[data-show=\"pending\"])": {
+            "display": "block",
+            "visibility": "hidden"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ":root": {
+            "--duration-state": "0ms",
+            "--duration-popup": "0ms",
+            "--duration-popup-exit": "0ms",
+            "--duration-overlay": "0ms",
+            "--duration-overlay-exit": "0ms",
+            "--duration-layout": "0ms"
           }
         }
       }

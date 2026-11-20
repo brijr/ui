@@ -59,11 +59,88 @@ Parts follow UI SDK's API, so [its docs](https://ui-sdk.dev/docs) apply. The one
 - **Popups use the browser's top layer.** There is no Portal or Positioner. Placement props (`side`, `align`, `sideOffset`) go on the content part.
 - **Server Components.** Every component renders from a Server Component. Your own file needs `"use client"` only when it passes callbacks or holds state.
 - **Sheet** sets its edge on the root: `<Sheet side="left">`.
-- **Pagination** tracks the current page: `<Pagination pageCount={10} getHref={(page) => `/posts?page=${page}`}>`.
+- **Pagination** tracks the current page and renders the standard links when `PaginationContent` has no children: `<Pagination pageCount={10}><PaginationContent /></Pagination>`. Pass children to lay it out yourself.
+- **Tabs** need `defaultValue` when server rendered. Without it UI SDK selects the first tab but the server renders no panel, and hydration fails in production builds.
+- **AlertDialogAction** and **AlertDialogCancel** take the button's `variant` and `size`: `<AlertDialogAction variant="destructive">`.
+- **Badge** truncates a long label when the text is wrapped in a `<span>`. An icon-only badge needs `role="img"` with its `aria-label`.
+- **ScrollArea** passes `role`, `aria-label` and `aria-labelledby` to the scrolling viewport, which is the keyboard stop.
+- **Touch.** On touch screens, controls keep their size but take a 44px hit area, and menu and select rows grow to 44px.
+
+### Replacing built-in parts
+
+Some wrappers render a part for you. Each takes a slot prop so you can restyle or drop that part without getting two of them. Pass an element to replace it, or `null` to leave it out.
+
+| Component | Prop | Default |
+| --- | --- | --- |
+| `DialogContent`, `AlertDialogContent`, `SheetContent` | `overlay` | the backdrop |
+| `DialogContent`, `SheetContent` | `closeLabel` | `"Close"` (the close button's accessible name) |
+| `Progress` | `track` | `<ProgressTrack />`, which renders `<ProgressIndicator />` unless you give it children |
+| `TabsList` | `indicator` | `<TabsIndicator />` |
+| `ScrollArea` | `scrollbar` | a vertical `<ScrollBar />` |
+| `NavigationMenu` | `viewport` | the shared viewport (`false` or `null` for one popup per item) |
+| `AccordionTrigger` | `header` | an `h3` (`header={<h4 />}` changes the level) |
+
+`ScrollArea` also takes `viewportRef`, and its `onScroll` fires from the scrolling viewport. Card, Alert and Table parts and the dialog and sheet headers and footers accept `render`, so `<CardTitle render={<h2 />}>` works. Roots that hold a value (`Tabs`, `Accordion`, `RadioGroup`, `ToggleGroup`, `CheckboxGroup`, `Select`) are generic: `<RadioGroup<Plan> value={plan} onValueChange={(next) => next && setPlan(next)}>`. The change handler receives `Plan | null`, as UI SDK passes it.
+
+### Forms
+
+Wrap a control in a `Field` and the label, help text, error and invalid state are wired for you:
+
+```tsx
+<Field name="email">
+  <FieldLabel>Email</FieldLabel>
+  <Input type="email" required />
+  <FieldDescription>We only use it to sign you in.</FieldDescription>
+  <FieldError />
+</Field>
+```
+
+- **Every control joins a Field**: input, textarea, select, checkbox, switch, radio group, slider and OTP. Use `orientation="horizontal"` to put a checkbox, switch or radio beside its label, and `FieldSet` with `FieldLegend` for a group.
+- **A failed native submit shows the invalid look** and focuses the first invalid control. Inputs and textareas do this without a Field too.
+- **A plain `<Button>` does not submit.** It renders `type="button"`. Use `<Button type="submit">`.
+- **Pending.** A Button whose `onClick` returns a Promise is pending until it settles: it dims and ignores further presses. To swap the label without the width changing, make these the button's first two children: `<span data-show="idle">Save</span><span data-show="pending">Saving…</span>`.
+- **ToggleGroup submits when it has a `name`**, one value per pressed item, and resets with the form. A lone `Toggle` is not a form control; use `Checkbox` or `Switch`.
+- **Slider** has no native invalid state. Mark it with `<Field invalid>`.
+- **Select** moves focus into its list when it opens, so validate it when it closes (`onOpenChange`), not on blur.
+
+### Coming from shadcn
+
+| In shadcn | Here |
+| --- | --- |
+| `asChild` | `render={<Button />}` |
+| `SelectLabel` inside a group | the same. The label for the whole select is `SelectFieldLabel` |
+| `type="single"` / `type="multiple"` on Accordion and ToggleGroup | single by default; add `multiple`. Values are arrays |
+| `<SheetContent side="left">` | `<Sheet side="left">` |
+| `TooltipProvider`, `*Portal`, `PopoverAnchor` | not needed; popups use the top layer |
+| `variant="destructive"` or `destructive` on a menu item | `variant="destructive"` only |
+| `<Button>` inside a form submits | add `type="submit"` |
+| `className` on `AccordionContent` | the same: it styles the inner padded element |
 
 ## Style here
 
 The home page is the style lab. Tokens are in `app/globals.css`. Primitives are in `components/ui`. Change a variable or a component, refresh, then ship it through the registry.
+
+Every component also has its own page at `/lab/<name>` showing each variant, size, state and side. On popup pages, **Pin open** in the header (or `#pin` on the URL) holds the popups open so you can inspect them. Demos live in `components/lab/demos`, one file per component. The list down the left side stays put on every page, and the arrows in each page header step to the previous and next component.
+
+### Motion and elevation tokens
+
+Components read their timing and shadows from variables in `app/globals.css`, so a polish pass tunes a few values instead of editing every file. The registry's base item ships the same variables.
+
+| Token | Used for |
+| --- | --- |
+| `--duration-state`, `--easing-state` | Hover, press, focus and checked changes. Every bare `transition-*` utility uses these by default. |
+| `--duration-popup`, `--duration-popup-exit` | Menus, popovers, tooltips, selects |
+| `--duration-overlay`, `--duration-overlay-exit` | Dialogs and their backdrops |
+| `--duration-layout` | Things already on screen that resize or travel: accordion panels, the tabs indicator |
+| `--easing-enter` | Anything entering or leaving |
+| `--easing-move` | Anything moving or resizing in place |
+| `--elevation-control` | Bordered controls resting on the page |
+| `--elevation-popup` | Menus, popovers, tooltips |
+| `--elevation-overlay` | Dialogs and sheets |
+
+In a component, reference them with Tailwind's variable shorthand: `shadow-(--elevation-popup)`, `duration-(--duration-popup)`, `ease-(--easing-enter)`. Callers can still override them with ordinary utilities such as `shadow-none`.
+
+Popups and overlays draw their edge as a 1px ring inside the elevation token, so they take no `border`. In dark mode each level becomes a ring, because drop shadows disappear on dark surfaces. Under `prefers-reduced-motion`, every duration token is set to `0ms` in one place.
 
 ```bash
 npm run dev

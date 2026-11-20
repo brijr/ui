@@ -1,5 +1,6 @@
 import { loadRegistry } from "shadcn/registry"
 
+import { LabIndex } from "@/components/lab/chrome"
 import {
   LabFrame,
   LabHeader,
@@ -17,6 +18,7 @@ export default async function Page() {
   return (
     <LabFrame>
       <LabHeader />
+      <LabIndex />
       <StyleLab />
       <LabInstall items={items} />
     </LabFrame>

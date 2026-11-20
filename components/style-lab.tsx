@@ -49,6 +49,19 @@ const radii = [
   ["xl", "rounded-xl"],
 ] as const
 
+const elevations = [
+  ["control", "shadow-(--elevation-control)"],
+  ["popup", "shadow-(--elevation-popup)"],
+  ["overlay", "shadow-(--elevation-overlay)"],
+] as const
+
+const motions = [
+  ["state", "duration-(--duration-state) ease-(--easing-state)"],
+  ["popup", "duration-(--duration-popup) ease-(--easing-enter)"],
+  ["overlay", "duration-(--duration-overlay) ease-(--easing-enter)"],
+  ["layout", "duration-(--duration-layout) ease-(--easing-move)"],
+] as const
+
 const buttonVariants = [
   "default",
   "secondary",
@@ -218,6 +231,50 @@ export function StyleLab() {
             </code>
           </div>
         ))}
+      </LabSection>
+
+      <LabSection title="Elevation">
+        <p
+          className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
+        >
+          Three levels. Popups and overlays carry their own 1px edge, and each
+          level becomes a ring in dark mode.
+        </p>
+        {elevations.map(([name, className]) => (
+          <div key={name} className={cn(s.span3, "flex flex-col gap-3")}>
+            <div className={cn("h-16 rounded-xl bg-popover", className)} />
+            <code className="font-mono text-xs text-muted-foreground">
+              --elevation-{name}
+            </code>
+          </div>
+        ))}
+      </LabSection>
+
+      <LabSection title="Motion">
+        <p
+          className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
+        >
+          Durations are named for what moves. Hover the tracks to compare them.
+        </p>
+        <div className={cn(s.spanAll, "group flex flex-col gap-3")}>
+          {motions.map(([name, className]) => (
+            <div key={name} className="flex items-center gap-3">
+              <code className="w-40 shrink-0 font-mono text-xs text-muted-foreground">
+                --duration-{name}
+              </code>
+              <div className="h-2 flex-1 rounded-full bg-muted pr-2">
+                <div
+                  className={cn(
+                    "size-full transition-transform group-hover:translate-x-full",
+                    className
+                  )}
+                >
+                  <div className="size-2 rounded-full bg-foreground" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </LabSection>
 
       <LabSection title="Button">

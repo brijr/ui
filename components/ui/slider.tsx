@@ -17,6 +17,7 @@ function Slider({
   children,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
   ...props
 }: Omit<
   React.ComponentProps<typeof SliderPrimitive>,
@@ -30,7 +31,8 @@ function Slider({
 }) {
   const initial = value ?? defaultValue
   const thumbCount = Array.isArray(initial) ? initial.length : 1
-  // A single thumb is the control, so it takes the slider's own name.
+  // A single thumb is the control, so it takes the slider's own name and
+  // description. The library moves both onto the thumb's range input.
   const single = thumbCount === 1
 
   return (
@@ -39,16 +41,18 @@ function Slider({
       defaultValue={defaultValue}
       aria-label={single ? undefined : ariaLabel}
       aria-labelledby={single ? undefined : ariaLabelledBy}
+      aria-describedby={single ? undefined : ariaDescribedBy}
       className={cn(
-        "relative flex w-full touch-none flex-col gap-2 select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:items-center",
+        // The root dims everything inside it, so a FieldLabel in here must not dim itself again.
+        "group/slider relative flex w-full touch-none flex-col gap-2 select-none **:data-[slot=field-label]:opacity-100! data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:items-center",
         className
       )}
       {...props}
     >
       {children}
-      <SliderControl className="flex w-full items-center py-2 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col data-vertical:px-2 data-vertical:py-0">
-        <SliderTrack className="h-1.5 w-full grow rounded-full bg-muted data-vertical:h-full data-vertical:w-1.5">
-          <SliderIndicator className="rounded-full bg-primary" />
+      <SliderControl className="flex w-full items-center px-2 py-2 pointer-coarse:py-3.5 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col pointer-coarse:data-vertical:px-3.5 pointer-coarse:data-vertical:py-2">
+        <SliderTrack className="h-1.5 w-full grow rounded-full bg-foreground/10 group-has-aria-invalid/slider:bg-destructive/20 group-aria-invalid/slider:bg-destructive/20 data-vertical:h-full data-vertical:w-1.5">
+          <SliderIndicator className="rounded-full bg-primary group-has-aria-invalid/slider:bg-destructive group-aria-invalid/slider:bg-destructive" />
           {Array.from({ length: thumbCount }, (_, index) => (
             <SliderThumb
               key={index}
@@ -57,7 +61,8 @@ function Slider({
                 thumbLabels?.[index] ?? (single ? ariaLabel : undefined)
               }
               aria-labelledby={single ? ariaLabelledBy : undefined}
-              className="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-sm transition-[color,box-shadow] outline-none hover:ring-4 hover:ring-ring/50 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/50 data-disabled:pointer-events-none"
+              aria-describedby={single ? ariaDescribedBy : undefined}
+              className="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-(--elevation-control) transition-[color,box-shadow] outline-none group-has-aria-invalid/slider:border-destructive group-aria-invalid/slider:border-destructive hover:ring-4 hover:ring-ring/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/50 group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 data-disabled:pointer-events-none"
             />
           ))}
         </SliderTrack>

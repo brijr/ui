@@ -1,0 +1,158 @@
+import {
+  BoldIcon,
+  BookmarkIcon,
+  ItalicIcon,
+  PinIcon,
+  UnderlineIcon,
+} from "lucide-react"
+
+import { Toggle } from "@/components/ui/toggle"
+
+import { Case, Demo } from "../demo"
+
+const variants = ["default", "outline"] as const
+const sizes = ["sm", "default", "lg"] as const
+
+export default function ToggleDemo() {
+  return (
+    <>
+      <Demo
+        title="Variants"
+        note="Hover each toggle, and tab through the row to see the focus ring."
+      >
+        {variants.map((variant) => (
+          <Case key={variant} label={variant}>
+            <Toggle variant={variant} aria-label="Bold">
+              <BoldIcon />
+            </Toggle>
+          </Case>
+        ))}
+        {variants.map((variant) => (
+          <Case key={`${variant}-pressed`} label={`${variant} · pressed`}>
+            <Toggle variant={variant} aria-label="Bold" defaultPressed>
+              <BoldIcon />
+            </Toggle>
+          </Case>
+        ))}
+      </Demo>
+
+      <Demo title="Sizes">
+        {variants.map((variant) =>
+          sizes.map((size) => (
+            <Case key={`${variant}-${size}`} label={`${variant} · ${size}`}>
+              <Toggle variant={variant} size={size} aria-label="Italic">
+                <ItalicIcon />
+              </Toggle>
+            </Case>
+          ))
+        )}
+      </Demo>
+
+      <Demo title="With text">
+        {sizes.map((size) => (
+          <Case key={size} label={`${size} · icon + text`}>
+            <Toggle variant="outline" size={size}>
+              <BookmarkIcon />
+              Bookmark
+            </Toggle>
+          </Case>
+        ))}
+        <Case label="text only">
+          <Toggle>Preview</Toggle>
+        </Case>
+        <Case label="text only · pressed">
+          <Toggle defaultPressed>Preview</Toggle>
+        </Case>
+        <Case label="outline · pressed">
+          <Toggle variant="outline" defaultPressed>
+            <PinIcon />
+            Pinned
+          </Toggle>
+        </Case>
+      </Demo>
+
+      <Demo title="Disabled">
+        {variants.map((variant) => (
+          <Case key={variant} label={variant}>
+            <Toggle variant={variant} aria-label="Underline" disabled>
+              <UnderlineIcon />
+            </Toggle>
+          </Case>
+        ))}
+        {variants.map((variant) => (
+          <Case key={`${variant}-pressed`} label={`${variant} · pressed`}>
+            <Toggle
+              variant={variant}
+              aria-label="Underline"
+              defaultPressed
+              disabled
+            >
+              <UnderlineIcon />
+            </Toggle>
+          </Case>
+        ))}
+        <Case label="focusableWhenDisabled">
+          <Toggle
+            variant="outline"
+            disabled
+            focusableWhenDisabled
+            aria-describedby="toggle-demo-pin-hint"
+          >
+            <PinIcon />
+            Pin
+          </Toggle>
+          <p id="toggle-demo-pin-hint" className="sr-only">
+            Only owners can pin messages.
+          </p>
+        </Case>
+      </Demo>
+
+      <Demo title="States">
+        {variants.map((variant) => (
+          <Case key={variant} label={`${variant} · aria-invalid`}>
+            <Toggle variant={variant} aria-label="Bold" aria-invalid>
+              <BoldIcon />
+            </Toggle>
+          </Case>
+        ))}
+        {variants.map((variant) => (
+          <Case
+            key={`${variant}-pressed`}
+            label={`${variant} · aria-invalid · pressed`}
+          >
+            <Toggle
+              variant={variant}
+              aria-label="Bold"
+              aria-invalid
+              defaultPressed
+            >
+              <BoldIcon />
+            </Toggle>
+          </Case>
+        ))}
+      </Demo>
+
+      <Demo title="Content">
+        <Case label="long label">
+          <Toggle variant="outline">
+            <BookmarkIcon />
+            Save to reading list for later
+          </Toggle>
+        </Case>
+        <Case label="toolbar row">
+          <div className="flex items-center gap-1">
+            <Toggle aria-label="Bold" defaultPressed>
+              <BoldIcon />
+            </Toggle>
+            <Toggle aria-label="Italic">
+              <ItalicIcon />
+            </Toggle>
+            <Toggle aria-label="Underline" defaultPressed>
+              <UnderlineIcon />
+            </Toggle>
+          </div>
+        </Case>
+      </Demo>
+    </>
+  )
+}

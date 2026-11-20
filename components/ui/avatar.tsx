@@ -15,7 +15,7 @@ function Avatar({
   return (
     <AvatarPrimitive
       className={cn(
-        "relative flex size-8 shrink-0 overflow-hidden rounded-full",
+        "@container relative flex size-9 shrink-0 overflow-hidden rounded-full",
         className
       )}
       {...props}
@@ -31,7 +31,7 @@ function AvatarImage({
 }) {
   return (
     <AvatarImagePrimitive
-      className={cn("aspect-square size-full", className)}
+      className={cn("aspect-square size-full object-cover", className)}
       {...props}
     />
   )
@@ -46,7 +46,7 @@ function AvatarFallback({
   return (
     <AvatarFallbackPrimitive
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground",
+        "flex size-full items-center justify-center rounded-full bg-muted text-[40cqi] text-muted-foreground",
         className
       )}
       {...props}

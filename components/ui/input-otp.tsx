@@ -48,7 +48,7 @@ function InputOTPSlot({
   return (
     <OTPInputSlotPrimitive
       className={cn(
-        "relative flex size-9 items-center justify-center rounded-lg border border-input bg-transparent text-sm shadow-xs transition-all outline-none group-has-[[aria-invalid=true]]/input-otp:border-destructive data-[fake-caret]:after:absolute data-[fake-caret]:after:h-4 data-[fake-caret]:after:w-px data-[fake-caret]:after:animate-caret-blink data-[fake-caret]:after:bg-foreground motion-reduce:data-[fake-caret]:after:animate-none dark:bg-input/30 data-disabled:opacity-50 data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 group-has-[[aria-invalid=true]]/input-otp:data-active:ring-destructive/20",
+        "relative flex size-10 items-center justify-center rounded-lg border border-input bg-transparent text-sm transition outline-none group-has-[[aria-invalid=true]]/input-otp:border-destructive group-has-[[aria-invalid=true]]/input-otp:ring-3 group-has-[[aria-invalid=true]]/input-otp:ring-destructive/20 data-[fake-caret]:after:absolute data-[fake-caret]:after:h-4 data-[fake-caret]:after:w-px data-[fake-caret]:after:animate-caret-blink data-[fake-caret]:after:bg-foreground motion-reduce:data-[fake-caret]:after:animate-none dark:bg-input/30 data-disabled:opacity-50 data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 group-has-[[aria-invalid=true]]/input-otp:data-active:ring-destructive/60",
         className
       )}
       {...props}

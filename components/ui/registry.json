@@ -34,6 +34,15 @@
       "files": [{ "path": "label.tsx", "type": "registry:ui" }]
     },
     {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Connects a control to its label, description and error, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [{ "path": "field.tsx", "type": "registry:ui" }]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -116,7 +125,12 @@
       "title": "Alert Dialog",
       "description": "A modal dialog that interrupts to confirm an action.",
       "author": "brijr",
-      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
       "registryDependencies": ["brijr/ui/button"],
       "files": [{ "path": "alert-dialog.tsx", "type": "registry:ui" }]
     },

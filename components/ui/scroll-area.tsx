@@ -12,20 +12,39 @@ import { cn } from "cn"
 function ScrollArea({
   className,
   children,
+  role,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  onScroll,
+  viewportRef,
+  scrollbar = <ScrollBar />,
   ...props
 }: Omit<
   React.ComponentProps<typeof ScrollAreaPrimitive>,
-  "className" | "children"
+  "className" | "children" | "onScroll"
 > & {
   className?: string
   children?: React.ReactNode
+  /** Runs when the viewport scrolls. The root itself never scrolls. */
+  onScroll?: React.UIEventHandler<HTMLDivElement>
+  /** The element that scrolls, for virtualizers and scroll restoration. `ref` is the root. */
+  viewportRef?: React.Ref<HTMLDivElement>
+  /** The scrollbars. Pass your own (a fragment for both axes), or `null` for the browser's. */
+  scrollbar?: React.ReactElement | null
 }) {
   return (
     <ScrollAreaPrimitive className={cn("relative", className)} {...props}>
-      <ScrollAreaViewport className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+      <ScrollAreaViewport
+        ref={viewportRef}
+        onScroll={onScroll}
+        role={role}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
         <ScrollAreaContent>{children}</ScrollAreaContent>
       </ScrollAreaViewport>
-      <ScrollBar />
+      {scrollbar}
       <ScrollAreaCorner />
     </ScrollAreaPrimitive>
   )
@@ -43,12 +62,12 @@ function ScrollBar({
   return (
     <ScrollAreaScrollbarPrimitive
       className={cn(
-        "flex touch-none p-px opacity-0 transition-opacity duration-150 select-none data-visible:opacity-100 motion-reduce:transition-none data-horizontal:h-2.5 data-horizontal:flex-col data-vertical:w-2.5",
+        "flex touch-none p-px opacity-0 transition-opacity select-none data-visible:opacity-100 motion-reduce:transition-none data-horizontal:h-2.5 data-horizontal:flex-col data-vertical:w-2.5",
         className
       )}
       {...props}
     >
-      <ScrollAreaThumb className="relative flex-1 rounded-full bg-border" />
+      <ScrollAreaThumb className="relative flex-1 rounded-full bg-foreground/20" />
     </ScrollAreaScrollbarPrimitive>
   )
 }

@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   Pagination as PaginationPrimitive,
@@ -41,8 +43,13 @@ function Pagination({
   )
 }
 
+/**
+ * With no children it renders the standard row: Previous, a link for each
+ * page with an ellipsis for each gap, and Next.
+ */
 function PaginationContent({
   className,
+  children,
   ...props
 }: Omit<React.ComponentProps<typeof PaginationListPrimitive>, "className"> & {
   className?: string
@@ -51,7 +58,28 @@ function PaginationContent({
     <PaginationListPrimitive
       className={cn("flex flex-row items-center gap-1", className)}
       {...props}
-    />
+    >
+      {children ??
+        (({ items }) => (
+          <>
+            <PaginationItem>
+              <PaginationPrevious />
+            </PaginationItem>
+            {items.map((item) => (
+              <PaginationItem key={item}>
+                {typeof item === "number" ? (
+                  <PaginationLink page={item} />
+                ) : (
+                  <PaginationEllipsis />
+                )}
+              </PaginationItem>
+            ))}
+            <PaginationItem>
+              <PaginationNext />
+            </PaginationItem>
+          </>
+        ))}
+    </PaginationListPrimitive>
   )
 }
 
@@ -87,10 +115,10 @@ function PaginationPrevious({
 }) {
   return (
     <PaginationPreviousPrimitive
-      aria-label="Go to previous page"
+      aria-label={children ? undefined : "Go to previous page"}
       className={cn(
         buttonVariants({ variant: "ghost", size: "default" }),
-        "gap-1 px-2.5",
+        "gap-1 px-3",
         className
       )}
       {...props}
@@ -114,10 +142,10 @@ function PaginationNext({
 }) {
   return (
     <PaginationNextPrimitive
-      aria-label="Go to next page"
+      aria-label={children ? undefined : "Go to next page"}
       className={cn(
         buttonVariants({ variant: "ghost", size: "default" }),
-        "gap-1 px-2.5",
+        "gap-1 px-3",
         className
       )}
       {...props}
@@ -186,7 +214,7 @@ function PaginationEllipsis({
 }) {
   return (
     <PaginationEllipsisPrimitive
-      className={cn("flex size-8 items-center justify-center", className)}
+      className={cn("flex size-9 items-center justify-center", className)}
       {...props}
     >
       {children ?? <MoreHorizontalIcon className="size-4" />}

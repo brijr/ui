@@ -8,10 +8,11 @@ import {
   DrawerContent as DrawerContentPrimitive,
   DrawerDescription as DrawerDescriptionPrimitive,
   DrawerHandle as DrawerHandlePrimitive,
-  DrawerShortcut as SheetShortcut,
+  DrawerShortcut as DrawerShortcutPrimitive,
   DrawerTitle as DrawerTitlePrimitive,
   DrawerTrigger as SheetTrigger,
 } from "@ui-sdk/react/drawer"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { XIcon } from "lucide-react"
 import { cn } from "cn"
 
@@ -40,24 +41,30 @@ function SheetContent({
   className,
   children,
   showCloseButton = true,
+  closeLabel = "Close",
+  overlay = <SheetOverlay />,
   ...props
 }: Omit<React.ComponentProps<typeof DrawerContentPrimitive>, "className"> & {
   className?: string
   showCloseButton?: boolean
+  /** The close button's accessible name. */
+  closeLabel?: string
+  /** The backdrop behind the sheet. Pass your own, or `null` for none. */
+  overlay?: React.ReactElement | null
 }) {
   const closeButton = showCloseButton && (
-    <SheetClose className="absolute top-4 right-4 rounded-md opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
+    <SheetClose className="absolute top-3.5 right-3.5 flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
       <XIcon aria-hidden="true" />
-      <span className="sr-only">Close</span>
+      <span className="sr-only">{closeLabel}</span>
     </SheetClose>
   )
 
   return (
     <>
-      <SheetOverlay />
+      {overlay}
       <DrawerContentPrimitive
         className={cn(
-          "relative flex flex-col gap-4 bg-background shadow-lg outline-none data-[side=bottom]:border-t data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:border-b sm:data-[side=left]:max-w-sm sm:data-[side=right]:max-w-sm",
+          "relative flex max-h-dvh flex-col gap-4 overflow-y-auto overscroll-contain bg-popover text-popover-foreground shadow-(--elevation-overlay) outline-none data-[side=left]:w-3/4 data-[side=right]:w-3/4 sm:data-[side=left]:max-w-sm sm:data-[side=right]:max-w-sm",
           className
         )}
         {...props}
@@ -89,7 +96,7 @@ function SheetHandle({
   return (
     <DrawerHandlePrimitive
       className={cn(
-        "mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-foreground/15 outline-none after:absolute after:inset-x-0 after:-inset-y-5 focus-visible:ring-3 focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -97,23 +104,35 @@ function SheetHandle({
   )
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-header"
-      className={cn("flex flex-col gap-1.5 p-4", className)}
-      {...props}
-    />
+function SheetHeader({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "sheet-header",
+      className: cn("flex flex-col gap-1.5 p-4 pr-12", className),
+      ...props,
+    },
+    render
   )
 }
 
-function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
-      {...props}
-    />
+function SheetFooter({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "sheet-footer",
+      className: cn("mt-auto flex flex-col gap-2 p-4", className),
+      ...props,
+    },
+    render
   )
 }
 
@@ -148,10 +167,28 @@ function SheetDescription({
   )
 }
 
+function SheetShortcut({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof DrawerShortcutPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <DrawerShortcutPrimitive
+      className={cn(
+        "text-xs tracking-widest text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 export {
   Sheet,
   SheetTrigger,
   SheetClose,
+  SheetOverlay,
   SheetContent,
   SheetHandle,
   SheetHeader,

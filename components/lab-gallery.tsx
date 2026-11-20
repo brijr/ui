@@ -11,6 +11,8 @@ import { LabSection } from "./style-lab"
 import s from "./style-lab.module.css"
 import { cn } from "@/lib/utils"
 
+import { exampleImage } from "./lab/example-image"
+
 import {
   Accordion,
   AccordionContent,
@@ -30,7 +32,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import {
   Breadcrumb,
@@ -101,15 +103,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination"
+import { Pagination, PaginationContent } from "@/components/ui/pagination"
 import {
   Popover,
   PopoverContent,
@@ -234,7 +228,7 @@ export function LabGallery() {
       <LabSection title="Select & Radio">
         <div className={cn(s.spanAll, "flex flex-wrap items-start gap-8")}>
           <Select defaultValue="next">
-            <SelectTrigger className="w-44">
+            <SelectTrigger className="w-44" aria-label="Framework">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -275,6 +269,7 @@ export function LabGallery() {
       <LabSection title="Avatar & Skeleton">
         <div className={cn(s.spanAll, "flex items-center gap-6")}>
           <Avatar>
+            <AvatarImage src={exampleImage.src} alt="" />
             <AvatarFallback>AL</AvatarFallback>
           </Avatar>
           <div className="flex items-center gap-3">
@@ -502,27 +497,7 @@ export function LabGallery() {
           </Breadcrumb>
 
           <Pagination pageCount={10} defaultPage={2}>
-            <PaginationContent>
-              {({ items }) => (
-                <>
-                  <PaginationItem>
-                    <PaginationPrevious />
-                  </PaginationItem>
-                  {items.map((item) => (
-                    <PaginationItem key={item}>
-                      {typeof item === "number" ? (
-                        <PaginationLink page={item} />
-                      ) : (
-                        <PaginationEllipsis />
-                      )}
-                    </PaginationItem>
-                  ))}
-                  <PaginationItem>
-                    <PaginationNext />
-                  </PaginationItem>
-                </>
-              )}
-            </PaginationContent>
+            <PaginationContent />
           </Pagination>
         </div>
       </LabSection>

@@ -1,0 +1,440 @@
+"use client"
+
+import {
+  ChevronDownIcon,
+  CopyIcon,
+  LinkIcon,
+  MailIcon,
+  MessageSquareIcon,
+  MoreHorizontalIcon,
+  PencilIcon,
+  ShareIcon,
+  Trash2Icon,
+} from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuGroupLabel,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
+import { Case, Demo } from "../demo"
+import { Pinned } from "../pin"
+
+// `room` goes around the case, `pad` sits above the caption, so a pinned menu
+// covers neither its neighbours nor its own caption.
+const sides = [
+  { side: "top", room: "mt-32", pad: "" },
+  { side: "right", room: "my-12", pad: "" },
+  { side: "bottom", room: "", pad: "pb-32" },
+  { side: "left", room: "my-12 ml-40", pad: "" },
+] as const
+
+const aligns = ["start", "center", "end"] as const
+
+const files = Array.from({ length: 30 }, (_, i) => `report-${i + 1}.csv`)
+
+function ShortItems() {
+  return (
+    <>
+      <DropdownMenuItem>Rename</DropdownMenuItem>
+      <DropdownMenuItem>Duplicate</DropdownMenuItem>
+      <DropdownMenuItem>Archive</DropdownMenuItem>
+    </>
+  )
+}
+
+export default function DropdownMenuDemo() {
+  return (
+    <>
+      <Demo
+        title="Parts"
+        note="Use Pin open in the header to hold the menus in Parts, Sides, Align and Long menu open, with the Share submenu."
+      >
+        <Case
+          label="icons · shortcuts · disabled · destructive"
+          className="w-60"
+        >
+          <div className="pb-96">
+            <Pinned>
+              {(pin) => (
+                <DropdownMenu {...pin}>
+                  <DropdownMenuTrigger render={<Button variant="outline" />}>
+                    Actions
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56">
+                    <DropdownMenuLabel>File</DropdownMenuLabel>
+                    <DropdownMenuItem>
+                      <PencilIcon />
+                      Rename
+                      <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <CopyIcon />
+                      Duplicate
+                      <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem shortcut="mod+shift+c">
+                      <LinkIcon />
+                      Copy link
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled>
+                      <ShareIcon />
+                      Publish
+                      <DropdownMenuShortcut>⌘P</DropdownMenuShortcut>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>Without icon</DropdownMenuItem>
+                    <DropdownMenuItem inset>Inset</DropdownMenuItem>
+                    <DropdownMenuItem inset={false}>
+                      inset={"{false}"} · not inset
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem variant="destructive">
+                      <Trash2Icon />
+                      Delete
+                      <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem variant="destructive" disabled>
+                      Delete forever
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </Pinned>
+          </div>
+        </Case>
+        <Case label="checkbox · radio · group labels" className="w-60">
+          <div className="pb-96">
+            <Pinned>
+              {(pin) => (
+                <DropdownMenu {...pin}>
+                  <DropdownMenuTrigger render={<Button variant="outline" />}>
+                    View
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56">
+                    <DropdownMenuGroup>
+                      <DropdownMenuGroupLabel>Show</DropdownMenuGroupLabel>
+                      <DropdownMenuCheckboxItem value="toolbar" defaultChecked>
+                        Toolbar
+                      </DropdownMenuCheckboxItem>
+                      <DropdownMenuCheckboxItem value="sidebar">
+                        Sidebar
+                      </DropdownMenuCheckboxItem>
+                      <DropdownMenuCheckboxItem
+                        value="minimap"
+                        defaultChecked
+                        disabled
+                      >
+                        Minimap
+                      </DropdownMenuCheckboxItem>
+                      <DropdownMenuCheckboxItem value="status" disabled>
+                        Status bar
+                      </DropdownMenuCheckboxItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuGroupLabel inset>
+                        Sort by
+                      </DropdownMenuGroupLabel>
+                      <DropdownMenuRadioGroup defaultValue="date">
+                        <DropdownMenuRadioItem value="name">
+                          Name
+                        </DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="date">
+                          Date modified
+                        </DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="size" disabled>
+                          Size
+                        </DropdownMenuRadioItem>
+                      </DropdownMenuRadioGroup>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel inset>Label inset</DropdownMenuLabel>
+                    <DropdownMenuItem inset>Reset view</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </Pinned>
+          </div>
+        </Case>
+        <Case label="submenu" className="w-60">
+          <div className="pb-96">
+            <Pinned>
+              {(pin) => (
+                <DropdownMenu {...pin}>
+                  <DropdownMenuTrigger render={<Button variant="outline" />}>
+                    More
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-40">
+                    <DropdownMenuItem>New tab</DropdownMenuItem>
+                    <DropdownMenuSub {...pin}>
+                      <DropdownMenuSubTrigger>
+                        <ShareIcon />
+                        Share
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        <DropdownMenuItem>
+                          <MailIcon />
+                          Email link
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <MessageSquareIcon />
+                          Messages
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>More…</DropdownMenuItem>
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger inset>
+                        Inset
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        <ShortItems />
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger disabled>
+                        Disabled
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        <ShortItems />
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>Print</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </Pinned>
+          </div>
+        </Case>
+      </Demo>
+
+      <Demo title="Sides" layout="stack">
+        {sides.map(({ side, room, pad }) => (
+          <Case key={side} label={side} className={room}>
+            <div className={pad}>
+              <Pinned>
+                {(pin) => (
+                  <DropdownMenu {...pin}>
+                    <DropdownMenuTrigger render={<Button variant="outline" />}>
+                      Open
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent side={side}>
+                      <ShortItems />
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+              </Pinned>
+            </div>
+          </Case>
+        ))}
+      </Demo>
+
+      <Demo
+        title="Align"
+        layout="stack"
+        note="side bottom, on a wide trigger. The default is start."
+      >
+        {aligns.map((align) => (
+          <Case key={align} label={align}>
+            <div className="pb-32">
+              <Pinned>
+                {(pin) => (
+                  <DropdownMenu {...pin}>
+                    <DropdownMenuTrigger
+                      render={<Button variant="outline" className="w-96" />}
+                    >
+                      A wide trigger
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align={align}>
+                      <ShortItems />
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+              </Pinned>
+            </div>
+          </Case>
+        ))}
+      </Demo>
+
+      <Demo
+        title="Long menu"
+        note="Content caps at the available height and scrolls. The second case caps itself with max-h-64."
+      >
+        <Case label="30 items" className="w-60">
+          <div className="pb-72">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Open file
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                {files.map((file) => (
+                  <DropdownMenuItem key={file}>{file}</DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </Case>
+        <Case label="max-h-64" className="w-60">
+          <div className="pb-72">
+            <Pinned>
+              {(pin) => (
+                <DropdownMenu {...pin}>
+                  <DropdownMenuTrigger render={<Button variant="outline" />}>
+                    Recent files
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="max-h-64">
+                    <DropdownMenuLabel>Recent</DropdownMenuLabel>
+                    {files.map((file) => (
+                      <DropdownMenuItem key={file}>{file}</DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </Pinned>
+          </div>
+        </Case>
+      </Demo>
+
+      <Demo title="Content">
+        <Case label="one item">
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
+              One
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>Rename</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+        <Case label="long labels">
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
+              Long
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem>
+                Move to the shared folder for the whole design team
+                <DropdownMenuShortcut>⌘⇧M</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem>Short</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+        <Case label="long labels · w-56">
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
+              Wrapped
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56">
+              <DropdownMenuItem>
+                Move to the shared folder for the whole design team
+                <DropdownMenuShortcut>⌘⇧M</DropdownMenuShortcut>
+              </DropdownMenuItem>
+              <DropdownMenuItem>Short</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+        <Case label="only checkboxes">
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
+              Columns
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuCheckboxItem value="name" defaultChecked>
+                Name
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem value="owner" defaultChecked>
+                Owner
+              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem value="size">
+                Size
+              </DropdownMenuCheckboxItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+      </Demo>
+
+      <Demo title="Triggers">
+        <Case label="icon button">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button variant="ghost" size="icon" aria-label="More actions" />
+              }
+            >
+              <MoreHorizontalIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <ShortItems />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+        <Case label="shortcut mod+j">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" />}
+              shortcut="mod+j"
+            >
+              Commands
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <ShortItems />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+        <Case label="disabled">
+          <DropdownMenu>
+            <DropdownMenuTrigger render={<Button variant="outline" />} disabled>
+              Disabled
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <ShortItems />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+        <Case label="focusableWhenDisabled">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" />}
+              disabled
+              focusableWhenDisabled
+            >
+              Focusable
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <ShortItems />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+        <Case label="unstyled trigger">
+          <DropdownMenu>
+            <DropdownMenuTrigger>Plain</DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <ShortItems />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+      </Demo>
+    </>
+  )
+}

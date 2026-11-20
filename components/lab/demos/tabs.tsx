@@ -1,0 +1,339 @@
+import {
+  ArchiveIcon,
+  BellIcon,
+  LockIcon,
+  MailIcon,
+  ReplyIcon,
+  SettingsIcon,
+  UserIcon,
+} from "lucide-react"
+
+import {
+  Tabs,
+  TabsContent,
+  TabsIndicator,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs"
+
+import { Case, Demo } from "../demo"
+
+const sections = [
+  {
+    value: "general",
+    label: "General",
+    content: "Language, time zone and the page you start on.",
+  },
+  {
+    value: "security",
+    label: "Security",
+    content: "Passkeys, signed-in sessions and recovery codes.",
+  },
+  {
+    value: "integrations",
+    label: "Integrations",
+    content: "Calendar and chat apps that send you reminders.",
+  },
+]
+
+const many = [
+  "Overview",
+  "Activity",
+  "Deployments",
+  "Analytics",
+  "Logs",
+  "Storage",
+  "Environment variables",
+  "Settings",
+]
+
+function Panels() {
+  return sections.map((section) => (
+    <TabsContent key={section.value} value={section.value}>
+      <p className="text-sm text-muted-foreground">{section.content}</p>
+    </TabsContent>
+  ))
+}
+
+export default function TabsDemo() {
+  return (
+    <>
+      <Demo
+        title="Selection"
+        note="Click a tab to watch the indicator slide to it."
+      >
+        {/* Always pass defaultValue: without it the server omits the first panel and hydration fails. */}
+        <Case label='defaultValue="general"'>
+          <Tabs defaultValue="general">
+            <TabsList aria-label="Preferences">
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <Panels />
+          </Tabs>
+        </Case>
+        <Case label='defaultValue="integrations"'>
+          <Tabs defaultValue="integrations">
+            <TabsList aria-label="Preferences">
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <Panels />
+          </Tabs>
+        </Case>
+        <Case label="two tabs">
+          <Tabs defaultValue="monthly">
+            <TabsList aria-label="Billing period">
+              <TabsTrigger value="monthly">Monthly</TabsTrigger>
+              <TabsTrigger value="yearly">Yearly</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </Case>
+        <Case label="one tab">
+          <Tabs>
+            <TabsList aria-label="Files">
+              <TabsTrigger value="files">Files</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Disabled"
+        note="A disabled tab stays focusable but cannot be selected."
+      >
+        <Case label="disabled tab">
+          <Tabs defaultValue="general">
+            <TabsList aria-label="Preferences">
+              <TabsTrigger value="general">General</TabsTrigger>
+              <TabsTrigger value="security" disabled>
+                Security
+              </TabsTrigger>
+              <TabsTrigger value="integrations">Integrations</TabsTrigger>
+            </TabsList>
+            <Panels />
+          </Tabs>
+        </Case>
+        <Case label="every tab disabled">
+          <Tabs value="general">
+            <TabsList aria-label="Preferences">
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value} disabled>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <Panels />
+          </Tabs>
+        </Case>
+      </Demo>
+
+      <Demo title="Icons">
+        <Case label="icon + text">
+          <Tabs defaultValue="inbox">
+            <TabsList aria-label="Mail">
+              <TabsTrigger value="inbox">
+                <MailIcon />
+                Inbox
+              </TabsTrigger>
+              <TabsTrigger value="replies">
+                <ReplyIcon />
+                Replies
+              </TabsTrigger>
+              <TabsTrigger value="archive">
+                <ArchiveIcon />
+                Archive
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </Case>
+        <Case label="icon only · aria-label">
+          <Tabs defaultValue="account">
+            <TabsList aria-label="Settings sections">
+              <TabsTrigger value="account" aria-label="Account">
+                <UserIcon />
+              </TabsTrigger>
+              <TabsTrigger value="notifications" aria-label="Notifications">
+                <BellIcon />
+              </TabsTrigger>
+              <TabsTrigger value="security" aria-label="Security">
+                <LockIcon />
+              </TabsTrigger>
+              <TabsTrigger value="settings" aria-label="Settings">
+                <SettingsIcon />
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Orientation"
+        note='orientation="vertical" switches the arrow keys to Up and Down. The list becomes a column and the root lays it out beside the panels, with no extra classes.'
+      >
+        <Case label="horizontal">
+          <Tabs defaultValue="security">
+            <TabsList aria-label="Preferences">
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <Panels />
+          </Tabs>
+        </Case>
+        <Case label="vertical">
+          <Tabs defaultValue="security" orientation="vertical" className="w-96">
+            <TabsList aria-label="Preferences">
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <Panels />
+          </Tabs>
+        </Case>
+        <Case label="vertical · icons">
+          <Tabs defaultValue="replies" orientation="vertical" className="w-96">
+            <TabsList aria-label="Mail">
+              <TabsTrigger value="inbox">
+                <MailIcon />
+                Inbox
+              </TabsTrigger>
+              <TabsTrigger value="replies">
+                <ReplyIcon />
+                Replies
+              </TabsTrigger>
+              <TabsTrigger value="archive" disabled>
+                <ArchiveIcon />
+                Archive
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="inbox">
+              <p className="text-sm text-muted-foreground">3 new messages.</p>
+            </TabsContent>
+            <TabsContent value="replies">
+              <p className="text-sm text-muted-foreground">
+                Wren Takahashi replied to your message about the launch.
+              </p>
+            </TabsContent>
+          </Tabs>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Indicator"
+        note="TabsList renders the sliding marker through its indicator prop. Pass your own TabsIndicator, or null to leave it out."
+      >
+        <Case label="default">
+          <Tabs defaultValue="security">
+            <TabsList aria-label="Preferences">
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </Case>
+        <Case label='indicator={<TabsIndicator className="top-auto bottom-0.5 h-0.5" />}'>
+          <Tabs defaultValue="security">
+            <TabsList
+              aria-label="Preferences"
+              indicator={
+                <TabsIndicator className="top-auto bottom-0.5 h-0.5" />
+              }
+            >
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </Case>
+        <Case label="indicator={null}">
+          <Tabs defaultValue="security">
+            <TabsList aria-label="Preferences" indicator={null}>
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </Case>
+      </Demo>
+
+      <Demo title="Width" layout="stack">
+        <Case
+          label="TabsList w-full · tabs share the width"
+          className="w-full max-w-md"
+        >
+          <Tabs defaultValue="security" className="w-full">
+            <TabsList aria-label="Preferences" className="w-full">
+              {sections.map((section) => (
+                <TabsTrigger key={section.value} value={section.value}>
+                  {section.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+            <Panels />
+          </Tabs>
+        </Case>
+        <Case
+          label="many tabs · w-80 parent with overflow-x-auto"
+          className="w-80"
+        >
+          <div className="w-full overflow-x-auto">
+            <Tabs defaultValue="Environment variables">
+              <TabsList aria-label="Project">
+                {many.map((tab) => (
+                  <TabsTrigger key={tab} value={tab}>
+                    {tab}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          </div>
+        </Case>
+      </Demo>
+
+      <Demo title="Content" layout="stack">
+        <Case label="long panel" className="w-full max-w-md">
+          <Tabs defaultValue="terms" className="w-full">
+            <TabsList aria-label="Legal">
+              <TabsTrigger value="terms">Terms</TabsTrigger>
+              <TabsTrigger value="privacy">Privacy</TabsTrigger>
+            </TabsList>
+            <TabsContent value="terms">
+              <div className="flex flex-col gap-2 text-sm">
+                <p>
+                  These terms apply to every workspace on the Team and
+                  Enterprise plans. By creating a workspace you agree to them on
+                  behalf of your organisation.
+                </p>
+                <p>
+                  We may update these terms with 30 days notice. Changes that
+                  reduce your rights only apply once you accept them, or at your
+                  next renewal.
+                </p>
+              </div>
+            </TabsContent>
+            <TabsContent value="privacy">
+              <p className="text-sm">We never sell your data.</p>
+            </TabsContent>
+          </Tabs>
+        </Case>
+      </Demo>
+    </>
+  )
+}

@@ -1,103 +1,150 @@
-import * as React from "react"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { cn } from "cn"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+function Table({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"table">, "className"> & { className?: string }) {
   return (
     <div
       data-slot="table-container"
       className="relative w-full overflow-x-auto"
     >
-      <table
-        data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
-        {...props}
-      />
+      {renderElement(
+        "table",
+        {
+          "data-slot": "table",
+          className: cn("w-full caption-bottom text-sm", className),
+          ...props,
+        },
+        render
+      )}
     </div>
   )
 }
 
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
-  return (
-    <thead
-      data-slot="table-header"
-      className={cn("[&_tr]:border-b", className)}
-      {...props}
-    />
+function TableHeader({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"thead">, "className"> & { className?: string }) {
+  return renderElement(
+    "thead",
+    {
+      "data-slot": "table-header",
+      className: cn("[&_tr]:border-b", className),
+      ...props,
+    },
+    render
   )
 }
 
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
-  return (
-    <tbody
-      data-slot="table-body"
-      className={cn("[&_tr:last-child]:border-0", className)}
-      {...props}
-    />
+function TableBody({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"tbody">, "className"> & { className?: string }) {
+  return renderElement(
+    "tbody",
+    {
+      "data-slot": "table-body",
+      className: cn("[&_tr:last-child]:border-0", className),
+      ...props,
+    },
+    render
   )
 }
 
-function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
-  return (
-    <tfoot
-      data-slot="table-footer"
-      className={cn(
+function TableFooter({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"tfoot">, "className"> & { className?: string }) {
+  return renderElement(
+    "tfoot",
+    {
+      "data-slot": "table-footer",
+      className: cn(
         "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
         className
-      )}
-      {...props}
-    />
+      ),
+      ...props,
+    },
+    render
   )
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return (
-    <tr
-      data-slot="table-row"
-      className={cn(
+function TableRow({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"tr">, "className"> & { className?: string }) {
+  return renderElement(
+    "tr",
+    {
+      "data-slot": "table-row",
+      className: cn(
         "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
         className
-      )}
-      {...props}
-    />
+      ),
+      ...props,
+    },
+    render
   )
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
-  return (
-    <th
-      data-slot="table-head"
-      className={cn(
-        "h-9 px-2.5 text-left align-middle font-medium whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+function TableHead({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"th">, "className"> & { className?: string }) {
+  return renderElement(
+    "th",
+    {
+      "data-slot": "table-head",
+      className: cn(
+        "h-10 px-2.5 text-left align-middle font-medium whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pr-0",
         className
-      )}
-      {...props}
-    />
+      ),
+      ...props,
+    },
+    render
   )
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
-  return (
-    <td
-      data-slot="table-cell"
-      className={cn(
-        "p-2.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+function TableCell({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"td">, "className"> & { className?: string }) {
+  return renderElement(
+    "td",
+    {
+      "data-slot": "table-cell",
+      className: cn(
+        "p-2.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         className
-      )}
-      {...props}
-    />
+      ),
+      ...props,
+    },
+    render
   )
 }
 
 function TableCaption({
   className,
+  render,
   ...props
-}: React.ComponentProps<"caption">) {
-  return (
-    <caption
-      data-slot="table-caption"
-      className={cn("mt-4 text-sm text-muted-foreground", className)}
-      {...props}
-    />
+}: Omit<PartProps<"caption">, "className"> & { className?: string }) {
+  return renderElement(
+    "caption",
+    {
+      "data-slot": "table-caption",
+      className: cn("mt-4 text-sm text-muted-foreground", className),
+      ...props,
+    },
+    render
   )
 }
 

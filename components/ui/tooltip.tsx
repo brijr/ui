@@ -10,7 +10,7 @@ import {
 import { cn } from "cn"
 
 function Tooltip({
-  delay = 0,
+  delay = 300,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive>) {
   return <TooltipPrimitive delay={delay} {...props} />
@@ -29,7 +29,7 @@ function TooltipContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "w-fit origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1 text-xs text-balance text-primary-foreground shadow-md transition-[opacity,scale] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-instant:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        "w-fit origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1 text-xs text-balance text-primary-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-instant:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -45,7 +45,10 @@ function TooltipArrow({
 }) {
   return (
     <TooltipArrowPrimitive
-      className={cn("size-2 rotate-45 rounded-[2px] bg-primary", className)}
+      className={cn(
+        "size-2 rotate-45 rounded-[2px] bg-primary data-[side=bottom]:-top-1 data-[side=left]:-right-1 data-[side=right]:-left-1 data-[side=top]:-bottom-1",
+        className
+      )}
       {...props}
     />
   )
