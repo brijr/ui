@@ -1,0 +1,379 @@
+"use client"
+
+import * as React from "react"
+import { PencilIcon, RotateCcwIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  Conversation,
+  ConversationContent,
+  createConversationController,
+} from "@/components/ui/conversation"
+import { CopyButton } from "@/components/ui/copy-button"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+import { Markdown } from "@/components/ui/markdown"
+import {
+  Message,
+  MessageAction,
+  MessageActions,
+  MessageAttachment,
+  MessageAttachments,
+  MessageBranches,
+  MessageContent,
+  MessageError,
+  MessagePending,
+  type MessageStatus,
+} from "@/components/ui/message"
+import {
+  PromptInput,
+  type PromptInputStatus,
+} from "@/components/ui/prompt-input"
+
+import { Demo } from "../demo"
+import { LabMarkdown } from "../lab-markdown"
+
+type UserTurn = { id: number; from: "user"; text: string; files: string[] }
+type AssistantTurn = {
+  id: number
+  from: "assistant"
+  replies: string[]
+  shown: number
+  status: MessageStatus
+}
+type Turn = UserTurn | AssistantTurn
+
+const answers = [
+  `You have **3 open invoices**, worth $1,240.00 in all.
+
+| Invoice | Customer | Due | Amount |
+| --- | --- | --- | --- |
+| 1042 | Hollis Grant | Oct 20 | $240.00 |
+| 1043 | Acme | Oct 24 | $600.00 |
+| 1045 | Northwind | Nov 2 | $400.00 |
+
+Invoice 1042 is due first. I can write a reminder if you'd like one.`,
+  `Here is the request, using the \`invoices\` endpoint:
+
+\`\`\`ts
+const response = await fetch("https://api.example.com/v2/invoices?status=open&limit=100&expand=customer", {
+  headers: { Authorization: \`Bearer \${process.env.API_KEY}\` },
+})
+
+const { data } = await response.json()
+\`\`\`
+
+A few things to know:
+
+- Amounts are in cents
+- Dates are ISO strings, like \`2026-10-16\`
+- See the [API guide](https://example.com/api) for paging`,
+  `Start with the oldest invoice.
+
+1. Open **Invoices** and sort by due date
+2. Choose the first one that isn't paid
+3. Press **Send reminder**
+
+The customer gets an email with a link to pay.`,
+]
+
+const suggestions = [
+  "How much am I owed?",
+  "Show me the API call",
+  "How do I send a reminder?",
+  "Make it fail",
+]
+
+let nextId = 1
+
+export default function ChatDemo() {
+  const [turns, setTurns] = React.useState<Turn[]>([])
+  const [editing, setEditing] = React.useState<number | null>(null)
+  const [controller] = React.useState(createConversationController)
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  const asked = React.useRef(0)
+
+  React.useEffect(() => () => clearTimeout(timer.current), [])
+
+  const last = turns[turns.length - 1]
+  const status: PromptInputStatus =
+    last?.from === "assistant" && last.status === "pending"
+      ? "submitted"
+      : last?.from === "assistant" && last.status === "streaming"
+        ? "streaming"
+        : "ready"
+  const busy = status !== "ready"
+
+  function update(id: number, change: (turn: AssistantTurn) => AssistantTurn) {
+    setTurns((list) =>
+      list.map((turn) =>
+        turn.id === id && turn.from === "assistant" ? change(turn) : turn
+      )
+    )
+  }
+
+  /** Types an answer into the newest reply of a turn. */
+  function stream(id: number, prompt: string) {
+    const known = suggestions.indexOf(prompt)
+    const answer =
+      answers[(known === -1 ? asked.current++ : known) % answers.length]
+    const fails = /fail/i.test(prompt)
+    let at = 0
+
+    const step = () => {
+      at = Math.min(at + 6, answer.length)
+      const done = at === answer.length
+      const failed = fails && at > 60
+      update(id, (turn) => ({
+        ...turn,
+        status: failed ? "error" : done ? "done" : "streaming",
+        replies: turn.replies.map((reply, index) =>
+          index === turn.replies.length - 1 ? answer.slice(0, at) : reply
+        ),
+      }))
+      if (!done && !failed) timer.current = setTimeout(step, 24)
+    }
+    timer.current = setTimeout(step, 900)
+  }
+
+  function send(text: string, files: string[] = [], before = turns) {
+    const reply: AssistantTurn = {
+      id: nextId++,
+      from: "assistant",
+      replies: [""],
+      shown: 0,
+      status: "pending",
+    }
+    setTurns([...before, { id: nextId++, from: "user", text, files }, reply])
+    controller.scrollToEnd()
+    stream(reply.id, text)
+  }
+
+  function promptFor(index: number) {
+    const turn = turns[index - 1]
+    return turn?.from === "user" ? turn.text : ""
+  }
+
+  /** Another reply to the same message, kept beside the first. */
+  function again(id: number, index: number, replace: boolean) {
+    update(id, (turn) => {
+      const replies = replace
+        ? turn.replies.map((reply, i) =>
+            i === turn.replies.length - 1 ? "" : reply
+          )
+        : [...turn.replies, ""]
+      return { ...turn, status: "pending", replies, shown: replies.length - 1 }
+    })
+    // The sample only fails the first time.
+    stream(id, promptFor(index).replace(/fail/i, "work"))
+  }
+
+  function stop() {
+    clearTimeout(timer.current)
+    if (!last || last.from !== "assistant") return
+    if (last.replies[last.replies.length - 1] === "") {
+      setTurns((list) => list.slice(0, -1))
+    } else {
+      update(last.id, (turn) => ({ ...turn, status: "done" }))
+    }
+  }
+
+  return (
+    <Demo
+      title="Chat"
+      layout="stack"
+      note="A whole screen on a fake stream: stop, try again, edit, attach files, and step between replies."
+    >
+      <div className="flex h-160 w-full flex-col overflow-hidden rounded-xl border bg-background">
+        <Conversation controller={controller}>
+          <ConversationContent>
+            {turns.length === 0 ? (
+              <Empty>
+                <EmptyHeader>
+                  <EmptyTitle>Ask about your invoices</EmptyTitle>
+                  <EmptyDescription>
+                    Answers come from your own workspace.
+                  </EmptyDescription>
+                </EmptyHeader>
+                <EmptyContent className="flex-wrap">
+                  {suggestions.map((text) => (
+                    <Button
+                      key={text}
+                      size="sm"
+                      variant="outline"
+                      onClick={() => send(text)}
+                    >
+                      {text}
+                    </Button>
+                  ))}
+                </EmptyContent>
+              </Empty>
+            ) : null}
+
+            {turns.map((turn, index) =>
+              turn.from === "user" ? (
+                <Message key={turn.id} from="user">
+                  {turn.files.length > 0 ? (
+                    <MessageAttachments>
+                      {turn.files.map((name) => (
+                        <MessageAttachment key={name} name={name} />
+                      ))}
+                    </MessageAttachments>
+                  ) : null}
+                  {editing === turn.id ? (
+                    <EditTurn
+                      text={turn.text}
+                      onCancel={() => setEditing(null)}
+                      onSave={(text) => {
+                        setEditing(null)
+                        send(text, turn.files, turns.slice(0, index))
+                      }}
+                    />
+                  ) : (
+                    <>
+                      {turn.text ? (
+                        <MessageContent>{turn.text}</MessageContent>
+                      ) : null}
+                      <MessageActions showOnHover>
+                        <CopyButton
+                          value={turn.text}
+                          size="icon-xs"
+                          label="Copy message"
+                        />
+                        <MessageAction
+                          aria-label="Edit message"
+                          disabled={busy}
+                          onClick={() => setEditing(turn.id)}
+                        >
+                          <PencilIcon />
+                        </MessageAction>
+                      </MessageActions>
+                    </>
+                  )}
+                </Message>
+              ) : (
+                <Message key={turn.id} from="assistant" status={turn.status}>
+                  {turn.status === "pending" ? (
+                    <MessagePending />
+                  ) : (
+                    <MessageContent>
+                      <Markdown streaming={turn.status === "streaming"}>
+                        <LabMarkdown>{turn.replies[turn.shown]}</LabMarkdown>
+                      </Markdown>
+                    </MessageContent>
+                  )}
+                  {turn.status === "error" ? (
+                    <MessageError>
+                      <span className="flex-1">The connection was lost.</span>
+                      <Button
+                        size="xs"
+                        variant="destructive"
+                        onClick={() => again(turn.id, index, true)}
+                      >
+                        Try again
+                      </Button>
+                    </MessageError>
+                  ) : null}
+                  {turn.status === "done" ? (
+                    <MessageActions>
+                      <MessageBranches
+                        value={turn.shown}
+                        count={turn.replies.length}
+                        onValueChange={(shown) =>
+                          update(turn.id, (now) => ({ ...now, shown }))
+                        }
+                      />
+                      <CopyButton
+                        value={turn.replies[turn.shown]}
+                        size="icon-xs"
+                        label="Copy reply"
+                      />
+                      {index === turns.length - 1 ? (
+                        <MessageAction
+                          aria-label="Try again"
+                          onClick={() => again(turn.id, index, false)}
+                        >
+                          <RotateCcwIcon />
+                        </MessageAction>
+                      ) : null}
+                    </MessageActions>
+                  ) : null}
+                </Message>
+              )
+            )}
+          </ConversationContent>
+        </Conversation>
+        <div className="mx-auto w-full max-w-3xl px-4 pb-4">
+          <PromptInput
+            attachments={{ maxFiles: 4, maxSize: 5_000_000 }}
+            status={status}
+            onStop={stop}
+            history={turns.flatMap((turn) =>
+              turn.from === "user" && turn.text ? [turn.text] : []
+            )}
+            onSubmit={({ text, files }) =>
+              send(
+                text,
+                files.map((file) => file.name)
+              )
+            }
+          />
+        </div>
+      </div>
+    </Demo>
+  )
+}
+
+function EditTurn({
+  text,
+  onCancel,
+  onSave,
+}: {
+  text: string
+  onCancel: () => void
+  onSave: (text: string) => void
+}) {
+  const [value, setValue] = React.useState(text)
+
+  return (
+    <form
+      className="w-full"
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (value.trim()) onSave(value.trim())
+      }}
+    >
+      <InputGroup>
+        <InputGroupTextarea
+          aria-label="Edit message"
+          autoFocus
+          submitShortcut="enter"
+          value={value}
+          onValueChange={(next) => setValue(next)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") onCancel()
+          }}
+        />
+        <InputGroupAddon align="block-end">
+          <InputGroupButton className="ml-auto" onClick={onCancel}>
+            Cancel
+          </InputGroupButton>
+          <InputGroupButton type="submit" variant="default">
+            Send
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    </form>
+  )
+}

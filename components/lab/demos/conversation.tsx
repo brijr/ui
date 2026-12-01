@@ -1,0 +1,125 @@
+"use client"
+
+import * as React from "react"
+
+import { Button } from "@/components/ui/button"
+import {
+  Conversation,
+  ConversationContent,
+  createConversationController,
+} from "@/components/ui/conversation"
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty"
+import { Message, MessageContent } from "@/components/ui/message"
+
+import { Case, Demo } from "../demo"
+
+function Frame({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex h-80 w-full flex-col overflow-hidden rounded-xl border">
+      {children}
+    </div>
+  )
+}
+
+function Turns({ count }: { count: number }) {
+  return Array.from({ length: count }, (_, index) => (
+    <Message key={index} from={index % 2 === 0 ? "user" : "assistant"}>
+      <MessageContent>
+        {index % 2 === 0
+          ? `Question ${index / 2 + 1}`
+          : `Answer ${(index + 1) / 2}. The view follows the newest message until you scroll up.`}
+      </MessageContent>
+    </Message>
+  ))
+}
+
+export default function ConversationDemo() {
+  const [count, setCount] = React.useState(6)
+  const [controller] = React.useState(createConversationController)
+
+  return (
+    <>
+      <Demo
+        title="Follows the end"
+        layout="stack"
+        note="Add messages, then scroll up and add more. The button goes back to the newest."
+      >
+        <Case label="growing" className="w-full max-w-xl">
+          <Frame>
+            <Conversation controller={controller}>
+              <ConversationContent>
+                <Turns count={count} />
+              </ConversationContent>
+            </Conversation>
+          </Frame>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setCount((n) => n + 2)}
+            >
+              Add messages
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => controller.scrollToEnd()}
+            >
+              Scroll to end
+            </Button>
+          </div>
+        </Case>
+      </Demo>
+
+      <Demo title="States" layout="stack">
+        <Case label="empty" className="w-full max-w-xl">
+          <Frame>
+            <Conversation aria-label="Empty conversation">
+              <ConversationContent>
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyTitle>Ask about your invoices</EmptyTitle>
+                    <EmptyDescription>
+                      Answers come from your own workspace.
+                    </EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
+              </ConversationContent>
+            </Conversation>
+          </Frame>
+        </Case>
+        <Case label="short" className="w-full max-w-xl">
+          <Frame>
+            <Conversation aria-label="Short conversation">
+              <ConversationContent>
+                <Turns count={2} />
+              </ConversationContent>
+            </Conversation>
+          </Frame>
+        </Case>
+        <Case
+          label="stickToEnd false · scrollButton null · scrollbar null"
+          className="w-full max-w-xl"
+        >
+          <Frame>
+            <Conversation
+              aria-label="Plain conversation"
+              stickToEnd={false}
+              scrollButton={null}
+              scrollbar={null}
+            >
+              <ConversationContent>
+                <Turns count={8} />
+              </ConversationContent>
+            </Conversation>
+          </Frame>
+        </Case>
+      </Demo>
+    </>
+  )
+}

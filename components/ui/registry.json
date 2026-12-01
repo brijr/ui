@@ -553,6 +553,122 @@
       ],
       "registryDependencies": ["brijr/ui/button"],
       "files": [{ "path": "toast.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "One box around an input or textarea, its addons and buttons, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/button", "brijr/ui/input"],
+      "files": [
+        {
+          "path": "input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies text and shows and announces the result, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [
+        {
+          "path": "copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "A block of code with a header and copy button. Bring your own highlighter.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/copy-button", "brijr/ui/scroll-area"],
+      "files": [
+        {
+          "path": "code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "description": "Typography and parts for rendered Markdown. Bring your own parser.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/code-block", "brijr/ui/scroll-area"],
+      "files": [
+        {
+          "path": "markdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "conversation",
+      "type": "registry:ui",
+      "title": "Conversation",
+      "description": "A chat thread that stays at the newest message, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/button", "brijr/ui/scroll-area"],
+      "files": [
+        {
+          "path": "conversation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "A chat turn with actions, errors, attachments and alternate replies.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/button", "brijr/ui/spinner"],
+      "files": [
+        {
+          "path": "message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "description": "Write and send a prompt, with attachments, history and stop, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "brijr/ui/button",
+        "brijr/ui/file-input",
+        "brijr/ui/input",
+        "brijr/ui/spinner"
+      ],
+      "files": [
+        {
+          "path": "prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

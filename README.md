@@ -94,6 +94,7 @@ Some wrappers render a part for you. Each takes a slot prop so you can restyle o
 | `ComboboxInput` | `clear`, `trigger` | no clear button, `<ComboboxInputTrigger />` |
 | `ComboboxChip` | `remove` | `<ComboboxChipRemove />` |
 | `CommandInput` | `icon` | a search icon |
+| `Conversation` | `scrollbar`, `scrollButton` | `<ScrollBar />`, `<ConversationScrollButton />` |
 | `NumberInputScrubArea` | `cursor` | `<NumberInputScrubAreaCursor />` |
 | `ScrollArea` | `scrollbar` | a vertical `<ScrollBar />` |
 | `NavigationMenu` | `viewport` | the shared viewport (`false` or `null` for one popup per item) |
@@ -114,7 +115,7 @@ Wrap a control in a `Field` and the label, help text, error and invalid state ar
 </Field>
 ```
 
-- **Every control joins a Field**: input, textarea, select, combobox, checkbox, switch, radio group, segmented control, slider, OTP, and the number, password, file and date inputs. Use `orientation="horizontal"` to put a checkbox, switch or radio beside its label, and `FieldSet` with `FieldLegend` for a group.
+- **Every control joins a Field**: input, textarea, input group, select, combobox, checkbox, switch, radio group, segmented control, slider, OTP, and the number, password, file and date inputs. Use `orientation="horizontal"` to put a checkbox, switch or radio beside its label, and `FieldSet` with `FieldLegend` for a group.
 - **A failed native submit shows the invalid look** and focuses the first invalid control. Inputs and textareas do this without a Field too.
 - **A plain `<Button>` does not submit.** It renders `type="button"`. Use `<Button type="submit">`.
 - **Pending.** A Button whose `onClick` returns a Promise is pending until it settles: it dims and ignores further presses. To swap the label without the width changing, make these the button's first two children: `<span data-show="idle">Save</span><span data-show="pending">Saving…</span>`.
@@ -145,7 +146,38 @@ Wrap a control in a `Field` and the label, help text, error and invalid state ar
 
 The home page is the style lab. Tokens are in `app/globals.css`. Primitives are in `components/ui`. Change a variable or a component, refresh, then ship it through the registry.
 
-Every component also has its own page at `/lab/<name>` showing each variant, size, state and side. On popup pages, **Pin open** in the header (or `#pin` on the URL) holds the popups open so you can inspect them. Demos live in `components/lab/demos`, one file per component. The list down the left side stays put on every page, and the arrows in each page header step to the previous and next component.
+Whole screens built from the kit are under Examples, starting with `/lab/chat`. Every component also has its own page at `/lab/<name>` showing each variant, size, state and side. On popup pages, **Pin open** in the header (or `#pin` on the URL) holds the popups open so you can inspect them. Demos live in `components/lab/demos`, one file per component. The list down the left side stays put on every page, and the arrows in each page header step to the previous and next component.
+
+### AI components
+
+`Conversation`, `Message`, `Markdown`, `CodeBlock` and `PromptInput` make a chat. They depend on no AI library: pass them text and a status. `/lab/chat` is a whole screen built from them.
+
+```tsx
+<Conversation>
+  <ConversationContent>
+    {messages.map((message) => (
+      <Message key={message.id} from={message.role} status={message.status}>
+        {message.status === "pending" ? (
+          <MessagePending />
+        ) : (
+          <MessageContent>
+            <Markdown streaming={message.status === "streaming"}>
+              <ReactMarkdown components={markdownComponents}>{message.text}</ReactMarkdown>
+            </Markdown>
+          </MessageContent>
+        )}
+      </Message>
+    ))}
+  </ConversationContent>
+</Conversation>
+<PromptInput status={status} onSubmit={({ text }) => send(text)} onStop={stop} />
+```
+
+- **Conversation** needs a height: put it in a flex column, or give it one. It follows the newest message until someone scrolls up. `createConversationController()` scrolls it from code, like after sending.
+- **Message** announces a reply once, when its `status` goes from `streaming` to `done`. Nothing is announced while it streams. `announcement` replaces the text, or turns it off with `null`.
+- **Markdown** only styles. Bring a parser, such as react-markdown, and pass it `markdownComponents` for fences, tables and links. Model output isn't trusted: if your parser lets HTML through, sanitize it, and limit where images can load from, because an image address can carry data out.
+- **CodeBlock** doesn't highlight. Pass your highlighter's output to `CodeBlockContent`.
+- **PromptInput** sends on Enter and adds a line on Shift+Enter; on a touch keyboard, Enter adds a line. `onStop` turns the send button into a stop button while `status` is `submitted` or `streaming`. It clears when it sends; return a Promise that resolves to `false`, or rejects, and the text comes back. `history` brings earlier prompts back with ArrowUp, and `attachments` takes files.
 
 ### Status colors
 

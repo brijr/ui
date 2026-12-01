@@ -1,0 +1,96 @@
+"use client"
+
+import * as React from "react"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  ScrollAreaScrollToEnd,
+  createScrollAreaController,
+} from "@ui-sdk/react/scroll-area"
+import { ArrowDownIcon } from "lucide-react"
+import { cn } from "cn"
+import { buttonVariants } from "@/components/ui/button"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+
+/**
+ * The scrolling thread. It keeps the newest message in view until someone
+ * scrolls up. It needs a height. Nothing in it is announced as it streams:
+ * `Message` reads each reply once, when it is finished.
+ */
+function Conversation({
+  className,
+  "aria-label": label = "Conversation",
+  stickToEnd = true,
+  scrollbar = <ScrollBar />,
+  scrollButton = <ConversationScrollButton />,
+  ...props
+}: React.ComponentProps<typeof ScrollArea> & {
+  /** Goes to the newest message. Pass your own, or `null` for none. */
+  scrollButton?: React.ReactElement | null
+}) {
+  return (
+    <ScrollArea
+      role="region"
+      aria-label={label}
+      stickToEnd={stickToEnd}
+      className={cn("min-h-0 flex-1", className)}
+      scrollbar={
+        <>
+          {scrollbar}
+          {scrollButton}
+        </>
+      }
+      {...props}
+    />
+  )
+}
+
+/** The column of messages. */
+function ConversationContent({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "conversation-content",
+      className: cn(
+        "mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-8 px-4 py-6",
+        className
+      ),
+      ...props,
+    },
+    render
+  )
+}
+
+/** Shows while the newest message is out of view. */
+function ConversationScrollButton({
+  className,
+  children,
+  "aria-label": label = "Scroll to latest",
+  ...props
+}: Omit<React.ComponentProps<typeof ScrollAreaScrollToEnd>, "className"> & {
+  className?: string
+}) {
+  return (
+    <ScrollAreaScrollToEnd
+      aria-label={label}
+      className={cn(
+        buttonVariants({ variant: "outline", size: "icon-sm" }),
+        "absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border-transparent bg-popover text-popover-foreground opacity-0 shadow-(--elevation-popup) not-data-disabled:active:not-aria-[haspopup]:translate-y-0 data-visible:opacity-100 dark:border-transparent dark:bg-popover",
+        className
+      )}
+      {...props}
+    >
+      {children ?? <ArrowDownIcon aria-hidden="true" />}
+    </ScrollAreaScrollToEnd>
+  )
+}
+
+export {
+  Conversation,
+  ConversationContent,
+  ConversationScrollButton,
+  createScrollAreaController as createConversationController,
+}

@@ -1,0 +1,144 @@
+"use client"
+
+import * as React from "react"
+import { Input as InputPrimitive } from "@ui-sdk/react/input"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea"
+import { cn } from "cn"
+import { Button } from "@/components/ui/button"
+import {
+  inputGroupClassName,
+  inputGroupControlClassName,
+} from "@/components/ui/input"
+
+/** One box around an input or textarea, its addons and its buttons. */
+function InputGroup({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "input-group",
+      className: cn(
+        inputGroupClassName,
+        "has-[:is(input,textarea):disabled]:cursor-not-allowed has-[:is(input,textarea):disabled]:bg-input/50 has-[:is(input,textarea):disabled]:opacity-50 has-[:is(input,textarea)[readonly]]:bg-muted/50 has-[>[data-align^=block]]:h-auto has-[>[data-align^=block]]:flex-col has-[>[data-align^=block]]:items-stretch has-[>textarea]:h-auto dark:has-[:is(input,textarea):disabled]:bg-input/80 has-[>[data-align=inline-end]]:[&>:is(input,textarea)]:pe-2 has-[>[data-align=inline-start]]:[&>:is(input,textarea)]:ps-2",
+        className
+      ),
+      ...props,
+    },
+    render
+  )
+}
+
+function InputGroupInput({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof InputPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <InputPrimitive
+      className={cn(inputGroupControlClassName, "min-h-8.5", className)}
+      {...props}
+    />
+  )
+}
+
+function InputGroupTextarea({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof TextareaPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <TextareaPrimitive
+      className={cn(
+        inputGroupControlClassName,
+        "h-auto min-h-16 resize-none py-2 not-[[rows]]:field-sizing-content not-[[rows]]:max-h-64",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/**
+ * Text, an icon or buttons beside the control. Pressing it focuses the control,
+ * except on something pressable.
+ */
+function InputGroupAddon({
+  className,
+  align = "inline-start",
+  render,
+  onMouseDown,
+  ...props
+}: Omit<PartProps<"div">, "className"> & {
+  className?: string
+  /** Which edge of the control it sits on. The block edges get their own row. */
+  align?: "inline-start" | "inline-end" | "block-start" | "block-end"
+}) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "input-group-addon",
+      "data-align": align,
+      className: cn(
+        "flex shrink-0 cursor-text items-center gap-2 text-sm text-muted-foreground select-none data-[align=block-end]:order-last data-[align=block-end]:ps-3 data-[align=block-end]:pe-1.5 data-[align=block-end]:pb-1.5 data-[align=block-end]:has-[>button:first-child]:ps-1.5 data-[align=block-start]:order-first data-[align=block-start]:px-3 data-[align=block-start]:pt-2 data-[align=inline-end]:order-last data-[align=inline-end]:pe-3 data-[align=inline-end]:has-[>button]:pe-0.75 data-[align=inline-start]:order-first data-[align=inline-start]:ps-3 data-[align=inline-start]:has-[>button]:ps-0.75 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+        className
+      ),
+      onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
+        onMouseDown?.(event)
+        const target = event.target as Element
+        if (
+          event.defaultPrevented ||
+          target.closest("button, a, input, textarea, select, [role=button]")
+        ) {
+          return
+        }
+        event.preventDefault()
+        event.currentTarget
+          .closest("[data-slot=input-group]")
+          ?.querySelector<HTMLElement>(":is(input, textarea)")
+          ?.focus()
+      },
+      ...props,
+    },
+    render
+  )
+}
+
+function InputGroupText({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"span">, "className"> & { className?: string }) {
+  return renderElement(
+    "span",
+    {
+      "data-slot": "input-group-text",
+      className: cn("text-sm text-muted-foreground", className),
+      ...props,
+    },
+    render
+  )
+}
+
+/** A Button that fits inside the box. */
+function InputGroupButton({
+  variant = "ghost",
+  size = "xs",
+  ...props
+}: React.ComponentProps<typeof Button>) {
+  return <Button variant={variant} size={size} {...props} />
+}
+
+export {
+  InputGroup,
+  InputGroupInput,
+  InputGroupTextarea,
+  InputGroupAddon,
+  InputGroupText,
+  InputGroupButton,
+}

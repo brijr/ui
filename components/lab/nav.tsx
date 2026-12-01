@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 
 export type LabNavItem = { href: string; title: string }
+export type LabNavGroup = { title: string; items: LabNavItem[] }
 
 const OVERVIEW: LabNavItem = { href: "/", title: "Overview" }
 
@@ -34,7 +35,7 @@ function RailLink({ item, current }: { item: LabNavItem; current: boolean }) {
  * page's grid: a muted block with no border or shadow, so it reads as lab
  * chrome and not as part of the kit being shown.
  */
-export function LabNav({ items }: { items: LabNavItem[] }) {
+export function LabNav({ groups }: { groups: LabNavGroup[] }) {
   const pathname = usePathname()
   const router = useRouter()
   const railRef = React.useRef<HTMLDivElement>(null)
@@ -63,13 +64,15 @@ export function LabNav({ items }: { items: LabNavItem[] }) {
           className="h-8 min-w-0 rounded-sm bg-background px-2 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
         >
           <option value={OVERVIEW.href}>{OVERVIEW.title}</option>
-          <optgroup label="Components">
-            {items.map((item) => (
-              <option key={item.href} value={item.href}>
-                {item.title}
-              </option>
-            ))}
-          </optgroup>
+          {groups.map((group) => (
+            <optgroup key={group.title} label={group.title}>
+              {group.items.map((item) => (
+                <option key={item.href} value={item.href}>
+                  {item.title}
+                </option>
+              ))}
+            </optgroup>
+          ))}
         </select>
       </div>
 
@@ -82,18 +85,20 @@ export function LabNav({ items }: { items: LabNavItem[] }) {
           className="flex max-h-full scroll-py-2 flex-col gap-3 overflow-y-auto rounded-xl bg-muted p-2"
         >
           <RailLink item={OVERVIEW} current={pathname === OVERVIEW.href} />
-          <div className="flex flex-col gap-1">
-            <p className="px-2 font-mono text-xs text-muted-foreground">
-              Components
-            </p>
-            <ul className="flex flex-col">
-              {items.map((item) => (
-                <li key={item.href}>
-                  <RailLink item={item} current={pathname === item.href} />
-                </li>
-              ))}
-            </ul>
-          </div>
+          {groups.map((group) => (
+            <div key={group.title} className="flex flex-col gap-1">
+              <p className="px-2 font-mono text-xs text-muted-foreground">
+                {group.title}
+              </p>
+              <ul className="flex flex-col">
+                {group.items.map((item) => (
+                  <li key={item.href}>
+                    <RailLink item={item} current={pathname === item.href} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </nav>
     </>

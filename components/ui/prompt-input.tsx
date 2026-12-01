@@ -1,0 +1,438 @@
+"use client"
+
+import * as React from "react"
+import { createInputHistory } from "@ui-sdk/core"
+import {
+  FileInput as FileInputPrimitive,
+  FileInputDropzone as FileInputDropzonePrimitive,
+  FileInputTrigger as FileInputTriggerPrimitive,
+} from "@ui-sdk/react/file-input"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  Textarea as TextareaPrimitive,
+  createInputController,
+} from "@ui-sdk/react/textarea"
+import { type VariantProps } from "class-variance-authority"
+import { ArrowUpIcon, PaperclipIcon, SquareIcon } from "lucide-react"
+import { cn } from "cn"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { FileInputItem, FileInputList } from "@/components/ui/file-input"
+import { inputGroupClassName } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
+
+type PromptInputStatus = "ready" | "submitted" | "streaming" | "error"
+type PromptInputMessage = { text: string; files: File[] }
+
+type PromptInputAttachments = Pick<
+  React.ComponentProps<typeof FileInputPrimitive>,
+  "accept" | "maxFiles" | "maxSize" | "minSize" | "validate" | "onReject"
+>
+
+type PromptInputContextValue = {
+  value: string
+  setValue: (value: string) => void
+  controller: ReturnType<typeof createInputController>
+  onHistoryKey: (event: React.KeyboardEvent<HTMLTextAreaElement>) => void
+  attachments: boolean
+  disabled: boolean
+  busy: boolean
+  empty: boolean
+  onStop?: () => void
+}
+
+const PromptInputContext = React.createContext<PromptInputContextValue | null>(
+  null
+)
+
+function usePromptInput() {
+  const context = React.useContext(PromptInputContext)
+  if (!context) throw new Error("PromptInput parts go inside a PromptInput.")
+  return context
+}
+
+/**
+ * Where someone writes to the assistant. Empty, it renders a text area, a send
+ * button, and the attachment parts when `attachments` is set.
+ */
+function PromptInput({
+  className,
+  value: valueProp,
+  defaultValue = "",
+  onValueChange,
+  files: filesProp,
+  onFilesChange,
+  onSubmit,
+  onStop,
+  status = "ready",
+  disabled = false,
+  history,
+  attachments = false,
+  children,
+  ...props
+}: Omit<
+  React.ComponentProps<"form">,
+  "defaultValue" | "onSubmit" | "className"
+> & {
+  className?: string
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  files?: File[]
+  onFilesChange?: (files: File[]) => void
+  /**
+   * Sends. The field clears at once. Return a Promise that resolves to `false`,
+   * or rejects, and what was typed comes back.
+   */
+  onSubmit?: (message: PromptInputMessage) => void | Promise<unknown>
+  /** Stops the reply. With it, the send button becomes a stop button. */
+  onStop?: () => void
+  status?: PromptInputStatus
+  disabled?: boolean
+  /** What was sent before, oldest first. ArrowUp brings it back. */
+  history?: readonly string[]
+  /** Takes files. An object sets their limits. */
+  attachments?: boolean | PromptInputAttachments
+}) {
+  const [innerValue, setInnerValue] = React.useState(defaultValue)
+  const [innerFiles, setInnerFiles] = React.useState<File[]>([])
+  const value = valueProp ?? innerValue
+  const files = filesProp ?? innerFiles
+  const busy = status === "submitted" || status === "streaming"
+  const empty = value.trim() === "" && files.length === 0
+
+  function setValue(next: string) {
+    setInnerValue(next)
+    onValueChange?.(next)
+  }
+
+  function setFiles(next: File[]) {
+    setInnerFiles(next)
+    onFilesChange?.(next)
+  }
+
+  // The latest of each, for what runs later: a history key or a failed send.
+  const latest = React.useRef({ value, files, history, setValue, setFiles })
+  React.useLayoutEffect(() => {
+    latest.current = { value, files, history, setValue, setFiles }
+  })
+
+  const [controller] = React.useState(createInputController)
+  const pastRef = React.useRef<ReturnType<
+    typeof createInputHistory<string>
+  > | null>(null)
+
+  function onHistoryKey(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (!history) return
+    pastRef.current ??= createInputHistory<string>({
+      entries: () => latest.current.history,
+      read: () => latest.current.value,
+      write: (next) => controller.setValue(next),
+    })
+    pastRef.current.keydown(event.nativeEvent)
+  }
+
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy || disabled || empty) return
+    const sent = { text: value.trim(), files }
+    const result = onSubmit?.(sent)
+    setValue("")
+    setFiles([])
+    pastRef.current?.reset()
+    if (!result) return
+
+    const restore = () => {
+      const now = latest.current
+      // Keep anything typed since.
+      if (now.value === "") now.setValue(value)
+      if (now.files.length === 0) now.setFiles(files)
+    }
+    result.then(
+      (outcome) => {
+        if (outcome === false) restore()
+      },
+      (error: unknown) => {
+        restore()
+        throw error
+      }
+    )
+  }
+
+  const context: PromptInputContextValue = {
+    value,
+    setValue,
+    controller,
+    onHistoryKey,
+    attachments: attachments !== false,
+    disabled,
+    busy,
+    empty,
+    onStop,
+  }
+
+  const content = children ?? (
+    <>
+      {attachments ? <PromptInputAttachments /> : null}
+      <PromptInputTextarea />
+      <PromptInputFooter>
+        <PromptInputTools>
+          {attachments ? <PromptInputAttach /> : null}
+        </PromptInputTools>
+        <PromptInputSubmit />
+      </PromptInputFooter>
+    </>
+  )
+  const box = {
+    "data-disabled": disabled || undefined,
+    className: cn(
+      inputGroupClassName,
+      "h-auto cursor-text flex-col items-stretch rounded-xl data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 data-dragging:border-ring data-dragging:bg-muted/50"
+    ),
+    onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
+      // The box's own space, not a control in it.
+      const target = event.target as Element
+      if (
+        target.closest(
+          "button, a, input, textarea, select, [role], [tabindex]:not(form)"
+        )
+      ) {
+        return
+      }
+      event.preventDefault()
+      controller.focus()
+    },
+  }
+
+  return (
+    <PromptInputContext.Provider value={context}>
+      <form
+        data-slot="prompt-input"
+        data-status={status}
+        className={cn("w-full min-w-0", className)}
+        onSubmit={submit}
+        {...props}
+      >
+        {attachments ? (
+          <FileInputPrimitive
+            {...(attachments === true ? undefined : attachments)}
+            multiple
+            value={files}
+            onValueChange={setFiles}
+            disabled={disabled}
+          >
+            <FileInputDropzonePrimitive {...box}>
+              {content}
+            </FileInputDropzonePrimitive>
+          </FileInputPrimitive>
+        ) : (
+          <div {...box}>{content}</div>
+        )}
+      </form>
+    </PromptInputContext.Provider>
+  )
+}
+
+const touchQuery = "(hover: none) and (pointer: coarse)"
+
+function useTouch() {
+  return React.useSyncExternalStore(
+    (notify) => {
+      const media = window.matchMedia(touchQuery)
+      media.addEventListener("change", notify)
+      return () => media.removeEventListener("change", notify)
+    },
+    () => window.matchMedia(touchQuery).matches,
+    () => false
+  )
+}
+
+/**
+ * Enter sends and Shift+Enter adds a line. On a touch keyboard, which has no
+ * Shift+Enter, Enter adds a line and the button sends.
+ */
+function PromptInputTextarea({
+  className,
+  "aria-label": label = "Message",
+  placeholder = "Send a message…",
+  onKeyDown,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof TextareaPrimitive>,
+  | "className"
+  | "value"
+  | "defaultValue"
+  | "onValueChange"
+  | "controller"
+  | "onSubmit"
+  | "submitShortcut"
+> & {
+  className?: string
+}) {
+  const { value, setValue, controller, onHistoryKey, disabled } =
+    usePromptInput()
+  const touch = useTouch()
+
+  return (
+    <TextareaPrimitive
+      autoResize
+      rows={1}
+      aria-label={label}
+      placeholder={placeholder}
+      disabled={disabled}
+      value={value}
+      onValueChange={(next) => setValue(next)}
+      controller={controller}
+      submitShortcut={touch ? "mod+enter" : "enter"}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (!event.defaultPrevented) onHistoryKey(event)
+      }}
+      className={cn(
+        "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:pointer-fine:text-sm",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** The row under the text. */
+function PromptInputFooter({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "prompt-input-footer",
+      className: cn(
+        "flex min-w-0 items-center justify-between gap-2 p-2",
+        className
+      ),
+      ...props,
+    },
+    render
+  )
+}
+
+function PromptInputTools({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "prompt-input-tools",
+      className: cn(
+        "flex min-w-0 flex-wrap items-center gap-1 text-muted-foreground",
+        className
+      ),
+      ...props,
+    },
+    render
+  )
+}
+
+/** Opens the file picker. Needs `attachments` on the PromptInput. */
+function PromptInputAttach({
+  className,
+  variant = "ghost",
+  size = "icon-sm",
+  children,
+  "aria-label": label = "Attach files",
+  ...props
+}: Omit<React.ComponentProps<typeof FileInputTriggerPrimitive>, "className"> &
+  VariantProps<typeof buttonVariants> & { className?: string }) {
+  if (!usePromptInput().attachments) return null
+
+  return (
+    <FileInputTriggerPrimitive
+      aria-label={label}
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+    >
+      {children ?? <PaperclipIcon aria-hidden="true" />}
+    </FileInputTriggerPrimitive>
+  )
+}
+
+/** The files waiting to be sent. */
+function PromptInputAttachments({
+  className,
+  children,
+  "aria-label": label = "Attachments",
+  ...props
+}: React.ComponentProps<typeof FileInputList>) {
+  if (!usePromptInput().attachments) return null
+
+  return (
+    <FileInputList
+      aria-label={label}
+      className={cn("flex-row flex-wrap px-2 pt-2", className)}
+      {...props}
+    >
+      {children ?? <FileInputItem className="w-auto max-w-64" />}
+    </FileInputList>
+  )
+}
+
+/** Sends, or stops the reply while one is on its way. */
+function PromptInputSubmit({
+  size = "icon-sm",
+  sendLabel = "Send",
+  stopLabel = "Stop",
+  onClick,
+  children,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof Button>,
+  "type" | "disabled" | "aria-label" | "children"
+> & {
+  sendLabel?: string
+  stopLabel?: string
+  children?: React.ReactNode
+}) {
+  const { busy, empty, disabled, onStop } = usePromptInput()
+  const stops = busy && onStop !== undefined
+
+  return (
+    <Button
+      type="submit"
+      size={size}
+      aria-label={busy ? stopLabel : sendLabel}
+      disabled={disabled || (busy ? !stops : empty)}
+      focusableWhenDisabled
+      onClick={(event, details) => {
+        onClick?.(event, details)
+        if (!busy || event.defaultPrevented) return
+        event.preventDefault()
+        // The second press of a double click on Send isn't a Stop.
+        if (event.detail < 2) onStop?.()
+      }}
+      {...props}
+    >
+      {children ??
+        (stops ? (
+          <SquareIcon aria-hidden="true" className="size-3 fill-current" />
+        ) : busy ? (
+          <Spinner aria-hidden />
+        ) : (
+          <ArrowUpIcon aria-hidden="true" />
+        ))}
+    </Button>
+  )
+}
+
+export {
+  PromptInput,
+  PromptInputTextarea,
+  PromptInputFooter,
+  PromptInputTools,
+  PromptInputAttach,
+  PromptInputAttachments,
+  PromptInputSubmit,
+  type PromptInputMessage,
+  type PromptInputStatus,
+}

@@ -7,11 +7,12 @@ const inputClassName =
 
 /**
  * The same box, for a control made of several parts: the box draws the border
- * and the focus ring, and the bare input inside draws neither. Number Input,
- * Password Input, Date Picker and Combobox chips use it.
+ * and the focus ring, and the bare input inside draws neither. Input Group,
+ * Number Input, Password Input, Date Picker, Combobox chips and Prompt Input
+ * use it.
  */
 const inputGroupClassName =
-  "relative flex h-9 w-full min-w-0 items-center rounded-lg border border-input bg-transparent text-base transition-colors has-user-invalid:border-destructive has-user-invalid:ring-3 has-user-invalid:ring-destructive/20 has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50 has-user-invalid:has-[input:focus-visible]:border-destructive has-user-invalid:has-[input:focus-visible]:ring-destructive/60 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-aria-invalid:has-[input:focus-visible]:border-destructive has-aria-invalid:has-[input:focus-visible]:ring-destructive/60 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 data-readonly:bg-muted/50 dark:bg-input/30 dark:has-user-invalid:border-destructive/50 dark:has-user-invalid:ring-destructive/40 dark:has-user-invalid:has-[input:focus-visible]:ring-destructive/70 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40 dark:has-aria-invalid:has-[input:focus-visible]:ring-destructive/70 dark:data-disabled:bg-input/80 md:pointer-fine:text-sm"
+  "relative flex h-9 w-full min-w-0 items-center rounded-lg border border-input bg-transparent text-base transition-colors has-user-invalid:border-destructive has-user-invalid:ring-3 has-user-invalid:ring-destructive/20 has-[:is(input,textarea):focus-visible]:border-ring has-[:is(input,textarea):focus-visible]:ring-3 has-[:is(input,textarea):focus-visible]:ring-ring/50 has-user-invalid:has-[:is(input,textarea):focus-visible]:border-destructive has-user-invalid:has-[:is(input,textarea):focus-visible]:ring-destructive/60 has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 has-aria-invalid:has-[:is(input,textarea):focus-visible]:border-destructive has-aria-invalid:has-[:is(input,textarea):focus-visible]:ring-destructive/60 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 data-readonly:bg-muted/50 dark:bg-input/30 dark:has-user-invalid:border-destructive/50 dark:has-user-invalid:ring-destructive/40 dark:has-user-invalid:has-[:is(input,textarea):focus-visible]:ring-destructive/70 dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40 dark:has-aria-invalid:has-[:is(input,textarea):focus-visible]:ring-destructive/70 dark:data-disabled:bg-input/80 md:pointer-fine:text-sm"
 
 /** The bare input inside an `inputGroupClassName` box. */
 const inputGroupControlClassName =

@@ -18,7 +18,13 @@ const toNeighbour = (entry: LabEntry): Neighbour => ({
   title: entry.title,
 })
 
-const navItems = labEntries.map(toNeighbour)
+const components = labEntries.filter((entry) => !entry.parts)
+const examples = labEntries.filter((entry) => entry.parts)
+
+const navGroups = [
+  { title: "Examples", items: examples.map(toNeighbour) },
+  { title: "Components", items: components.map(toNeighbour) },
+]
 
 /** The pages before and after a component. The overview comes before the first. */
 function getNeighbours(entry: LabEntry): {
@@ -39,7 +45,7 @@ function getNeighbours(entry: LabEntry): {
 export function LabShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="lg:flex">
-      <LabNav items={navItems} />
+      <LabNav groups={navGroups} />
       <main className="min-w-0 flex-1">{children}</main>
     </div>
   )
@@ -62,12 +68,15 @@ export function LabComponentHeader({ entry }: { entry: LabEntry }) {
             "flex flex-wrap items-start justify-between gap-x-4 gap-y-3"
           )}
         >
-          <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex min-w-0 flex-1 basis-64 flex-col gap-2">
             <h1 className="text-lg font-medium tracking-tight">
               {entry.title}
             </h1>
             <pre className="overflow-x-auto font-mono text-xs text-muted-foreground">
-              npx shadcn@latest add @brijr/{entry.name}
+              npx shadcn@latest add{" "}
+              {(entry.parts ?? [entry.name])
+                .map((name) => `@brijr/${name}`)
+                .join(" ")}
             </pre>
           </div>
           <div className="flex items-center gap-1">
@@ -142,23 +151,23 @@ export function LabPager({ entry }: { entry: LabEntry }) {
   )
 }
 
-/** Links to every component page, for the overview. */
+/** Links to every page, for the overview. */
 export function LabIndex() {
-  return (
-    <LabSection title="Components">
-      {labEntries.map((entry) => (
+  return navGroups.map((group) => (
+    <LabSection key={group.title} title={group.title}>
+      {group.items.map((item) => (
         <Link
-          key={entry.name}
-          href={`/lab/${entry.name}`}
+          key={item.href}
+          href={item.href}
           prefetch={false}
           className={cn(
             s.span3,
             "text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           )}
         >
-          {entry.title}
+          {item.title}
         </Link>
       ))}
     </LabSection>
-  )
+  ))
 }

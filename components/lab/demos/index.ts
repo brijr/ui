@@ -10,11 +10,15 @@ import BreadcrumbDemo from "./breadcrumb"
 import ButtonDemo from "./button"
 import CalendarDemo from "./calendar"
 import CardDemo from "./card"
+import ChatDemo from "./chat"
 import CheckboxDemo from "./checkbox"
+import CodeBlockDemo from "./code-block"
 import CollapsibleDemo from "./collapsible"
 import ComboboxDemo from "./combobox"
 import CommandDemo from "./command"
 import ContextMenuDemo from "./context-menu"
+import ConversationDemo from "./conversation"
+import CopyButtonDemo from "./copy-button"
 import DatePickerDemo from "./date-picker"
 import DialogDemo from "./dialog"
 import DrawerDemo from "./drawer"
@@ -24,10 +28,13 @@ import FieldDemo from "./field"
 import FileInputDemo from "./file-input"
 import HoverCardDemo from "./hover-card"
 import InputDemo from "./input"
+import InputGroupDemo from "./input-group"
 import InputOtpDemo from "./input-otp"
 import KbdDemo from "./kbd"
 import LabelDemo from "./label"
+import MarkdownDemo from "./markdown"
 import MenubarDemo from "./menubar"
+import MessageDemo from "./message"
 import NavigationMenuDemo from "./navigation-menu"
 import NumberInputDemo from "./number-input"
 import OverlayHostDemo from "./overlay-host"
@@ -35,6 +42,7 @@ import PaginationDemo from "./pagination"
 import PasswordInputDemo from "./password-input"
 import PopoverDemo from "./popover"
 import ProgressDemo from "./progress"
+import PromptInputDemo from "./prompt-input"
 import RadioGroupDemo from "./radio-group"
 import ResizableDemo from "./resizable"
 import ScrollAreaDemo from "./scroll-area"
@@ -59,6 +67,8 @@ export type LabEntry = {
   title: string
   /** Popup components whose first example can be held open with the pin. */
   pin?: boolean
+  /** For an example built from several components: the ones to install. */
+  parts?: string[]
   Demo: ComponentType
 }
 
@@ -74,10 +84,13 @@ export const labEntries: LabEntry[] = [
   { name: "calendar", title: "Calendar", Demo: CalendarDemo },
   { name: "card", title: "Card", Demo: CardDemo },
   { name: "checkbox", title: "Checkbox", Demo: CheckboxDemo },
+  { name: "code-block", title: "Code Block", Demo: CodeBlockDemo },
   { name: "collapsible", title: "Collapsible", Demo: CollapsibleDemo },
   { name: "combobox", title: "Combobox", pin: true, Demo: ComboboxDemo },
   { name: "command", title: "Command", Demo: CommandDemo },
   { name: "context-menu", title: "Context Menu", Demo: ContextMenuDemo },
+  { name: "conversation", title: "Conversation", Demo: ConversationDemo },
+  { name: "copy-button", title: "Copy Button", Demo: CopyButtonDemo },
   {
     name: "date-picker",
     title: "Date Picker",
@@ -97,10 +110,13 @@ export const labEntries: LabEntry[] = [
   { name: "file-input", title: "File Input", Demo: FileInputDemo },
   { name: "hover-card", title: "Hover Card", pin: true, Demo: HoverCardDemo },
   { name: "input", title: "Input", Demo: InputDemo },
+  { name: "input-group", title: "Input Group", Demo: InputGroupDemo },
   { name: "input-otp", title: "Input OTP", Demo: InputOtpDemo },
   { name: "kbd", title: "Kbd", Demo: KbdDemo },
   { name: "label", title: "Label", Demo: LabelDemo },
+  { name: "markdown", title: "Markdown", Demo: MarkdownDemo },
   { name: "menubar", title: "Menubar", pin: true, Demo: MenubarDemo },
+  { name: "message", title: "Message", Demo: MessageDemo },
   {
     name: "navigation-menu",
     title: "Navigation Menu",
@@ -113,6 +129,7 @@ export const labEntries: LabEntry[] = [
   { name: "password-input", title: "Password Input", Demo: PasswordInputDemo },
   { name: "popover", title: "Popover", pin: true, Demo: PopoverDemo },
   { name: "progress", title: "Progress", Demo: ProgressDemo },
+  { name: "prompt-input", title: "Prompt Input", Demo: PromptInputDemo },
   { name: "radio-group", title: "Radio Group", Demo: RadioGroupDemo },
   { name: "resizable", title: "Resizable", Demo: ResizableDemo },
   { name: "scroll-area", title: "Scroll Area", Demo: ScrollAreaDemo },
@@ -135,6 +152,12 @@ export const labEntries: LabEntry[] = [
   { name: "toggle", title: "Toggle", Demo: ToggleDemo },
   { name: "toggle-group", title: "Toggle Group", Demo: ToggleGroupDemo },
   { name: "tooltip", title: "Tooltip", pin: true, Demo: TooltipDemo },
+  {
+    name: "chat",
+    title: "Chat",
+    parts: ["conversation", "message", "markdown", "prompt-input"],
+    Demo: ChatDemo,
+  },
 ]
 
 export function getLabEntry(name: string) {

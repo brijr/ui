@@ -1,0 +1,174 @@
+"use client"
+
+import * as React from "react"
+import { GlobeIcon } from "lucide-react"
+
+import {
+  PromptInput,
+  PromptInputAttach,
+  PromptInputAttachments,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputTools,
+  type PromptInputStatus,
+} from "@/components/ui/prompt-input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Toggle } from "@/components/ui/toggle"
+
+import { Case, Demo } from "../demo"
+
+const statuses: PromptInputStatus[] = [
+  "ready",
+  "submitted",
+  "streaming",
+  "error",
+]
+
+const sample = [
+  new File(["x"], "invoice-1042.pdf"),
+  new File(["x"], "notes.md"),
+]
+
+const models = [
+  { value: "fast", label: "Fast" },
+  { value: "deep", label: "Deep" },
+]
+
+export default function PromptInputDemo() {
+  const [sent, setSent] = React.useState("")
+  const [history, setHistory] = React.useState(["How much am I owed?"])
+  const [files, setFiles] = React.useState(sample)
+  const [status, setStatus] = React.useState<PromptInputStatus>("ready")
+  const [failed, setFailed] = React.useState("")
+
+  return (
+    <>
+      <Demo
+        title="Default"
+        layout="stack"
+        note="Enter sends and Shift+Enter adds a line. On a touch keyboard Enter adds a line. ArrowUp brings back what you sent."
+      >
+        <Case label="history" className="w-full max-w-xl">
+          <PromptInput
+            history={history}
+            onSubmit={({ text }) => {
+              setSent(text)
+              setHistory((list) => [...list, text])
+            }}
+          />
+          <output className="text-sm text-muted-foreground">
+            {sent ? `Sent: ${sent}` : null}
+          </output>
+        </Case>
+        <Case label="send, then stop" className="w-full max-w-xl">
+          <PromptInput
+            status={status}
+            onSubmit={() => setStatus("streaming")}
+            onStop={() => setStatus("ready")}
+          />
+        </Case>
+        <Case
+          label="not sent · the text comes back"
+          className="w-full max-w-xl"
+        >
+          <PromptInput
+            onSubmit={async () => {
+              setFailed("")
+              await new Promise((resolve) => setTimeout(resolve, 600))
+              setFailed("Not sent. Check your connection and try again.")
+              return false
+            }}
+          />
+          <output className="text-sm text-destructive">{failed}</output>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Attachments"
+        layout="stack"
+        note="Drop or paste files on the box, or choose them."
+      >
+        <Case label="attachments" className="w-full max-w-xl">
+          <PromptInput attachments />
+        </Case>
+        <Case label="with files" className="w-full max-w-xl">
+          <PromptInput
+            attachments={{ maxFiles: 4 }}
+            files={files}
+            onFilesChange={setFiles}
+          />
+        </Case>
+      </Demo>
+
+      <Demo title="Parts" layout="stack">
+        <Case label="tools" className="w-full max-w-xl">
+          <PromptInput attachments>
+            <PromptInputAttachments />
+            <PromptInputTextarea placeholder="Ask about your invoices…" />
+            <PromptInputFooter>
+              <PromptInputTools>
+                <PromptInputAttach />
+                <Toggle size="sm" aria-label="Search the web">
+                  <GlobeIcon />
+                  Search
+                </Toggle>
+                <Select defaultValue="fast" items={models}>
+                  <SelectTrigger size="sm" aria-label="Model">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {models.map((model) => (
+                      <SelectItem key={model.value} value={model.value}>
+                        {model.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </PromptInputTools>
+              <PromptInputSubmit />
+            </PromptInputFooter>
+          </PromptInput>
+        </Case>
+        <Case label="PromptInputSubmit · text" className="w-full max-w-xl">
+          <PromptInput>
+            <PromptInputTextarea
+              aria-label="Task"
+              placeholder="Describe the task…"
+            />
+            <PromptInputFooter>
+              <span className="ps-2 text-xs text-muted-foreground">
+                Runs on your plan
+              </span>
+              <PromptInputSubmit size="sm">Start task</PromptInputSubmit>
+            </PromptInputFooter>
+          </PromptInput>
+        </Case>
+      </Demo>
+
+      <Demo title="States" layout="stack">
+        {statuses.map((name) => (
+          <Case key={name} label={name} className="w-full max-w-xl">
+            <PromptInput
+              status={name}
+              defaultValue="How much am I owed?"
+              onStop={() => {}}
+            />
+          </Case>
+        ))}
+        <Case label="streaming · no onStop" className="w-full max-w-xl">
+          <PromptInput status="streaming" />
+        </Case>
+        <Case label="disabled" className="w-full max-w-xl">
+          <PromptInput disabled attachments defaultValue="Not now" />
+        </Case>
+      </Demo>
+    </>
+  )
+}

@@ -1,0 +1,93 @@
+import {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockCopy,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@/components/ui/code-block"
+
+import { Case, Demo } from "../demo"
+
+const short = `export function total(items: Item[]) {
+  return items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+}`
+
+const wide = `const response = await fetch("https://api.example.com/v1/projects/acme/invoices?status=open&limit=100&expand=customer,lines", { headers })`
+
+const long = Array.from({ length: 30 }, (_, index) => `log(${index + 1})`).join(
+  "\n"
+)
+
+export default function CodeBlockDemo() {
+  return (
+    <>
+      <Demo
+        title="Default"
+        layout="stack"
+        note="Empty, it renders a header with a copy button, and the code."
+      >
+        <Case label="filename" className="w-full max-w-xl">
+          <CodeBlock code={short} filename="lib/total.ts" language="ts" />
+        </Case>
+        <Case label="language" className="w-full max-w-xl">
+          <CodeBlock code="npm run build" language="bash" />
+        </Case>
+        <Case label="neither" className="w-full max-w-xl">
+          <CodeBlock code="plain text" />
+        </Case>
+      </Demo>
+
+      <Demo title="Content" layout="stack">
+        <Case label="wide · scrolls" className="w-full max-w-xl">
+          <CodeBlock code={wide} language="ts" />
+        </Case>
+        <Case label="wrap" className="w-full max-w-xl">
+          <CodeBlock code={wide} language="ts">
+            <CodeBlockHeader />
+            <CodeBlockContent wrap />
+          </CodeBlock>
+        </Case>
+        <Case label="lineNumbers" className="w-full max-w-xl">
+          <CodeBlock code={short} filename="lib/total.ts">
+            <CodeBlockHeader />
+            <CodeBlockContent lineNumbers />
+          </CodeBlock>
+        </Case>
+        <Case label="max-h-48" className="w-full max-w-xl">
+          <CodeBlock code={long} filename="log.ts" className="max-h-48">
+            <CodeBlockHeader />
+            <CodeBlockContent lineNumbers />
+          </CodeBlock>
+        </Case>
+      </Demo>
+
+      <Demo title="Parts" layout="stack">
+        <Case label="no header" className="w-full max-w-xl">
+          <CodeBlock code={short}>
+            <CodeBlockContent />
+          </CodeBlock>
+        </Case>
+        <Case label="own header" className="w-full max-w-xl">
+          <CodeBlock code="npm install acme" language="bash">
+            <CodeBlockHeader>
+              <CodeBlockTitle>Terminal</CodeBlockTitle>
+              <CodeBlockCopy size="xs" label="Copy">
+                Copy
+              </CodeBlockCopy>
+            </CodeBlockHeader>
+            <CodeBlockContent />
+          </CodeBlock>
+        </Case>
+        <Case label="highlighted children" className="w-full max-w-xl">
+          <CodeBlock code={'const status = "open"'} language="ts">
+            <CodeBlockHeader />
+            <CodeBlockContent>
+              <span className="text-info">const</span> status ={" "}
+              <span className="text-success">&quot;open&quot;</span>
+            </CodeBlockContent>
+          </CodeBlock>
+        </Case>
+      </Demo>
+    </>
+  )
+}

@@ -138,17 +138,29 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 - **Placement props** (\`side\`, \`align\`, \`sideOffset\`) go directly on \`*Content\`.
 - **State styling** uses data attributes: \`data-open:\`, \`data-checked:\`, \`data-pressed:\`, \`data-disabled:\`, \`data-starting-style:\`, \`data-ending-style:\`.
 - **Server Components:** Every component renders from a Server Component. Add \`"use client"\` only in files that hold state or pass event handlers.
-- **Forms:** Wrap controls in \`Field\` (\`FieldLabel\`, \`FieldDescription\`, \`FieldError\`) — it wires labels, descriptions, errors, and invalid state automatically for \`Input\`, \`Textarea\`, \`Select\`, \`Combobox\`, \`Checkbox\`, \`Switch\`, \`RadioGroup\`, \`SegmentedControl\`, \`Slider\`, \`InputOTP\`, \`NumberInput\`, \`PasswordInput\`, \`FileInput\`, and \`DatePicker\`. Use \`orientation="horizontal"\` for checkbox/switch/radio rows, and \`FieldSet\` + \`FieldLegend\` for groups.
+- **Forms:** Wrap controls in \`Field\` (\`FieldLabel\`, \`FieldDescription\`, \`FieldError\`) — it wires labels, descriptions, errors, and invalid state automatically for \`Input\`, \`InputGroup\`, \`Textarea\`, \`Select\`, \`Combobox\`, \`Checkbox\`, \`Switch\`, \`RadioGroup\`, \`SegmentedControl\`, \`Slider\`, \`InputOTP\`, \`NumberInput\`, \`PasswordInput\`, \`FileInput\`, and \`DatePicker\`. Use \`orientation="horizontal"\` for checkbox/switch/radio rows, and \`FieldSet\` + \`FieldLegend\` for groups.
 - **Replacing built-in parts:** Wrappers expose slot props that accept a replacement element or \`null\` so parts never double-render:
   - \`DialogContent\`, \`AlertDialogContent\`, \`SheetContent\`, \`DrawerContent\`: \`overlay\`, \`closeLabel\` (not AlertDialog), \`grip\` (Drawer)
   - \`Progress\`: \`track\`
   - \`TabsList\`, \`SegmentedControl\`: \`indicator\`
   - \`ComboboxInput\`: \`clear\`, \`trigger\`; \`ComboboxChip\`: \`remove\`
+  - \`Conversation\`: \`scrollbar\`, \`scrollButton\`
   - \`CommandInput\`: \`icon\`; \`NumberInputScrubArea\`: \`cursor\`
   - \`ScrollArea\`: \`scrollbar\`, \`viewportRef\`, \`onScroll\`
   - \`NavigationMenu\`: \`viewport\` (\`false\` or \`null\` for one popup per item)
   - \`AccordionTrigger\`: \`header\` (defaults to \`h3\`)
 - **Generic value roots:** \`Tabs<T>\`, \`Accordion<T>\`, \`RadioGroup<T>\`, \`ToggleGroup<T>\`, \`CheckboxGroup<T>\`, \`SegmentedControl<T>\`, \`Select<T>\`, and \`Combobox<T>\` are generic in their value type.
+
+## AI chat
+
+Use \`Conversation\`, \`Message\`, \`Markdown\`, \`CodeBlock\` and \`PromptInput\`; full example at ${SITE_URL}/lab/chat. They take plain text and a \`status\`, and depend on no AI library.
+
+- \`<Conversation>\` needs a height (a flex column). It sticks to the newest message by itself: no scroll effects of your own.
+- \`<Message from="user" | "assistant" status="pending" | "streaming" | "done" | "error">\`. It announces each finished reply once: add no \`aria-live\`.
+- Parts: \`MessageContent\`, \`MessagePending\`, \`MessageError\`, \`MessageActions\` (\`showOnHover\`), \`MessageAction\` (needs \`aria-label\`), \`MessageBranches\` (\`value\`, \`count\`, \`onValueChange\`), \`MessageAttachments\`.
+- \`<Markdown streaming>\` styles a parser's output. Pass \`markdownComponents\` to the parser. Never render unsanitized model HTML.
+- \`<PromptInput status onSubmit={({ text, files }) => …} onStop history attachments>\`. Statuses: \`ready\`, \`submitted\`, \`streaming\`, \`error\`. Enter, Shift+Enter and input methods are handled.
+- \`<CopyButton value={text} />\` for copying; \`CodeBlock\` has its own. Keep it plain: no sparkle icons, gradients or glows; user turns are left-aligned too.
 
 ## Available components (${items.length})
 

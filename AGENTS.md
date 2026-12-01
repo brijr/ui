@@ -36,7 +36,8 @@ Keep these when you add or change a component in `components/ui`:
 - Never type a prop the wrapper drops. Omit `children` on parts that render none.
 - A plain-DOM part takes `render` through `renderElement`, as `badge.tsx` does.
 - Sibling families export the same part set: the three menus, and dialog, alert dialog, sheet and drawer.
-- Boxes that hold an input and buttons (number, password, date, combobox) share `inputGroupClassName` and its siblings from `input.tsx`.
+- AI components take text and a status, and import no AI library, Markdown parser or highlighter. Streaming text is never in a live region: announce the finished text once.
+- Boxes that hold an input and buttons (input group, number, password, date, combobox, prompt) share `inputGroupClassName` and its siblings from `input.tsx`.
 - Style selected parts with `data-[selected]:`. The bare `data-selected:` variant only matches `data-selected="true"`, which UI SDK does not set.
 - `variant` and `size` use `"default"` as the base name. Destructive is always `variant="destructive"`.
 - A form control must work inside `Field` with no extra wiring, submit under its `name`, and reset with the form.
