@@ -2,6 +2,15 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["shadcn"],
+  outputFileTracingIncludes: {
+    "/r/*": [
+      "./registry.json",
+      "./components.json",
+      "./components/ui/**/*",
+      "./lib/**/*",
+      "./hooks/**/*",
+    ],
+  },
   async rewrites() {
     return {
       beforeFiles: [

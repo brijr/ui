@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "brijr",
-  "homepage": "https://github.com/brijr/ui",
+  "homepage": "https://ui.bridger.to",
   "include": ["components/ui/registry.json", "lib/registry.json"],
   "items": [
     {

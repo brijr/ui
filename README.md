@@ -18,15 +18,15 @@ The base item writes `components.json`, installs the dependencies (`@ui-sdk/reac
 # GitHub, no deploy required
 npx shadcn@latest init brijr/ui/base
 
-# or from a deployed copy of this site
-npx shadcn@latest init https://<your-domain>/r/base.json
+# or from ui.bridger.to
+npx shadcn@latest init https://ui.bridger.to/r/base.json
 ```
 
 ### 2. Add components
 
 ```bash
 npx shadcn@latest add brijr/ui/button brijr/ui/dialog
-npx shadcn@latest add https://<your-domain>/r/button.json
+npx shadcn@latest add https://ui.bridger.to/r/button.json
 ```
 
 Components that build on other components (alert dialog, pagination, toggle group) pull those in from the same source.
@@ -44,7 +44,7 @@ UI SDK adds a few behavior rules at runtime in a cascade layer named `ui-sdk`. P
 To install by short name, add the registry to your app's `components.json`:
 
 ```bash
-npx shadcn@latest registry add @brijr=https://<your-domain>/r/{name}.json
+npx shadcn@latest registry add @brijr=https://ui.bridger.to/r/{name}.json
 npx shadcn@latest add @brijr/button
 ```
 
