@@ -382,6 +382,177 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "tooltip.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month grid for picking a date, several dates or a range, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [{ "path": "calendar.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A searchable select, single or multiple, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/input"],
+      "files": [{ "path": "combobox.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A filterable list of actions, for a command palette, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/dialog"],
+      "files": [{ "path": "command.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A date field you can type in, with a calendar popup, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "brijr/ui/button",
+        "brijr/ui/calendar",
+        "brijr/ui/input"
+      ],
+      "files": [{ "path": "date-picker.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A bottom sheet you can swipe away, with snap points, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "files": [{ "path": "drawer.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "A left-aligned empty state with a title, description and action.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [{ "path": "empty.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "file-input",
+      "type": "registry:ui",
+      "title": "File Input",
+      "description": "Choose, drop or paste files, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [{ "path": "file-input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "A keyboard key or chord.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [{ "path": "kbd.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "A number field with step buttons and formatting, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/input"],
+      "files": [{ "path": "number-input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "overlay-host",
+      "type": "registry:ui",
+      "title": "Overlay Host",
+      "description": "Renders toast() and confirm() from anywhere in the app.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/alert-dialog", "brijr/ui/toast"],
+      "files": [{ "path": "overlay-host.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "password-input",
+      "type": "registry:ui",
+      "title": "Password Input",
+      "description": "A password field with a show and hide button, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/input"],
+      "files": [{ "path": "password-input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Panels people can resize and collapse, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [{ "path": "resizable.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "One of a few options in a row, with a sliding indicator, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [{ "path": "segmented-control.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A loading indicator.",
+      "author": "brijr",
+      "dependencies": ["cn", "lucide-react"],
+      "files": [{ "path": "spinner.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Short messages that stack at the edge of the page, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [{ "path": "toast.tsx", "type": "registry:ui" }]
     }
   ]
 }

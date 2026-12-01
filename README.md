@@ -31,7 +31,7 @@ npx shadcn@latest add https://ui.bridger.to/r/button.json
 npx shadcn@latest add brijr/ui/button brijr/ui/dialog
 ```
 
-Components that build on other components (alert dialog, pagination, toggle group) pull those in from the same source.
+Components that build on other components (alert dialog, command, date picker) pull those in from the same source.
 
 ### 3. Declare the UI SDK layer (recommended)
 
@@ -69,6 +69,13 @@ Parts follow UI SDK's API, so [its docs](https://ui-sdk.dev/docs) apply. The one
 - **Tabs** need `defaultValue` when server rendered. Without it UI SDK selects the first tab but the server renders no panel, and hydration fails in production builds.
 - **AlertDialogAction** and **AlertDialogCancel** take the button's `variant` and `size`: `<AlertDialogAction variant="destructive">`.
 - **Badge** truncates a long label when the text is wrapped in a `<span>`. An icon-only badge needs `role="img"` with its `aria-label`.
+- **Toast.** Mount `<OverlayHost />` once near the root, then call `toast()`, `toast.success()`, `toast.error()` or `toast.promise()` from anywhere. `await confirm({ title, variant: "destructive" })` from the same file asks a question and resolves `true` or `false`. For toasts alone, mount `<ToastRegion />` instead.
+- **Combobox** has two shapes. `ComboboxInput` is a field you type in. For a button that opens a list with a search box, spread `useComboboxPopup()` onto `Combobox`, `ComboboxTrigger` and `ComboboxContent`, and put `ComboboxSearch` in the popup. Add `multiple` and `ComboboxChips` for many values.
+- **Command** goes in a dialog as `<Dialog><CommandDialogContent><Command>…`, and `<DialogTrigger shortcut="mod+k">` opens it. On the page, use `<Command variant="outline">`.
+- **Calendar** and **DatePicker** values are ISO date strings (`"2026-10-16"`), typed by `mode`: a string, an array, or a pair for a range. Empty, they render their default parts.
+- **Drawer** is the bottom sheet you swipe away; **Sheet** is the side panel with a close button. Drawer takes `side` and `snapPoints` on the root.
+- **Spinner** announces "Loading". Beside text that already says so, pass `aria-hidden`.
+- **Resizable** fills its parent, so give the parent a height. Name each `ResizableHandle` with `aria-label`.
 - **ScrollArea** passes `role`, `aria-label` and `aria-labelledby` to the scrolling viewport, which is the keyboard stop.
 - **Touch.** On touch screens, controls keep their size but take a 44px hit area, and menu and select rows grow to 44px.
 
@@ -78,15 +85,21 @@ Some wrappers render a part for you. Each takes a slot prop so you can restyle o
 
 | Component | Prop | Default |
 | --- | --- | --- |
-| `DialogContent`, `AlertDialogContent`, `SheetContent` | `overlay` | the backdrop |
-| `DialogContent`, `SheetContent` | `closeLabel` | `"Close"` (the close button's accessible name) |
+| `DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent` | `overlay` | the backdrop |
+| `DialogContent`, `SheetContent`, `DrawerContent` | `closeLabel` | `"Close"` (the close button's accessible name) |
 | `Progress` | `track` | `<ProgressTrack />`, which renders `<ProgressIndicator />` unless you give it children |
+| `DrawerContent` | `grip` | `<DrawerGrip />` (`<DrawerHandle />` with `snapPoints`) |
 | `TabsList` | `indicator` | `<TabsIndicator />` |
+| `SegmentedControl` | `indicator` | `<SegmentedControlIndicator />` |
+| `ComboboxInput` | `clear`, `trigger` | no clear button, `<ComboboxInputTrigger />` |
+| `ComboboxChip` | `remove` | `<ComboboxChipRemove />` |
+| `CommandInput` | `icon` | a search icon |
+| `NumberInputScrubArea` | `cursor` | `<NumberInputScrubAreaCursor />` |
 | `ScrollArea` | `scrollbar` | a vertical `<ScrollBar />` |
 | `NavigationMenu` | `viewport` | the shared viewport (`false` or `null` for one popup per item) |
 | `AccordionTrigger` | `header` | an `h3` (`header={<h4 />}` changes the level) |
 
-`ScrollArea` also takes `viewportRef`, and its `onScroll` fires from the scrolling viewport. Card, Alert and Table parts and the dialog and sheet headers and footers accept `render`, so `<CardTitle render={<h2 />}>` works. Roots that hold a value (`Tabs`, `Accordion`, `RadioGroup`, `ToggleGroup`, `CheckboxGroup`, `Select`) are generic: `<RadioGroup<Plan> value={plan} onValueChange={(next) => next && setPlan(next)}>`. The change handler receives `Plan | null`, as UI SDK passes it.
+`ScrollArea` also takes `viewportRef`, and its `onScroll` fires from the scrolling viewport. Card, Alert and Table parts and the dialog and sheet headers and footers accept `render`, so `<CardTitle render={<h2 />}>` works. Roots that hold a value (`Tabs`, `Accordion`, `RadioGroup`, `SegmentedControl`, `ToggleGroup`, `CheckboxGroup`, `Select`, `Combobox`, `Calendar`, `DatePicker`) are generic: `<RadioGroup<Plan> value={plan} onValueChange={(next) => next && setPlan(next)}>`. The change handler receives `Plan | null`, as UI SDK passes it.
 
 ### Forms
 
@@ -101,7 +114,7 @@ Wrap a control in a `Field` and the label, help text, error and invalid state ar
 </Field>
 ```
 
-- **Every control joins a Field**: input, textarea, select, checkbox, switch, radio group, slider and OTP. Use `orientation="horizontal"` to put a checkbox, switch or radio beside its label, and `FieldSet` with `FieldLegend` for a group.
+- **Every control joins a Field**: input, textarea, select, combobox, checkbox, switch, radio group, segmented control, slider, OTP, and the number, password, file and date inputs. Use `orientation="horizontal"` to put a checkbox, switch or radio beside its label, and `FieldSet` with `FieldLegend` for a group.
 - **A failed native submit shows the invalid look** and focuses the first invalid control. Inputs and textareas do this without a Field too.
 - **A plain `<Button>` does not submit.** It renders `type="button"`. Use `<Button type="submit">`.
 - **Pending.** A Button whose `onClick` returns a Promise is pending until it settles: it dims and ignores further presses. To swap the label without the width changing, make these the button's first two children: `<span data-show="idle">Save</span><span data-show="pending">Saving…</span>`.
@@ -120,6 +133,12 @@ Wrap a control in a `Field` and the label, help text, error and invalid state ar
 | `TooltipProvider`, `*Portal`, `PopoverAnchor` | not needed; popups use the top layer |
 | `variant="destructive"` or `destructive` on a menu item | `variant="destructive"` only |
 | `<Button>` inside a form submits | add `type="submit"` |
+| sonner's `<Toaster />` | `<OverlayHost />`, or `<ToastRegion />`. `toast()` comes from `@/components/ui/toast` |
+| `<CommandDialog>` | `<Dialog><CommandDialogContent><Command>` |
+| `Popover` + `Command` combobox | `Combobox` with `useComboboxPopup()` |
+| `Calendar` `selected` / `onSelect` with `Date` | `value` / `onValueChange` with ISO strings |
+| `ResizablePanelGroup`, `withHandle` | `Resizable`, `<ResizableHandle><ResizableGrip /></ResizableHandle>` |
+| `<Drawer direction="right">` | `<Drawer side="right">` |
 | `className` on `AccordionContent` | the same: it styles the inner padded element |
 
 ## Style here
@@ -127,6 +146,10 @@ Wrap a control in a `Field` and the label, help text, error and invalid state ar
 The home page is the style lab. Tokens are in `app/globals.css`. Primitives are in `components/ui`. Change a variable or a component, refresh, then ship it through the registry.
 
 Every component also has its own page at `/lab/<name>` showing each variant, size, state and side. On popup pages, **Pin open** in the header (or `#pin` on the URL) holds the popups open so you can inspect them. Demos live in `components/lab/demos`, one file per component. The list down the left side stays put on every page, and the arrows in each page header step to the previous and next component.
+
+### Status colors
+
+`success`, `warning`, `info` and `destructive` are tokens, each with a light and a dark value that passes 4.5:1 as text on the page, on a card, and on its own tint. Use them instead of palette colors: `text-success`, and `bg-success/10 text-success dark:bg-success/20` for a tint. Badge and Alert take them as a `variant`, and toasts as `toast.success()` and friends (`toast.error()` is destructive). They have no `-foreground` pair; don't put text on the solid color.
 
 ### Motion and elevation tokens
 

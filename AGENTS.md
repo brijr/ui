@@ -17,6 +17,8 @@ Kit files must stay framework-agnostic: no `next/*` imports under `components/ui
 
 Never hard-code a duration, easing or shadow in `components/ui`. Use the variables defined in `app/globals.css`: `duration-(--duration-popup)`, `ease-(--easing-enter)`, `shadow-(--elevation-popup)` and their siblings (the README lists what each is for). Name the transitioned properties; do not use `transition-all`. Popups and overlays take no `border`, because the elevation token draws their edge. A new token goes in both `app/globals.css` and the `base` item in `registry.json`.
 
+Status colors come from `success`, `warning`, `info` and `destructive`, never a palette color such as `text-emerald-600`. They have no `-foreground` pair: use them as text, an icon, or a 10% tint (20% in dark) behind their own text.
+
 When you add or change a component, update its page in `components/lab/demos/<name>.tsx` so every variant, size and state is visible at `/lab/<name>`.
 # Accessibility floor
 
@@ -25,7 +27,7 @@ Keep these when you add or change a component in `components/ui`:
 - Focus uses `focus-visible:ring-3 focus-visible:ring-ring/50` (plus `focus-visible:border-ring` on bordered controls). The `ring` token is dark on purpose so the 50% halo reaches 3:1; do not lighten it. An invalid control also needs `aria-invalid:focus-visible:ring-destructive/60` so focus stays visible on errors.
 - Anything pressable under 44px gets a touch hit area: `relative pointer-coarse:after:absolute` with a negative `after:` inset sized to reach 44px. Rows in menus and selects use `pointer-coarse:py-3`.
 - Dialogs, sheets and menu popups must scroll when taller than the window (`max-h-…` with `overflow-y-auto`).
-- Text colors must pass 4.5:1 on the surface they sit on, including `muted-foreground` on `muted` and `destructive` on its 10% tint.
+- Text colors must pass 4.5:1 on the surface they sit on, including `muted-foreground` on `muted` and each status color on its own tint.
 # Component API conventions
 
 - A wrapper renders an inner part only as `children ?? <Default />` or through a slot prop that defaults to the styled part and accepts `null`. Every exported part must be placeable without rendering twice.
@@ -33,7 +35,9 @@ Keep these when you add or change a component in `components/ui`:
 - A root that holds a value is generic in that value (`Tabs<T>`, `RadioGroup<T>`), as `select.tsx` does it.
 - Never type a prop the wrapper drops. Omit `children` on parts that render none.
 - A plain-DOM part takes `render` through `renderElement`, as `badge.tsx` does.
-- Sibling families export the same part set: the three menus, and dialog, alert dialog and sheet.
+- Sibling families export the same part set: the three menus, and dialog, alert dialog, sheet and drawer.
+- Boxes that hold an input and buttons (number, password, date, combobox) share `inputGroupClassName` and its siblings from `input.tsx`.
+- Style selected parts with `data-[selected]:`. The bare `data-selected:` variant only matches `data-selected="true"`, which UI SDK does not set.
 - `variant` and `size` use `"default"` as the base name. Destructive is always `variant="destructive"`.
 - A form control must work inside `Field` with no extra wiring, submit under its `name`, and reset with the form.
 - The repo tracks the latest `@ui-sdk/react`, because the registry installs dependencies unpinned. After upgrading, rerun the checks.

@@ -1,0 +1,253 @@
+"use client"
+
+import * as React from "react"
+import {
+  Drawer,
+  DrawerBackdrop as DrawerBackdropPrimitive,
+  DrawerClose,
+  DrawerContent as DrawerContentPrimitive,
+  DrawerDescription as DrawerDescriptionPrimitive,
+  DrawerHandle as DrawerHandlePrimitive,
+  DrawerOutlet,
+  DrawerShortcut as DrawerShortcutPrimitive,
+  DrawerTitle as DrawerTitlePrimitive,
+  DrawerTrigger,
+  createDrawerController,
+} from "@ui-sdk/react/drawer"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import { XIcon } from "lucide-react"
+import { cn } from "cn"
+
+function DrawerOverlay({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof DrawerBackdropPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <DrawerBackdropPrimitive
+      className={cn("fixed inset-0 bg-black/50", className)}
+      {...props}
+    />
+  )
+}
+
+function DrawerContent({
+  className,
+  children,
+  showCloseButton = false,
+  closeLabel = "Close",
+  overlay = <DrawerOverlay />,
+  grip = <DrawerGrip />,
+  ...props
+}: Omit<React.ComponentProps<typeof DrawerContentPrimitive>, "className"> & {
+  className?: string
+  showCloseButton?: boolean
+  /** The close button's accessible name. */
+  closeLabel?: string
+  /** The backdrop behind the drawer. Pass your own, or `null` for none. */
+  overlay?: React.ReactElement | null
+  /**
+   * The bar that shows it can be dragged. With `snapPoints`, pass a
+   * `DrawerHandle`, which is a button. `null` for none.
+   */
+  grip?: React.ReactElement | null
+}) {
+  const closeButton = showCloseButton && (
+    <DrawerClose className="absolute top-3.5 right-3.5 flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
+      <XIcon aria-hidden="true" />
+      <span className="sr-only">{closeLabel}</span>
+    </DrawerClose>
+  )
+
+  return (
+    <>
+      {overlay}
+      <DrawerContentPrimitive
+        className={cn(
+          // The first shadow extends the surface past the edge, so a drag beyond the largest point opens no gap.
+          "group/drawer relative flex max-h-[calc(100dvh-3rem)] w-full flex-col overflow-y-auto overscroll-contain bg-popover text-popover-foreground shadow-(--elevation-overlay) outline-none data-[side=bottom]:mx-auto data-[side=bottom]:rounded-t-2xl data-[side=bottom]:pb-[env(safe-area-inset-bottom)] data-[side=bottom]:shadow-[0_6rem_0_var(--popover),var(--elevation-overlay)] data-[side=left]:max-h-dvh data-[side=left]:w-3/4 data-[side=right]:max-h-dvh data-[side=right]:w-3/4 data-[side=top]:mx-auto data-[side=top]:rounded-b-2xl data-[side=top]:shadow-[0_-6rem_0_var(--popover),var(--elevation-overlay)] data-[side=left]:*:data-[slot=drawer-grip]:hidden data-[side=right]:*:data-[slot=drawer-grip]:hidden data-[side=top]:*:data-[slot=drawer-grip]:order-last data-[side=top]:*:data-[slot=drawer-handle]:order-last sm:data-[side=bottom]:max-w-lg sm:data-[side=left]:max-w-sm sm:data-[side=right]:max-w-sm sm:data-[side=top]:max-w-lg",
+          className
+        )}
+        {...props}
+      >
+        {typeof children === "function" ? (
+          (state) => (
+            <>
+              {grip}
+              {children(state)}
+              {closeButton}
+            </>
+          )
+        ) : (
+          <>
+            {grip}
+            {children}
+            {closeButton}
+          </>
+        )}
+      </DrawerContentPrimitive>
+    </>
+  )
+}
+
+/** A bar that shows the drawer can be dragged. Decorative: side drawers hide it. */
+function DrawerGrip({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "drawer-grip",
+      "aria-hidden": true,
+      className: cn(
+        "mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-foreground/15",
+        className
+      ),
+      ...props,
+    },
+    render
+  )
+}
+
+/** A button that moves between `snapPoints`. Name it with `aria-label`. */
+function DrawerHandle({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof DrawerHandlePrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <DrawerHandlePrimitive
+      className={cn(
+        "relative mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-foreground/15 outline-none after:absolute after:-inset-x-1 after:-inset-y-5 focus-visible:ring-3 focus-visible:ring-ring/50",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function DrawerHeader({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "drawer-header",
+      className: cn(
+        // A bar above it already makes the room at the top.
+        "flex flex-col gap-1.5 p-4 group-data-[side=bottom]/drawer:[[data-slot=drawer-grip]+&]:pt-1 group-data-[side=bottom]/drawer:[[data-slot=drawer-handle]+&]:pt-1",
+        className
+      ),
+      ...props,
+    },
+    render
+  )
+}
+
+/** The part that scrolls, so the header and footer stay put. */
+function DrawerBody({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "drawer-body",
+      className: cn(
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4",
+        className
+      ),
+      ...props,
+    },
+    render
+  )
+}
+
+function DrawerFooter({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "drawer-footer",
+      className: cn("mt-auto flex flex-col gap-2 p-4", className),
+      ...props,
+    },
+    render
+  )
+}
+
+function DrawerTitle({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof DrawerTitlePrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <DrawerTitlePrimitive
+      className={cn("text-base font-medium text-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function DrawerDescription({
+  className,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof DrawerDescriptionPrimitive>,
+  "className"
+> & {
+  className?: string
+}) {
+  return (
+    <DrawerDescriptionPrimitive
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function DrawerShortcut({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof DrawerShortcutPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <DrawerShortcutPrimitive
+      className={cn(
+        "text-xs tracking-widest text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  Drawer,
+  DrawerTrigger,
+  DrawerClose,
+  DrawerOverlay,
+  DrawerContent,
+  DrawerGrip,
+  DrawerHandle,
+  DrawerHeader,
+  DrawerBody,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerShortcut,
+  DrawerOutlet,
+  createDrawerController,
+}

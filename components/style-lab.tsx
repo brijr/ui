@@ -34,6 +34,9 @@ const ink = [
   ["primary", "bg-primary"],
   ["primary-foreground", "bg-primary-foreground"],
   ["destructive", "bg-destructive"],
+  ["success", "bg-success"],
+  ["warning", "bg-warning"],
+  ["info", "bg-info"],
 ] as const
 
 const chrome = [
@@ -79,6 +82,9 @@ const badgeVariants = [
   "outline",
   "ghost",
   "destructive",
+  "success",
+  "warning",
+  "info",
 ] as const
 
 function Swatch({ name, className }: { name: string; className: string }) {

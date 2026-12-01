@@ -1,0 +1,258 @@
+import * as React from "react"
+import {
+  Command as CommandPrimitive,
+  CommandEmpty as CommandEmptyPrimitive,
+  CommandGroup,
+  CommandGroupLabel as CommandGroupLabelPrimitive,
+  CommandInput as CommandInputPrimitive,
+  CommandItem as CommandItemPrimitive,
+  CommandItemIcon,
+  CommandItemText as CommandItemTextPrimitive,
+  CommandList as CommandListPrimitive,
+  CommandPage,
+  CommandSeparator as CommandSeparatorPrimitive,
+  CommandShortcut as CommandShortcutPrimitive,
+  CommandStatus as CommandStatusPrimitive,
+  createCommandController,
+} from "@ui-sdk/react/command"
+import { SearchIcon } from "lucide-react"
+import { cn } from "cn"
+import {
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog"
+
+function Command({
+  className,
+  variant = "default",
+  ...props
+}: Omit<React.ComponentProps<typeof CommandPrimitive>, "className"> & {
+  className?: string
+  /** `outline` draws an edge, for a Command on the page instead of in a dialog. */
+  variant?: "default" | "outline"
+}) {
+  return (
+    <CommandPrimitive
+      data-variant={variant}
+      className={cn(
+        "flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground data-[variant=outline]:border",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/**
+ * A `DialogContent` sized for a Command, inside a `Dialog`. Its top edge stays
+ * where it is as the list filters. The title names it and is not shown.
+ */
+function CommandDialogContent({
+  className,
+  children,
+  title = "Command palette",
+  description,
+  showCloseButton = false,
+  ...props
+}: Omit<React.ComponentProps<typeof DialogContent>, "children"> & {
+  children?: React.ReactNode
+  title?: string
+  description?: string
+}) {
+  return (
+    <DialogContent
+      showCloseButton={showCloseButton}
+      className={cn(
+        "top-[12dvh] flex max-h-[76dvh] translate-y-0 flex-col gap-0 overflow-hidden p-0 sm:max-w-xl",
+        className
+      )}
+      {...props}
+    >
+      <DialogTitle className="sr-only">{title}</DialogTitle>
+      {description ? (
+        <DialogDescription className="sr-only">{description}</DialogDescription>
+      ) : null}
+      {children}
+    </DialogContent>
+  )
+}
+
+/** The search field and its icon. `className` styles the row they sit in. */
+function CommandInput({
+  className,
+  icon = <SearchIcon aria-hidden="true" />,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandInputPrimitive>, "className"> & {
+  className?: string
+  /** Before the field. Pass your own, or `null` for none. */
+  icon?: React.ReactElement | null
+}) {
+  return (
+    <div
+      data-slot="command-input-group"
+      className={cn(
+        "flex h-11 shrink-0 items-center gap-2 border-b px-3 text-muted-foreground [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+        className
+      )}
+    >
+      {icon}
+      <CommandInputPrimitive
+        className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:pointer-fine:text-sm"
+        {...props}
+      />
+    </div>
+  )
+}
+
+function CommandList({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandListPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <CommandListPrimitive
+      className={cn(
+        "max-h-80 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain p-1 outline-none",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CommandEmpty({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandEmptyPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <CommandEmptyPrimitive
+      className={cn(
+        "text-sm text-muted-foreground not-empty:px-3 not-empty:pt-3 not-empty:pb-2",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CommandStatus({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandStatusPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <CommandStatusPrimitive
+      className={cn(
+        "text-xs text-muted-foreground not-empty:px-3 not-empty:py-2",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CommandGroupLabel({
+  className,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof CommandGroupLabelPrimitive>,
+  "className"
+> & {
+  className?: string
+}) {
+  return (
+    <CommandGroupLabelPrimitive
+      className={cn("px-2 py-1.5 text-xs text-muted-foreground", className)}
+      {...props}
+    />
+  )
+}
+
+function CommandItem({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandItemPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <CommandItemPrimitive
+      className={cn(
+        "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-pending:cursor-progress data-pending:opacity-70 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** The item's label, with what the search matched marked. */
+function CommandItemText({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandItemTextPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <CommandItemTextPrimitive
+      className={cn(
+        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:font-medium [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CommandShortcut({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandShortcutPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <CommandShortcutPrimitive
+      className={cn(
+        "ml-auto text-xs tracking-widest text-muted-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function CommandSeparator({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof CommandSeparatorPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <CommandSeparatorPrimitive
+      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  Command,
+  CommandDialogContent,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandStatus,
+  CommandPage,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandItem,
+  CommandItemIcon,
+  CommandItemText,
+  CommandShortcut,
+  CommandSeparator,
+  createCommandController,
+}

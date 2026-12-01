@@ -62,8 +62,9 @@ Use semantic tokens only. Never hardcode hex/Tailwind palette colors (like \`bg-
 
 - **Surfaces:** \`bg-background\` (page), \`bg-card\` (discrete container), \`bg-popover\` (floating menu/popover/dialog), \`bg-muted\` (recessed area), \`bg-secondary\`, \`bg-accent\`.
 - **Ink:** \`text-foreground\` (primary copy), \`text-muted-foreground\` (secondary/helper copy), \`text-primary\` / \`text-primary-foreground\`, \`text-destructive\`.
+- **Status:** \`success\`, \`warning\`, \`info\`, \`destructive\` (\`text-success\`; tint with \`bg-success/10 text-success dark:bg-success/20\`). Never \`text-emerald-600\`, \`text-amber-500\` and the like. No \`-foreground\` pairs: don't put text on the solid color. Prefer \`Badge\`, \`Alert\` and \`toast\` variants.
 - **Chrome:** \`border-border\`, \`border-input\`, \`ring-ring\`. Focus uses \`focus-visible:ring-3 focus-visible:ring-ring/50\`.
-- **Elevation:** \`shadow-(--elevation-control)\` (bordered controls), \`shadow-(--elevation-popup)\` (menus, popovers, tooltips, selects), \`shadow-(--elevation-overlay)\` (dialogs, sheets). Popups and overlays take **no** \`border\` — their elevation token draws the 1px edge and becomes a ring in dark mode.
+- **Elevation:** \`shadow-(--elevation-control)\` (bordered controls), \`shadow-(--elevation-popup)\` (menus, popovers, tooltips, selects), \`shadow-(--elevation-overlay)\` (dialogs, sheets, drawers). Popups and overlays take **no** \`border\` — their elevation token draws the 1px edge and becomes a ring in dark mode.
 - **Motion:** \`duration-(--duration-state)\`, \`duration-(--duration-popup)\`, \`duration-(--duration-popup-exit)\`, \`duration-(--duration-overlay)\`, \`duration-(--duration-overlay-exit)\`, \`duration-(--duration-layout)\`, paired with \`ease-(--easing-state)\`, \`ease-(--easing-enter)\`, \`ease-(--easing-move)\`. Name transitioned properties explicitly (e.g. \`transition-[opacity,transform]\`), never \`transition-all\`.
 - **Typography & layout:** Sans-only (\`font-sans\`; \`font-mono text-xs\` only for code, IDs, commands). Use \`text-lg font-medium tracking-tight\` for the page title only; \`text-sm\` does body and muted copy. Build hierarchy from space, then color, then weight — size last.
 - **Alignment & cards:** Left-align UI copy (empty states, cards, dialogs, alerts, buttons — never \`text-center\` on UI copy). Use \`Card\` only for discrete, repeatable surfaces; otherwise let spacing group content.
@@ -91,11 +92,23 @@ Is the action destructive or hard to undo?
 
 ### Badge
 
-Variants: \`default\`, \`secondary\`, \`outline\`, \`ghost\`, \`destructive\`. Wrap truncating text in a \`<span>\`. Icon-only badges need \`role="img"\` and \`aria-label\`.
+Variants: \`default\`, \`secondary\`, \`outline\`, \`ghost\`, \`link\`, \`destructive\`, \`success\`, \`warning\`, \`info\`. Wrap truncating text in a \`<span>\`. Icon-only badges need \`role="img"\` and \`aria-label\`.
 
 ### Alert
 
-Variants: \`default\`, \`destructive\`.
+Variants: \`default\`, \`destructive\`, \`success\`, \`warning\`, \`info\`.
+
+### Empty
+
+Variants: \`default\`, \`outline\`, \`muted\`. Left-aligned.
+
+### Spinner and SegmentedControl
+
+Spinner sizes: \`sm\`, \`default\`, \`lg\`; pass \`aria-hidden\` beside text that already says it is loading. SegmentedControl sizes: \`sm\`, \`default\`.
+
+### Command
+
+Variants: \`default\` (in a dialog), \`outline\` (on the page).
 
 ### Toggle
 
@@ -114,20 +127,28 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 | \`<Tabs>\` without \`defaultValue\` in SSR | \`<Tabs defaultValue="general">\` (prevents hydration mismatch) |
 | \`<Accordion type="single">\` or \`type="multiple"\` | Single by default; add \`multiple\`. Values are always arrays |
 | \`<DropdownMenuItem destructive>\` | \`<DropdownMenuItem variant="destructive">\` |
+| sonner \`<Toaster />\` | \`<OverlayHost />\` once near the root; \`toast()\` from \`@/components/ui/toast\`, \`confirm()\` from \`@/components/ui/overlay-host\` |
+| \`<CommandDialog>\` | \`<Dialog><CommandDialogContent><Command>\`; open with \`<DialogTrigger shortcut="mod+k">\` |
+| \`Popover\` + \`Command\` as a combobox | \`Combobox\`; spread \`useComboboxPopup()\` for a button with search in its popup |
+| \`<Calendar selected={date} onSelect>\` | \`<Calendar value="2026-10-16" onValueChange>\` with ISO strings; \`mode\` is \`single\`, \`multiple\` or \`range\` |
+| \`<ResizablePanelGroup>\`, \`withHandle\` | \`<Resizable>\`, \`<ResizableHandle aria-label="…"><ResizableGrip /></ResizableHandle>\` |
+| \`<Drawer direction="right">\` | \`<Drawer side="right">\` |
 | \`<SelectLabel>\` for the field label | \`<SelectLabel>\` is the group heading; \`<SelectFieldLabel>\` labels the select |
 
 - **Placement props** (\`side\`, \`align\`, \`sideOffset\`) go directly on \`*Content\`.
 - **State styling** uses data attributes: \`data-open:\`, \`data-checked:\`, \`data-pressed:\`, \`data-disabled:\`, \`data-starting-style:\`, \`data-ending-style:\`.
 - **Server Components:** Every component renders from a Server Component. Add \`"use client"\` only in files that hold state or pass event handlers.
-- **Forms:** Wrap controls in \`Field\` (\`FieldLabel\`, \`FieldDescription\`, \`FieldError\`) — it wires labels, descriptions, errors, and invalid state automatically for \`Input\`, \`Textarea\`, \`Select\`, \`Checkbox\`, \`Switch\`, \`RadioGroup\`, \`Slider\`, and \`InputOTP\`. Use \`orientation="horizontal"\` for checkbox/switch/radio rows, and \`FieldSet\` + \`FieldLegend\` for groups.
+- **Forms:** Wrap controls in \`Field\` (\`FieldLabel\`, \`FieldDescription\`, \`FieldError\`) — it wires labels, descriptions, errors, and invalid state automatically for \`Input\`, \`Textarea\`, \`Select\`, \`Combobox\`, \`Checkbox\`, \`Switch\`, \`RadioGroup\`, \`SegmentedControl\`, \`Slider\`, \`InputOTP\`, \`NumberInput\`, \`PasswordInput\`, \`FileInput\`, and \`DatePicker\`. Use \`orientation="horizontal"\` for checkbox/switch/radio rows, and \`FieldSet\` + \`FieldLegend\` for groups.
 - **Replacing built-in parts:** Wrappers expose slot props that accept a replacement element or \`null\` so parts never double-render:
-  - \`DialogContent\`, \`AlertDialogContent\`, \`SheetContent\`: \`overlay\`, \`closeLabel\` (Dialog/Sheet)
+  - \`DialogContent\`, \`AlertDialogContent\`, \`SheetContent\`, \`DrawerContent\`: \`overlay\`, \`closeLabel\` (not AlertDialog), \`grip\` (Drawer)
   - \`Progress\`: \`track\`
-  - \`TabsList\`: \`indicator\`
+  - \`TabsList\`, \`SegmentedControl\`: \`indicator\`
+  - \`ComboboxInput\`: \`clear\`, \`trigger\`; \`ComboboxChip\`: \`remove\`
+  - \`CommandInput\`: \`icon\`; \`NumberInputScrubArea\`: \`cursor\`
   - \`ScrollArea\`: \`scrollbar\`, \`viewportRef\`, \`onScroll\`
   - \`NavigationMenu\`: \`viewport\` (\`false\` or \`null\` for one popup per item)
   - \`AccordionTrigger\`: \`header\` (defaults to \`h3\`)
-- **Generic value roots:** \`Tabs<T>\`, \`Accordion<T>\`, \`RadioGroup<T>\`, \`ToggleGroup<T>\`, \`CheckboxGroup<T>\`, and \`Select<T>\` are generic in their value type.
+- **Generic value roots:** \`Tabs<T>\`, \`Accordion<T>\`, \`RadioGroup<T>\`, \`ToggleGroup<T>\`, \`CheckboxGroup<T>\`, \`SegmentedControl<T>\`, \`Select<T>\`, and \`Combobox<T>\` are generic in their value type.
 
 ## Available components (${items.length})
 

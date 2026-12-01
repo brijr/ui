@@ -3,6 +3,7 @@ import {
   CheckCircle2Icon,
   InfoIcon,
   TerminalIcon,
+  TriangleAlertIcon,
 } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -10,7 +11,13 @@ import { Button } from "@/components/ui/button"
 
 import { Case, Demo } from "../demo"
 
-const variants = ["default", "destructive"] as const
+const variants = [
+  "default",
+  "destructive",
+  "success",
+  "warning",
+  "info",
+] as const
 
 export default function AlertDemo() {
   return (
@@ -48,6 +55,33 @@ export default function AlertDemo() {
             <AlertTitle>Payment failed</AlertTitle>
             <AlertDescription>
               Your card was declined. Update your billing details and try again.
+            </AlertDescription>
+          </Alert>
+        </Case>
+        <Case label="success · icon" className="w-full max-w-lg">
+          <Alert variant="success">
+            <CheckCircle2Icon />
+            <AlertTitle>Domain verified</AlertTitle>
+            <AlertDescription>
+              Email from acme.com now sends without a warning.
+            </AlertDescription>
+          </Alert>
+        </Case>
+        <Case label="warning · icon" className="w-full max-w-lg">
+          <Alert variant="warning">
+            <TriangleAlertIcon />
+            <AlertTitle>Storage is almost full</AlertTitle>
+            <AlertDescription>
+              Uploads stop when you reach 10 GB. You have used 9.4 GB.
+            </AlertDescription>
+          </Alert>
+        </Case>
+        <Case label="info · icon" className="w-full max-w-lg">
+          <Alert variant="info">
+            <InfoIcon />
+            <AlertTitle>Read-only until Monday</AlertTitle>
+            <AlertDescription>
+              We are moving your workspace to a new region.
             </AlertDescription>
           </Alert>
         </Case>
