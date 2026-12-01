@@ -67,7 +67,7 @@ export function LabComponentHeader({ entry }: { entry: LabEntry }) {
               {entry.title}
             </h1>
             <pre className="overflow-x-auto font-mono text-xs text-muted-foreground">
-              npx shadcn@latest add brijr/ui/{entry.name}
+              npx shadcn@latest add @brijr/{entry.name}
             </pre>
           </div>
           <div className="flex items-center gap-1">

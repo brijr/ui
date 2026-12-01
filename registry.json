@@ -22,12 +22,16 @@
         "tw-animate-css"
       ],
       "registryDependencies": ["brijr/ui/utils"],
+      "docs": "1. Add `@layer ui-sdk;` as line 1 of your global stylesheet (above `@import \"tailwindcss\";`).\n2. Add components with `npx shadcn@latest add @brijr/<name>` (e.g. `@brijr/button`, `@brijr/field`, `@brijr/dialog`).\n3. Read https://ui.bridger.to/llms.txt (and `node_modules/@ui-sdk/react/docs/llms.txt`) for UI SDK usage, tokens, and API conventions.",
       "config": {
         "style": "brijr",
         "iconLibrary": "lucide",
         "tailwind": {
           "baseColor": "neutral",
           "cssVariables": true
+        },
+        "registries": {
+          "@brijr": "https://ui.bridger.to/r/{name}.json"
         }
       },
       "cssVars": {

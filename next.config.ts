@@ -36,6 +36,17 @@ const nextConfig: NextConfig = {
           ],
           destination: "/r/base.json",
         },
+        {
+          source: "/",
+          has: [
+            {
+              type: "header",
+              key: "accept",
+              value: "(.*)text/(markdown|plain)(.*)",
+            },
+          ],
+          destination: "/llms.txt",
+        },
       ],
     }
   },
@@ -44,6 +55,13 @@ const nextConfig: NextConfig = {
       {
         source: "/",
         headers: [{ key: "Vary", value: "Accept, User-Agent" }],
+      },
+      {
+        source: "/llms.txt",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Access-Control-Allow-Methods", value: "GET, OPTIONS" },
+        ],
       },
       {
         source: "/r/:path*",

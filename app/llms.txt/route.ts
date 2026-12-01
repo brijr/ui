@@ -1,0 +1,146 @@
+import { loadRegistry } from "shadcn/registry"
+
+export const dynamic = "force-static"
+
+const SITE_URL = "https://ui.bridger.to"
+
+export async function GET() {
+  const registry = await loadRegistry()
+  const items = (registry.items ?? [])
+    .filter((item) => item.type === "registry:ui")
+    .sort((a, b) => a.name.localeCompare(b.name))
+
+  const catalog = items
+    .map((item) => {
+      const description = item.description ? ` — ${item.description}` : ""
+      return `- \`${item.name}\`${description} ([json](${SITE_URL}/r/${item.name}.json), [lab](${SITE_URL}/lab/${item.name}))`
+    })
+    .join("\n")
+
+  const markdown = `# brijr/ui
+
+> A shadcn component registry built on UI SDK (\`@ui-sdk/react\`) and Tailwind CSS v4. Components copy into \`components/ui\` as framework-agnostic React 19 source.
+
+## Quick start
+
+Requirements: React 19+, \`@types/react\` 19.2.10+, Tailwind CSS v4, and an \`@/*\` import alias.
+
+\`\`\`bash
+# 1. Initialize tokens, dependencies, and the @brijr registry namespace
+npx shadcn@latest init ${SITE_URL}
+
+# 2. Add components by short name
+npx shadcn@latest add @brijr/button @brijr/field @brijr/input @brijr/dialog
+\`\`\`
+
+**Required CSS step (manual):** Add \`@layer ui-sdk;\` as line 1 of your global stylesheet, above \`@import "tailwindcss";\`, so app utilities always override UI SDK's runtime behavior rules:
+
+\`\`\`css
+@layer ui-sdk;
+
+@import "tailwindcss";
+\`\`\`
+
+If \`init\` was skipped, register the namespace manually:
+
+\`\`\`bash
+npx shadcn@latest registry add @brijr=${SITE_URL}/r/{name}.json
+\`\`\`
+
+Inspect any component's exact source and props before using it:
+
+\`\`\`bash
+npx shadcn@latest view @brijr/dialog
+# or fetch ${SITE_URL}/r/<name>.json
+\`\`\`
+
+Once installed, also read \`node_modules/@ui-sdk/react/docs/llms.txt\` for primitive behavior details.
+
+## Tokens and visual rules
+
+Use semantic tokens only. Never hardcode hex/Tailwind palette colors (like \`bg-neutral-100\` or \`text-gray-500\`), raw durations (\`duration-200\`), raw shadows (\`shadow-md\`), or \`transition-all\`.
+
+- **Surfaces:** \`bg-background\` (page), \`bg-card\` (discrete container), \`bg-popover\` (floating menu/popover/dialog), \`bg-muted\` (recessed area), \`bg-secondary\`, \`bg-accent\`.
+- **Ink:** \`text-foreground\` (primary copy), \`text-muted-foreground\` (secondary/helper copy), \`text-primary\` / \`text-primary-foreground\`, \`text-destructive\`.
+- **Chrome:** \`border-border\`, \`border-input\`, \`ring-ring\`. Focus uses \`focus-visible:ring-3 focus-visible:ring-ring/50\`.
+- **Elevation:** \`shadow-(--elevation-control)\` (bordered controls), \`shadow-(--elevation-popup)\` (menus, popovers, tooltips, selects), \`shadow-(--elevation-overlay)\` (dialogs, sheets). Popups and overlays take **no** \`border\` — their elevation token draws the 1px edge and becomes a ring in dark mode.
+- **Motion:** \`duration-(--duration-state)\`, \`duration-(--duration-popup)\`, \`duration-(--duration-popup-exit)\`, \`duration-(--duration-overlay)\`, \`duration-(--duration-overlay-exit)\`, \`duration-(--duration-layout)\`, paired with \`ease-(--easing-state)\`, \`ease-(--easing-enter)\`, \`ease-(--easing-move)\`. Name transitioned properties explicitly (e.g. \`transition-[opacity,transform]\`), never \`transition-all\`.
+- **Typography & layout:** Sans-only (\`font-sans\`; \`font-mono text-xs\` only for code, IDs, commands). Use \`text-lg font-medium tracking-tight\` for the page title only; \`text-sm\` does body and muted copy. Build hierarchy from space, then color, then weight — size last.
+- **Alignment & cards:** Left-align UI copy (empty states, cards, dialogs, alerts, buttons — never \`text-center\` on UI copy). Use \`Card\` only for discrete, repeatable surfaces; otherwise let spacing group content.
+
+## Variants (closed sets — nothing else exists)
+
+### Button
+
+Variants: \`default\`, \`secondary\`, \`outline\`, \`ghost\`, \`destructive\`, \`link\`.
+Sizes: \`default\` (36px), \`xs\` (28px), \`sm\` (32px), \`lg\` (40px), \`icon\`, \`icon-xs\`, \`icon-sm\`, \`icon-lg\`.
+
+\`\`\`text
+Is the action destructive or hard to undo?
+ ├── Yes -> variant="destructive"
+ └── No
+      ├── Single primary CTA on the view? -> variant="default" (one per view)
+      ├── Secondary bordered action? -> variant="outline"
+      ├── Low-emphasis or toolbar action? -> variant="ghost" (or "secondary")
+      └── Inline text navigation? -> variant="link"
+\`\`\`
+
+- Plain \`<Button>\` renders \`type="button"\`. Always pass \`type="submit"\` to submit a form.
+- Async pending state: if \`onClick\` returns a Promise, the button enters \`data-pending\` automatically. For stable width, pass two leading spans: \`<span data-show="idle">Save</span><span data-show="pending">Saving…</span>\`.
+- For navigation styled as a button, compose with \`render\`: \`<Button render={<a href="/settings" />}>Settings</Button>\`.
+
+### Badge
+
+Variants: \`default\`, \`secondary\`, \`outline\`, \`ghost\`, \`destructive\`. Wrap truncating text in a \`<span>\`. Icon-only badges need \`role="img"\` and \`aria-label\`.
+
+### Alert
+
+Variants: \`default\`, \`destructive\`.
+
+### Toggle
+
+Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \`Toggle\` is not a form control — use \`Checkbox\` or \`Switch\` inside forms.
+
+## Critical differences from Radix / stock shadcn
+
+This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
+
+| Mistake (Radix / stock shadcn) | Correct (\`brijr/ui\`) |
+| --- | --- |
+| \`<DialogTrigger asChild><Button>Open</Button></DialogTrigger>\` | \`<DialogTrigger render={<Button />}>Open</DialogTrigger>\` |
+| \`<Sheet><SheetContent side="left">\` | \`<Sheet side="left"><SheetContent>\` |
+| \`<TooltipProvider>\`, \`<DialogPortal>\`, \`<PopoverAnchor>\` | Remove them — popups render in the browser top layer |
+| \`<Button>Save</Button>\` inside \`<form>\` | \`<Button type="submit">Save</Button>\` |
+| \`<Tabs>\` without \`defaultValue\` in SSR | \`<Tabs defaultValue="general">\` (prevents hydration mismatch) |
+| \`<Accordion type="single">\` or \`type="multiple"\` | Single by default; add \`multiple\`. Values are always arrays |
+| \`<DropdownMenuItem destructive>\` | \`<DropdownMenuItem variant="destructive">\` |
+| \`<SelectLabel>\` for the field label | \`<SelectLabel>\` is the group heading; \`<SelectFieldLabel>\` labels the select |
+
+- **Placement props** (\`side\`, \`align\`, \`sideOffset\`) go directly on \`*Content\`.
+- **State styling** uses data attributes: \`data-open:\`, \`data-checked:\`, \`data-pressed:\`, \`data-disabled:\`, \`data-starting-style:\`, \`data-ending-style:\`.
+- **Server Components:** Every component renders from a Server Component. Add \`"use client"\` only in files that hold state or pass event handlers.
+- **Forms:** Wrap controls in \`Field\` (\`FieldLabel\`, \`FieldDescription\`, \`FieldError\`) — it wires labels, descriptions, errors, and invalid state automatically for \`Input\`, \`Textarea\`, \`Select\`, \`Checkbox\`, \`Switch\`, \`RadioGroup\`, \`Slider\`, and \`InputOTP\`. Use \`orientation="horizontal"\` for checkbox/switch/radio rows, and \`FieldSet\` + \`FieldLegend\` for groups.
+- **Replacing built-in parts:** Wrappers expose slot props that accept a replacement element or \`null\` so parts never double-render:
+  - \`DialogContent\`, \`AlertDialogContent\`, \`SheetContent\`: \`overlay\`, \`closeLabel\` (Dialog/Sheet)
+  - \`Progress\`: \`track\`
+  - \`TabsList\`: \`indicator\`
+  - \`ScrollArea\`: \`scrollbar\`, \`viewportRef\`, \`onScroll\`
+  - \`NavigationMenu\`: \`viewport\` (\`false\` or \`null\` for one popup per item)
+  - \`AccordionTrigger\`: \`header\` (defaults to \`h3\`)
+- **Generic value roots:** \`Tabs<T>\`, \`Accordion<T>\`, \`RadioGroup<T>\`, \`ToggleGroup<T>\`, \`CheckboxGroup<T>\`, and \`Select<T>\` are generic in their value type.
+
+## Available components (${items.length})
+
+Catalog JSON: ${SITE_URL}/r/registry.json
+
+${catalog}
+`
+
+  return new Response(markdown, {
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Cache-Control": "public, max-age=300, stale-while-revalidate=86400",
+      "Access-Control-Allow-Origin": "*",
+    },
+  })
+}

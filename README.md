@@ -12,21 +12,23 @@ Requirements: React 19, `@types/react` 19.2.10 or newer, Tailwind CSS v4, and an
 
 ### 1. Set up the base
 
-The base item writes `components.json`, installs the dependencies (`@ui-sdk/react`, `@ui-sdk/core`, `cn`, and friends), and adds the design tokens to your CSS.
+The base item writes `components.json` (including the `@brijr` registry namespace), installs the dependencies (`@ui-sdk/react`, `@ui-sdk/core`, `cn`, and friends), and adds the design tokens to your CSS.
 
 ```bash
-# GitHub, no deploy required
-npx shadcn@latest init brijr/ui/base
+npx shadcn@latest init https://ui.bridger.to
 
-# or from ui.bridger.to
-npx shadcn@latest init https://ui.bridger.to/r/base.json
+# or directly from GitHub
+npx shadcn@latest init brijr/ui/base
 ```
 
 ### 2. Add components
 
 ```bash
-npx shadcn@latest add brijr/ui/button brijr/ui/dialog
+npx shadcn@latest add @brijr/button @brijr/dialog
+
+# or by URL / GitHub
 npx shadcn@latest add https://ui.bridger.to/r/button.json
+npx shadcn@latest add brijr/ui/button brijr/ui/dialog
 ```
 
 Components that build on other components (alert dialog, pagination, toggle group) pull those in from the same source.
@@ -39,9 +41,13 @@ UI SDK adds a few behavior rules at runtime in a cascade layer named `ui-sdk`. P
 @layer ui-sdk;
 ```
 
-### Namespace
+### For agents
 
-To install by short name, add the registry to your app's `components.json`:
+Point an agent at [https://ui.bridger.to/llms.txt](https://ui.bridger.to/llms.txt) (also served at `https://ui.bridger.to` when requested with `Accept: text/markdown` or `Accept: text/plain`). It covers install commands, tokens, closed variant sets, Radix-to-UI-SDK differences, and the live component catalog.
+
+### Namespace (manual setup)
+
+If you skipped `init`, add the registry to `components.json` manually:
 
 ```bash
 npx shadcn@latest registry add @brijr=https://ui.bridger.to/r/{name}.json

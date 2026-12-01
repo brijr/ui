@@ -131,11 +131,20 @@ export function LabHeader() {
         <div className={cn(s.lead, "flex flex-col gap-2")}>
           <h1 className="text-lg font-medium tracking-tight">brijr/ui</h1>
           <p className="text-sm text-pretty text-muted-foreground">
-            Style lab. Tokens live in{" "}
-            <code className="font-mono text-xs">app/globals.css</code>.
-            Components live in{" "}
-            <code className="font-mono text-xs">components/ui</code>. We restyle
-            here, then ship through the registry.
+            Style lab and shadcn registry built on UI SDK. Run{" "}
+            <code className="font-mono text-xs text-foreground">
+              npx shadcn@latest init https://ui.bridger.to
+            </code>{" "}
+            to set up tokens and the{" "}
+            <code className="font-mono text-xs text-foreground">@brijr</code>{" "}
+            namespace, or read{" "}
+            <a
+              className="font-mono text-xs text-foreground underline underline-offset-4"
+              href="/llms.txt"
+            >
+              /llms.txt
+            </a>{" "}
+            for agent instructions.
           </p>
         </div>
         <div className={s.toggle}>
@@ -154,8 +163,24 @@ export function LabInstall({
   return (
     <LabSection title="Install">
       <pre className={cn(s.spanAll, "overflow-x-auto font-mono text-xs")}>
-        npx shadcn@latest add brijr/ui/button
+        {`npx shadcn@latest init https://ui.bridger.to\nnpx shadcn@latest add @brijr/button`}
       </pre>
+      <p className={cn(s.spanAll, "text-sm text-muted-foreground")}>
+        Agent guide:{" "}
+        <a
+          className="font-mono text-xs text-foreground underline-offset-4 hover:underline"
+          href="/llms.txt"
+        >
+          /llms.txt
+        </a>{" "}
+        · Catalog:{" "}
+        <a
+          className="font-mono text-xs text-foreground underline-offset-4 hover:underline"
+          href="/r/registry.json"
+        >
+          /r/registry.json
+        </a>
+      </p>
       {items.map((item) => (
         <div key={item.name} className={cn(s.span3, "text-sm")}>
           <a
