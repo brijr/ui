@@ -1,7 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import { cn } from "cn"
 import { CopyButton } from "@/components/ui/copy-button"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
@@ -12,9 +16,13 @@ type CodeBlockContextValue = {
   language?: string
 }
 
-const CodeBlockContext = React.createContext<CodeBlockContextValue>({
-  code: "",
-})
+const CodeBlockContext = React.createContext<CodeBlockContextValue | null>(null)
+
+function useCodeBlock() {
+  const context = React.useContext(CodeBlockContext)
+  if (!context) throw new Error("CodeBlock parts go inside a CodeBlock.")
+  return context
+}
 
 /**
  * A block of code. Empty, it renders a header with a copy button, and the code.
@@ -76,7 +84,7 @@ function CodeBlockHeader({
     {
       "data-slot": "code-block-header",
       className: cn(
-        "flex min-h-9 shrink-0 items-center gap-2 border-b py-1 pr-1 pl-3 text-xs text-muted-foreground",
+        "flex min-h-9 shrink-0 items-center gap-2 border-b py-1 ps-3 pe-1 text-xs text-muted-foreground pointer-coarse:min-h-11.25 pointer-coarse:pe-2",
         className
       ),
       ...props,
@@ -97,16 +105,21 @@ function CodeBlockTitle({
   children,
   render,
   ...props
-}: Omit<PartProps<"span">, "className"> & { className?: string }) {
-  const { filename, language } = React.useContext(CodeBlockContext)
+}: Omit<PartProps<"span">, "className" | "children"> & {
+  className?: string
+  children?: React.ReactNode
+}) {
+  const { filename, language } = useCodeBlock()
+  const title = children ?? filename ?? language
 
   return renderElement(
     "span",
     {
       "data-slot": "code-block-title",
+      title: typeof title === "string" ? title : undefined,
       className: cn("min-w-0 flex-1 truncate font-mono", className),
       ...props,
-      children: children ?? filename ?? language,
+      children: title,
     },
     render
   )
@@ -117,7 +130,7 @@ function CodeBlockCopy({
   size = "icon-xs",
   ...props
 }: Omit<React.ComponentProps<typeof CopyButton>, "value">) {
-  const { code } = React.useContext(CodeBlockContext)
+  const { code } = useCodeBlock()
 
   return <CopyButton value={code} label={label} size={size} {...props} />
 }
@@ -128,43 +141,67 @@ function CodeBlockContent({
   children,
   wrap,
   lineNumbers,
+  bare,
+  "aria-label": label,
+  render,
   ...props
-}: Omit<React.ComponentProps<"pre">, "ref"> & {
+}: Omit<PartProps<"pre">, "className" | "children"> & {
+  className?: string
+  children?: React.ReactNode
   /** Wraps long lines instead of scrolling. */
   wrap?: boolean
   /** Numbers each line. Highlighted children need one `data-line` element per line. */
   lineNumbers?: boolean
+  /** For children that bring their own `code` element. */
+  bare?: boolean
 }) {
-  const { code, filename, language } = React.useContext(CodeBlockContext)
+  const { code, filename, language } = useCodeBlock()
+  const content = children ?? (lineNumbers ? <Lines code={code} /> : code)
 
   return (
     <ScrollArea
       role="group"
-      aria-label={filename ?? language ?? "Code"}
+      aria-label={label ?? filename ?? language ?? "Code"}
       scrollbar={
         <>
           <ScrollBar orientation="horizontal" />
           <ScrollBar />
         </>
       }
-      className="grid min-h-0 grid-rows-[minmax(0,1fr)]"
+      // The figure clips an outer ring.
+      className="grid min-h-0 grid-rows-[minmax(0,1fr)] first:rounded-t-[inherit] last:rounded-b-[inherit] *:data-[slot=scroll-area-viewport]:focus-visible:ring-inset"
     >
-      <pre
-        data-slot="code-block-content"
-        data-wrap={wrap || undefined}
-        data-line-numbers={lineNumbers || undefined}
-        dir="ltr"
-        translate="no"
-        className={cn(
-          "group/code p-3 font-mono text-[0.8125rem] leading-relaxed [tab-size:2] [counter-reset:line] data-wrap:wrap-anywhere data-wrap:whitespace-pre-wrap data-line-numbers:[&_[data-line]]:before:me-4 data-line-numbers:[&_[data-line]]:before:inline-block data-line-numbers:[&_[data-line]]:before:w-[2ch] data-line-numbers:[&_[data-line]]:before:text-right data-line-numbers:[&_[data-line]]:before:text-muted-foreground data-line-numbers:[&_[data-line]]:before:content-[counter(line)] data-line-numbers:[&_[data-line]]:before:select-none data-line-numbers:[&_[data-line]]:before:[counter-increment:line]",
-          className
-        )}
-        {...props}
-      >
-        <code>{children ?? (lineNumbers ? <Lines code={code} /> : code)}</code>
-      </pre>
+      {renderElement(
+        "pre",
+        mergeProps(
+          {
+            "data-slot": "code-block-content",
+            "data-wrap": wrap || undefined,
+            "data-line-numbers": lineNumbers || undefined,
+            dir: "ltr",
+            translate: "no",
+            style: lineNumbers
+              ? { "--line-digits": digitsOf(code) }
+              : undefined,
+            className: cn(
+              "group/code p-3 font-mono text-[0.8125rem] leading-relaxed [tab-size:2] [counter-reset:line] data-wrap:wrap-anywhere data-wrap:whitespace-pre-wrap",
+              "data-line-numbers:[&_[data-line]]:before:me-4 data-line-numbers:[&_[data-line]]:before:inline-block data-line-numbers:[&_[data-line]]:before:w-(--line-digits) data-line-numbers:[&_[data-line]]:before:text-right data-line-numbers:[&_[data-line]]:before:text-muted-foreground data-line-numbers:[&_[data-line]]:before:content-[counter(line)/''] data-line-numbers:[&_[data-line]]:before:select-none data-line-numbers:[&_[data-line]]:before:[counter-increment:line]",
+              // A wrapped line hangs past its number.
+              "data-wrap:data-line-numbers:[&_[data-line]]:inline-block data-wrap:data-line-numbers:[&_[data-line]]:w-full data-wrap:data-line-numbers:[&_[data-line]]:ps-[calc(var(--line-digits)+1rem)] data-wrap:data-line-numbers:[&_[data-line]]:before:-ms-[calc(var(--line-digits)+1rem)]",
+              className
+            ),
+          },
+          { ...props, children: bare ? content : <code>{content}</code> }
+        ),
+        render
+      )}
     </ScrollArea>
   )
+}
+
+/** The width of the last line number, at least two digits. */
+function digitsOf(code: string) {
+  return `${Math.max(2, String(code.split("\n").length).length)}ch`
 }
 
 function Lines({ code }: { code: string }) {

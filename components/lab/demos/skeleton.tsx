@@ -8,7 +8,7 @@ export default function SkeletonDemo() {
     <>
       <Demo
         title="Shapes"
-        note="Skeleton sets only rounded-md and bg-muted. Size comes from layout classes; the circle is clipped by its parent."
+        note="Skeleton sets rounded-md, bg-foreground/10 and a pulse. Size comes from layout classes; the circle is clipped by its parent."
       >
         <Case label="text line · h-4 w-48">
           <Skeleton className="h-4 w-48" />

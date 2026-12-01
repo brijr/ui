@@ -7,6 +7,7 @@ import {
   MenuGroup,
   MenuGroupLabel as MenuGroupLabelPrimitive,
   MenuItem as MenuItemPrimitive,
+  MenuItemIcon,
   MenuItemIndicator,
   MenuRadioGroup,
   MenuRadioItem as MenuRadioItemPrimitive,
@@ -15,7 +16,9 @@ import {
   MenuSub,
   MenuSubContent as MenuSubContentPrimitive,
   MenuSubTrigger as MenuSubTriggerPrimitive,
+  createMenuController,
 } from "@ui-sdk/react/menu"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "cn"
 
@@ -30,7 +33,7 @@ function ContextMenuTrigger({
   return (
     <MenuContextTrigger
       className={cn(
-        "outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "outline-none [-webkit-touch-callout:none] focus-visible:ring-3 focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -44,18 +47,26 @@ const ContextMenuRadioGroup = MenuRadioGroup
 
 const ContextMenuSub = MenuSub
 
-function ContextMenuContent({
+const ContextMenuItemIcon = MenuItemIcon
+
+const contentClassName =
+  "max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 wrap-anywhere text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
+
+const indicatorItemClassName =
+  "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 ps-8 pe-2 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ms-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:whitespace-nowrap *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+
+function ContextMenuContent<Payload = unknown>({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof MenuContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof MenuContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
 }) {
   return (
-    <MenuContentPrimitive
-      className={cn(
-        "max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
-        className
-      )}
+    <MenuContentPrimitive<Payload>
+      className={cn(contentClassName, className)}
       {...props}
     />
   )
@@ -79,7 +90,7 @@ function ContextMenuItem({
       data-inset={inset || undefined}
       destructive={variant === "destructive"}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-destructive:text-destructive data-highlighted:bg-accent data-highlighted:text-accent-foreground data-destructive:data-highlighted:bg-destructive/10 data-[inset]:pl-8 *:data-[slot=menu-shortcut]:ml-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:tracking-widest *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-destructive:text-destructive data-highlighted:bg-accent data-highlighted:text-accent-foreground data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive data-[inset]:ps-8 *:data-[slot=menu-shortcut]:ms-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:whitespace-nowrap *:data-[slot=menu-shortcut]:text-muted-foreground data-destructive:*:data-[slot=menu-shortcut]:text-current pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-destructive:[&_svg:not([class*='text-'])]:text-destructive",
         className
       )}
       {...props}
@@ -100,13 +111,10 @@ function ContextMenuCheckboxItem({
 }) {
   return (
     <MenuCheckboxItemPrimitive
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 pr-2 pl-8 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ml-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:tracking-widest *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(indicatorItemClassName, className)}
       {...props}
     >
-      <MenuItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
+      <MenuItemIndicator className="pointer-events-none absolute start-2 flex size-4 items-center justify-center">
         <CheckIcon className="size-4" />
       </MenuItemIndicator>
       {children}
@@ -127,13 +135,10 @@ function ContextMenuRadioItem({
 }) {
   return (
     <MenuRadioItemPrimitive
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 pr-2 pl-8 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ml-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:tracking-widest *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(indicatorItemClassName, className)}
       {...props}
     >
-      <MenuItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
+      <MenuItemIndicator className="pointer-events-none absolute start-2 flex size-4 items-center justify-center">
         <CircleIcon className="size-2 fill-current" />
       </MenuItemIndicator>
       {children}
@@ -144,18 +149,24 @@ function ContextMenuRadioItem({
 function ContextMenuLabel({
   className,
   inset,
+  render,
   ...props
-}: React.ComponentProps<"div"> & { inset?: boolean }) {
-  return (
-    <div
-      data-slot="context-menu-label"
-      data-inset={inset || undefined}
-      className={cn(
-        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:pl-8",
+}: Omit<PartProps<"div">, "className"> & {
+  className?: string
+  inset?: boolean
+}) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "context-menu-label",
+      "data-inset": inset || undefined,
+      className: cn(
+        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:ps-8",
         className
-      )}
-      {...props}
-    />
+      ),
+      ...props,
+    },
+    render
   )
 }
 
@@ -171,7 +182,7 @@ function ContextMenuGroupLabel({
     <MenuGroupLabelPrimitive
       data-inset={inset || undefined}
       className={cn(
-        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:pl-8",
+        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:ps-8",
         className
       )}
       {...props}
@@ -202,7 +213,7 @@ function ContextMenuShortcut({
   return (
     <MenuShortcutPrimitive
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground",
+        "ms-auto text-xs whitespace-nowrap text-muted-foreground",
         className
       )}
       {...props}
@@ -227,31 +238,34 @@ function ContextMenuSubTrigger({
     <MenuSubTriggerPrimitive
       data-inset={inset || undefined}
       className={cn(
-        "flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[inset]:pl-8 pointer-coarse:py-3 data-open:bg-accent data-open:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[inset]:ps-8 pointer-coarse:py-3 data-open:bg-accent data-open:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
     >
       {children}
-      <ChevronRightIcon aria-hidden="true" className="ml-auto size-4" />
+      <ChevronRightIcon
+        aria-hidden="true"
+        className="ms-auto size-4 rtl:rotate-180"
+      />
     </MenuSubTriggerPrimitive>
   )
 }
 
-function ContextMenuSubContent({
+function ContextMenuSubContent<Payload = unknown>({
   className,
   sideOffset = 4,
   ...props
-}: Omit<React.ComponentProps<typeof MenuSubContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof MenuSubContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
 }) {
   return (
-    <MenuSubContentPrimitive
+    <MenuSubContentPrimitive<Payload>
       sideOffset={sideOffset}
-      className={cn(
-        "max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
-        className
-      )}
+      className={cn(contentClassName, className)}
       {...props}
     />
   )
@@ -264,6 +278,7 @@ export {
   ContextMenuGroup,
   ContextMenuGroupLabel,
   ContextMenuItem,
+  ContextMenuItemIcon,
   ContextMenuCheckboxItem,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
@@ -273,4 +288,5 @@ export {
   ContextMenuSub,
   ContextMenuSubTrigger,
   ContextMenuSubContent,
+  createMenuController,
 }

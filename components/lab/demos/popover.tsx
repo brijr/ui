@@ -11,6 +11,7 @@ import {
   PopoverClose,
   PopoverContent,
   PopoverDescription,
+  PopoverShortcut,
   PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover"
@@ -18,13 +19,13 @@ import {
 import { Case, Demo } from "../demo"
 import { Pinned } from "../pin"
 
-// Room each side needs so a pinned popover covers neither its neighbours nor
+// Room each side needs so a pinned popover covers neither its neighbors nor
 // its own caption: `room` goes around the case, `pad` sits above the caption.
 const sides = [
-  { side: "top", room: "mt-24 ml-32", pad: "" },
-  { side: "right", room: "my-4", pad: "" },
-  { side: "bottom", room: "ml-32", pad: "pb-24" },
-  { side: "left", room: "my-4 ml-80", pad: "" },
+  { side: "top", room: "in-data-room:mt-24 in-data-room:ml-32", pad: "" },
+  { side: "right", room: "in-data-room:my-4", pad: "" },
+  { side: "bottom", room: "in-data-room:ml-32", pad: "in-data-room:pb-24" },
+  { side: "left", room: "in-data-room:my-4 in-data-room:ml-80", pad: "" },
 ] as const
 
 const aligns = ["start", "center", "end"] as const
@@ -69,7 +70,7 @@ export default function PopoverDemo() {
       <Demo title="Align" layout="stack" note="side bottom, on a wide trigger.">
         {aligns.map((align) => (
           <Case key={align} label={align}>
-            <div className="pb-24">
+            <div className="in-data-room:pb-24">
               <Pinned>
                 {(pin) => (
                   <Popover {...pin}>
@@ -81,7 +82,7 @@ export default function PopoverDemo() {
                     <PopoverContent align={align} className="w-64">
                       <PopoverTitle>align {align}</PopoverTitle>
                       <PopoverDescription>
-                        Lines up with the trigger&apos;s {align}.
+                        Lines up with the trigger’s {align}.
                       </PopoverDescription>
                     </PopoverContent>
                   </Popover>
@@ -122,7 +123,7 @@ export default function PopoverDemo() {
         note="align start, so each popover stays in its column."
       >
         <Case label="title · description · close" className="w-72">
-          <div className="pb-28">
+          <div className="in-data-room:pb-28">
             <Pinned>
               {(pin) => (
                 <Popover {...pin}>
@@ -156,7 +157,7 @@ export default function PopoverDemo() {
           </div>
         </Case>
         <Case label="actions" className="w-72">
-          <div className="pb-36">
+          <div className="in-data-room:pb-36">
             <Pinned>
               {(pin) => (
                 <Popover {...pin}>
@@ -189,7 +190,7 @@ export default function PopoverDemo() {
           </div>
         </Case>
         <Case label="title only" className="w-72">
-          <div className="pb-20">
+          <div className="in-data-room:pb-20">
             <Pinned>
               {(pin) => (
                 <Popover {...pin}>
@@ -205,7 +206,7 @@ export default function PopoverDemo() {
           </div>
         </Case>
         <Case label="description only" className="w-72">
-          <div className="pb-20">
+          <div className="in-data-room:pb-20">
             <Pinned>
               {(pin) => (
                 <Popover {...pin}>
@@ -358,6 +359,20 @@ export default function PopoverDemo() {
             <PopoverContent>Never opens</PopoverContent>
           </Popover>
         </Case>
+        <Case label="shortcut mod+i">
+          <Popover>
+            <PopoverTrigger
+              shortcut="mod+i"
+              render={<Button variant="outline" />}
+            >
+              Info
+              <PopoverShortcut />
+            </PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Opened from the keyboard</PopoverTitle>
+            </PopoverContent>
+          </Popover>
+        </Case>
         <Case label="openOnHover">
           <Popover openOnHover delay={200}>
             <PopoverTrigger render={<Button variant="outline" />}>
@@ -378,6 +393,24 @@ export default function PopoverDemo() {
               <PopoverTitle>Modal popover</PopoverTitle>
               <PopoverDescription>
                 Focus is trapped and the page behind is inert.
+              </PopoverDescription>
+            </PopoverContent>
+          </Popover>
+        </Case>
+      </Demo>
+      <Demo
+        title="Sheet"
+        note={'presentation="auto" does this on small touch screens.'}
+      >
+        <Case label='presentation="sheet"'>
+          <Popover presentation="sheet">
+            <PopoverTrigger render={<Button variant="outline" />}>
+              As a sheet
+            </PopoverTrigger>
+            <PopoverContent>
+              <PopoverTitle>Share this page</PopoverTitle>
+              <PopoverDescription>
+                Anyone with the link can view it.
               </PopoverDescription>
             </PopoverContent>
           </Popover>

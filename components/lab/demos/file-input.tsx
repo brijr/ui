@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ImageIcon } from "lucide-react"
+import { ImageIcon, Trash2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -13,8 +13,11 @@ import {
 import {
   FileInput,
   FileInputDropzone,
+  FileInputItem,
+  FileInputItemRemove,
   FileInputList,
   FileInputTrigger,
+  formatFileSize,
 } from "@/components/ui/file-input"
 
 import { Case, Demo } from "../demo"
@@ -81,6 +84,26 @@ export default function FileInputDemo() {
             <FileInputList aria-label="Photos" />
           </FileInput>
         </Case>
+        <Case label="custom item · formatFileSize" className="w-full max-w-md">
+          <FileInput multiple defaultValue={sample}>
+            <FileInputTrigger />
+            <FileInputList>
+              <FileInputItem>
+                {({ file }) => (
+                  <>
+                    <span className="min-w-0 flex-1 truncate">{file.name}</span>
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {formatFileSize(file.size)}
+                    </span>
+                    <FileInputItemRemove>
+                      <Trash2Icon />
+                    </FileInputItemRemove>
+                  </>
+                )}
+              </FileInputItem>
+            </FileInputList>
+          </FileInput>
+        </Case>
         <Case label="disabled" className="w-full max-w-md">
           <FileInput disabled defaultValue={sample.slice(0, 1)} />
         </Case>
@@ -122,7 +145,7 @@ export default function FileInputDemo() {
               onValueChange={() => setError(null)}
               onReject={(rejected) => {
                 const [reason] = rejected[0].reasons
-                setError(reasons[reason] ?? "That file can't be used.")
+                setError(reasons[reason] ?? "That file can’t be used.")
               }}
             />
             <FieldDescription>

@@ -116,7 +116,7 @@ function FruitSelect({
   required?: boolean
 }) {
   return (
-    <Select placeholder="Pick a fruit" {...props}>
+    <Select placeholder="Choose a fruit" {...props}>
       <SelectTrigger size={size} aria-label={label} className="w-40">
         <SelectValue />
       </SelectTrigger>
@@ -134,7 +134,7 @@ export default function SelectDemo() {
         title="Parts"
         note="Use Pin open in the header to hold this list open. SelectFieldLabel names the field and SelectLabel names a group (SelectGroupLabel is the same part). Also shows SelectValueIcon, SelectGroup, SelectSeparator, SelectItemIcon and a disabled item."
       >
-        <Case label="all parts · open" className="mb-80">
+        <Case label="all parts · open" className="in-data-room:mb-80">
           <Pinned>
             {(pin) => (
               <Select defaultValue="laptop" {...pin}>
@@ -208,7 +208,7 @@ export default function SelectDemo() {
           <FruitSelect label="Required" required />
         </Case>
         <Case label="aria-invalid">
-          <Select placeholder="Pick a fruit">
+          <Select placeholder="Choose a fruit">
             <SelectTrigger aria-label="Invalid" aria-invalid className="w-40">
               <SelectValue />
             </SelectTrigger>
@@ -260,7 +260,11 @@ export default function SelectDemo() {
         note="Each side, pinned. A side flips when there is not enough room."
       >
         {sides.map((side) => (
-          <Case key={side} label={side} className="mx-32 my-32">
+          <Case
+            key={side}
+            label={side}
+            className="in-data-room:mx-32 in-data-room:my-32"
+          >
             <Pinned>
               {(pin) => (
                 <Select defaultValue="banana" {...pin}>
@@ -282,7 +286,11 @@ export default function SelectDemo() {
         note="A narrow trigger with wider options, so the list overhangs and the alignment shows. Items set label for the short trigger text."
       >
         {aligns.map((align) => (
-          <Case key={align} label={align} className="mx-16 mb-32">
+          <Case
+            key={align}
+            label={align}
+            className="in-data-room:mx-16 in-data-room:mb-32"
+          >
             <Pinned>
               {(pin) => (
                 <Select defaultValue="pt" {...pin}>
@@ -331,7 +339,7 @@ export default function SelectDemo() {
             defaultValue={["en", "fr", "de", "es"]}
             placeholder="Languages"
           >
-            <SelectTrigger aria-label="Languages, summarised" className="w-56">
+            <SelectTrigger aria-label="Languages, summarized" className="w-56">
               <SelectValue maxLabels={2} />
             </SelectTrigger>
             <SelectContent>
@@ -410,7 +418,7 @@ export default function SelectDemo() {
           </Select>
         </Case>
         <Case label="long option labels">
-          <Select placeholder="Pick a plan">
+          <Select placeholder="Choose a plan">
             <SelectTrigger aria-label="Long options" className="w-40">
               <SelectValue />
             </SelectTrigger>
@@ -433,7 +441,7 @@ export default function SelectDemo() {
           </Select>
         </Case>
         <Case label="all items disabled">
-          <Select placeholder="Pick a fruit">
+          <Select placeholder="Choose a fruit">
             <SelectTrigger aria-label="All disabled" className="w-40">
               <SelectValue />
             </SelectTrigger>
@@ -447,7 +455,7 @@ export default function SelectDemo() {
           </Select>
         </Case>
         <Case label="full width" className="w-full">
-          <Select placeholder="Pick a fruit">
+          <Select placeholder="Choose a fruit">
             <SelectTrigger aria-label="Full width" className="w-full">
               <SelectValue />
             </SelectTrigger>
@@ -486,7 +494,7 @@ export default function SelectDemo() {
           </Select>
         </Case>
         <Case label="SelectFieldLabel · aria-invalid · error text">
-          <Select placeholder="Select a country" required>
+          <Select placeholder="Choose a country" required>
             <div className="flex w-64 flex-col gap-1.5">
               <SelectFieldLabel>Country</SelectFieldLabel>
               <SelectTrigger
@@ -558,6 +566,23 @@ export default function SelectDemo() {
               </SelectContent>
             </Select>
           </div>
+        </Case>
+      </Demo>
+      <Demo
+        title="Sheet"
+        note={'presentation="auto" does this on small touch screens.'}
+      >
+        <Case label='presentation="sheet"'>
+          <Select presentation="sheet" defaultValue="mar">
+            <SelectTrigger aria-label="Month as a sheet" className="w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="jan">January</SelectItem>
+              <SelectItem value="feb">February</SelectItem>
+              <SelectItem value="mar">March</SelectItem>
+            </SelectContent>
+          </Select>
         </Case>
       </Demo>
     </>

@@ -171,7 +171,7 @@ export default function AccordionDemo() {
 
       <Demo
         title="Content className"
-        note="AccordionContent's className lands on the padded element inside the panel, not on the panel that animates its height, so layout classes arrange the content."
+        note="AccordionContent’s className lands on the padded element inside the panel, not on the panel that animates its height, so layout classes arrange the content."
       >
         <Case label='AccordionContent className="columns-2"' className="w-80">
           <Accordion defaultValue={["regions"]}>

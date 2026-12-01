@@ -23,15 +23,25 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { CopyButton } from "@/components/ui/copy-button"
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 
 const start = [
   { name: "Production", prefix: "acme_live_4f9a", used: "Used today" },
   { name: "Staging", prefix: "acme_test_81c2", used: "Used Oct 13" },
 ]
 
+// A server makes the rest of the key, and stores only its hash.
+const secret = (prefix: string) => `${prefix}7c1e9b52d0a84f6`
+
 export default function ApiKeys() {
   const [keys, setKeys] = React.useState(start)
-  const [count, setCount] = React.useState(1)
+  const [count, setCount] = React.useState(0)
+  const fresh = keys.find((key) => key.name === `Key ${count}`)
 
   return (
     <Card>
@@ -42,14 +52,9 @@ export default function ApiKeys() {
             size="sm"
             variant="outline"
             onClick={() => {
-              setKeys([
-                {
-                  name: `Key ${count}`,
-                  prefix: `acme_test_new${count}`,
-                  used: "Never used",
-                },
-                ...keys,
-              ])
+              const name = `Key ${count + 1}`
+              const prefix = `acme_test_new${count + 1}`
+              setKeys([{ name, prefix, used: "Never used" }, ...keys])
               setCount(count + 1)
             }}
           >
@@ -58,43 +63,75 @@ export default function ApiKeys() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <ul className="flex flex-col divide-y">
-          {keys.map((key) => (
-            <li
-              key={key.prefix}
-              className="flex items-center gap-2 py-3 first:pt-0 last:pb-0"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-2 font-medium">
-                  <span className="truncate">{key.name}</span>
-                  {key.used === "Never used" ? (
-                    <Badge variant="info">New</Badge>
-                  ) : null}
-                </p>
-                <p className="truncate text-muted-foreground">
-                  <code className="font-mono text-xs">{key.prefix}…</code> ·{" "}
-                  {key.used}
-                </p>
-              </div>
-              <CopyButton
-                value={key.prefix}
-                label={`Copy the ${key.name} key`}
-              />
-              <AlertDialog>
-                <AlertDialogTrigger
-                  render={
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      aria-label={`Revoke ${key.name}`}
-                    />
-                  }
-                >
-                  Revoke
-                </AlertDialogTrigger>
-                <AlertDialogContent>
+        <div className="flex flex-col gap-4">
+          <p aria-live="polite" className="sr-only">
+            {fresh ? `${fresh.name} created` : null}
+          </p>
+          {fresh ? (
+            <Field>
+              <FieldLabel>{fresh.name}</FieldLabel>
+              <InputGroup>
+                <InputGroupInput
+                  readOnly
+                  value={secret(fresh.prefix)}
+                  onFocus={(event) => event.currentTarget.select()}
+                />
+                <InputGroupAddon align="inline-end">
+                  <CopyButton value={secret(fresh.prefix)} size="xs">
+                    Copy
+                  </CopyButton>
+                </InputGroupAddon>
+              </InputGroup>
+              <FieldDescription>
+                Copy it now. You won’t see it again.
+              </FieldDescription>
+            </Field>
+          ) : null}
+          <AlertDialog>
+            {keys.length > 0 ? (
+              <ul className="flex flex-col divide-y">
+                {keys.map((key) => (
+                  <li
+                    key={key.prefix}
+                    className="flex items-center gap-2 py-3 first:pt-0 last:pb-0"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="flex items-center gap-2 font-medium">
+                        <span className="truncate">{key.name}</span>
+                        {key.used === "Never used" ? (
+                          <Badge variant="info">New</Badge>
+                        ) : null}
+                      </p>
+                      <p className="truncate text-muted-foreground">
+                        <code className="font-mono text-xs">{key.prefix}…</code>{" "}
+                        · {key.used}
+                      </p>
+                    </div>
+                    <AlertDialogTrigger
+                      payload={key.name}
+                      render={
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          aria-label={`Revoke ${key.name}`}
+                        />
+                      }
+                    >
+                      Revoke
+                    </AlertDialogTrigger>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-muted-foreground">No API keys.</p>
+            )}
+            <AlertDialogContent>
+              {({ payload: name }) => (
+                <>
                   <AlertDialogHeader>
-                    <AlertDialogTitle>Revoke “{key.name}”?</AlertDialogTitle>
+                    <AlertDialogTitle>
+                      Revoke “{String(name)}”?
+                    </AlertDialogTitle>
                     <AlertDialogDescription>
                       Anything using this key stops working at once.
                     </AlertDialogDescription>
@@ -104,20 +141,17 @@ export default function ApiKeys() {
                     <AlertDialogAction
                       variant="destructive"
                       onClick={() =>
-                        setKeys(keys.filter((other) => other !== key))
+                        setKeys(keys.filter((key) => key.name !== name))
                       }
                     >
                       Revoke key
                     </AlertDialogAction>
                   </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </li>
-          ))}
-        </ul>
-        {keys.length === 0 ? (
-          <p className="text-muted-foreground">No keys yet.</p>
-        ) : null}
+                </>
+              )}
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </CardContent>
     </Card>
   )

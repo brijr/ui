@@ -12,7 +12,7 @@ export async function GET() {
 
   const catalog = items
     .map((item) => {
-      const description = item.description ? ` — ${item.description}` : ""
+      const description = item.description ? `: ${item.description}` : ""
       return `- \`${item.name}\`${description} ([json](${SITE_URL}/r/${item.name}.json), [lab](${SITE_URL}/lab/${item.name}))`
     })
     .join("\n")
@@ -63,13 +63,13 @@ Use semantic tokens only. Never hardcode hex/Tailwind palette colors (like \`bg-
 - **Surfaces:** \`bg-background\` (page), \`bg-card\` (discrete container), \`bg-popover\` (floating menu/popover/dialog), \`bg-muted\` (recessed area), \`bg-secondary\`, \`bg-accent\`.
 - **Ink:** \`text-foreground\` (primary copy), \`text-muted-foreground\` (secondary/helper copy), \`text-primary\` / \`text-primary-foreground\`, \`text-destructive\`.
 - **Status:** \`success\`, \`warning\`, \`info\`, \`destructive\` (\`text-success\`; tint with \`bg-success/10 text-success dark:bg-success/20\`). Never \`text-emerald-600\`, \`text-amber-500\` and the like. No \`-foreground\` pairs: don't put text on the solid color. Prefer \`Badge\`, \`Alert\` and \`toast\` variants.
-- **Chrome:** \`border-border\`, \`border-input\`, \`ring-ring\`. Focus uses \`focus-visible:ring-3 focus-visible:ring-ring/50\`.
-- **Elevation:** \`shadow-(--elevation-control)\` (bordered controls), \`shadow-(--elevation-popup)\` (menus, popovers, tooltips, selects), \`shadow-(--elevation-overlay)\` (dialogs, sheets, drawers). Popups and overlays take **no** \`border\` — their elevation token draws the 1px edge and becomes a ring in dark mode.
+- **Chrome:** \`border-border\`, \`border-input\`, \`ring-ring\`; \`border-control\` / \`bg-control\` (3:1) for the edge of an unchecked checkbox, radio or switch. Focus uses \`focus-visible:ring-3 focus-visible:ring-ring/50\`.
+- **Elevation:** \`shadow-(--elevation-control)\` (bordered controls), \`shadow-(--elevation-popup)\` (menus, popovers, tooltips, selects), \`shadow-(--elevation-overlay)\` (dialogs, sheets, drawers). Popups and overlays take **no** \`border\`: their elevation token draws the 1px edge and becomes a ring in dark mode.
 - **Motion:** \`duration-(--duration-state)\`, \`duration-(--duration-popup)\`, \`duration-(--duration-popup-exit)\`, \`duration-(--duration-overlay)\`, \`duration-(--duration-overlay-exit)\`, \`duration-(--duration-layout)\`, paired with \`ease-(--easing-state)\`, \`ease-(--easing-enter)\`, \`ease-(--easing-move)\`. Name transitioned properties explicitly (e.g. \`transition-[opacity,transform]\`), never \`transition-all\`.
-- **Typography & layout:** Sans-only (\`font-sans\`; \`font-mono text-xs\` only for code, IDs, commands). Use \`text-lg font-medium tracking-tight\` for the page title only; \`text-sm\` does body and muted copy. Build hierarchy from space, then color, then weight — size last.
-- **Alignment & cards:** Left-align UI copy (empty states, cards, dialogs, alerts, buttons — never \`text-center\` on UI copy). Use \`Card\` only for discrete, repeatable surfaces; otherwise let spacing group content.
+- **Typography & layout:** Sans-only (\`font-sans\`; \`font-mono text-xs\` only for code, IDs, commands). Use \`text-lg font-medium tracking-tight\` for the page title only; \`text-sm\` does body and muted copy. Build hierarchy from space, then color, then weight. Size comes last.
+- **Alignment & cards:** Left-align UI copy (empty states, cards, dialogs, alerts, buttons). Never use \`text-center\` on UI copy. Use \`Card\` only for discrete, repeatable surfaces; otherwise let spacing group content.
 
-## Variants (closed sets — nothing else exists)
+## Variants (closed sets: nothing else exists)
 
 ### Button
 
@@ -112,7 +112,22 @@ Variants: \`default\` (in a dialog), \`outline\` (on the page).
 
 ### Toggle
 
-Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \`Toggle\` is not a form control — use \`Checkbox\` or \`Switch\` inside forms.
+Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \`Toggle\` is not a form control: use \`Checkbox\` or \`Switch\` inside forms.
+
+### Every other set
+
+| Prop | Values |
+| --- | --- |
+| \`Card\` \`size\` | \`default\`, \`sm\` |
+| \`Switch\` \`size\` | \`default\`, \`sm\` |
+| \`SelectTrigger\`, \`ComboboxTrigger\` \`size\` | \`default\`, \`sm\` |
+| \`DropdownMenuItem\`, \`ContextMenuItem\`, \`MenubarItem\` \`variant\` | \`default\`, \`destructive\` |
+| \`ToggleGroup\`, \`ToggleGroupItem\` \`variant\`, \`size\` | the same as Toggle |
+| \`InputGroupAddon\` \`align\` | \`inline-start\`, \`inline-end\`, \`block-start\`, \`block-end\` |
+| \`Field\` \`orientation\` | \`vertical\`, \`horizontal\` |
+| \`Sheet\`, \`Drawer\` \`side\` | \`top\`, \`right\`, \`bottom\`, \`left\` (Sheet defaults to \`right\`, Drawer to \`bottom\`) |
+| \`AlertDialogAction\`, \`AlertDialogCancel\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
+| \`PaginationLink\` \`size\` | the same as Button |
 
 ## Critical differences from Radix / stock shadcn
 
@@ -122,7 +137,7 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 | --- | --- |
 | \`<DialogTrigger asChild><Button>Open</Button></DialogTrigger>\` | \`<DialogTrigger render={<Button />}>Open</DialogTrigger>\` |
 | \`<Sheet><SheetContent side="left">\` | \`<Sheet side="left"><SheetContent>\` |
-| \`<TooltipProvider>\`, \`<DialogPortal>\`, \`<PopoverAnchor>\` | Remove them — popups render in the browser top layer |
+| \`<TooltipProvider>\`, \`<DialogPortal>\`, \`<PopoverAnchor>\` | Remove them: popups render in the browser top layer |
 | \`<Button>Save</Button>\` inside \`<form>\` | \`<Button type="submit">Save</Button>\` |
 | \`<Tabs>\` without \`defaultValue\` in SSR | \`<Tabs defaultValue="general">\` (prevents hydration mismatch) |
 | \`<Accordion type="single">\` or \`type="multiple"\` | Single by default; add \`multiple\`. Values are always arrays |
@@ -136,20 +151,24 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 | \`<SelectLabel>\` for the field label | \`<SelectLabel>\` is the group heading; \`<SelectFieldLabel>\` labels the select |
 
 - **Placement props** (\`side\`, \`align\`, \`sideOffset\`) go directly on \`*Content\`.
+- **Hover delays:** \`Tooltip\` opens after 500ms (\`delay\`); \`NavigationMenu\` opens after 200ms and closes after 150ms (\`delay\`, \`closeDelay\`).
+- **Tall content:** put it in \`DialogBody\`, \`AlertDialogBody\`, \`SheetBody\` or \`DrawerBody\`; the header and footer stay put.
+- **Long lists:** over about 200 options, pass \`items\` and render only the visible rows from the list's \`state.items\` (UI SDK's Virtualized examples). Inside \`ScrollArea\`, \`viewportRef\` is the scroller.
 - **State styling** uses data attributes: \`data-open:\`, \`data-checked:\`, \`data-pressed:\`, \`data-disabled:\`, \`data-starting-style:\`, \`data-ending-style:\`.
 - **Server Components:** Every component renders from a Server Component. Add \`"use client"\` only in files that hold state or pass event handlers.
-- **Forms:** Wrap controls in \`Field\` (\`FieldLabel\`, \`FieldDescription\`, \`FieldError\`) — it wires labels, descriptions, errors, and invalid state automatically for \`Input\`, \`InputGroup\`, \`Textarea\`, \`Select\`, \`Combobox\`, \`Checkbox\`, \`Switch\`, \`RadioGroup\`, \`SegmentedControl\`, \`Slider\`, \`InputOTP\`, \`NumberInput\`, \`PasswordInput\`, \`FileInput\`, and \`DatePicker\`. Use \`orientation="horizontal"\` for checkbox/switch/radio rows, and \`FieldSet\` + \`FieldLegend\` for groups.
+- **Forms:** Wrap controls in \`Field\` (\`FieldLabel\`, \`FieldDescription\`, \`FieldError\`). It wires labels, descriptions, errors, and invalid state automatically for \`Input\`, \`InputGroup\`, \`Textarea\`, \`Select\`, \`Combobox\`, \`Checkbox\`, \`Switch\`, \`RadioGroup\`, \`SegmentedControl\`, \`ToggleGroup\`, \`Slider\`, \`InputOTP\`, \`NumberInput\`, \`PasswordInput\`, \`FileInput\`, and \`DatePicker\`. Use \`orientation="horizontal"\` for checkbox/switch/radio rows, and \`FieldSet\` + \`FieldLegend\` for groups.
 - **Replacing built-in parts:** Wrappers expose slot props that accept a replacement element or \`null\` so parts never double-render:
-  - \`DialogContent\`, \`AlertDialogContent\`, \`SheetContent\`, \`DrawerContent\`: \`overlay\`, \`closeLabel\` (not AlertDialog), \`grip\` (Drawer)
+  - \`DialogContent\`, \`AlertDialogContent\`, \`SheetContent\`, \`DrawerContent\`: \`overlay\`, \`grip\` (Drawer)
+  - The close button is a boolean, \`showCloseButton\`: on for \`DialogContent\` and \`SheetContent\`, off for \`DrawerContent\` and \`CommandDialogContent\`. \`closeLabel\` names it.
   - \`Progress\`: \`track\`
   - \`TabsList\`, \`SegmentedControl\`: \`indicator\`
   - \`ComboboxInput\`: \`clear\`, \`trigger\`; \`ComboboxChip\`: \`remove\`
   - \`Conversation\`: \`scrollbar\`, \`scrollButton\`
-  - \`CommandInput\`: \`icon\`; \`NumberInputScrubArea\`: \`cursor\`
+  - \`CommandInput\`, \`ComboboxSearch\`: \`icon\`; \`NumberInputScrubArea\`: \`cursor\`
   - \`ScrollArea\`: \`scrollbar\`, \`viewportRef\`, \`onScroll\`
   - \`NavigationMenu\`: \`viewport\` (\`false\` or \`null\` for one popup per item)
   - \`AccordionTrigger\`: \`header\` (defaults to \`h3\`)
-- **Generic value roots:** \`Tabs<T>\`, \`Accordion<T>\`, \`RadioGroup<T>\`, \`ToggleGroup<T>\`, \`CheckboxGroup<T>\`, \`SegmentedControl<T>\`, \`Select<T>\`, and \`Combobox<T>\` are generic in their value type.
+- **Generic value roots:** \`Tabs<T>\`, \`Accordion<T>\`, \`RadioGroup<T>\`, \`ToggleGroup<T>\`, \`CheckboxGroup<T>\`, \`SegmentedControl<T>\`, \`Select<T>\`, \`Combobox<T>\`, \`Calendar<T>\`, \`DatePicker<T>\`, \`Slider<T>\` and \`NavigationMenu<T>\` are generic (Calendar and DatePicker in their mode, the rest in their value).
 
 ## Examples
 
@@ -162,7 +181,7 @@ Use \`Conversation\`, \`Message\`, \`Markdown\`, \`CodeBlock\` and \`PromptInput
 - \`<Conversation>\` needs a height (a flex column). It sticks to the newest message by itself: no scroll effects of your own.
 - \`<Message from="user" | "assistant" status="pending" | "streaming" | "done" | "error">\`. It announces each finished reply once: add no \`aria-live\`.
 - Parts: \`MessageContent\`, \`MessagePending\`, \`MessageError\`, \`MessageActions\` (\`showOnHover\`), \`MessageAction\` (needs \`aria-label\`), \`MessageBranches\` (\`value\`, \`count\`, \`onValueChange\`), \`MessageAttachments\`.
-- \`<Markdown streaming>\` styles a parser's output. Pass \`markdownComponents\` to the parser. Never render unsanitized model HTML.
+- \`<Markdown streaming>\` styles a parser's output. Pass \`markdownComponents\` to the parser. Memoize the parser by its text, or every token parses every reply again. Never render unsanitized model HTML.
 - \`<PromptInput status onSubmit={({ text, files }) => …} onStop history attachments>\`. Statuses: \`ready\`, \`submitted\`, \`streaming\`, \`error\`. Enter, Shift+Enter and input methods are handled.
 - \`<CopyButton value={text} />\` for copying; \`CodeBlock\` has its own. Keep it plain: no sparkle icons, gradients or glows; user turns are left-aligned too.
 
@@ -176,7 +195,9 @@ ${catalog}
   return new Response(markdown, {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
-      "Cache-Control": "public, max-age=300, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=0, s-maxage=86400, must-revalidate",
+      // The home page also answers with this text, by Accept and User-Agent.
+      Vary: "Accept, User-Agent",
       "Access-Control-Allow-Origin": "*",
     },
   })

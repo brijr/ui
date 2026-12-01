@@ -30,6 +30,7 @@ const replies = [
 
 export default function MessageDemo() {
   const [branch, setBranch] = React.useState(0)
+  const [draft, setDraft] = React.useState(8)
   const [status, setStatus] = React.useState<MessageStatus>("done")
 
   return (
@@ -37,7 +38,7 @@ export default function MessageDemo() {
       <Demo
         title="From"
         layout="stack"
-        note="Both start on the same edge. The user's turn sits on a muted surface."
+        note="Both start on the same edge. The user’s turn sits on a muted surface."
       >
         <Case label="user" className="w-full max-w-xl">
           <Message from="user">
@@ -47,6 +48,19 @@ export default function MessageDemo() {
         <Case label="assistant" className="w-full max-w-xl">
           <Message from="assistant">
             <MessageContent>{replies[0]}</MessageContent>
+          </Message>
+        </Case>
+        <Case label="text with a link" className="w-full max-w-xl">
+          <Message from="assistant">
+            <MessageContent>
+              Open the{" "}
+              <a className="underline underline-offset-4" href="#message">
+                invoice list
+              </a>{" "}
+              to see them.
+              <p>Two are due this week.</p>
+              <p>One is late.</p>
+            </MessageContent>
           </Message>
         </Case>
         <Case label="MessageHeader" className="w-full max-w-xl">
@@ -74,6 +88,13 @@ export default function MessageDemo() {
       </Demo>
 
       <Demo title="Status" layout="stack">
+        <Case label="pending · own text" className="w-full max-w-xl">
+          <Message from="assistant" status="pending">
+            <MessagePending announcement={null}>
+              Searching your invoices…
+            </MessagePending>
+          </Message>
+        </Case>
         <Case label="pending" className="w-full max-w-xl">
           <Message from="assistant" status="pending">
             <MessagePending announcement={null} />
@@ -93,7 +114,17 @@ export default function MessageDemo() {
             <MessageContent>You have 3 open</MessageContent>
             <MessageError>
               <span className="flex-1">The connection was lost.</span>
-              <Button size="xs" variant="destructive">
+              <Button size="xs" variant="outline">
+                Try again
+              </Button>
+            </MessageError>
+          </Message>
+        </Case>
+        <Case label="long error" className="w-full max-w-sm">
+          <Message from="assistant" status="error">
+            <MessageError>
+              The connection was lost before the reply was finished.
+              <Button size="xs" variant="outline">
                 Try again
               </Button>
             </MessageError>
@@ -141,6 +172,25 @@ export default function MessageDemo() {
               <MessageAction aria-label="Try again">
                 <RotateCcwIcon />
               </MessageAction>
+            </MessageActions>
+          </Message>
+        </Case>
+        <Case
+          label="getLabel · previousLabel · nextLabel"
+          className="w-full max-w-xl"
+        >
+          <Message from="assistant">
+            <MessageContent>{replies[draft % replies.length]}</MessageContent>
+            <MessageActions>
+              <MessageBranches
+                aria-label="Drafts"
+                previousLabel="Previous draft"
+                nextLabel="Next draft"
+                getLabel={(index, count) => `Draft ${index + 1}/${count}`}
+                value={draft}
+                count={12}
+                onValueChange={setDraft}
+              />
             </MessageActions>
           </Message>
         </Case>

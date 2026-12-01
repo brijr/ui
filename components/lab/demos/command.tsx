@@ -121,7 +121,7 @@ function Palette() {
           >
             <CommandInput
               aria-label="Search commands"
-              placeholder="Type a command or search…"
+              placeholder="Type a command or search"
             />
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandList>
@@ -223,7 +223,7 @@ export default function CommandDemo() {
           <Command variant="outline">
             <CommandInput
               aria-label="Search all commands"
-              placeholder="Type a command or search…"
+              placeholder="Type a command or search"
             />
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandList>
@@ -252,7 +252,7 @@ export default function CommandDemo() {
             <CommandInput
               icon={null}
               aria-label="Search settings"
-              placeholder="Search settings…"
+              placeholder="Search settings"
             />
             <CommandEmpty>No settings found.</CommandEmpty>
             <CommandList>

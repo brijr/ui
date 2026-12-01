@@ -23,6 +23,7 @@ const moods = [
 export default function Feedback() {
   const [mood, setMood] = React.useState<string | null>(null)
   const [sent, setSent] = React.useState(false)
+  const thanks = React.useRef<HTMLParagraphElement>(null)
 
   return (
     <Popover
@@ -38,17 +39,26 @@ export default function Feedback() {
         Send feedback
       </PopoverTrigger>
       <PopoverContent align="start">
-        {sent ? (
-          <p role="status">Thanks. We read every one.</p>
-        ) : (
+        <PopoverTitle>How is the new editor?</PopoverTitle>
+        <p
+          ref={thanks}
+          role="status"
+          tabIndex={-1}
+          className="outline-none not-empty:mt-1"
+        >
+          {sent ? "Thanks. We read every one." : null}
+        </p>
+        {sent ? null : (
           <form
-            className="flex flex-col gap-3"
+            className="mt-3 flex flex-col gap-3"
             onSubmit={(event) => {
               event.preventDefault()
+              // The shortcut submits past the disabled button.
+              if (mood === null) return
+              thanks.current?.focus()
               setSent(true)
             }}
           >
-            <PopoverTitle>How is the new editor?</PopoverTitle>
             <ToggleGroup
               aria-label="Rating"
               variant="outline"
@@ -63,7 +73,7 @@ export default function Feedback() {
             </ToggleGroup>
             <Field name="note">
               <FieldLabel>What would make it better?</FieldLabel>
-              <Textarea />
+              <Textarea submitShortcut="mod+enter" />
             </Field>
             <Button
               type="submit"

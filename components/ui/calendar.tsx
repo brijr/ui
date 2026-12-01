@@ -58,7 +58,8 @@ function Calendar<Mode extends CalendarMode = "single">({
   return (
     <CalendarPrimitive
       className={cn(
-        "flex w-fit max-w-full flex-col gap-2 text-sm data-disabled:opacity-50",
+        // Disabled, it dims once as a whole, and its days and buttons don't dim again.
+        "isolate flex w-fit max-w-full flex-col gap-2 text-sm data-disabled:opacity-50 data-disabled:**:data-disabled:opacity-100!",
         className
       )}
       // The value's shape follows the mode, which the library can't express.
@@ -74,20 +75,27 @@ function Calendar<Mode extends CalendarMode = "single">({
 function CalendarMonths({
   className,
   count = 1,
+  render,
   ...props
-}: Omit<React.ComponentProps<"div">, "children"> & { count?: number }) {
+}: Omit<PartProps<"div">, "className" | "children"> & {
+  className?: string
+  count?: number
+}) {
   return (
     <>
       <CalendarHeader />
-      <div
-        data-slot="calendar-months"
-        className={cn("flex flex-wrap gap-4", className)}
-        {...props}
-      >
-        {Array.from({ length: count }, (_, offset) => (
-          <CalendarGrid key={offset} offset={offset} />
-        ))}
-      </div>
+      {renderElement(
+        "div",
+        {
+          "data-slot": "calendar-months",
+          className: cn("flex max-w-full flex-wrap gap-4", className),
+          ...props,
+          children: Array.from({ length: count }, (_, offset) => (
+            <CalendarGrid key={offset} offset={offset} />
+          )),
+        },
+        render
+      )}
     </>
   )
 }
@@ -120,14 +128,17 @@ function CalendarHeader({
   )
 }
 
+/** Not a heading by default, whose level depends on the page: pass `render={<h3 />}`. */
 function CalendarHeading({
   className,
+  render = <div />,
   ...props
 }: Omit<React.ComponentProps<typeof CalendarHeadingPrimitive>, "className"> & {
   className?: string
 }) {
   return (
     <CalendarHeadingPrimitive
+      render={render}
       className={cn(
         "flex-1 text-center text-sm font-medium tabular-nums",
         className
@@ -196,7 +207,7 @@ function SelectBox({
 }
 
 const selectClassName =
-  "h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent ps-2 pe-7 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 pointer-coarse:h-11 md:pointer-fine:text-sm [&>option]:bg-popover [&>option]:text-popover-foreground"
+  "h-8 w-full min-w-0 appearance-none rounded-lg border border-input bg-transparent ps-2 pe-7 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30 pointer-coarse:h-11 pointer-fine:text-sm [&>option]:bg-popover [&>option]:text-popover-foreground"
 
 function CalendarMonthSelect({
   className,
@@ -252,7 +263,8 @@ function CalendarGrid({
     <CalendarGridPrimitive
       className={cn(
         // Blank cells keep their size, so `fixedWeeks` holds its height.
-        "h-fit border-separate border-spacing-x-0 border-spacing-y-0.5 tabular-nums [&_td:empty]:size-9 [&_td:empty]:p-0 pointer-coarse:[&_td:empty]:size-11",
+        // On touch it is 44px a day, less in a box too narrow for that.
+        "h-fit border-separate border-spacing-x-0 border-spacing-y-0.5 tabular-nums pointer-coarse:w-77 pointer-coarse:max-w-full pointer-coarse:table-fixed [&_td:empty]:size-9 [&_td:empty]:p-0 pointer-coarse:[&_td:empty]:h-11 pointer-coarse:[&_td:empty]:w-auto",
         className
       )}
       {...props}
@@ -270,7 +282,9 @@ function CalendarGrid({
 function CalendarWeekdays({
   children,
   ...props
-}: React.ComponentProps<typeof CalendarWeekdaysPrimitive>) {
+}: Omit<React.ComponentProps<typeof CalendarWeekdaysPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
     <CalendarWeekdaysPrimitive {...props}>
       {children ?? ((index) => <CalendarWeekday index={index} />)}
@@ -287,7 +301,7 @@ function CalendarWeekday({
   return (
     <CalendarWeekdayPrimitive
       className={cn(
-        "h-8 w-9 p-0 text-center text-xs font-normal text-muted-foreground pointer-coarse:w-11 [&_abbr]:no-underline",
+        "h-8 w-9 p-0 text-center text-xs font-normal text-muted-foreground pointer-coarse:w-auto [&_abbr]:no-underline",
         className
       )}
       {...props}
@@ -298,7 +312,9 @@ function CalendarWeekday({
 function CalendarWeeks({
   children,
   ...props
-}: React.ComponentProps<typeof CalendarWeeksPrimitive>) {
+}: Omit<React.ComponentProps<typeof CalendarWeeksPrimitive>, "className"> & {
+  className?: string
+}) {
   return (
     <CalendarWeeksPrimitive {...props}>
       {children ?? ((cell) => <CalendarDay value={cell.date} />)}
@@ -316,7 +332,7 @@ function CalendarDay({
     <CalendarDayPrimitive
       className={cn(
         // Days share edges, so on touch the cell itself grows to 44px.
-        "relative size-9 cursor-default rounded-lg p-0 text-center text-sm outline-none select-none not-data-disabled:not-data-[selected]:hover:bg-accent not-data-disabled:not-data-[selected]:hover:text-accent-foreground focus-visible:z-1 focus-visible:ring-3 focus-visible:ring-ring/50 data-outside:text-muted-foreground data-preview:bg-accent data-range-end:bg-primary data-range-end:text-primary-foreground data-range-end:not-data-range-start:rounded-s-none data-range-middle:rounded-none data-range-middle:bg-accent data-range-middle:text-accent-foreground data-range-start:bg-primary data-range-start:text-primary-foreground data-range-start:not-data-range-end:rounded-e-none data-today:font-semibold data-today:after:absolute data-today:after:bottom-1 data-today:after:left-1/2 data-today:after:size-1 data-today:after:-translate-x-1/2 data-today:after:rounded-full data-today:after:bg-current data-unavailable:text-muted-foreground data-unavailable:line-through data-[selected]:not-data-range-middle:bg-primary data-[selected]:not-data-range-middle:text-primary-foreground pointer-coarse:size-11 data-disabled:opacity-50",
+        "relative size-9 cursor-default rounded-lg p-0 text-center text-sm outline-none select-none not-data-disabled:not-data-[selected]:hover:bg-accent not-data-disabled:not-data-[selected]:hover:text-accent-foreground focus-visible:z-1 focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:not-data-[selected]:active:bg-accent data-outside:text-muted-foreground data-preview:bg-accent data-range-end:bg-primary data-range-end:text-primary-foreground data-range-end:not-data-range-start:rounded-s-none data-range-middle:rounded-none data-range-middle:bg-accent data-range-middle:text-accent-foreground data-range-start:bg-primary data-range-start:text-primary-foreground data-range-start:not-data-range-end:rounded-e-none data-today:font-semibold data-today:after:absolute data-today:after:bottom-1 data-today:after:left-1/2 data-today:after:size-1 data-today:after:-translate-x-1/2 data-today:after:rounded-full data-today:after:bg-current data-unavailable:text-muted-foreground data-unavailable:line-through data-[selected]:not-data-range-middle:bg-primary data-[selected]:not-data-range-middle:text-primary-foreground pointer-coarse:h-11 pointer-coarse:w-auto data-disabled:opacity-50",
         className
       )}
       {...props}

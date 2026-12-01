@@ -1,3 +1,5 @@
+import { PlusIcon } from "lucide-react"
+
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -8,16 +10,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { CodeBlock } from "@/components/ui/code-block"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { Toggle } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
 
 import { LabGallery } from "./lab-gallery"
-import s from "./style-lab.module.css"
+import s from "./lab/page.module.css"
+import { LabSection } from "./lab/section"
 
 const surfaces = [
   ["background", "bg-background"],
@@ -42,6 +46,7 @@ const ink = [
 const chrome = [
   ["border", "bg-border"],
   ["input", "bg-input"],
+  ["control", "bg-control"],
   ["ring", "bg-ring"],
 ] as const
 
@@ -81,6 +86,7 @@ const badgeVariants = [
   "secondary",
   "outline",
   "ghost",
+  "link",
   "destructive",
   "success",
   "warning",
@@ -101,66 +107,6 @@ function Swatch({ name, className }: { name: string; className: string }) {
   )
 }
 
-export function LabSection({
-  title,
-  children,
-}: {
-  title: string
-  children: React.ReactNode
-}) {
-  return (
-    <section className={s.section}>
-      <h2 className={cn(s.label, "text-sm font-medium")}>{title}</h2>
-      <div className={s.body}>{children}</div>
-    </section>
-  )
-}
-
-export function LabFrame({ children }: { children: React.ReactNode }) {
-  return (
-    <div className={s.page}>
-      <div className={s.guides} aria-hidden="true">
-        {Array.from({ length: 12 }, (_, index) => (
-          <div key={index} />
-        ))}
-      </div>
-      {children}
-    </div>
-  )
-}
-
-export function LabHeader() {
-  return (
-    <header className={s.header}>
-      <p className={cn(s.label, "text-sm font-medium")}>Lab</p>
-      <div className={s.body}>
-        <div className={cn(s.lead, "flex flex-col gap-2")}>
-          <h1 className="text-lg font-medium tracking-tight">brijr/ui</h1>
-          <p className="text-sm text-pretty text-muted-foreground">
-            Style lab and shadcn registry built on UI SDK. Run{" "}
-            <code className="font-mono text-xs text-foreground">
-              npx shadcn@latest init https://ui.bridger.to
-            </code>{" "}
-            to set up tokens and the{" "}
-            <code className="font-mono text-xs text-foreground">@brijr</code>{" "}
-            namespace, or read{" "}
-            <a
-              className="font-mono text-xs text-foreground underline underline-offset-4"
-              href="/llms.txt"
-            >
-              /llms.txt
-            </a>{" "}
-            for agent instructions.
-          </p>
-        </div>
-        <div className={s.toggle}>
-          <ThemeToggle />
-        </div>
-      </div>
-    </header>
-  )
-}
-
 export function LabInstall({
   items,
 }: {
@@ -168,9 +114,12 @@ export function LabInstall({
 }) {
   return (
     <LabSection title="Install">
-      <pre className={cn(s.spanAll, "overflow-x-auto font-mono text-xs")}>
-        {`npx shadcn@latest init https://ui.bridger.to\nnpx shadcn@latest add @brijr/button`}
-      </pre>
+      <div className={s.spanAll}>
+        <CodeBlock
+          language="bash"
+          code={`npx shadcn@latest init https://ui.bridger.to\nnpx shadcn@latest add @brijr/button`}
+        />
+      </div>
       <p className={cn(s.spanAll, "text-sm text-muted-foreground")}>
         Agent guide:{" "}
         <a
@@ -196,7 +145,7 @@ export function LabInstall({
             {item.name}
           </a>
           {item.title ? (
-            <span className="text-muted-foreground"> — {item.title}</span>
+            <span className="text-muted-foreground"> · {item.title}</span>
           ) : null}
         </div>
       ))}
@@ -215,17 +164,17 @@ export function StyleLab() {
           <code className="font-mono text-xs">app/globals.css</code>. Change the
           variables; these swatches follow.
         </p>
-        <div className={cn(s.span3, "flex flex-col gap-3")}>
+        <div className={cn(s.span4, "flex flex-col gap-3")}>
           {surfaces.map(([name, className]) => (
             <Swatch key={name} name={name} className={className} />
           ))}
         </div>
-        <div className={cn(s.span3, "flex flex-col gap-3")}>
+        <div className={cn(s.span4, "flex flex-col gap-3")}>
           {ink.map(([name, className]) => (
             <Swatch key={name} name={name} className={className} />
           ))}
         </div>
-        <div className={cn(s.span3, "flex flex-col gap-3")}>
+        <div className={cn(s.span4, "flex flex-col gap-3")}>
           {chrome.map(([name, className]) => (
             <Swatch key={name} name={name} className={className} />
           ))}
@@ -238,7 +187,7 @@ export function StyleLab() {
         </p>
         <p className={cn(s.spanAll, "text-sm text-pretty")}>
           Body does the rest. Hierarchy comes from space, then color, then
-          weight — size last.
+          weight. Size comes last.
         </p>
         <p
           className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
@@ -272,7 +221,7 @@ export function StyleLab() {
           level becomes a ring in dark mode.
         </p>
         {elevations.map(([name, className]) => (
-          <div key={name} className={cn(s.span3, "flex flex-col gap-3")}>
+          <div key={name} className={cn(s.span4, "flex flex-col gap-3")}>
             <div className={cn("h-16 rounded-xl bg-popover", className)} />
             <code className="font-mono text-xs text-muted-foreground">
               --elevation-{name}
@@ -285,9 +234,12 @@ export function StyleLab() {
         <p
           className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
         >
-          Durations are named for what moves. Hover the tracks to compare them.
+          Durations are named for what moves. Press Move to compare them.
         </p>
-        <div className={cn(s.spanAll, "group flex flex-col gap-3")}>
+        <div className={cn(s.spanAll, "group/motion flex flex-col gap-3")}>
+          <Toggle variant="outline" size="sm" className="self-start">
+            Move
+          </Toggle>
           {motions.map(([name, className]) => (
             <div key={name} className="flex items-center gap-3">
               <code className="w-40 shrink-0 font-mono text-xs text-muted-foreground">
@@ -296,7 +248,7 @@ export function StyleLab() {
               <div className="h-2 flex-1 rounded-full bg-muted pr-2">
                 <div
                   className={cn(
-                    "size-full transition-transform group-hover:translate-x-full",
+                    "size-full transition-transform group-has-data-pressed/motion:translate-x-full",
                     className
                   )}
                 >
@@ -323,7 +275,7 @@ export function StyleLab() {
             </Button>
           ))}
           <Button size="icon" aria-label="Icon button">
-            +
+            <PlusIcon />
           </Button>
           <Button disabled>Disabled</Button>
         </div>
@@ -340,11 +292,11 @@ export function StyleLab() {
       </LabSection>
 
       <LabSection title="Form">
-        <div className={cn(s.spanAll, "flex flex-col gap-1.5")}>
+        <div className={cn(s.spanAll, "flex max-w-md flex-col gap-1.5")}>
           <Label htmlFor="lab-name">Display name</Label>
           <Input id="lab-name" defaultValue="Ada Lovelace" />
         </div>
-        <div className={cn(s.spanAll, "flex flex-col gap-1.5")}>
+        <div className={cn(s.spanAll, "flex max-w-md flex-col gap-1.5")}>
           <Label htmlFor="lab-email">Email</Label>
           <Input
             id="lab-email"
@@ -356,13 +308,13 @@ export function StyleLab() {
             Invalid state via <code className="font-mono">aria-invalid</code>.
           </p>
         </div>
-        <div className={cn(s.spanAll, "flex flex-col gap-1.5")}>
+        <div className={cn(s.spanAll, "flex max-w-md flex-col gap-1.5")}>
           <Label htmlFor="lab-notes">Notes</Label>
           <Textarea id="lab-notes" defaultValue="A short note." />
         </div>
-        <div className={cn(s.spanAll, "flex flex-col gap-1.5")}>
+        <div className={cn(s.spanAll, "flex max-w-md flex-col gap-1.5")}>
           <Label htmlFor="lab-disabled">Disabled</Label>
-          <Input id="lab-disabled" defaultValue="Can't edit this" disabled />
+          <Input id="lab-disabled" defaultValue="Can’t edit this" disabled />
         </div>
         <div className={cn(s.spanAll, "flex items-center gap-2")}>
           <Checkbox id="lab-alerts" defaultChecked />
@@ -375,12 +327,12 @@ export function StyleLab() {
       </LabSection>
 
       <LabSection title="Card">
-        <div className={s.spanAll}>
+        <div className={cn(s.spanAll, "max-w-md")}>
           <Card>
             <CardHeader>
               <CardTitle>Workspace</CardTitle>
               <CardDescription>
-                A contained, repeatable surface — not a default wrapper.
+                A contained, repeatable surface, not a default wrapper.
               </CardDescription>
             </CardHeader>
             <CardContent>

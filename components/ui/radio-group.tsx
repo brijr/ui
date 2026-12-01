@@ -3,6 +3,7 @@ import {
   Radio as RadioPrimitive,
   RadioGroup as RadioGroupPrimitive,
   RadioIndicator,
+  createRadioGroupController,
 } from "@ui-sdk/react/radio"
 import { cn } from "cn"
 
@@ -14,7 +15,10 @@ function RadioGroup<T extends string = string>({
 }) {
   return (
     <RadioGroupPrimitive<T>
-      className={cn("group/radio-group grid gap-3", className)}
+      className={cn(
+        "group/radio-group grid gap-3 pointer-coarse:not-has-[>[data-slot=field-label]]:gap-6",
+        className
+      )}
       {...props}
     />
   )
@@ -32,7 +36,7 @@ function RadioGroupItem({
   return (
     <RadioPrimitive
       className={cn(
-        "peer relative aspect-square size-4 shrink-0 rounded-full border border-input text-primary transition-colors outline-none group-aria-invalid/radio-group:border-destructive after:absolute after:-inset-3.75 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 group-has-[>[data-slot=field]]/field-label:focus-visible:ring-0 group-has-[>[data-slot=field]]/field-label:focus-visible:not-data-checked:border-input aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 dark:bg-input/30 data-checked:border-primary group-has-[>[data-slot=field]]/field-label:focus-visible:data-checked:border-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "peer relative aspect-square size-4 shrink-0 rounded-full border border-control text-primary transition-colors outline-none group-aria-invalid/radio-group:border-destructive group-aria-invalid/radio-group:ring-3 group-aria-invalid/radio-group:ring-destructive/20 after:absolute after:-inset-x-3 after:-inset-y-1.5 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 group-has-[>[data-slot=field]]/field-label:focus-visible:ring-0 group-has-[>[data-slot=field]]/field-label:focus-visible:not-data-checked:border-control group-aria-invalid/radio-group:focus-visible:border-destructive group-aria-invalid/radio-group:focus-visible:ring-destructive/60 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-readonly:[--primary:var(--muted-foreground)] dark:bg-input/30 dark:group-aria-invalid/radio-group:ring-destructive/40 dark:group-aria-invalid/radio-group:focus-visible:ring-destructive/70 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 pointer-coarse:after:-inset-3.75 data-checked:border-primary group-has-[>[data-slot=field]]/field-label:focus-visible:data-checked:border-primary data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
       {...props}
@@ -42,4 +46,4 @@ function RadioGroupItem({
   )
 }
 
-export { RadioGroup, RadioGroupItem }
+export { RadioGroup, RadioGroupItem, createRadioGroupController }

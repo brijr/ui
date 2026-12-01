@@ -8,6 +8,7 @@ import {
   AlertDialogShortcut as AlertDialogShortcutPrimitive,
   AlertDialogTitle as AlertDialogTitlePrimitive,
   AlertDialogTrigger,
+  createAlertDialogController,
 } from "@ui-sdk/react/alert-dialog"
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { type VariantProps } from "class-variance-authority"
@@ -34,12 +35,12 @@ function AlertDialogOverlay({
   )
 }
 
-function AlertDialogContent({
+function AlertDialogContent<Payload = unknown>({
   className,
   overlay = <AlertDialogOverlay />,
   ...props
 }: Omit<
-  React.ComponentProps<typeof AlertDialogContentPrimitive>,
+  React.ComponentProps<typeof AlertDialogContentPrimitive<Payload>>,
   "className"
 > & {
   className?: string
@@ -49,9 +50,9 @@ function AlertDialogContent({
   return (
     <>
       {overlay}
-      <AlertDialogContentPrimitive
+      <AlertDialogContentPrimitive<Payload>
         className={cn(
-          "fixed top-1/2 left-1/2 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 text-popover-foreground shadow-(--elevation-overlay) transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none sm:max-w-lg",
+          "fixed top-[calc(50%-var(--keyboard-inset,0px)/2)] left-1/2 grid max-h-[calc(100dvh-2rem-var(--keyboard-inset,0px))] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 grid-cols-1 gap-4 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 wrap-break-word text-popover-foreground shadow-(--elevation-overlay) transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none has-[>[data-slot=alert-dialog-body]]:flex has-[>[data-slot=alert-dialog-body]]:flex-col data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none sm:max-w-lg",
           className
         )}
         {...props}
@@ -69,8 +70,25 @@ function AlertDialogHeader({
     "div",
     {
       "data-slot": "alert-dialog-header",
+      className: cn("flex flex-col gap-1.5 text-start", className),
+      ...props,
+    },
+    render
+  )
+}
+
+/** The part that scrolls, so the header and footer stay put. */
+function AlertDialogBody({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "alert-dialog-body",
       className: cn(
-        "flex flex-col gap-1.5 text-center sm:text-left",
+        "-mx-6 -my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-1",
         className
       ),
       ...props,
@@ -126,7 +144,7 @@ function AlertDialogDescription({
 }) {
   return (
     <AlertDialogDescriptionPrimitive
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm text-pretty text-muted-foreground", className)}
       {...props}
     />
   )
@@ -188,7 +206,7 @@ function AlertDialogShortcut({
   return (
     <AlertDialogShortcutPrimitive
       className={cn(
-        "text-xs tracking-widest text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
+        "text-xs text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
         className
       )}
       {...props}
@@ -202,10 +220,12 @@ export {
   AlertDialogTrigger,
   AlertDialogContent,
   AlertDialogHeader,
+  AlertDialogBody,
   AlertDialogFooter,
   AlertDialogTitle,
   AlertDialogDescription,
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogShortcut,
+  createAlertDialogController,
 }

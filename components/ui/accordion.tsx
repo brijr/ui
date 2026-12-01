@@ -5,6 +5,7 @@ import {
   AccordionItem as AccordionItemPrimitive,
   AccordionPanel as AccordionPanelPrimitive,
   AccordionTrigger as AccordionTriggerPrimitive,
+  createAccordionController,
 } from "@ui-sdk/react/accordion"
 import { ChevronDownIcon } from "lucide-react"
 import { cn } from "cn"
@@ -52,7 +53,7 @@ function AccordionTrigger({
     <AccordionHeaderPrimitive className="flex" render={header}>
       <AccordionTriggerPrimitive
         className={cn(
-          "group/accordion-trigger flex flex-1 items-center justify-between gap-4 rounded-md py-3.5 text-left text-sm font-medium transition-[color,box-shadow] outline-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:pointer-events-none data-disabled:opacity-50",
+          "group/accordion-trigger flex min-w-0 flex-1 items-center justify-between gap-4 rounded-md py-3.5 text-start text-sm font-medium wrap-anywhere underline-offset-4 outline-none select-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:underline data-disabled:pointer-events-none data-disabled:opacity-50",
           className
         )}
         {...props}
@@ -80,7 +81,8 @@ function AccordionContent({
 }) {
   return (
     <AccordionPanelPrimitive
-      className="h-(--accordion-panel-height) overflow-hidden text-sm transition-[height] duration-(--duration-layout) ease-(--easing-move) data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
+      // The padding, taken back by the margin, keeps focus rings inside the clip.
+      className="-mx-1 -mt-1 h-(--accordion-panel-height) overflow-hidden px-1 pt-1 text-sm transition-[height] duration-(--duration-layout) ease-(--easing-move) data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
       {...props}
     >
       <div className={cn("pt-0 pb-3.5", className)}>{children}</div>
@@ -88,4 +90,10 @@ function AccordionContent({
   )
 }
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }
+export {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+  createAccordionController,
+}

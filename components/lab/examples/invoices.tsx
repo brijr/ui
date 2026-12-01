@@ -15,10 +15,15 @@ import {
 } from "@/components/ui/table"
 
 const invoices = [
-  { date: "Nov 1", amount: "$24.00", status: "Due", variant: "warning" },
-  { date: "Oct 1", amount: "$24.00", status: "Paid", variant: "success" },
-  { date: "Sep 1", amount: "$24.00", status: "Failed", variant: "destructive" },
-  { date: "Aug 1", amount: "$16.00", status: "Paid", variant: "success" },
+  { date: "Oct 1, 2026", amount: "$24.00", status: "Due", variant: "warning" },
+  { date: "Sep 1, 2026", amount: "$24.00", status: "Paid", variant: "success" },
+  {
+    date: "Aug 1, 2026",
+    amount: "$24.00",
+    status: "Failed",
+    variant: "destructive",
+  },
+  { date: "Jul 1, 2026", amount: "$16.00", status: "Paid", variant: "success" },
 ] as const
 
 export default function Invoices() {

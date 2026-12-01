@@ -18,8 +18,10 @@ import {
 import { SearchIcon } from "lucide-react"
 import { cn } from "cn"
 import {
+  DialogClose,
   DialogContent,
   DialogDescription,
+  DialogOverlay,
   DialogTitle,
 } from "@/components/ui/dialog"
 
@@ -36,7 +38,7 @@ function Command({
     <CommandPrimitive
       data-variant={variant}
       className={cn(
-        "flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground data-[variant=outline]:border",
+        "flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground data-[variant=outline]:border data-[variant=outline]:has-[input:focus-visible]:border-ring data-[variant=outline]:has-[input:focus-visible]:ring-3 data-[variant=outline]:has-[input:focus-visible]:ring-ring/50",
         className
       )}
       {...props}
@@ -46,7 +48,8 @@ function Command({
 
 /**
  * A `DialogContent` sized for a Command, inside a `Dialog`. Its top edge stays
- * where it is as the list filters. The title names it and is not shown.
+ * where it is as the list filters. The title names it and is not shown. It
+ * opens and closes at once, because a shortcut opens it.
  */
 function CommandDialogContent({
   className,
@@ -54,26 +57,39 @@ function CommandDialogContent({
   title = "Command palette",
   description,
   showCloseButton = false,
+  closeLabel = "Close",
+  overlay = <DialogOverlay className="transition-none" />,
   ...props
-}: Omit<React.ComponentProps<typeof DialogContent>, "children"> & {
+}: Omit<React.ComponentProps<typeof DialogContent>, "children" | "title"> & {
   children?: React.ReactNode
-  title?: string
+  /** Pass `null` to place your own `DialogTitle`. */
+  title?: React.ReactNode
   description?: string
 }) {
   return (
     <DialogContent
       showCloseButton={showCloseButton}
+      closeLabel={closeLabel}
+      overlay={overlay}
       className={cn(
-        "top-[12dvh] flex max-h-[76dvh] translate-y-0 flex-col gap-0 overflow-hidden p-0 sm:max-w-xl",
+        "top-[12dvh] flex max-h-[min(76dvh,86dvh-var(--keyboard-inset,0px))] translate-y-0 flex-col gap-0 overflow-hidden p-0 transition-none sm:max-w-xl",
         className
       )}
       {...props}
     >
-      <DialogTitle className="sr-only">{title}</DialogTitle>
+      {title != null ? (
+        <DialogTitle className="sr-only">{title}</DialogTitle>
+      ) : null}
       {description ? (
         <DialogDescription className="sr-only">{description}</DialogDescription>
       ) : null}
       {children}
+      {/* A touch screen reader's way out. The keyboard has Escape. */}
+      {showCloseButton ? null : (
+        <DialogClose tabIndex={-1} className="sr-only">
+          {closeLabel}
+        </DialogClose>
+      )}
     </DialogContent>
   )
 }
@@ -83,7 +99,10 @@ function CommandInput({
   className,
   icon = <SearchIcon aria-hidden="true" />,
   ...props
-}: Omit<React.ComponentProps<typeof CommandInputPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof CommandInputPrimitive>,
+  "className" | "children"
+> & {
   className?: string
   /** Before the field. Pass your own, or `null` for none. */
   icon?: React.ReactElement | null
@@ -92,13 +111,14 @@ function CommandInput({
     <div
       data-slot="command-input-group"
       className={cn(
-        "flex h-11 shrink-0 items-center gap-2 border-b px-3 text-muted-foreground [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+        "relative flex h-11 shrink-0 items-center border-b text-muted-foreground [&>:not(:last-child)]:absolute [&>:not(:last-child)]:start-3 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
         className
       )}
     >
       {icon}
       <CommandInputPrimitive
-        className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:pointer-fine:text-sm"
+        // It fills the row, so a press beside its text or on the icon keeps focus in it.
+        className="h-full min-w-0 flex-1 bg-transparent px-3 text-base text-foreground outline-none not-first:ps-9 placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 pointer-fine:text-sm"
         {...props}
       />
     </div>
@@ -200,7 +220,7 @@ function CommandItemText({
   return (
     <CommandItemTextPrimitive
       className={cn(
-        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:font-medium [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
         className
       )}
       {...props}
@@ -216,10 +236,7 @@ function CommandShortcut({
 }) {
   return (
     <CommandShortcutPrimitive
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground",
-        className
-      )}
+      className={cn("ms-auto text-xs text-muted-foreground", className)}
       {...props}
     />
   )

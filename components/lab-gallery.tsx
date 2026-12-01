@@ -7,8 +7,8 @@ import {
   ChevronDownIcon,
 } from "lucide-react"
 
-import { LabSection } from "./style-lab"
-import s from "./style-lab.module.css"
+import s from "./lab/page.module.css"
+import { LabSection } from "./lab/section"
 import { cn } from "@/lib/utils"
 
 import { exampleImage } from "./lab/example-image"
@@ -71,7 +71,6 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
@@ -92,7 +91,6 @@ import {
   MenubarItem,
   MenubarMenu,
   MenubarSeparator,
-  MenubarShortcut,
   MenubarTrigger,
 } from "@/components/ui/menubar"
 import {
@@ -107,6 +105,8 @@ import { Pagination, PaginationContent } from "@/components/ui/pagination"
 import {
   Popover,
   PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { Progress } from "@/components/ui/progress"
@@ -159,10 +159,10 @@ export function LabGallery() {
     <>
       <LabSection title="Toggle">
         <div className={cn(s.spanAll, "flex flex-wrap items-center gap-4")}>
-          <Toggle aria-label="Toggle bold">
+          <Toggle aria-label="Bold">
             <BoldIcon />
           </Toggle>
-          <Toggle variant="outline" aria-label="Toggle italic">
+          <Toggle variant="outline">
             <ItalicIcon />
             Italic
           </Toggle>
@@ -210,15 +210,15 @@ export function LabGallery() {
         <div className={cn(s.spanAll, "max-w-lg")}>
           <Accordion defaultValue={["item-1"]}>
             <AccordionItem value="item-1">
-              <AccordionTrigger>Is it accessible?</AccordionTrigger>
+              <AccordionTrigger>When do payouts arrive?</AccordionTrigger>
               <AccordionContent>
-                Yes. It ships with the correct ARIA roles out of the box.
+                Within 2 business days of each payment.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="item-2">
-              <AccordionTrigger>Is it styled here?</AccordionTrigger>
+              <AccordionTrigger>Who can see an invoice?</AccordionTrigger>
               <AccordionContent>
-                Only the layout. Restyle it and ship through the registry.
+                Everyone in the workspace, and the customer it was sent to.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
@@ -269,7 +269,7 @@ export function LabGallery() {
       <LabSection title="Avatar & Skeleton">
         <div className={cn(s.spanAll, "flex items-center gap-6")}>
           <Avatar>
-            <AvatarImage src={exampleImage.src} alt="" />
+            <AvatarImage src={exampleImage.src} alt="" loading="lazy" />
             <AvatarFallback>AL</AvatarFallback>
           </Avatar>
           <div className="flex items-center gap-3">
@@ -285,14 +285,16 @@ export function LabGallery() {
       <LabSection title="Alert">
         <div className={cn(s.spanAll, "flex max-w-xl flex-col gap-3")}>
           <Alert>
-            <AlertTitle>Heads up</AlertTitle>
+            <AlertTitle>Your trial ends on October 31</AlertTitle>
             <AlertDescription>
-              You can add components to your app using the registry.
+              Add a card to keep your projects.
             </AlertDescription>
           </Alert>
           <Alert variant="destructive">
-            <AlertTitle>Something went wrong</AlertTitle>
-            <AlertDescription>Your session has expired.</AlertDescription>
+            <AlertTitle>Your card was declined</AlertTitle>
+            <AlertDescription>
+              Try another card to pay invoice INV-003.
+            </AlertDescription>
           </Alert>
         </div>
       </LabSection>
@@ -311,10 +313,10 @@ export function LabGallery() {
               Popover
             </PopoverTrigger>
             <PopoverContent>
-              <p className="text-sm font-medium">Dimensions</p>
-              <p className="text-sm text-muted-foreground">
-                Set the layout dimensions here.
-              </p>
+              <PopoverTitle>Billing address</PopoverTitle>
+              <PopoverDescription>
+                Printed at the top of every invoice.
+              </PopoverDescription>
             </PopoverContent>
           </Popover>
 
@@ -337,11 +339,13 @@ export function LabGallery() {
             <DropdownMenuContent>
               <DropdownMenuLabel>My account</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
-                Profile <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
+              <DropdownMenuItem shortcut="mod+shift+p">
+                Profile
               </DropdownMenuItem>
               <DropdownMenuItem>Billing</DropdownMenuItem>
-              <DropdownMenuItem variant="destructive">Log out</DropdownMenuItem>
+              <DropdownMenuItem variant="destructive">
+                Sign out
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -357,7 +361,7 @@ export function LabGallery() {
               <DialogHeader>
                 <DialogTitle>Edit profile</DialogTitle>
                 <DialogDescription>
-                  Make changes to your profile here.
+                  Your name shows on comments and invoices.
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter>
@@ -371,18 +375,20 @@ export function LabGallery() {
 
           <AlertDialog>
             <AlertDialogTrigger render={<Button variant="outline" />}>
-              Delete
+              Delete project
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                <AlertDialogTitle>Delete Billing portal?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This action cannot be undone.
+                  Its files and keys are deleted for everyone.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction>Continue</AlertDialogAction>
+                <AlertDialogAction variant="destructive">
+                  Delete project
+                </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
@@ -427,7 +433,7 @@ export function LabGallery() {
 
           <Collapsible className="w-64">
             <CollapsibleTrigger render={<Button variant="outline" size="sm" />}>
-              Toggle details
+              Details
             </CollapsibleTrigger>
             <CollapsibleContent>
               <div className="pt-2 text-sm text-muted-foreground">
@@ -443,12 +449,18 @@ export function LabGallery() {
           <NavigationMenu aria-label="Main">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+                <NavigationMenuTrigger>Components</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid w-64 gap-1">
-                    <NavigationMenuLink>Analytics</NavigationMenuLink>
-                    <NavigationMenuLink>Engagement</NavigationMenuLink>
-                    <NavigationMenuLink>Automation</NavigationMenuLink>
+                    <NavigationMenuLink href="/lab/button">
+                      Button
+                    </NavigationMenuLink>
+                    <NavigationMenuLink href="/lab/dialog">
+                      Dialog
+                    </NavigationMenuLink>
+                    <NavigationMenuLink href="/lab/select">
+                      Select
+                    </NavigationMenuLink>
                   </div>
                 </NavigationMenuContent>
               </NavigationMenuItem>
@@ -459,10 +471,8 @@ export function LabGallery() {
             <MenubarMenu>
               <MenubarTrigger>File</MenubarTrigger>
               <MenubarContent>
-                <MenubarItem>
-                  New Tab <MenubarShortcut>⌘T</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem>New Window</MenubarItem>
+                <MenubarItem shortcut="mod+t">New tab</MenubarItem>
+                <MenubarItem>New window</MenubarItem>
                 <MenubarSeparator />
                 <MenubarItem>Print</MenubarItem>
               </MenubarContent>

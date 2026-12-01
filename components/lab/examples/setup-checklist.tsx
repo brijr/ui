@@ -10,8 +10,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Progress, ProgressLabel } from "@/components/ui/progress"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { Progress } from "@/components/ui/progress"
 
 const steps = [
   {
@@ -37,29 +43,36 @@ const steps = [
 export default function SetupChecklist() {
   const [done, setDone] = React.useState(["profile"])
   const [open, setOpen] = React.useState(["bank"])
+  const triggers = React.useRef(new Map<string, HTMLElement>())
+  const count = `${done.length} of ${steps.length} done`
 
   return (
     <Card>
       <CardHeader>
         <CardTitle render={<h3 />}>Get set up</CardTitle>
+        <CardDescription aria-live="polite">
+          {done.length === steps.length ? "You’re set up." : count}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-2">
           <Progress
+            aria-label="Setup"
             value={done.length}
             max={steps.length}
-            aria-valuetext={`${done.length} of ${steps.length} done`}
-          >
-            <ProgressLabel>
-              {done.length} of {steps.length} done
-            </ProgressLabel>
-          </Progress>
+            getValueLabel={() => count}
+          />
           <Accordion value={open} onValueChange={(next) => setOpen(next)}>
-            {steps.map((step, index) => {
+            {steps.map((step) => {
               const finished = done.includes(step.value)
               return (
                 <AccordionItem key={step.value} value={step.value}>
-                  <AccordionTrigger header={<h4 />}>
+                  <AccordionTrigger
+                    header={<h4 />}
+                    ref={(element) => {
+                      if (element) triggers.current.set(step.value, element)
+                    }}
+                  >
                     <span className="flex items-center gap-2">
                       {finished ? (
                         <CircleCheckIcon
@@ -79,18 +92,22 @@ export default function SetupChecklist() {
                   <AccordionContent>
                     <div className="flex flex-col items-start gap-3">
                       <p className="text-muted-foreground">{step.text}</p>
-                      <Button
-                        size="sm"
-                        variant={finished ? "outline" : "default"}
-                        onClick={() => {
-                          if (finished) return
-                          setDone([...done, step.value])
-                          const next = steps[index + 1]
-                          setOpen(next ? [next.value] : [])
-                        }}
-                      >
-                        {finished ? "Edit" : step.action}
-                      </Button>
+                      {finished ? null : (
+                        <Button
+                          size="sm"
+                          onClick={() => {
+                            const next = steps.find(
+                              ({ value }) =>
+                                value !== step.value && !done.includes(value)
+                            )
+                            triggers.current.get((next ?? step).value)?.focus()
+                            setDone([...done, step.value])
+                            setOpen(next ? [next.value] : [])
+                          }}
+                        >
+                          {step.action}
+                        </Button>
+                      )}
                     </div>
                   </AccordionContent>
                 </AccordionItem>

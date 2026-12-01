@@ -53,15 +53,19 @@ function CopyButton({
     const text = typeof value === "function" ? value() : value
     try {
       await navigator.clipboard.writeText(text)
-      setStatus("copied")
-      announce(copiedLabel)
-      onCopied?.(text)
     } catch (error) {
-      setStatus("failed")
-      announce(failedLabel)
+      finish("failed", failedLabel)
       onCopyError?.(error)
+      return
     }
+    finish("copied", copiedLabel)
+    onCopied?.(text)
+  }
+
+  function finish(next: CopyStatus, message: string) {
+    setStatus(next)
     setPress((count) => count + 1)
+    announce(message)
   }
 
   return (
@@ -76,7 +80,10 @@ function CopyButton({
       }}
       {...props}
     >
-      <CopyStatusIcon status={status} />
+      <CopyStatusIcon
+        status={status}
+        data-icon={children == null ? undefined : "inline-start"}
+      />
       {children}
     </Button>
   )
@@ -88,14 +95,20 @@ const copyIcons = [
   ["failed", XIcon],
 ] as const
 
-function CopyStatusIcon({ status }: { status: CopyStatus }) {
+function CopyStatusIcon({
+  status,
+  ...props
+}: {
+  status: CopyStatus
+  "data-icon"?: "inline-start"
+}) {
   return (
-    <span aria-hidden="true" className="grid place-items-center">
+    <span aria-hidden="true" className="grid place-items-center" {...props}>
       {copyIcons.map(([name, Icon]) => (
         <Icon
           key={name}
           data-shown={name === status || undefined}
-          className="col-start-1 row-start-1 scale-75 opacity-0 transition-[opacity,scale] duration-(--duration-state) ease-(--easing-state) data-shown:scale-100 data-shown:opacity-100"
+          className="col-start-1 row-start-1 scale-30 opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:scale-100 data-shown:opacity-100 data-shown:blur-none"
         />
       ))}
     </span>

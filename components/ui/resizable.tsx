@@ -70,7 +70,7 @@ function ResizableGrip({
       "aria-hidden": true,
       className: cn(
         // The line takes 24px of touch on its own. The grip reaches 44px, so it doesn't cover the panels' content.
-        "absolute shrink-0 rounded-full bg-border ring-3 ring-background transition-colors group-data-dragging/resizable-handle:bg-ring group-data-hovering/resizable-handle:bg-ring group-data-[orientation=horizontal]/resizable-handle:h-6 group-data-[orientation=horizontal]/resizable-handle:w-1 group-data-[orientation=vertical]/resizable-handle:h-1 group-data-[orientation=vertical]/resizable-handle:w-6 pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-11 pointer-coarse:after:-translate-1/2",
+        "absolute shrink-0 rounded-full bg-control transition-colors group-data-dragging/resizable-handle:bg-ring group-data-hovering/resizable-handle:bg-ring group-data-[orientation=horizontal]/resizable-handle:h-6 group-data-[orientation=horizontal]/resizable-handle:w-1 group-data-[orientation=vertical]/resizable-handle:h-1 group-data-[orientation=vertical]/resizable-handle:w-6 pointer-coarse:after:absolute pointer-coarse:after:top-1/2 pointer-coarse:after:left-1/2 pointer-coarse:after:size-11 pointer-coarse:after:-translate-1/2",
         className
       ),
       ...props,

@@ -34,14 +34,14 @@ export default function InputGroupDemo() {
             <InputGroupAddon>
               <SearchIcon aria-hidden="true" />
             </InputGroupAddon>
-            <InputGroupInput aria-label="Search" placeholder="Search…" />
+            <InputGroupInput aria-label="Search" placeholder="Search" />
           </InputGroup>
         </Case>
         <Case label="inline-end · Kbd" className="w-64">
           <InputGroup>
-            <InputGroupInput aria-label="Find" placeholder="Find…" />
+            <InputGroupInput aria-label="Find" placeholder="Find" />
             <InputGroupAddon align="inline-end">
-              <Kbd>⌘K</Kbd>
+              <Kbd>/</Kbd>
             </InputGroupAddon>
           </InputGroup>
         </Case>
@@ -87,7 +87,10 @@ export default function InputGroupDemo() {
       <Demo title="Textarea and block addons" layout="stack">
         <Case label="block-end" className="w-full max-w-md">
           <InputGroup>
-            <InputGroupTextarea aria-label="Comment" placeholder="Comment…" />
+            <InputGroupTextarea
+              aria-label="Comment"
+              placeholder="Write a comment"
+            />
             <InputGroupAddon align="block-end">
               <InputGroupText>0 of 280</InputGroupText>
               <InputGroupButton
@@ -114,7 +117,7 @@ export default function InputGroupDemo() {
         </Case>
         <Case label="textarea alone" className="w-full max-w-md">
           <InputGroup>
-            <InputGroupTextarea aria-label="Note" placeholder="Note…" />
+            <InputGroupTextarea aria-label="Note" placeholder="Add a note" />
           </InputGroup>
         </Case>
       </Demo>

@@ -37,7 +37,7 @@ export default function PlanPicker() {
 
   // Two months are free on a yearly plan.
   const price = (month: number) =>
-    period === "month" ? `$${month}` : `$${month * 10}`
+    month === 0 ? "Free" : `$${period === "month" ? month : month * 10}`
   const chosen = plans.find((item) => item.value === plan)
 
   return (
@@ -82,7 +82,8 @@ export default function PlanPicker() {
       </CardContent>
       <CardFooter className="justify-between gap-2">
         <span className="text-muted-foreground tabular-nums">
-          {price(chosen?.month ?? 0)} a {period}
+          {price(chosen?.month ?? 0)}
+          {chosen?.month ? ` a ${period}` : null}
         </span>
         <Button
           size="sm"

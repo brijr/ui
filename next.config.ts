@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       "./hooks/**/*",
     ],
   },
+  async redirects() {
+    return [{ source: "/lab", destination: "/", permanent: true }]
+  },
   async rewrites() {
     return {
       beforeFiles: [

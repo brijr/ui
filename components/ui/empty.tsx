@@ -5,7 +5,7 @@ import { cn } from "cn"
 // Left-aligned on purpose: an empty state sits where the content will be and
 // reads like it, so it starts on the same edge.
 const emptyVariants = cva(
-  "flex w-full min-w-0 flex-col items-start gap-4 text-left text-sm",
+  "flex w-full min-w-0 flex-col items-start gap-4 text-start text-sm",
   {
     variants: {
       variant: {
@@ -85,7 +85,10 @@ function EmptyTitle({
     "div",
     {
       "data-slot": "empty-title",
-      className: cn("font-medium text-balance text-foreground", className),
+      className: cn(
+        "font-medium text-balance wrap-anywhere text-foreground",
+        className
+      ),
       ...props,
     },
     render
@@ -102,7 +105,7 @@ function EmptyDescription({
     {
       "data-slot": "empty-description",
       className: cn(
-        "text-pretty text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4",
+        "text-pretty wrap-anywhere text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4",
         className
       ),
       ...props,

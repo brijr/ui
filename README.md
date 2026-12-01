@@ -2,7 +2,7 @@
 
 A [shadcn](https://ui.shadcn.com/docs/registry) component registry built on [UI SDK](https://ui-sdk.dev). UI SDK (`@ui-sdk/react`) supplies the behavior: keyboard, focus, ARIA, popups. This kit supplies the styles. Components are copied into your app as source, not installed as a package.
 
-It works in any React 19 app with Tailwind CSS v4. Nothing under `components/ui` imports a framework, and the kit is tested in both a Vite app and Next.js (Client and Server Components).
+It works in any React 19 app (19.0 or newer) with Tailwind CSS v4. Nothing under `components/ui` imports a framework, and the kit is tested in both a Vite app and Next.js (Client and Server Components).
 
 This app is the playground and the registry server.
 
@@ -65,19 +65,23 @@ Parts follow UI SDK's API, so [its docs](https://ui-sdk.dev/docs) apply. The one
 - **Popups use the browser's top layer.** There is no Portal or Positioner. Placement props (`side`, `align`, `sideOffset`) go on the content part.
 - **Server Components.** Every component renders from a Server Component. Your own file needs `"use client"` only when it passes callbacks or holds state.
 - **Sheet** sets its edge on the root: `<Sheet side="left">`.
+- **Dialog, AlertDialog, Sheet and Drawer** each have a Body part (`DialogBody`, `SheetBody` and so on). It scrolls when the content is too tall, and the header and footer stay put. Sheet and Drawer also have an Outlet (`SheetOutlet`, `DrawerOutlet`) that follows the panel as it opens and drags.
+- **Tooltip** opens after 500ms, or at once when another tooltip was just open. Set `delay` on `Tooltip` to change it.
+- **NavigationMenu** opens on hover after 200ms and closes after 150ms. Set `delay` and `closeDelay` to change them.
 - **Pagination** tracks the current page and renders the standard links when `PaginationContent` has no children: `<Pagination pageCount={10}><PaginationContent /></Pagination>`. Pass children to lay it out yourself.
 - **Tabs** need `defaultValue` when server rendered. Without it UI SDK selects the first tab but the server renders no panel, and hydration fails in production builds.
 - **AlertDialogAction** and **AlertDialogCancel** take the button's `variant` and `size`: `<AlertDialogAction variant="destructive">`.
 - **Badge** truncates a long label when the text is wrapped in a `<span>`. An icon-only badge needs `role="img"` with its `aria-label`.
-- **Toast.** Mount `<OverlayHost />` once near the root, then call `toast()`, `toast.success()`, `toast.error()` or `toast.promise()` from anywhere. `await confirm({ title, variant: "destructive" })` from the same file asks a question and resolves `true` or `false`. For toasts alone, mount `<ToastRegion />` instead.
+- **Toast.** Mount `<OverlayHost />` once near the root, then call `toast()`, `toast.success()`, `toast.error()` or `toast.promise()` from anywhere. `toast` comes from `@/components/ui/toast`. `await confirm({ title, variant: "destructive" })`, from `@/components/ui/overlay-host`, asks a question and resolves `true` or `false`. For toasts alone, mount `<ToastRegion />` instead.
 - **Combobox** has two shapes. `ComboboxInput` is a field you type in. For a button that opens a list with a search box, spread `useComboboxPopup()` onto `Combobox`, `ComboboxTrigger` and `ComboboxContent`, and put `ComboboxSearch` in the popup. Add `multiple` and `ComboboxChips` for many values.
 - **Command** goes in a dialog as `<Dialog><CommandDialogContent><Command>…`, and `<DialogTrigger shortcut="mod+k">` opens it. On the page, use `<Command variant="outline">`.
 - **Calendar** and **DatePicker** values are ISO date strings (`"2026-10-16"`), typed by `mode`: a string, an array, or a pair for a range. Empty, they render their default parts.
 - **Drawer** is the bottom sheet you swipe away; **Sheet** is the side panel with a close button. Drawer takes `side` and `snapPoints` on the root.
-- **Spinner** announces "Loading". Beside text that already says so, pass `aria-hidden`.
+- **Spinner** is an image named "Loading", not a live region. Beside text that already says so, pass `aria-hidden`.
 - **Resizable** fills its parent, so give the parent a height. Name each `ResizableHandle` with `aria-label`.
 - **ScrollArea** passes `role`, `aria-label` and `aria-labelledby` to the scrolling viewport, which is the keyboard stop.
-- **Touch.** On touch screens, controls keep their size but take a 44px hit area, and menu and select rows grow to 44px.
+- **Long lists.** Over about 200 options, pass `items` and render only the visible rows from the list's `state.items`, as UI SDK's Virtualized examples do. Inside a `ScrollArea`, `viewportRef` is the scroller.
+- **Touch.** On touch screens, controls keep their size but take a 44px hit area (a horizontal tab list grows to 44px), and menu and select rows grow to 44px.
 
 ### Replacing built-in parts
 
@@ -86,19 +90,20 @@ Some wrappers render a part for you. Each takes a slot prop so you can restyle o
 | Component | Prop | Default |
 | --- | --- | --- |
 | `DialogContent`, `AlertDialogContent`, `SheetContent`, `DrawerContent` | `overlay` | the backdrop |
-| `DialogContent`, `SheetContent`, `DrawerContent` | `closeLabel` | `"Close"` (the close button's accessible name) |
 | `Progress` | `track` | `<ProgressTrack />`, which renders `<ProgressIndicator />` unless you give it children |
-| `DrawerContent` | `grip` | `<DrawerGrip />` (`<DrawerHandle />` with `snapPoints`) |
+| `DrawerContent` | `grip` | `<DrawerGrip />`. With `snapPoints`, pass `<DrawerHandle aria-label="Resize" />` |
 | `TabsList` | `indicator` | `<TabsIndicator />` |
 | `SegmentedControl` | `indicator` | `<SegmentedControlIndicator />` |
 | `ComboboxInput` | `clear`, `trigger` | no clear button, `<ComboboxInputTrigger />` |
 | `ComboboxChip` | `remove` | `<ComboboxChipRemove />` |
-| `CommandInput` | `icon` | a search icon |
+| `CommandInput`, `ComboboxSearch` | `icon` | a search icon |
 | `Conversation` | `scrollbar`, `scrollButton` | `<ScrollBar />`, `<ConversationScrollButton />` |
 | `NumberInputScrubArea` | `cursor` | `<NumberInputScrubAreaCursor />` |
 | `ScrollArea` | `scrollbar` | a vertical `<ScrollBar />` |
 | `NavigationMenu` | `viewport` | the shared viewport (`false` or `null` for one popup per item) |
 | `AccordionTrigger` | `header` | an `h3` (`header={<h4 />}` changes the level) |
+
+The close button of `DialogContent`, `SheetContent`, `DrawerContent` and `CommandDialogContent` is a boolean, `showCloseButton`: on for Dialog and Sheet, off for Drawer and CommandDialogContent. `closeLabel` is its accessible name, `"Close"` by default.
 
 `ScrollArea` also takes `viewportRef`, and its `onScroll` fires from the scrolling viewport. Card, Alert and Table parts and the dialog and sheet headers and footers accept `render`, so `<CardTitle render={<h2 />}>` works. Roots that hold a value (`Tabs`, `Accordion`, `RadioGroup`, `SegmentedControl`, `ToggleGroup`, `CheckboxGroup`, `Select`, `Combobox`, `Calendar`, `DatePicker`) are generic: `<RadioGroup<Plan> value={plan} onValueChange={(next) => next && setPlan(next)}>`. The change handler receives `Plan | null`, as UI SDK passes it.
 
@@ -115,11 +120,11 @@ Wrap a control in a `Field` and the label, help text, error and invalid state ar
 </Field>
 ```
 
-- **Every control joins a Field**: input, textarea, input group, select, combobox, checkbox, switch, radio group, segmented control, slider, OTP, and the number, password, file and date inputs. Use `orientation="horizontal"` to put a checkbox, switch or radio beside its label, and `FieldSet` with `FieldLegend` for a group.
-- **A failed native submit shows the invalid look** and focuses the first invalid control. Inputs and textareas do this without a Field too.
+- **Every control joins a Field**: input, textarea, input group, select, combobox, checkbox, switch, radio group, segmented control, toggle group, slider, OTP, and the number, password, file and date inputs. Use `orientation="horizontal"` to put a checkbox, switch or radio beside its label, and `FieldSet` with `FieldLegend` for a group.
+- **A failed native submit shows the invalid look** and focuses the first invalid control. Without a Field, inputs and textareas show it once someone leaves the field.
 - **A plain `<Button>` does not submit.** It renders `type="button"`. Use `<Button type="submit">`.
-- **Pending.** A Button whose `onClick` returns a Promise is pending until it settles: it dims and ignores further presses. To swap the label without the width changing, make these the button's first two children: `<span data-show="idle">Save</span><span data-show="pending">Saving…</span>`.
-- **ToggleGroup submits when it has a `name`**, one value per pressed item, and resets with the form. A lone `Toggle` is not a form control; use `Checkbox` or `Switch`.
+- **Pending.** A Button whose `onClick` returns a Promise is pending until it settles: it dims (a destructive one does not, to stay readable) and ignores further presses. To swap the label without the width changing, make these the button's first two children: `<span data-show="idle">Save</span><span data-show="pending">Saving…</span>`.
+- **ToggleGroup submits when it or its Field has a `name`**, one value per pressed item, and resets with the form. A lone `Toggle` is not a form control; use `Checkbox` or `Switch`.
 - **Slider** has no native invalid state. Mark it with `<Field invalid>`.
 - **Select** moves focus into its list when it opens, so validate it when it closes (`onOpenChange`), not on blur.
 
@@ -153,6 +158,10 @@ Small working pieces built from the kit, like a plan picker or a filtered list, 
 `Conversation`, `Message`, `Markdown`, `CodeBlock` and `PromptInput` make a chat. They depend on no AI library: pass them text and a status. `/lab/chat` is a whole screen built from them.
 
 ```tsx
+const Reply = React.memo(({ text }: { text: string }) => (
+  <ReactMarkdown components={markdownComponents}>{text}</ReactMarkdown>
+))
+
 <Conversation>
   <ConversationContent>
     {messages.map((message) => (
@@ -162,7 +171,7 @@ Small working pieces built from the kit, like a plan picker or a filtered list, 
         ) : (
           <MessageContent>
             <Markdown streaming={message.status === "streaming"}>
-              <ReactMarkdown components={markdownComponents}>{message.text}</ReactMarkdown>
+              <Reply text={message.text} />
             </Markdown>
           </MessageContent>
         )}
@@ -174,8 +183,9 @@ Small working pieces built from the kit, like a plan picker or a filtered list, 
 ```
 
 - **Conversation** needs a height: put it in a flex column, or give it one. It follows the newest message until someone scrolls up. `createConversationController()` scrolls it from code, like after sending.
-- **Message** announces a reply once, when its `status` goes from `streaming` to `done`. Nothing is announced while it streams. `announcement` replaces the text, or turns it off with `null`.
+- **Message** announces a reply once, when its `status` becomes `done`. Nothing is announced while it streams. `announcement` replaces the text, or turns it off with `null`.
 - **Markdown** only styles. Bring a parser, such as react-markdown, and pass it `markdownComponents` for fences, tables and links. Model output isn't trusted: if your parser lets HTML through, sanitize it, and limit where images can load from, because an image address can carry data out.
+- **Memoize the parser** by its text, as `Reply` does, or every token parses every reply again.
 - **CodeBlock** doesn't highlight. Pass your highlighter's output to `CodeBlockContent`.
 - **PromptInput** sends on Enter and adds a line on Shift+Enter; on a touch keyboard, Enter adds a line. `onStop` turns the send button into a stop button while `status` is `submitted` or `streaming`. It clears when it sends; return a Promise that resolves to `false`, or rejects, and the text comes back. `history` brings earlier prompts back with ArrowUp, and `attachments` takes files.
 
@@ -183,13 +193,19 @@ Small working pieces built from the kit, like a plan picker or a filtered list, 
 
 `success`, `warning`, `info` and `destructive` are tokens, each with a light and a dark value that passes 4.5:1 as text on the page, on a card, and on its own tint. Use them instead of palette colors: `text-success`, and `bg-success/10 text-success dark:bg-success/20` for a tint. Badge and Alert take them as a `variant`, and toasts as `toast.success()` and friends (`toast.error()` is destructive). They have no `-foreground` pair; don't put text on the solid color.
 
+### Contrast
+
+`control` is the edge of an unchecked checkbox, radio or switch (`border-control`, `bg-control`). It is darker than `border` and `input`, at 3:1, because that edge is all there is to see. Keep it there if you change it.
+
+The base also ships two sets of rules for people who ask for more contrast. Under `prefers-contrast: more`, edges, muted text and the menu highlight get stronger. Under `forced-colors: active`, focus, popup edges and selected states are drawn with system colors, since shadows and backgrounds are removed there.
+
 ### Motion and elevation tokens
 
 Components read their timing and shadows from variables in `app/globals.css`, so a polish pass tunes a few values instead of editing every file. The registry's base item ships the same variables.
 
 | Token | Used for |
 | --- | --- |
-| `--duration-state`, `--easing-state` | Hover, press, focus and checked changes. Every bare `transition-*` utility uses these by default. |
+| `--duration-state`, `--easing-state` | Hover, press and checked changes. Focus rings appear at once. Every bare `transition-*` utility uses these by default. |
 | `--duration-popup`, `--duration-popup-exit` | Menus, popovers, tooltips, selects |
 | `--duration-overlay`, `--duration-overlay-exit` | Dialogs and their backdrops |
 | `--duration-layout` | Things already on screen that resize or travel: accordion panels, the tabs indicator |

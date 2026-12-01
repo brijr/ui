@@ -25,6 +25,7 @@
     --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-input: var(--input);
+    --color-control: var(--control);
     --color-border: var(--border);
     --color-info: var(--info);
     --color-warning: var(--warning);
@@ -77,12 +78,14 @@
      * Status. Each is a text and icon color that also tints its own surface:
      * 10% in light mode and 20% in dark, as destructive does.
      */
-    --destructive: oklch(0.51 0.22 27.325);
-    --success: oklch(0.49 0.13 152);
+    --destructive: oklch(0.49 0.195 27.325);
+    --success: oklch(0.49 0.125 152);
     --warning: oklch(0.5 0.105 65);
     --info: oklch(0.5 0.16 255);
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
+    /* The edge of a checkbox, radio or switch, which has no text to find it by. Keep it at 3:1. */
+    --control: oklch(0.64 0 0);
     --ring: oklch(0.205 0 0);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
@@ -146,12 +149,13 @@
     --muted-foreground: oklch(0.708 0 0);
     --accent: oklch(0.269 0 0);
     --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
+    --destructive: oklch(0.74 0.155 22.216);
     --success: oklch(0.75 0.16 155);
     --warning: oklch(0.8 0.145 78);
     --info: oklch(0.75 0.12 250);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
+    --control: oklch(1 0 0 / 36%);
     --ring: oklch(0.87 0 0);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
@@ -185,6 +189,59 @@
     }
 }
 
+/* More contrast: stronger edges, and a menu highlight that is easy to find. */
+@media (prefers-contrast: more) {
+    :root {
+        --border: oklch(0.6 0 0);
+        --input: oklch(0.5 0 0);
+        --control: oklch(0.4 0 0);
+        --accent: oklch(0.87 0 0);
+        --muted-foreground: oklch(0.35 0 0);
+    }
+    .dark {
+        --border: oklch(1 0 0 / 45%);
+        --input: oklch(1 0 0 / 55%);
+        --control: oklch(1 0 0 / 70%);
+        --accent: oklch(0.4 0 0);
+        --muted-foreground: oklch(0.85 0 0);
+    }
+}
+
+/*
+ * Forced colors removes shadows and backgrounds, which draw the kit's focus
+ * rings, popup edges and selected states.
+ */
+@media (forced-colors: active) {
+    :focus-visible,
+    [data-slot="slider-thumb"]:has(:focus-visible),
+    [data-slot="otp-input-slot"][data-active],
+    [data-highlighted] {
+        outline: 2px solid Highlight !important;
+        outline-offset: -2px !important;
+    }
+    [popover],
+    [role="dialog"],
+    [role="alertdialog"],
+    [data-slot="toast"] {
+        border: 1px solid CanvasText;
+    }
+    [data-slot="radio-indicator"]::after,
+    [data-slot="switch-thumb"],
+    [data-slot="progress-indicator"],
+    [data-slot="slider-indicator"] {
+        forced-color-adjust: none;
+        background: CanvasText;
+    }
+    [data-slot="calendar-day"][data-selected],
+    [data-slot="toggle"][data-pressed],
+    [data-slot="tabs-tab"][data-selected],
+    [data-slot="segmented-control-item"][data-checked] {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+    }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -193,7 +250,7 @@
     @apply bg-background text-foreground;
     }
   html {
-    @apply font-sans;
+    @apply font-sans antialiased;
     }
   button, a, input, select, textarea, summary, label, [role="button"] {
     touch-action: manipulation;

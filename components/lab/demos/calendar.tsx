@@ -4,12 +4,17 @@ import * as React from "react"
 
 import {
   Calendar,
+  CalendarDay,
   CalendarGrid,
   CalendarHeader,
   CalendarHeading,
   CalendarMonthSelect,
+  CalendarMonths,
   CalendarNext,
   CalendarPrevious,
+  CalendarWeekday,
+  CalendarWeekdays,
+  CalendarWeeks,
   CalendarYearSelect,
 } from "@/components/ui/calendar"
 
@@ -27,7 +32,7 @@ export default function CalendarDemo() {
     <>
       <Demo
         title="Modes"
-        note="Empty, it renders the header and a grid. Dates are ISO strings, and the value's type follows the mode."
+        note="Empty, it renders the header and a grid. Dates are ISO strings, and the value’s type follows the mode."
       >
         <Case label="single">
           <Calendar today={today} defaultValue="2026-10-20" />
@@ -106,6 +111,24 @@ export default function CalendarDemo() {
               <CalendarNext />
             </CalendarHeader>
             <CalendarGrid />
+          </Calendar>
+        </Case>
+        <Case label="weekdays · weeks · days">
+          <Calendar today={today} defaultValue="2026-10-20">
+            <CalendarHeader />
+            <CalendarGrid>
+              <CalendarWeekdays>
+                {(index) => <CalendarWeekday index={index} />}
+              </CalendarWeekdays>
+              <CalendarWeeks>
+                {(cell) => <CalendarDay value={cell.date} />}
+              </CalendarWeeks>
+            </CalendarGrid>
+          </Calendar>
+        </Case>
+        <Case label="CalendarMonths · stacked">
+          <Calendar months={2} today={today} defaultMonth="2026-10">
+            <CalendarMonths count={2} className="flex-col" />
           </Calendar>
         </Case>
         <Case label="locale de">

@@ -96,7 +96,7 @@ export default function TabsDemo() {
           </Tabs>
         </Case>
         <Case label="one tab">
-          <Tabs>
+          <Tabs defaultValue="files">
             <TabsList aria-label="Files">
               <TabsTrigger value="files">Files</TabsTrigger>
             </TabsList>
@@ -319,7 +319,7 @@ export default function TabsDemo() {
                 <p>
                   These terms apply to every workspace on the Team and
                   Enterprise plans. By creating a workspace you agree to them on
-                  behalf of your organisation.
+                  behalf of your organization.
                 </p>
                 <p>
                   We may update these terms with 30 days notice. Changes that

@@ -39,7 +39,7 @@ export default function AccountMenu() {
         }
       >
         <Avatar className="size-6">
-          <AvatarFallback>HG</AvatarFallback>
+          <AvatarFallback aria-hidden="true">HG</AvatarFallback>
         </Avatar>
         <span className="min-w-0 truncate">Hollis Grant</span>
         <span className="min-w-0 flex-1 truncate text-left font-normal text-muted-foreground">

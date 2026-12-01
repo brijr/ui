@@ -5,6 +5,7 @@ import {
   PasswordInput as PasswordInputPrimitive,
   PasswordInputControl as PasswordInputControlPrimitive,
   PasswordInputToggle as PasswordInputTogglePrimitive,
+  createPasswordInputController,
 } from "@ui-sdk/react/password-input"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "cn"
@@ -27,7 +28,7 @@ function PasswordInput({
 }) {
   return (
     <PasswordInputPrimitive
-      className={cn(inputGroupClassName, "pr-0.75", className)}
+      className={cn(inputGroupClassName, "pe-0.75", className)}
       {...props}
     >
       {children ?? (
@@ -86,4 +87,9 @@ function PasswordInputToggle({
   )
 }
 
-export { PasswordInput, PasswordInputControl, PasswordInputToggle }
+export {
+  PasswordInput,
+  PasswordInputControl,
+  PasswordInputToggle,
+  createPasswordInputController,
+}

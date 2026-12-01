@@ -31,10 +31,14 @@ export default function TooltipDemo() {
         note="Use Pin open in the header to hold these four open."
       >
         {sides.map((side) => (
-          <Case key={side} label={side} className="mx-24 my-10">
+          <Case
+            key={side}
+            label={side}
+            className="in-data-room:mx-24 in-data-room:my-10"
+          >
             <Pinned>
               {(pin) => (
-                <Tooltip {...pin}>
+                <Tooltip open={pin.open}>
                   <TooltipTrigger render={<Button variant="outline" />}>
                     Hover
                   </TooltipTrigger>
@@ -124,7 +128,7 @@ export default function TooltipDemo() {
 
       <Demo
         title="Toolbar"
-        note="Once one tooltip is open, its neighbours open without a delay or animation."
+        note="Once one tooltip is open, its neighbors open without a delay or animation."
       >
         <div className="flex items-center gap-1">
           {toolbar.map(({ label, shortcut, Icon }) => (

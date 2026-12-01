@@ -197,7 +197,7 @@ export default function CardDemo() {
             <CardHeader>
               <CardTitle>Create project</CardTitle>
               <CardDescription>
-                Deploy a new project in one click.
+                Everyone in the workspace can see it.
               </CardDescription>
             </CardHeader>
             <CardContent>

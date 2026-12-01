@@ -35,7 +35,8 @@ export default function VerifyCode() {
       <CardHeader>
         <CardTitle render={<h3 />}>Check your email</CardTitle>
         <CardDescription>
-          We sent a 6-digit code to hollis@example.com. Here it is 123456.
+          We sent a 6-digit code to hollis@example.com. For this demo, it’s
+          123456.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -58,20 +59,27 @@ export default function VerifyCode() {
               <FieldError>That code isn’t right. Try again.</FieldError>
             ) : null}
           </Field>
-          <div className="flex min-h-8 items-center" aria-live="polite">
-            {verified ? (
-              <p className="flex items-center gap-2 text-success">
-                <CircleCheckIcon aria-hidden="true" className="size-4" />
-                Email confirmed
-              </p>
-            ) : null}
+          <div className="flex min-h-8 items-center">
+            <p aria-live="polite">
+              {verified ? (
+                <span className="flex items-center gap-2 text-success">
+                  <CircleCheckIcon aria-hidden="true" className="size-4" />
+                  Email confirmed
+                </span>
+              ) : wait > 0 ? (
+                <span className="sr-only">Code sent</span>
+              ) : null}
+            </p>
             {!verified ? (
               <Button
                 size="sm"
                 variant="outline"
                 disabled={wait > 0}
                 focusableWhenDisabled
-                onClick={() => setWait(30)}
+                onClick={() => {
+                  setCode("")
+                  setWait(30)
+                }}
               >
                 {wait > 0 ? "Code sent" : "Send a new code"}
                 {wait > 0 ? (

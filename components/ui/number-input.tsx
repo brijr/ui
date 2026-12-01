@@ -7,6 +7,7 @@ import {
   NumberInputIncrement as NumberInputIncrementPrimitive,
   NumberInputScrubArea as NumberInputScrubAreaPrimitive,
   NumberInputScrubAreaCursor as NumberInputScrubAreaCursorPrimitive,
+  createNumberInputController,
 } from "@ui-sdk/react/number-input"
 import { MinusIcon, MoveHorizontalIcon, PlusIcon } from "lucide-react"
 import { cn } from "cn"
@@ -82,7 +83,7 @@ function NumberInputControl({
     <NumberInputControlPrimitive
       className={cn(
         inputGroupControlClassName,
-        "px-1 text-center tabular-nums first:pl-2.25 first:text-left last:pr-2.25",
+        "px-1 text-center tabular-nums first:ps-2.25 first:text-start last:pe-2.25",
         className
       )}
       {...props}
@@ -152,7 +153,7 @@ function NumberInputScrubArea({
   return (
     <NumberInputScrubAreaPrimitive
       className={cn(
-        "inline-flex w-fit cursor-ew-resize items-center text-sm text-muted-foreground select-none in-data-[slot=number-input-group]:pl-2.25 data-[orientation=vertical]:cursor-ns-resize *:data-[slot=field-label]:cursor-[inherit] *:data-[slot=field-label]:text-foreground data-disabled:cursor-not-allowed",
+        "inline-flex w-fit cursor-ew-resize items-center text-sm text-muted-foreground select-none in-data-[slot=number-input-group]:ps-2.25 data-[orientation=vertical]:cursor-ns-resize *:data-[slot=field-label]:cursor-[inherit] *:data-[slot=field-label]:text-foreground data-disabled:cursor-not-allowed",
         className
       )}
       {...props}
@@ -194,4 +195,5 @@ export {
   NumberInputIncrement,
   NumberInputScrubArea,
   NumberInputScrubAreaCursor,
+  createNumberInputController,
 }

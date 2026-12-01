@@ -17,29 +17,38 @@ import { FileIcon, UploadIcon, XIcon } from "lucide-react"
 import { cn } from "cn"
 import { buttonVariants } from "@/components/ui/button"
 
+/** Whether the input around a part takes several files. The SDK's state leaves it out. */
+const MultipleContext = React.createContext(true)
+
 /** Empty, it renders a drop zone with a trigger, and the list of files. */
 function FileInput({
   className,
   children,
+  multiple = false,
+  directory = false,
   ...props
 }: Omit<React.ComponentProps<typeof FileInputPrimitive>, "className"> & {
   className?: string
 }) {
   return (
-    <FileInputPrimitive
-      className={cn(
-        "flex w-full min-w-0 flex-col items-start gap-2",
-        className
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          <FileInputDropzone />
-          <FileInputList />
-        </>
-      )}
-    </FileInputPrimitive>
+    <MultipleContext.Provider value={multiple || directory}>
+      <FileInputPrimitive
+        multiple={multiple}
+        directory={directory}
+        className={cn(
+          "flex w-full min-w-0 flex-col items-start gap-2",
+          className
+        )}
+        {...props}
+      >
+        {children ?? (
+          <>
+            <FileInputDropzone />
+            <FileInputList />
+          </>
+        )}
+      </FileInputPrimitive>
+    </MultipleContext.Provider>
   )
 }
 
@@ -52,12 +61,14 @@ function FileInputTrigger({
   ...props
 }: Omit<React.ComponentProps<typeof FileInputTriggerPrimitive>, "className"> &
   VariantProps<typeof buttonVariants> & { className?: string }) {
+  const multiple = React.useContext(MultipleContext)
+
   return (
     <FileInputTriggerPrimitive
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     >
-      {children ?? "Choose files"}
+      {children ?? (multiple ? "Choose files" : "Choose file")}
     </FileInputTriggerPrimitive>
   )
 }
@@ -73,10 +84,12 @@ function FileInputDropzone({
 > & {
   className?: string
 }) {
+  const multiple = React.useContext(MultipleContext)
+
   return (
     <FileInputDropzonePrimitive
       className={cn(
-        "flex w-full flex-wrap items-center gap-3 rounded-lg border border-dashed border-input p-3 text-sm text-muted-foreground transition-colors has-aria-invalid:border-destructive data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 data-drag-reject:text-destructive data-dragging:border-ring data-dragging:bg-muted/50 dark:bg-input/30 data-disabled:opacity-50 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+        "flex w-full flex-wrap items-center gap-3 rounded-lg border border-dashed border-input p-3 text-sm text-muted-foreground transition-colors has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive/20 data-drag-accept:border-ring data-drag-accept:bg-muted/50 data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 data-drag-reject:text-destructive dark:bg-input/30 dark:has-aria-invalid:ring-destructive/40 dark:data-drag-accept:bg-muted/50 dark:data-drag-reject:bg-destructive/20 data-disabled:opacity-50 data-disabled:**:data-disabled:opacity-100! [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -84,7 +97,11 @@ function FileInputDropzone({
       {children ?? (
         <>
           <UploadIcon aria-hidden="true" />
-          <p className="min-w-0 flex-1 basis-32">Drop or paste files here.</p>
+          <p className="min-w-0 flex-1 basis-32">
+            {multiple
+              ? "Drop or paste files here."
+              : "Drop or paste a file here."}
+          </p>
           <FileInputTrigger size="sm" />
         </>
       )}
@@ -125,7 +142,7 @@ function FileInputItem({
   return (
     <FileInputItemPrimitive
       className={cn(
-        "relative flex w-full min-w-0 items-center gap-2 rounded-lg bg-muted py-1 pr-1 pl-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:opacity-50 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg]:text-muted-foreground [&>svg:not([class*='size-'])]:size-4",
+        "relative flex w-full min-w-0 items-center gap-2 rounded-lg bg-muted py-1 ps-2.5 pe-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-disabled:opacity-50 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg]:text-muted-foreground [&>svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -161,7 +178,7 @@ function FileInputItemRemove({
   return (
     <FileInputItemRemovePrimitive
       className={cn(
-        "relative inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none not-data-disabled:hover:bg-foreground/10 not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none not-data-disabled:hover:bg-foreground/10 not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

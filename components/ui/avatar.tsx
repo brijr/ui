@@ -26,12 +26,18 @@ function Avatar({
 function AvatarImage({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof AvatarImagePrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof AvatarImagePrimitive>,
+  "className" | "children"
+> & {
   className?: string
 }) {
   return (
     <AvatarImagePrimitive
-      className={cn("aspect-square size-full object-cover", className)}
+      className={cn(
+        "aspect-square size-full rounded-[inherit] object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10",
+        className
+      )}
       {...props}
     />
   )

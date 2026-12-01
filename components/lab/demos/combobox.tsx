@@ -1,12 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { GlobeIcon, PlusIcon } from "lucide-react"
+import { FlagIcon, GlobeIcon, MinusIcon, PlusIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
   Combobox,
   ComboboxChip,
+  ComboboxChipRemove,
   ComboboxChips,
   ComboboxChipsInput,
   ComboboxChipsOverflow,
@@ -17,6 +18,7 @@ import {
   ComboboxFieldLabel,
   ComboboxGroup,
   ComboboxInput,
+  ComboboxInputTrigger,
   ComboboxItem,
   ComboboxItemIcon,
   ComboboxItemText,
@@ -104,27 +106,45 @@ function Chips() {
   )
 }
 
-function PopupCombobox({ size }: { size: (typeof sizes)[number] }) {
+function PopupCombobox({
+  label,
+  icon,
+  trigger,
+  defaultValue,
+  readOnly,
+}: {
+  label: string
+  icon?: React.ReactElement | null
+  trigger?: React.ComponentProps<typeof ComboboxTrigger>
+  defaultValue?: string
+  readOnly?: boolean
+}) {
   const popup = useComboboxPopup()
 
   return (
-    <Combobox defaultValue="jp" itemToLabel={toLabel} {...popup.root}>
+    <Combobox
+      defaultValue={defaultValue}
+      readOnly={readOnly}
+      itemToLabel={toLabel}
+      {...popup.root}
+    >
       <ComboboxTrigger
         {...popup.trigger}
-        size={size}
-        aria-label={`Country, ${size}`}
+        {...trigger}
+        aria-label={label}
         className="w-56"
       >
         <span className="truncate">
           <ComboboxValue>
-            {(state) => state.label || "Select a country"}
+            {(state) => state.label || "Choose a country"}
           </ComboboxValue>
         </span>
       </ComboboxTrigger>
       <ComboboxContent {...popup.content}>
         <ComboboxSearch
+          icon={icon}
           aria-label="Search countries"
-          placeholder="Search countries…"
+          placeholder="Search countries"
         />
         <ComboboxEmpty>No countries found.</ComboboxEmpty>
         <ComboboxList>
@@ -192,14 +212,14 @@ export default function ComboboxDemo() {
         title="Parts"
         note="Use Pin open in the header to hold this list open. Type “an” to see matches marked."
       >
-        <Case label="all parts · open" className="mb-80 w-64">
+        <Case label="all parts · open" className="w-64 in-data-room:mb-80">
           <Pinned>
             {(pin) => (
               <Combobox defaultValue="fr" itemToLabel={toLabel} {...pin}>
                 <div className="flex w-full flex-col gap-1.5">
                   <ComboboxFieldLabel>Shipping country</ComboboxFieldLabel>
                   <ComboboxInput
-                    placeholder="Search countries…"
+                    placeholder="Search countries"
                     clear={<ComboboxClear aria-label="Clear country" />}
                   />
                 </div>
@@ -240,7 +260,7 @@ export default function ComboboxDemo() {
       <Demo title="Input">
         <Case label="placeholder" className="w-56">
           <Combobox>
-            <ComboboxInput aria-label="Placeholder" placeholder="Search…" />
+            <ComboboxInput aria-label="Placeholder" placeholder="Search" />
             <CountryContent />
           </Combobox>
         </Case>
@@ -260,8 +280,21 @@ export default function ComboboxDemo() {
           <Combobox>
             <ComboboxInput
               aria-label="No trigger"
-              placeholder="Search…"
+              placeholder="Search"
               trigger={null}
+            />
+            <CountryContent />
+          </Combobox>
+        </Case>
+        <Case label="trigger · ComboboxInputTrigger" className="w-56">
+          <Combobox>
+            <ComboboxInput
+              aria-label="Own trigger"
+              trigger={
+                <ComboboxInputTrigger aria-label="Show countries">
+                  <GlobeIcon />
+                </ComboboxInputTrigger>
+              }
             />
             <CountryContent />
           </Combobox>
@@ -295,7 +328,7 @@ export default function ComboboxDemo() {
         </Case>
         <Case label="ComboboxStatus · loading" className="w-56">
           <Combobox status="loading" filter={false}>
-            <ComboboxInput aria-label="Loading" placeholder="Search…" />
+            <ComboboxInput aria-label="Loading" placeholder="Search" />
             <ComboboxContent>
               <ComboboxStatus>
                 {(state) => (state.loading ? "Loading countries…" : null)}
@@ -312,9 +345,38 @@ export default function ComboboxDemo() {
       >
         {sizes.map((size) => (
           <Case key={size} label={size}>
-            <PopupCombobox size={size} />
+            <PopupCombobox
+              label={`Country, ${size}`}
+              defaultValue="jp"
+              trigger={{ size }}
+            />
           </Case>
         ))}
+        <Case label="placeholder">
+          <PopupCombobox label="Country, empty" />
+        </Case>
+        <Case label="icon">
+          <PopupCombobox
+            label="Country, own icon"
+            icon={<FlagIcon aria-hidden="true" />}
+          />
+        </Case>
+        <Case label="icon null">
+          <PopupCombobox label="Country, no icon" icon={null} />
+        </Case>
+        <Case label="aria-invalid">
+          <PopupCombobox
+            label="Country, invalid"
+            trigger={{ "aria-invalid": true }}
+          />
+        </Case>
+        <Case label="readOnly">
+          <PopupCombobox
+            label="Country, read only"
+            defaultValue="jp"
+            readOnly
+          />
+        </Case>
         <Case label="disabled">
           <Combobox disabled defaultValue="jp" itemToLabel={toLabel}>
             <ComboboxTrigger aria-label="Disabled country" className="w-56">
@@ -339,6 +401,43 @@ export default function ComboboxDemo() {
               />
             </ComboboxChips>
             <CountryContent />
+          </Combobox>
+        </Case>
+        <Case label="remove · ComboboxChipRemove" className="w-full max-w-sm">
+          <Combobox multiple defaultValue={["fr"]} itemToLabel={toLabel}>
+            <ComboboxChips>
+              <ComboboxValue>
+                {(state) =>
+                  (state.value as string[]).map((value, index) => (
+                    <ComboboxChip
+                      key={value}
+                      value={value}
+                      remove={
+                        <ComboboxChipRemove
+                          aria-label={`Remove ${state.labels[index]}`}
+                        >
+                          <MinusIcon />
+                        </ComboboxChipRemove>
+                      }
+                    >
+                      {state.labels[index]}
+                    </ComboboxChip>
+                  ))
+                }
+              </ComboboxValue>
+              <ComboboxChipsInput aria-label="Own remove button" />
+            </ComboboxChips>
+            <CountryContent />
+          </Combobox>
+        </Case>
+        <Case label="remove null" className="w-full max-w-sm">
+          <Combobox multiple defaultValue={["fr"]} itemToLabel={toLabel}>
+            <ComboboxChips>
+              <ComboboxChip value="fr" remove={null}>
+                France
+              </ComboboxChip>
+              <ComboboxChipsInput aria-label="No remove button" />
+            </ComboboxChips>
           </Combobox>
         </Case>
         <Case label="wrapping · select all" className="w-full max-w-sm">
@@ -429,7 +528,7 @@ export default function ComboboxDemo() {
           <Field name="country" className="w-full">
             <FieldLabel>Country</FieldLabel>
             <Combobox required autoHighlight itemToLabel={toLabel}>
-              <ComboboxInput placeholder="Search countries…" />
+              <ComboboxInput placeholder="Search countries" />
               <CountryContent />
             </Combobox>
             <FieldDescription>Where we ship your order.</FieldDescription>

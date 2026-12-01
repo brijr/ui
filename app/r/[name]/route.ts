@@ -11,6 +11,9 @@ export const runtime = "nodejs"
 // server, or the CLI would fetch it from GitHub's default branch instead.
 const GITHUB_SOURCE = "brijr/ui/"
 
+// Items only change with a deployment, and each deployment has its own cache.
+const cached = { "Cache-Control": "public, max-age=0, s-maxage=86400" }
+
 function itemNameFromParam(name: string) {
   return name.endsWith(".json") ? name.slice(0, -5) : name
 }
@@ -51,12 +54,15 @@ export async function GET(
   if (itemName === "registry") {
     try {
       const registry = await loadRegistry()
-      return Response.json({
-        ...registry,
-        items: registry.items?.map((item) =>
-          withLocalDependencies(item, origin)
-        ),
-      })
+      return Response.json(
+        {
+          ...registry,
+          items: registry.items?.map((item) =>
+            withLocalDependencies(item, origin)
+          ),
+        },
+        { headers: cached }
+      )
     } catch (error) {
       console.error(error)
       return Response.json(
@@ -68,7 +74,9 @@ export async function GET(
 
   try {
     const item = await loadRegistryItem(itemName)
-    return Response.json(withLocalDependencies(item, origin))
+    return Response.json(withLocalDependencies(item, origin), {
+      headers: cached,
+    })
   } catch (error) {
     if (error instanceof RegistryItemNotFoundError) {
       return Response.json(

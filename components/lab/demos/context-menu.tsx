@@ -15,6 +15,7 @@ import {
   ContextMenuGroup,
   ContextMenuGroupLabel,
   ContextMenuItem,
+  ContextMenuItemIcon,
   ContextMenuLabel,
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
@@ -47,20 +48,22 @@ export default function ContextMenuDemo() {
             </ContextMenuTrigger>
             <ContextMenuContent className="w-56">
               <ContextMenuLabel>Page</ContextMenuLabel>
-              <ContextMenuItem>
-                <ArrowLeftIcon />
+              <ContextMenuItem shortcut="mod+[">
+                <ContextMenuItemIcon mirror>
+                  <ArrowLeftIcon />
+                </ContextMenuItemIcon>
                 Back
-                <ContextMenuShortcut>⌘[</ContextMenuShortcut>
               </ContextMenuItem>
-              <ContextMenuItem disabled>
-                <ArrowRightIcon />
+              <ContextMenuItem disabled shortcut="mod+]">
+                <ContextMenuItemIcon mirror>
+                  <ArrowRightIcon />
+                </ContextMenuItemIcon>
                 Forward
-                <ContextMenuShortcut>⌘]</ContextMenuShortcut>
               </ContextMenuItem>
               <ContextMenuItem>
                 <RotateCwIcon />
                 Reload
-                <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+                <ContextMenuShortcut>F5</ContextMenuShortcut>
               </ContextMenuItem>
               <ContextMenuItem shortcut="mod+s">Save page as…</ContextMenuItem>
               <ContextMenuSeparator />
@@ -93,10 +96,9 @@ export default function ContextMenuDemo() {
                 </ContextMenuSubContent>
               </ContextMenuSub>
               <ContextMenuSeparator />
-              <ContextMenuItem variant="destructive">
+              <ContextMenuItem variant="destructive" shortcut="mod+backspace">
                 <Trash2Icon />
                 Delete
-                <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
               </ContextMenuItem>
               <ContextMenuItem variant="destructive" disabled>
                 Delete forever
@@ -172,9 +174,8 @@ export default function ContextMenuDemo() {
               Long labels
             </ContextMenuTrigger>
             <ContextMenuContent>
-              <ContextMenuItem>
+              <ContextMenuItem shortcut="mod+shift+m">
                 Move to the shared folder for the whole design team
-                <ContextMenuShortcut>⌘⇧M</ContextMenuShortcut>
               </ContextMenuItem>
               <ContextMenuItem>Short</ContextMenuItem>
             </ContextMenuContent>

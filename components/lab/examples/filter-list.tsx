@@ -42,6 +42,7 @@ const variants = {
 export default function FilterList() {
   const [query, setQuery] = React.useState("")
   const [shown, setShown] = React.useState<string[]>([])
+  const search = React.useRef<HTMLInputElement>(null)
   const found = projects.filter(
     (project) =>
       project.name.toLowerCase().includes(query.trim().toLowerCase()) &&
@@ -49,6 +50,7 @@ export default function FilterList() {
   )
 
   function clear() {
+    search.current?.focus()
     setQuery("")
     setShown([])
   }
@@ -66,7 +68,10 @@ export default function FilterList() {
                 <SearchIcon aria-hidden="true" />
               </InputGroupAddon>
               <InputGroupInput
+                ref={search}
                 type="search"
+                autoComplete="off"
+                spellCheck={false}
                 aria-label="Search projects"
                 placeholder="Search"
                 value={query}

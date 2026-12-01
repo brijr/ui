@@ -26,12 +26,12 @@ const roles = [
 ]
 
 export default function InvitePeople() {
-  const [email, setEmail] = React.useState("")
-  const [role, setRole] = React.useState("member")
+  const [taken, setTaken] = React.useState(false)
   const [invites, setInvites] = React.useState([
-    { email: "theo@example.com", role: "member" },
+    { email: "lena@example.com", role: "member" },
   ])
-  const taken = invites.some((invite) => invite.email === email.trim())
+  const input = React.useRef<HTMLInputElement>(null)
+  const pending = React.useId()
 
   return (
     <Card>
@@ -47,35 +47,43 @@ export default function InvitePeople() {
             className="flex flex-col gap-3"
             onSubmit={(event) => {
               event.preventDefault()
-              if (taken) return
-              setInvites([...invites, { email: email.trim(), role }])
-              setEmail("")
+              const form = event.currentTarget
+              const data = new FormData(form)
+              const email = String(data.get("email")).toLowerCase()
+              if (invites.some((invite) => invite.email === email)) {
+                setTaken(true)
+                return
+              }
+              setInvites([
+                ...invites,
+                { email, role: String(data.get("role")) },
+              ])
+              form.reset()
             }}
           >
             <Field name="email" invalid={taken || undefined}>
               <FieldLabel>Email</FieldLabel>
               <Input
+                ref={input}
                 type="email"
                 required
                 autoComplete="off"
                 placeholder="name@example.com"
-                value={email}
-                onValueChange={(next) => setEmail(next)}
+                onValueChange={() => setTaken(false)}
               />
               {taken ? (
                 <FieldError>They already have an invite.</FieldError>
               ) : (
-                <FieldError match="typeMismatch">
-                  Enter a full email address.
-                </FieldError>
+                <>
+                  <FieldError match="valueMissing">Enter an email.</FieldError>
+                  <FieldError match="typeMismatch">
+                    Enter a full email address.
+                  </FieldError>
+                </>
               )}
             </Field>
             <div className="flex gap-2">
-              <Select
-                items={roles}
-                value={role}
-                onValueChange={(next) => next && setRole(next)}
-              >
+              <Select name="role" items={roles} defaultValue="member">
                 <SelectTrigger aria-label="Role" className="flex-1">
                   <SelectValue />
                 </SelectTrigger>
@@ -90,32 +98,42 @@ export default function InvitePeople() {
               <Button type="submit">Send invite</Button>
             </div>
           </form>
-          {invites.length > 0 ? (
-            <ul aria-label="Pending invites" className="flex flex-col gap-1">
-              {invites.map((invite) => (
-                <li key={invite.email} className="flex items-center gap-2">
-                  <span className="min-w-0 flex-1 truncate">
-                    {invite.email}
-                  </span>
-                  <span className="text-muted-foreground capitalize">
-                    {invite.role}
-                  </span>
-                  <Button
-                    size="xs"
-                    variant="ghost"
-                    aria-label={`Cancel invite to ${invite.email}`}
-                    onClick={() =>
-                      setInvites(invites.filter((item) => item !== invite))
-                    }
-                  >
-                    Cancel
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-muted-foreground">No pending invites.</p>
-          )}
+          <div className="flex flex-col gap-1">
+            <h4 id={pending} aria-live="polite" className="font-medium">
+              {invites.length > 0
+                ? `${invites.length} pending`
+                : "No pending invites"}
+            </h4>
+            {invites.length > 0 ? (
+              <ul aria-labelledby={pending} className="flex flex-col gap-1">
+                {invites.map((invite) => (
+                  <li key={invite.email} className="flex items-center gap-2">
+                    <span className="min-w-0 flex-1 truncate">
+                      {invite.email}
+                    </span>
+                    <span className="text-muted-foreground">
+                      {roles.find(({ value }) => value === invite.role)?.label}
+                    </span>
+                    <Button
+                      size="xs"
+                      variant="ghost"
+                      aria-label={`Cancel invite to ${invite.email}`}
+                      onClick={(event) => {
+                        const row = event.currentTarget.closest("li")
+                        const next =
+                          row?.nextElementSibling ?? row?.previousElementSibling
+                        const target = next?.querySelector("button")
+                        ;(target ?? input.current)?.focus()
+                        setInvites(invites.filter((item) => item !== invite))
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
         </div>
       </CardContent>
     </Card>

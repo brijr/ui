@@ -29,8 +29,21 @@ function Markdown({
       "data-slot": "markdown",
       "data-streaming": streaming || undefined,
       className: cn(
-        "w-full min-w-0 text-sm leading-relaxed wrap-break-word [&_:is(ol,ul)]:ps-5 [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.875em] [&_a:not([data-slot])]:underline [&_a:not([data-slot])]:underline-offset-4 [&_blockquote]:border-s-2 [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground [&_del]:text-muted-foreground [&_img]:max-w-full [&_img]:rounded-lg [&_li]:mt-1 [&_li::marker]:text-muted-foreground [&_li>:is(ol,ul)]:mt-1 [&_ol]:list-decimal [&_strong]:font-medium [&_ul]:list-disc [&_ul:has(>li>input)]:list-none [&_ul:has(>li>input)]:ps-0 [&>*+*]:mt-4 [&>*+:is(h1,h2,h3,h4,h5,h6)]:mt-6 [&>:is(h1,h2,h3,h4,h5,h6)]:font-medium [&>:is(h1,h2,h3,h4,h5,h6)+*]:mt-2 [&>h1]:text-lg [&>h1]:tracking-tight [&>h2]:text-base [&>hr]:border-border",
-        "data-streaming:[&>:is(ol,ul):last-child>li:last-child]:after:ms-1 data-streaming:[&>:is(ol,ul):last-child>li:last-child]:after:inline-block data-streaming:[&>:is(ol,ul):last-child>li:last-child]:after:h-[1em] data-streaming:[&>:is(ol,ul):last-child>li:last-child]:after:w-0.5 data-streaming:[&>:is(ol,ul):last-child>li:last-child]:after:translate-y-[0.15em] data-streaming:[&>:is(ol,ul):last-child>li:last-child]:after:bg-current data-streaming:[&>:is(p,h1,h2,h3,h4,h5,h6):last-child]:after:ms-1 data-streaming:[&>:is(p,h1,h2,h3,h4,h5,h6):last-child]:after:inline-block data-streaming:[&>:is(p,h1,h2,h3,h4,h5,h6):last-child]:after:h-[1em] data-streaming:[&>:is(p,h1,h2,h3,h4,h5,h6):last-child]:after:w-0.5 data-streaming:[&>:is(p,h1,h2,h3,h4,h5,h6):last-child]:after:translate-y-[0.15em] data-streaming:[&>:is(p,h1,h2,h3,h4,h5,h6):last-child]:after:bg-current",
+        "w-full min-w-0 text-sm leading-relaxed wrap-break-word whitespace-normal",
+        // Space between blocks, and inside quotes and list items.
+        "[&_blockquote>*+*]:mt-2 [&_li>*+:is(p,h1,h2,h3,h4,h5,h6)]:mt-2 [&_li>:is(ol,ul)]:mt-1 [&_li>:is(pre,figure,blockquote,div)]:mt-2 [&>*+*]:mt-4 [&>*+:is(h1,h2,h3,h4,h5,h6)]:mt-6 [&>:is(h1,h2,h3,h4,h5,h6)+*]:mt-2",
+        // Line length. Fences and tables keep the full width.
+        "[&>:is(p,ol,ul,blockquote)]:max-w-[36em]",
+        // Headings and wrapping.
+        "[&_:is(p,li)]:text-pretty [&>:is(h1,h2,h3,h4,h5,h6)]:font-medium [&>:is(h1,h2,h3,h4,h5,h6)]:text-balance [&>h1]:text-xl [&>h1]:leading-snug [&>h1]:tracking-[-0.01em] [&>h2]:text-base [&>h2]:leading-snug",
+        // Lists. A checkbox sits where the marker would.
+        "[&_:is(li,li>p)>input]:-ms-5 [&_:is(li,li>p)>input]:me-0.5 [&_:is(li,li>p)>input]:size-3.5 [&_li+li]:mt-1 [&_li::marker]:text-muted-foreground [&_li::marker]:tabular-nums [&_li:has(>:is(p,pre,figure,blockquote,div))+li]:mt-2 [&_li:has(>input,>p>input)]:list-none [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:list-disc [&_ul]:ps-5",
+        // Inline.
+        "[&_:is(blockquote,del)_:not(pre)>code]:text-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-foreground/5 [&_:not(pre)>code]:box-decoration-clone [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.875em] dark:[&_:not(pre)>code]:bg-foreground/10 [&_a:not([data-slot])]:underline [&_a:not([data-slot])]:underline-offset-4 [&_del]:text-muted-foreground [&_del>code]:text-foreground [&_strong]:font-medium",
+        // Quotes, rules and images.
+        "[&_blockquote]:border-s-2 [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground [&_img]:max-w-full [&_img]:rounded-lg [&_img]:outline-1 [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10 [&>hr]:border-border",
+        // The caret, after the last line of text.
+        "data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:ms-1 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:inline-block data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:h-[1em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:w-0.5 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:translate-y-[0.15em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:bg-current",
         className
       ),
       ...props,
@@ -59,13 +72,15 @@ function textOf(node: React.ReactNode): string {
   return ""
 }
 
-/** A code fence as a CodeBlock. Highlighted children are kept. */
+/** A code fence as a CodeBlock. Highlighted children and a parser's own `code` component are kept. */
 function MarkdownPre({
   children,
-}: Omit<React.ComponentProps<"pre">, "ref"> & FromParser) {
-  const code = React.Children.toArray(children).find((child) =>
-    React.isValidElement<CodeProps>(child)
-  ) as React.ReactElement<CodeProps> | undefined
+}: { children?: React.ReactNode } & FromParser) {
+  const code = React.Children.toArray(children).find(
+    (child): child is React.ReactElement<CodeProps> =>
+      React.isValidElement(child)
+  )
+  const custom = code !== undefined && typeof code.type !== "string"
   const content = code ? code.props.children : children
   const language = /(?:^|\s)language-(\S+)/.exec(
     code?.props.className ?? ""
@@ -77,7 +92,9 @@ function MarkdownPre({
   return (
     <CodeBlock code={textOf(content).replace(/\n$/, "")} language={language}>
       <CodeBlockHeader />
-      <CodeBlockContent>{highlighted ? content : undefined}</CodeBlockContent>
+      <CodeBlockContent bare={custom}>
+        {custom ? code : highlighted ? content : undefined}
+      </CodeBlockContent>
     </CodeBlock>
   )
 }
@@ -85,23 +102,31 @@ function MarkdownPre({
 /** A table that scrolls sideways when it is wider than the text. */
 function MarkdownTable({
   className,
+  "aria-label": label = "Table",
+  render,
   ...props
-}: React.ComponentProps<"table"> & FromParser) {
+}: Omit<PartProps<"table">, "className"> & {
+  className?: string
+} & FromParser) {
   return (
     <ScrollArea
       role="group"
-      aria-label="Table"
+      aria-label={label}
       scrollbar={<ScrollBar orientation="horizontal" />}
       className="w-full"
     >
-      <table
-        data-slot="markdown-table"
-        className={cn(
-          "w-full text-sm [&_:is(td,th)]:border-b [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:text-start [&_:is(td,th)]:align-top [&_:is(td,th):first-child]:ps-0 [&_:is(td,th)[align=right]]:text-end [&_th]:font-medium [&_th]:whitespace-nowrap",
-          className
-        )}
-        {...withoutNode(props)}
-      />
+      {renderElement(
+        "table",
+        {
+          "data-slot": "markdown-table",
+          className: cn(
+            "w-full text-sm tabular-nums [&_:is(td,th)]:border-b [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:text-start [&_:is(td,th)]:align-top [&_:is(td,th):first-child]:ps-0 [&_:is(td,th)[align=center]]:text-center [&_:is(td,th)[align=right]]:text-right [&_td]:min-w-24 [&_th]:font-medium [&_th]:whitespace-nowrap",
+            className
+          ),
+          ...withoutNode(props),
+        },
+        render
+      )}
     </ScrollArea>
   )
 }
@@ -110,22 +135,25 @@ function MarkdownTable({
 function MarkdownLink({
   className,
   href,
+  render,
   ...props
-}: React.ComponentProps<"a"> & FromParser) {
+}: Omit<PartProps<"a">, "className"> & { className?: string } & FromParser) {
   const external = /^(https?:)?\/\//i.test(href ?? "")
 
-  return (
-    <a
-      data-slot="markdown-link"
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer nofollow" : undefined}
-      className={cn(
+  return renderElement(
+    "a",
+    {
+      "data-slot": "markdown-link",
+      href,
+      target: external ? "_blank" : undefined,
+      rel: external ? "noopener noreferrer nofollow" : undefined,
+      className: cn(
         "rounded-sm underline underline-offset-4 outline-none hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
         className
-      )}
-      {...withoutNode(props)}
-    />
+      ),
+      ...withoutNode(props),
+    },
+    render
   )
 }
 

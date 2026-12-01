@@ -5,8 +5,8 @@ import { Loader2Icon } from "lucide-react"
 const sizes = { sm: "0.875rem", default: "1rem", lg: "1.5rem" } as const
 
 /**
- * Announces itself as "Loading". Beside text that already says so, pass
- * `aria-hidden` to make it decorative. `size` sets the svg's own width and
+ * Named "Loading" for screen readers. It isn't a live region: to announce the
+ * wait, put it in one with text. Beside text that already says so, pass `aria-hidden` to make it decorative. `size` sets the svg's own width and
  * height, so a Button, Badge or a `size-*` class can still size it.
  */
 function Spinner({
@@ -25,7 +25,7 @@ function Spinner({
       data-slot="spinner"
       data-size={size}
       size={sizes[size]}
-      role={decorative ? undefined : "status"}
+      role={decorative ? undefined : "img"}
       aria-label={decorative ? undefined : label}
       aria-hidden={decorative || undefined}
       className={cn(

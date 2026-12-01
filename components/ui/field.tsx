@@ -10,6 +10,7 @@ import {
   FieldSet as FieldSetPrimitive,
   useFieldControl,
 } from "@ui-sdk/react/field"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { cn } from "cn"
 
 function FieldSet({
@@ -36,7 +37,7 @@ function FieldLegend({
     <FieldLegendPrimitive
       className={cn(
         // A legend is not a flex item, so the set's gap never reaches it.
-        "mb-2 text-sm leading-snug font-medium data-disabled:opacity-50",
+        "mb-2 text-sm font-medium data-disabled:opacity-50",
         className
       )}
       {...props}
@@ -71,7 +72,7 @@ function Field({
     <FieldPrimitive
       data-orientation={orientation}
       className={cn(
-        "group/field flex min-w-0 flex-col gap-1.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:items-start data-[orientation=horizontal]:gap-2",
+        "group/field flex min-w-0 flex-col gap-1.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:items-start data-[orientation=horizontal]:gap-2 data-[orientation=horizontal]:[&>:is([data-slot=checkbox],[data-slot=radio],[data-slot=switch][data-size=sm])]:mt-0.5",
         className
       )}
       {...props}
@@ -79,13 +80,19 @@ function Field({
   )
 }
 
-function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="field-content"
-      className={cn("flex min-w-0 flex-1 flex-col gap-1.5", className)}
-      {...props}
-    />
+function FieldContent({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "field-content",
+      className: cn("flex min-w-0 flex-1 flex-col gap-1.5", className),
+      ...props,
+    },
+    render
   )
 }
 
@@ -98,8 +105,9 @@ function FieldLabel({
   return (
     <FieldLabelPrimitive
       className={cn(
+        // Text around a link stays one line of text. A control or an icon gets a gap.
         // Dims with a disabled Field, and when only its own control is disabled.
-        "group/field-label flex w-fit items-center gap-2 text-sm leading-snug font-medium select-none group-has-[[aria-labelledby][data-disabled]]/field:opacity-50 data-invalid:text-destructive data-required:after:-ms-1.5 data-required:after:text-destructive data-required:after:content-['*'/''] data-disabled:opacity-50",
+        "group/field-label flex w-fit max-w-full items-center gap-2 text-sm font-medium wrap-break-word select-none group-has-[[aria-labelledby][data-disabled]]/field:opacity-50 group-data-[orientation=horizontal]/field:grow group-data-[orientation=horizontal]/field:in-data-[slot=field-content]:w-full has-[>:is(a,b,strong,em,code)]:not-has-[>[data-slot]]:block data-invalid:text-destructive data-required:after:-ms-1.5 data-required:after:self-start data-required:after:text-destructive data-required:after:content-['*'/''] data-required:has-[>:is(a,b,strong,em,code)]:not-has-[>[data-slot]]:after:ms-0.5 data-disabled:opacity-50",
         // Wrapping a whole Field makes a choice card, which draws the focus ring for the control inside.
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-input has-[>[data-slot=field]]:p-3 has-[>[data-slot=field]]:font-normal has-[>[data-slot=field]]:transition-colors has-[>[data-slot=field]]:after:hidden has-[>[data-slot=field]]:has-data-checked:border-primary has-[>[data-slot=field]]:has-data-checked:bg-primary/5 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50",
         className
@@ -134,7 +142,10 @@ function FieldError({
 }) {
   return (
     <FieldErrorPrimitive
-      className={cn("text-sm text-pretty text-destructive", className)}
+      className={cn(
+        "text-sm text-pretty wrap-break-word text-destructive",
+        className
+      )}
       {...props}
     />
   )

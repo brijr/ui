@@ -29,18 +29,31 @@ const dollars = (amount: number) =>
 
 export default function OrderSummary() {
   const [items, setItems] = React.useState(start)
+  const title = React.useRef<HTMLHeadingElement>(null)
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle render={<h3 />}>Your order</CardTitle>
+        <CardTitle
+          render={<h3 ref={title} tabIndex={-1} className="outline-none" />}
+        >
+          Your order
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
           <div className="flex flex-col items-start gap-3">
-            <p className="text-muted-foreground">Nothing here yet.</p>
-            <Button size="sm" variant="outline" onClick={() => setItems(start)}>
+            <p className="text-muted-foreground">Your order is empty.</p>
+            <Button
+              size="sm"
+              variant="outline"
+              autoFocus
+              onClick={() => {
+                title.current?.focus()
+                setItems(start)
+              }}
+            >
               Put items back
             </Button>
           </div>
@@ -63,27 +76,35 @@ export default function OrderSummary() {
                     setItems(
                       items.map((other) =>
                         other === item
-                          ? { ...item, quantity: next ?? 1 }
+                          ? { ...item, quantity: next ?? item.quantity }
                           : other
                       )
                     )
                   }
                 >
                   <NumberInputGroup>
-                    <NumberInputDecrement aria-label="One fewer" />
+                    <NumberInputDecrement
+                      aria-label={`One fewer ${item.name}`}
+                    />
                     <NumberInputControl
                       aria-label={`Quantity of ${item.name}`}
                     />
-                    <NumberInputIncrement aria-label="One more" />
+                    <NumberInputIncrement
+                      aria-label={`One more ${item.name}`}
+                    />
                   </NumberInputGroup>
                 </NumberInput>
                 <Button
                   variant="ghost"
                   size="icon-xs"
                   aria-label={`Remove ${item.name}`}
-                  onClick={() =>
+                  onClick={(event) => {
+                    const row = event.currentTarget.closest("li")
+                    const next =
+                      row?.nextElementSibling ?? row?.previousElementSibling
+                    next?.querySelector<HTMLElement>(":scope > button")?.focus()
                     setItems(items.filter((other) => other !== item))
-                  }
+                  }}
                 >
                   <XIcon />
                 </Button>
@@ -94,6 +115,7 @@ export default function OrderSummary() {
       </CardContent>
       <CardFooter className="justify-between gap-2">
         <span aria-live="polite" className="font-medium tabular-nums">
+          <span className="font-normal text-muted-foreground">Total</span>{" "}
           {dollars(total)}
         </span>
         <Button size="sm" disabled={items.length === 0} focusableWhenDisabled>

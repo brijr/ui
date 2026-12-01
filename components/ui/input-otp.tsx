@@ -4,6 +4,7 @@ import {
   OTPInputGroup as OTPInputGroupPrimitive,
   OTPInputSeparator as OTPInputSeparatorPrimitive,
   OTPInputSlot as OTPInputSlotPrimitive,
+  createOTPInputController,
 } from "@ui-sdk/react/otp-input"
 import { MinusIcon } from "lucide-react"
 import { cn } from "cn"
@@ -17,7 +18,7 @@ function InputOTP({
   return (
     <OTPInputPrimitive
       className={cn(
-        "group/input-otp flex w-fit items-center gap-2 has-disabled:cursor-not-allowed",
+        "group/input-otp isolate flex w-fit max-w-full items-center gap-2 **:disabled:cursor-not-allowed",
         className
       )}
       {...props}
@@ -33,7 +34,7 @@ function InputOTPGroup({
 }) {
   return (
     <OTPInputGroupPrimitive
-      className={cn("flex items-center gap-2", className)}
+      className={cn("flex min-w-0 items-center gap-1 sm:gap-2", className)}
       {...props}
     />
   )
@@ -48,7 +49,7 @@ function InputOTPSlot({
   return (
     <OTPInputSlotPrimitive
       className={cn(
-        "relative flex size-10 items-center justify-center rounded-lg border border-input bg-transparent text-sm transition outline-none group-has-[[aria-invalid=true]]/input-otp:border-destructive group-has-[[aria-invalid=true]]/input-otp:ring-3 group-has-[[aria-invalid=true]]/input-otp:ring-destructive/20 data-[fake-caret]:after:absolute data-[fake-caret]:after:h-4 data-[fake-caret]:after:w-px data-[fake-caret]:after:animate-caret-blink data-[fake-caret]:after:bg-foreground motion-reduce:data-[fake-caret]:after:animate-none dark:bg-input/30 data-disabled:opacity-50 data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 group-has-[[aria-invalid=true]]/input-otp:data-active:ring-destructive/60",
+        "relative flex size-10 min-w-0 items-center justify-center rounded-lg border border-input bg-transparent text-base transition-colors outline-none group-has-[[aria-invalid=true]]/input-otp:border-destructive group-has-[[aria-invalid=true]]/input-otp:ring-3 group-has-[[aria-invalid=true]]/input-otp:ring-destructive/20 group-has-[input:read-only:not(:disabled)]/input-otp:bg-muted/50 data-[fake-caret]:after:absolute data-[fake-caret]:after:h-4 data-[fake-caret]:after:w-px data-[fake-caret]:after:animate-caret-blink data-[fake-caret]:after:bg-foreground motion-reduce:data-[fake-caret]:after:animate-none dark:bg-input/30 dark:group-has-[[aria-invalid=true]]/input-otp:ring-destructive/40 pointer-fine:text-sm data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 data-active:z-1 data-active:border-ring data-active:ring-3 data-active:ring-ring/50 group-has-[[aria-invalid=true]]/input-otp:data-active:ring-destructive/60 dark:group-has-[[aria-invalid=true]]/input-otp:data-active:ring-destructive/70",
         className
       )}
       {...props}
@@ -76,4 +77,10 @@ function InputOTPSeparator({
   )
 }
 
-export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }
+export {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+  InputOTPSeparator,
+  createOTPInputController,
+}

@@ -7,12 +7,14 @@ import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox"
 import {
   Field,
   FieldContent,
+  FieldControl,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
   FieldSet,
+  useFieldControl,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import {
@@ -32,6 +34,7 @@ import {
 import { Slider, SliderValue } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 import { Case, Demo } from "../demo"
 
@@ -72,7 +75,7 @@ function OtpSlots() {
 
 function RoleSelect(props: { required?: boolean }) {
   return (
-    <Select items={roles} placeholder="Select a role" {...props}>
+    <Select items={roles} placeholder="Choose a role" {...props}>
       <SelectTrigger className="w-full">
         <SelectValue />
       </SelectTrigger>
@@ -87,7 +90,15 @@ function RoleSelect(props: { required?: boolean }) {
   )
 }
 
-/** Every control the kit ships, each inside a Field, in one state. */
+/** A control of your own, joined to the field around it. */
+function ColorInput(props: React.ComponentProps<"input">) {
+  const field = useFieldControl()
+  const input = { type: "color", name: field?.name, ...props }
+
+  return <input {...(field ? field.props(input) : input)} />
+}
+
+/** One of each basic control, inside a Field, in one state. */
 function ControlFields({ id, invalid, disabled, required }: FieldCaseProps) {
   // `undefined` leaves validation to the browser; `true` shows the error now.
   const field = { invalid: invalid || undefined, disabled }
@@ -167,6 +178,16 @@ function ControlFields({ id, invalid, disabled, required }: FieldCaseProps) {
         </RadioGroup>
         <FieldDescription>You can change it later.</FieldDescription>
         <FieldError match={invalid}>Choose a plan.</FieldError>
+      </Field>
+
+      <Field id={`${id}-toggle-group`} {...field}>
+        <FieldLabel>Days</FieldLabel>
+        <ToggleGroup variant="outline" multiple>
+          <ToggleGroupItem value="sat">Sat</ToggleGroupItem>
+          <ToggleGroupItem value="sun">Sun</ToggleGroupItem>
+        </ToggleGroup>
+        <FieldDescription>When we can call you.</FieldDescription>
+        <FieldError match={invalid}>Choose a day.</FieldError>
       </Field>
 
       <Field id={`${id}-slider`} {...field}>
@@ -422,7 +443,7 @@ export default function FieldDemo() {
       <Demo
         title="Invalid"
         layout="stack"
-        note="`invalid` on the Field marks the control and shows the error now, for a message from your server or form library."
+        note="invalid on the Field marks the control and shows the error now, for a message from your server or form library."
       >
         <ControlFields id="field-demo-invalid" invalid />
       </Demo>
@@ -430,7 +451,7 @@ export default function FieldDemo() {
       <Demo
         title="Disabled"
         layout="stack"
-        note="`disabled` on the Field disables the control and dims the label and description."
+        note="disabled on the Field disables the control and dims the label and description."
       >
         <ControlFields id="field-demo-disabled" disabled />
       </Demo>
@@ -449,6 +470,32 @@ export default function FieldDemo() {
         note="Press Save with the form empty. Each control turns invalid, its error shows and the first one takes focus. Errors clear as you fix them."
       >
         <NativeValidationForm />
+      </Demo>
+
+      <Demo
+        title="Your own control"
+        note="FieldControl connects a native element. useFieldControl lets a component of yours join the field."
+      >
+        <Case label="FieldControl">
+          <Field>
+            <FieldLabel>Department</FieldLabel>
+            <FieldControl
+              render={
+                <select className="h-9 rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:pointer-fine:text-sm" />
+              }
+              defaultValue="design"
+            >
+              <option value="design">Design</option>
+              <option value="sales">Sales</option>
+            </FieldControl>
+          </Field>
+        </Case>
+        <Case label="useFieldControl">
+          <Field>
+            <FieldLabel>Accent color</FieldLabel>
+            <ColorInput defaultValue="#2563eb" />
+          </Field>
+        </Case>
       </Demo>
 
       <Demo title="Layout" layout="stack">
@@ -554,7 +601,7 @@ export default function FieldDemo() {
       <Demo
         title="Complete form"
         layout="stack"
-        note="Field sets, native validation, a server error and reset together. Values submit under each Field's name."
+        note="Field sets, native validation, a server error and reset together. Values submit under each Field’s name."
       >
         <CompleteForm />
       </Demo>

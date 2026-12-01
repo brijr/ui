@@ -16,6 +16,7 @@ import {
   MenubarGroup,
   MenubarGroupLabel,
   MenubarItem,
+  MenubarItemIcon,
   MenubarLabel,
   MenubarMenu,
   MenubarRadioGroup,
@@ -40,12 +41,8 @@ function EditMenu() {
     <MenubarMenu>
       <MenubarTrigger>Edit</MenubarTrigger>
       <MenubarContent>
-        <MenubarItem>
-          Undo <MenubarShortcut>⌘Z</MenubarShortcut>
-        </MenubarItem>
-        <MenubarItem>
-          Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-        </MenubarItem>
+        <MenubarItem shortcut="mod+z">Undo</MenubarItem>
+        <MenubarItem shortcut="mod+shift+z">Redo</MenubarItem>
         <MenubarSeparator />
         <MenubarItem>Cut</MenubarItem>
         <MenubarItem>Copy</MenubarItem>
@@ -76,7 +73,7 @@ export default function MenubarDemo() {
         note="Use Pin open in the header to hold one menu of each bar open, with the Share submenu."
       >
         <Case label="icons · shortcuts · submenu · disabled · destructive">
-          <div className="pb-104">
+          <div className="in-data-room:pb-104">
             <Menubar aria-label="Application">
               <Pinned>
                 {(pin) => (
@@ -84,20 +81,20 @@ export default function MenubarDemo() {
                     <MenubarTrigger>File</MenubarTrigger>
                     <MenubarContent>
                       <MenubarLabel>Document</MenubarLabel>
-                      <MenubarItem>
-                        <FilePlusIcon />
+                      <MenubarItem shortcut="mod+n">
+                        <MenubarItemIcon>
+                          <FilePlusIcon />
+                        </MenubarItemIcon>
                         New file
-                        <MenubarShortcut>⌘N</MenubarShortcut>
                       </MenubarItem>
-                      <MenubarItem>
+                      <MenubarItem shortcut="mod+o">
                         <FolderOpenIcon />
                         Open…
-                        <MenubarShortcut>⌘O</MenubarShortcut>
                       </MenubarItem>
                       <MenubarItem shortcut="mod+s">Save</MenubarItem>
                       <MenubarItem disabled>
                         Revert
-                        <MenubarShortcut>⌘U</MenubarShortcut>
+                        <MenubarShortcut>F5</MenubarShortcut>
                       </MenubarItem>
                       <MenubarSeparator />
                       <MenubarSub {...pin}>
@@ -131,10 +128,9 @@ export default function MenubarDemo() {
                       <MenubarItem inset={false}>
                         inset={"{false}"} · not inset
                       </MenubarItem>
-                      <MenubarItem>
+                      <MenubarItem shortcut="mod+p">
                         <PrinterIcon />
                         Print…
-                        <MenubarShortcut>⌘P</MenubarShortcut>
                       </MenubarItem>
                       <MenubarSeparator />
                       <MenubarItem variant="destructive">
@@ -152,7 +148,7 @@ export default function MenubarDemo() {
         </Case>
 
         <Case label="checkbox · radio · group labels">
-          <div className="pb-96">
+          <div className="in-data-room:pb-96">
             <Menubar aria-label="View options">
               <EditMenu />
               <Pinned>
@@ -204,8 +200,8 @@ export default function MenubarDemo() {
 
       <Demo title="Align" layout="stack" note="The default is start.">
         {aligns.map((align) => (
-          <Case key={align} label={align} className="ml-40">
-            <div className="pb-24">
+          <Case key={align} label={align} className="in-data-room:ml-40">
+            <div className="in-data-room:pb-24">
               <Menubar aria-label={`Align ${align}`}>
                 <Pinned>
                   {(pin) => (
@@ -276,9 +272,8 @@ export default function MenubarDemo() {
             <MenubarMenu>
               <MenubarTrigger>Move</MenubarTrigger>
               <MenubarContent>
-                <MenubarItem>
+                <MenubarItem shortcut="mod+shift+m">
                   Move to the shared folder for the whole design team
-                  <MenubarShortcut>⌘⇧M</MenubarShortcut>
                 </MenubarItem>
                 <MenubarItem>Short</MenubarItem>
               </MenubarContent>

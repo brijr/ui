@@ -1,17 +1,19 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import type { Metadata } from "next"
-import Link from "next/link"
 
+import { LabPage } from "@/components/lab/chrome"
 import { ExampleTile } from "@/components/lab/example-tile"
 import { exampleGroups, type Example } from "@/components/lab/examples"
-import { LabFrame, LabSection } from "@/components/style-lab"
-import s from "@/components/style-lab.module.css"
-import { ThemeToggle } from "@/components/theme-toggle"
+import s from "@/components/lab/page.module.css"
+import { LabSection } from "@/components/lab/section"
 import { OverlayHost } from "@/components/ui/overlay-host"
 import { cn } from "@/lib/utils"
 
-export const metadata: Metadata = { title: "Examples · brijr/ui" }
+export const metadata: Metadata = {
+  title: "Examples",
+  description: "Small pieces of an app, built only from the kit.",
+}
 
 // The page is built once, so every file is read then and not per request.
 export const dynamic = "force-static"
@@ -35,26 +37,11 @@ async function Tile({ example }: { example: Example }) {
 
 export default function Page() {
   return (
-    <LabFrame>
-      <header className={s.header}>
-        <p className={cn(s.label, "text-sm font-medium")}>
-          <Link className="underline-offset-4 hover:underline" href="/">
-            Lab
-          </Link>
-        </p>
-        <div className={s.body}>
-          <div className={cn(s.lead, "flex flex-col gap-2")}>
-            <h1 className="text-lg font-medium tracking-tight">Examples</h1>
-            <p className="text-sm text-pretty text-muted-foreground">
-              Small pieces of an app, built only from the kit. They all work.
-              Copy the code and change it.
-            </p>
-          </div>
-          <div className={s.toggle}>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+    <LabPage
+      href="/examples"
+      title="Examples"
+      lead="Small pieces of an app, built only from the kit. Copy the code and connect it to your own data."
+    >
       {exampleGroups.map(({ title, columns }) => (
         <LabSection key={title} title={title}>
           <div
@@ -74,6 +61,6 @@ export default function Page() {
         </LabSection>
       ))}
       <OverlayHost />
-    </LabFrame>
+    </LabPage>
   )
 }

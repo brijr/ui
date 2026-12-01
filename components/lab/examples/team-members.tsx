@@ -39,13 +39,18 @@ export default function TeamMembers() {
   }
 
   function remove(email: string, name: string) {
-    const before = members
+    const at = members.findIndex((item) => item.email === email)
+    const person = members[at]
     setMembers((list) => list.filter((item) => item.email !== email))
     toast(`${name} removed`, {
       action: {
         label: "Undo",
         onAction: () => {
-          setMembers(before)
+          setMembers((list) => [
+            ...list.slice(0, at),
+            person,
+            ...list.slice(at),
+          ])
         },
       },
     })
@@ -61,7 +66,9 @@ export default function TeamMembers() {
           {members.map(({ name, email, role }) => (
             <li key={email} className="flex items-center gap-3">
               <Avatar>
-                <AvatarFallback>{initials(name)}</AvatarFallback>
+                <AvatarFallback aria-hidden="true">
+                  {initials(name)}
+                </AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{name}</p>

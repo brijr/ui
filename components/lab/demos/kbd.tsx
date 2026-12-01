@@ -56,7 +56,7 @@ export default function KbdDemo() {
         </Case>
       </Demo>
 
-      <Demo title="In a Button" note="It borrows the button's own color.">
+      <Demo title="In a Button" note="It borrows the button’s own color.">
         {(["default", "outline", "secondary", "ghost"] as const).map(
           (variant) => (
             <Case key={variant} label={variant}>
@@ -78,7 +78,7 @@ export default function KbdDemo() {
 
       <Demo
         title="In menus and tooltips"
-        note="Pass it as a shortcut part's render."
+        note="Pass it as a shortcut part’s render."
       >
         <Case label="DropdownMenuShortcut · render={<Kbd />}">
           <DropdownMenu>
@@ -89,13 +89,11 @@ export default function KbdDemo() {
               <DropdownMenuItem>
                 <CopyIcon />
                 Copy
-                <DropdownMenuShortcut render={<Kbd />}>⌘C</DropdownMenuShortcut>
+                <DropdownMenuShortcut render={<Kbd />}>C</DropdownMenuShortcut>
               </DropdownMenuItem>
               <DropdownMenuItem>
                 Duplicate
-                <DropdownMenuShortcut render={<Kbd />}>
-                  ⇧⌘D
-                </DropdownMenuShortcut>
+                <DropdownMenuShortcut render={<Kbd />}>D</DropdownMenuShortcut>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

@@ -5,23 +5,29 @@ import {
   PopoverClose,
   PopoverContent as PopoverContentPrimitive,
   PopoverDescription as PopoverDescriptionPrimitive,
+  PopoverShortcut as PopoverShortcutPrimitive,
   PopoverTitle as PopoverTitlePrimitive,
   PopoverTrigger,
+  createPopoverController,
 } from "@ui-sdk/react/popover"
 import { cn } from "cn"
 
-function PopoverContent({
+function PopoverContent<Payload = unknown>({
   className,
   sideOffset = 4,
   ...props
-}: Omit<React.ComponentProps<typeof PopoverContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof PopoverContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
 }) {
   return (
-    <PopoverContentPrimitive
+    <PopoverContentPrimitive<Payload>
       sideOffset={sideOffset}
       className={cn(
-        "w-72 origin-(--transform-origin) rounded-xl bg-popover p-4 text-sm wrap-break-word text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        // The arrow hangs outside the popup, so one with an arrow can't scroll.
+        "w-72 max-w-(--available-width) origin-(--transform-origin) overscroll-contain rounded-xl bg-popover p-4 text-sm wrap-break-word text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none not-has-[>[data-slot=popover-arrow]]:max-h-(--available-height) not-has-[>[data-slot=popover-arrow]]:overflow-y-auto data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 data-[presentation=sheet]:mx-auto data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[calc(1rem+env(safe-area-inset-bottom))] data-[presentation=sheet]:transition-none data-[presentation=sheet]:data-ending-style:scale-100 data-[presentation=sheet]:data-ending-style:opacity-100 data-[presentation=sheet]:data-starting-style:scale-100 data-[presentation=sheet]:data-starting-style:opacity-100 motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -37,7 +43,7 @@ function PopoverTitle({
 }) {
   return (
     <PopoverTitlePrimitive
-      className={cn("font-medium text-foreground", className)}
+      className={cn("font-medium text-balance text-foreground", className)}
       {...props}
     />
   )
@@ -54,7 +60,7 @@ function PopoverDescription({
 }) {
   return (
     <PopoverDescriptionPrimitive
-      className={cn("text-muted-foreground", className)}
+      className={cn("text-pretty text-muted-foreground", className)}
       {...props}
     />
   )
@@ -77,6 +83,23 @@ function PopoverArrow({
   )
 }
 
+function PopoverShortcut({
+  className,
+  ...props
+}: Omit<React.ComponentProps<typeof PopoverShortcutPrimitive>, "className"> & {
+  className?: string
+}) {
+  return (
+    <PopoverShortcutPrimitive
+      className={cn(
+        "text-xs text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 export {
   Popover,
   PopoverTrigger,
@@ -85,4 +108,6 @@ export {
   PopoverDescription,
   PopoverClose,
   PopoverArrow,
+  PopoverShortcut,
+  createPopoverController,
 }

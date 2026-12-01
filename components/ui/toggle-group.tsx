@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import { useFieldControl } from "@ui-sdk/react/field"
+import { renderElement } from "@ui-sdk/react/primitive"
 import {
   Toggle as TogglePrimitive,
   ToggleGroup as ToggleGroupPrimitive,
@@ -22,8 +24,10 @@ function ToggleGroup<T extends string = string>({
   variant = "default",
   size = "default",
   children,
-  name,
+  name: ownName,
   form,
+  disabled: ownDisabled,
+  render,
   value,
   defaultValue,
   onValueChange,
@@ -38,14 +42,18 @@ function ToggleGroup<T extends string = string>({
     children?: React.ReactNode
     /**
      * Submits the pressed values under this name, one form entry per value.
-     * A form reset returns the group to `defaultValue`.
+     * A form reset returns the group to `defaultValue`. Falls back to the
+     * name of the Field around the group.
      */
     name?: string
     /** The id of a form to belong to, when the group isn't inside that form. */
     form?: string
   }) {
-  // The library's toggles submit nothing. With a name, the group is controlled
-  // from here so hidden inputs can mirror what is pressed.
+  // The library's toggles join no Field and submit nothing. With a name, the
+  // group is controlled from here so hidden inputs can mirror what is pressed.
+  const field = useFieldControl()
+  const name = ownName ?? field?.name
+  const disabled = ownDisabled || field?.disabled
   const submits = name !== undefined
   const [ownController] = React.useState(() => createToggleGroupController<T>())
   const groupController = controller ?? ownController
@@ -53,19 +61,25 @@ function ToggleGroup<T extends string = string>({
   const current = value ?? pressed
   const anchor = React.useRef<HTMLInputElement>(null)
 
-  const onReset = React.useEffectEvent((event: Event) => {
-    // Like the library's own controls: wait to see whether the reset was
-    // canceled, and leave a controlled value with no default as it is.
-    setTimeout(() => {
-      if (event.defaultPrevented) return
-      if (value !== undefined && defaultValue === undefined) return
-      groupController.setValue(defaultValue ?? [])
-    })
+  // The latest of each, for a form reset.
+  const latest = React.useRef({ value, defaultValue, groupController })
+  React.useLayoutEffect(() => {
+    latest.current = { value, defaultValue, groupController }
   })
 
   React.useEffect(() => {
     const owner = submits ? anchor.current?.form : null
     if (!owner) return
+    const onReset = (event: Event) => {
+      // Like the library's own controls: wait to see whether the reset was
+      // canceled, and leave a controlled value with no default as it is.
+      setTimeout(() => {
+        const now = latest.current
+        if (event.defaultPrevented) return
+        if (now.value !== undefined && now.defaultValue === undefined) return
+        now.groupController.setValue(now.defaultValue ?? [])
+      })
+    }
     owner.addEventListener("reset", onReset)
     return () => owner.removeEventListener("reset", onReset)
   }, [submits, form])
@@ -75,7 +89,7 @@ function ToggleGroup<T extends string = string>({
       data-variant={variant}
       data-size={size}
       className={cn(
-        "group/toggle-group flex w-fit items-center rounded-lg data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[variant=outline]:shadow-(--elevation-control)",
+        "group/toggle-group isolate flex w-fit items-center rounded-lg aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[variant=outline]:shadow-(--elevation-control) dark:aria-invalid:ring-destructive/40",
         className
       )}
       value={submits ? current : value}
@@ -89,6 +103,13 @@ function ToggleGroup<T extends string = string>({
           : onValueChange
       }
       controller={submits ? groupController : controller}
+      disabled={disabled}
+      render={
+        field
+          ? (part, state) =>
+              renderElement("div", field.props(part), render, state)
+          : render
+      }
       {...props}
     >
       <ToggleGroupContext.Provider value={{ variant, size }}>
@@ -105,7 +126,7 @@ function ToggleGroup<T extends string = string>({
               name={name}
               value={pressedValue}
               form={form}
-              disabled={props.disabled}
+              disabled={disabled}
             />
           ))}
         </>
@@ -132,7 +153,7 @@ function ToggleGroupItem({
       className={cn(
         toggleVariants({ variant: itemVariant, size: itemSize }),
         // `last-of-type`, not `last`: a named group ends with hidden inputs.
-        "flex-auto shrink-0 rounded-none shadow-none group-data-[orientation=horizontal]/toggle-group:first:rounded-l-lg group-data-[orientation=vertical]/toggle-group:first:rounded-t-lg group-data-[orientation=horizontal]/toggle-group:last-of-type:rounded-r-lg group-data-[orientation=vertical]/toggle-group:last-of-type:rounded-b-lg focus:z-10 focus-visible:z-10 group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:border-l-0 group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:border-t-0 group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:first:border-l group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:first:border-t group-data-[orientation=horizontal]/toggle-group:pointer-coarse:after:inset-x-0 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:inset-y-0",
+        "flex-auto shrink-0 rounded-none shadow-none group-data-[orientation=horizontal]/toggle-group:first:rounded-s-lg group-data-[orientation=vertical]/toggle-group:first:rounded-t-lg group-data-[orientation=horizontal]/toggle-group:last-of-type:rounded-e-lg group-data-[orientation=vertical]/toggle-group:last-of-type:rounded-b-lg focus:z-1 focus-visible:z-1 group-aria-invalid/toggle-group:focus-visible:ring-destructive/60 group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:border-s-0 group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:border-t-0 group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:first:border-s group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:first:border-t dark:group-aria-invalid/toggle-group:focus-visible:ring-destructive/70 group-data-[orientation=horizontal]/toggle-group:pointer-coarse:after:inset-x-0 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:inset-y-0",
         className
       )}
       {...props}

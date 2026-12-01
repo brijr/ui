@@ -6,6 +6,7 @@ import {
   ScrollAreaScrollbar as ScrollAreaScrollbarPrimitive,
   ScrollAreaThumb,
   ScrollAreaViewport,
+  createScrollAreaController,
 } from "@ui-sdk/react/scroll-area"
 import { cn } from "cn"
 
@@ -40,7 +41,7 @@ function ScrollArea({
         role={role}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        className="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="size-full rounded-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <ScrollAreaContent>{children}</ScrollAreaContent>
       </ScrollAreaViewport>
@@ -72,4 +73,4 @@ function ScrollBar({
   )
 }
 
-export { ScrollArea, ScrollBar }
+export { ScrollArea, ScrollBar, createScrollAreaController }

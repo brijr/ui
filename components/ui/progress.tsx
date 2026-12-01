@@ -75,7 +75,7 @@ function ProgressIndicator({
   return (
     <ProgressIndicatorPrimitive
       className={cn(
-        "h-full rounded-full bg-primary transition-[width] duration-(--duration-layout) ease-(--easing-move) data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:transition-none motion-reduce:data-indeterminate:animate-none",
+        "h-full rounded-full bg-primary transition-[width] duration-(--duration-layout) ease-(--easing-move) data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:transition-none motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-40",
         className
       )}
       {...props}
@@ -106,7 +106,7 @@ function ProgressValue({
   return (
     <ProgressValuePrimitive
       className={cn(
-        "ml-auto text-sm text-muted-foreground tabular-nums",
+        "ms-auto text-sm text-muted-foreground tabular-nums",
         className
       )}
       {...props}

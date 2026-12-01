@@ -64,31 +64,31 @@ export default function AvatarDemo() {
       >
         <Case label="size-6">
           <Avatar className="size-6">
-            <AvatarImage src={ada.src} alt={ada.name} />
+            <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
         <Case label="size-9">
           <Avatar className="size-9">
-            <AvatarImage src={ada.src} alt={ada.name} />
+            <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
         <Case label="size-10">
           <Avatar className="size-10">
-            <AvatarImage src={ada.src} alt={ada.name} />
+            <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
         <Case label="size-12">
           <Avatar className="size-12">
-            <AvatarImage src={ada.src} alt={ada.name} />
+            <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
         <Case label="size-16">
           <Avatar className="size-16">
-            <AvatarImage src={ada.src} alt={ada.name} />
+            <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
@@ -121,7 +121,11 @@ export default function AvatarDemo() {
                 className="rounded-full ring-2 ring-background"
               >
                 <Avatar>
-                  <AvatarImage src={person.src} alt={person.name} />
+                  <AvatarImage
+                    loading="lazy"
+                    src={person.src}
+                    alt={person.name}
+                  />
                   <AvatarFallback>{person.initials}</AvatarFallback>
                 </Avatar>
               </div>
@@ -139,7 +143,7 @@ export default function AvatarDemo() {
         <Case label="avatar + name + email">
           <div className="flex items-center gap-3">
             <Avatar className="size-10">
-              <AvatarImage src={ada.src} alt="" />
+              <AvatarImage loading="lazy" src={ada.src} alt="" />
               <AvatarFallback aria-hidden>{ada.initials}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
@@ -153,7 +157,7 @@ export default function AvatarDemo() {
         <Case label="avatar + name + badge">
           <div className="flex items-center gap-2">
             <Avatar className="size-6">
-              <AvatarImage src={grace.src} alt="" />
+              <AvatarImage loading="lazy" src={grace.src} alt="" />
               <AvatarFallback aria-hidden>{grace.initials}</AvatarFallback>
             </Avatar>
             <span className="text-sm font-medium">{grace.name}</span>

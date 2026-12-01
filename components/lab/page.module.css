@@ -1,0 +1,155 @@
+/* Every page of the site: a header, a lead, sections, and links to them. */
+
+.header {
+  z-index: 5;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.headerInner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.5rem;
+}
+
+.page {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+  max-width: 56rem;
+  padding: 0 1.5rem 2.5rem;
+}
+
+.lead {
+  padding-block-start: 2rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 2rem;
+  scroll-margin-top: 4.25rem;
+}
+
+.section:not(:first-of-type),
+.pager {
+  border-top: 1px solid var(--border);
+}
+
+.pager {
+  padding-block: 2rem;
+}
+
+/* 12 columns, 4 below 768px. */
+.body {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.spanAll,
+.span4 {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.span2,
+.span3 {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.contents {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .span3 {
+    grid-column: span 3;
+  }
+
+  .span4 {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Its middle lines up with the search button in the sidebar. */
+  .header {
+    position: sticky;
+    top: 0;
+    border-bottom: 0;
+  }
+
+  /* A line would run into the sidebar, so the page fades out under it. */
+  .header::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1.5rem;
+    background: linear-gradient(var(--background), transparent);
+    pointer-events: none;
+  }
+
+  .headerInner {
+    min-height: 4.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .columns {
+    display: flex;
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  .contents {
+    display: block;
+    position: sticky;
+    top: 4.25rem;
+    flex-shrink: 0;
+    align-self: flex-start;
+    width: 12rem;
+    max-height: calc(100svh - 4.25rem);
+    padding-block: 2rem;
+    overflow: hidden auto;
+    animation: contents var(--duration-overlay) var(--easing-enter) backwards;
+  }
+
+  /* On load each link slides in after the one above, like the sidebar's groups. */
+  .contents[data-first] {
+    animation: none;
+  }
+
+  .contents[data-first] :is(p, li) {
+    animation: contents calc(var(--duration-overlay) * 5) var(--easing-enter)
+      calc(var(--order, 0) * 20ms) backwards;
+    --from: 1rem;
+  }
+}
+
+@keyframes contents {
+  from {
+    opacity: 0;
+    translate: var(--from, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contents,
+  .contents[data-first] :is(p, li) {
+    animation: none;
+  }
+}

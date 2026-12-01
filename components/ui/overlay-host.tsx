@@ -77,8 +77,8 @@ function OverlayHost({
         }}
       />
       <AlertDialog controller={confirm.controller}>
-        <AlertDialogContent>
-          {(state) => <Question {...(state.payload as ConfirmOptions)} />}
+        <AlertDialogContent<ConfirmOptions>>
+          {(state) => (state.payload ? <Question {...state.payload} /> : null)}
         </AlertDialogContent>
       </AlertDialog>
     </>

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { UploadIcon } from "lucide-react"
+import { UploadIcon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -26,6 +26,8 @@ export default function UploadFiles() {
   const [uploads, setUploads] = React.useState<Upload[]>([
     { id: 1, name: "brand-guidelines.pdf", done: 62 },
   ])
+  const [rejected, setRejected] = React.useState<string[]>([])
+  const trigger = React.useRef<HTMLButtonElement>(null)
   const busy = uploads.some((upload) => upload.done < 100)
 
   // Stands in for a real upload.
@@ -57,23 +59,32 @@ export default function UploadFiles() {
             accept={["image/*", ".pdf"]}
             maxSize={10_000_000}
             value={[]}
-            onValueChange={(files) =>
-              setUploads((list) => [
-                ...list,
-                ...files.map((file) => ({
-                  id: nextId++,
-                  name: file.name,
-                  done: 0,
-                })),
-              ])
-            }
+            onValueChange={(files) => {
+              const added = files.map(({ name }) => ({
+                id: nextId++,
+                name,
+                done: 0,
+              }))
+              setUploads((list) => [...list, ...added])
+              setRejected([])
+            }}
+            onReject={(list) => setRejected(list.map(({ file }) => file.name))}
           >
             <FileInputDropzone>
               <UploadIcon aria-hidden="true" />
               <p className="min-w-0 flex-1 basis-32">Drop or paste files.</p>
-              <FileInputTrigger size="sm" />
+              <FileInputTrigger ref={trigger} size="sm" />
             </FileInputDropzone>
           </FileInput>
+          {rejected.length > 0 ? (
+            <ul className="text-destructive">
+              {rejected.map((name, index) => (
+                <li key={index} className="wrap-anywhere">
+                  {name} is not a PDF or image under 10 MB.
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {uploads.length > 0 ? (
             <ul className="flex flex-col gap-3">
               {uploads.map((upload) => (
@@ -90,16 +101,21 @@ export default function UploadFiles() {
                     </span>
                   </Progress>
                   <Button
-                    size="xs"
+                    size="icon-xs"
                     variant="ghost"
                     aria-label={`${upload.done < 100 ? "Cancel" : "Remove"} ${upload.name}`}
-                    onClick={() =>
+                    onClick={(event) => {
+                      const row = event.currentTarget.closest("li")
+                      const next =
+                        row?.nextElementSibling ?? row?.previousElementSibling
+                      const target = next?.querySelector("button")
+                      ;(target ?? trigger.current)?.focus()
                       setUploads((list) =>
                         list.filter((other) => other.id !== upload.id)
                       )
-                    }
+                    }}
                   >
-                    {upload.done < 100 ? "Cancel" : "Remove"}
+                    <XIcon />
                   </Button>
                 </li>
               ))}

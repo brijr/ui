@@ -1,5 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
 import { LabShell } from "@/components/lab/chrome"
@@ -8,13 +8,23 @@ import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ui.bridger.to"),
-  title: "brijr/ui",
+  title: { default: "brijr/ui", template: "%s · brijr/ui" },
   description: "A shadcn component registry built on UI SDK.",
+  openGraph: { siteName: "brijr/ui", type: "website" },
+  twitter: { card: "summary_large_image" },
   alternates: {
+    canonical: "./",
     types: {
       "text/markdown": "/llms.txt",
     },
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
 }
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })

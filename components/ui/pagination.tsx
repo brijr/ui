@@ -11,6 +11,7 @@ import {
   PaginationList as PaginationListPrimitive,
   PaginationNext as PaginationNextPrimitive,
   PaginationPrevious as PaginationPreviousPrimitive,
+  createPaginationController,
 } from "@ui-sdk/react/pagination"
 import { type VariantProps } from "class-variance-authority"
 import {
@@ -25,11 +26,11 @@ import { buttonVariants } from "@/components/ui/button"
 
 // The current page's link takes the outline look; the rest stay ghost.
 const currentClassName =
-  "data-current:border-border data-current:bg-background data-current:hover:bg-muted data-current:hover:text-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50"
+  "data-current:border-border data-current:bg-background data-current:focus-visible:border-ring data-current:hover:bg-muted data-current:hover:text-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50 dark:data-current:focus-visible:border-ring"
 
 function Pagination({
   className,
-  "aria-label": ariaLabel = "pagination",
+  "aria-label": ariaLabel = "Pagination",
   ...props
 }: Omit<React.ComponentProps<typeof PaginationPrimitive>, "className"> & {
   className?: string
@@ -56,7 +57,10 @@ function PaginationContent({
 }) {
   return (
     <PaginationListPrimitive
-      className={cn("flex flex-row items-center gap-1", className)}
+      className={cn(
+        "flex flex-row flex-wrap items-center justify-center gap-x-1 gap-y-2 max-sm:gap-x-0.5",
+        className
+      )}
       {...props}
     >
       {children ??
@@ -96,6 +100,7 @@ function PaginationLink({
       className={cn(
         buttonVariants({ variant: "ghost", size }),
         currentClassName,
+        "max-sm:pointer-coarse:after:-inset-x-0.5",
         className
       )}
       {...props}
@@ -115,17 +120,18 @@ function PaginationPrevious({
 }) {
   return (
     <PaginationPreviousPrimitive
-      aria-label={children ? undefined : "Go to previous page"}
+      aria-label={children == null ? "Go to previous page" : undefined}
       className={cn(
         buttonVariants({ variant: "ghost", size: "default" }),
-        "gap-1 px-3",
+        "gap-1 ps-2.5 pe-3",
+        children == null && "max-sm:w-9 max-sm:px-0",
         className
       )}
       {...props}
     >
       {children ?? (
         <>
-          <ChevronLeftIcon />
+          <ChevronLeftIcon className="rtl:rotate-180" />
           <span className="hidden sm:block">Previous</span>
         </>
       )}
@@ -142,10 +148,11 @@ function PaginationNext({
 }) {
   return (
     <PaginationNextPrimitive
-      aria-label={children ? undefined : "Go to next page"}
+      aria-label={children == null ? "Go to next page" : undefined}
       className={cn(
         buttonVariants({ variant: "ghost", size: "default" }),
-        "gap-1 px-3",
+        "gap-1 ps-3 pe-2.5",
+        children == null && "max-sm:w-9 max-sm:px-0",
         className
       )}
       {...props}
@@ -153,7 +160,7 @@ function PaginationNext({
       {children ?? (
         <>
           <span className="hidden sm:block">Next</span>
-          <ChevronRightIcon />
+          <ChevronRightIcon className="rtl:rotate-180" />
         </>
       )}
     </PaginationNextPrimitive>
@@ -169,14 +176,14 @@ function PaginationFirst({
 }) {
   return (
     <PaginationFirstPrimitive
-      aria-label="Go to first page"
+      aria-label={children == null ? "Go to first page" : undefined}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon" }),
         className
       )}
       {...props}
     >
-      {children ?? <ChevronsLeftIcon />}
+      {children ?? <ChevronsLeftIcon className="rtl:rotate-180" />}
     </PaginationFirstPrimitive>
   )
 }
@@ -190,14 +197,14 @@ function PaginationLast({
 }) {
   return (
     <PaginationLastPrimitive
-      aria-label="Go to last page"
+      aria-label={children == null ? "Go to last page" : undefined}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon" }),
         className
       )}
       {...props}
     >
-      {children ?? <ChevronsRightIcon />}
+      {children ?? <ChevronsRightIcon className="rtl:rotate-180" />}
     </PaginationLastPrimitive>
   )
 }
@@ -232,4 +239,5 @@ export {
   PaginationFirst,
   PaginationLast,
   PaginationEllipsis,
+  createPaginationController,
 }

@@ -7,14 +7,14 @@ import { Textarea } from "@/components/ui/textarea"
 import { Case, Demo } from "../demo"
 
 const longText =
-  "Thanks for the detailed report. We reproduced the crash on the latest build and traced it to the image cache, which wasn't releasing memory after a sync. The fix is in review now and should ship with Thursday's release. In the meantime, turning off offline mode in Settings avoids the problem. We'll follow up on this thread once the update is live, and we'd love to hear whether it resolves things on your side."
+  "Thanks for the detailed report. We reproduced the crash on the latest build and traced it to the image cache, which wasn’t releasing memory after a sync. The fix is in review now and should ship with Thursday’s release. In the meantime, turning off offline mode in Settings avoids the problem. We’ll follow up on this thread once the update is live, and we’d love to hear whether it resolves things on your side."
 
 export default function TextareaDemo() {
   return (
     <>
       <Demo title="States" layout="stack">
         <Case label="empty · placeholder" className="w-full max-w-sm">
-          <Textarea aria-label="Empty" placeholder="Write a message…" />
+          <Textarea aria-label="Empty" placeholder="Write a message" />
         </Case>
         <Case label="filled" className="w-full max-w-sm">
           <Textarea

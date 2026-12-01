@@ -28,7 +28,7 @@ function Repos({
         <span className="text-sm font-medium">4 starred repositories</span>
         <CollapsibleTrigger
           render={<Button variant="ghost" size="icon-sm" />}
-          aria-label="Toggle repositories"
+          aria-label="Repositories"
         >
           <ChevronsUpDownIcon />
         </CollapsibleTrigger>
@@ -129,7 +129,7 @@ export default function CollapsibleDemo() {
                 <p>
                   Tabs report which way the selection moved, so panels can slide
                   in from the matching side. Accordions can keep closed panels
-                  findable with the browser&apos;s find in page.
+                  findable with the browser’s find in page.
                 </p>
                 <p>
                   Pagination links work before JavaScript loads when you pass

@@ -15,12 +15,12 @@ import { exampleImage } from "../example-image"
 import { Pinned } from "../pin"
 
 // `room` goes around the case, `pad` sits above the caption, so a pinned card
-// covers neither its neighbours nor its own caption.
+// covers neither its neighbors nor its own caption.
 const sides = [
-  { side: "top", room: "mt-32 ml-28", pad: "" },
-  { side: "right", room: "my-12", pad: "" },
-  { side: "bottom", room: "ml-28", pad: "pb-32" },
-  { side: "left", room: "my-12 ml-72", pad: "" },
+  { side: "top", room: "in-data-room:mt-32 in-data-room:ml-28", pad: "" },
+  { side: "right", room: "in-data-room:my-12", pad: "" },
+  { side: "bottom", room: "in-data-room:ml-28", pad: "in-data-room:pb-32" },
+  { side: "left", room: "in-data-room:my-12 in-data-room:ml-72", pad: "" },
 ] as const
 
 const aligns = ["start", "center", "end"] as const
@@ -61,7 +61,7 @@ export default function HoverCardDemo() {
             <div className={pad}>
               <Pinned>
                 {(pin) => (
-                  <HoverCard {...pin}>
+                  <HoverCard open={pin.open}>
                     <HoverCardTrigger
                       href="#hover-card-demo-hollis"
                       render={<a className={link} />}
@@ -82,10 +82,10 @@ export default function HoverCardDemo() {
       <Demo title="Align" layout="stack" note="side bottom, on a long link.">
         {aligns.map((align) => (
           <Case key={align} label={align}>
-            <div className="pb-20">
+            <div className="in-data-room:pb-20">
               <Pinned>
                 {(pin) => (
-                  <HoverCard {...pin}>
+                  <HoverCard open={pin.open}>
                     <HoverCardTrigger
                       href="#hover-card-demo-release"
                       render={<a className={link} />}
@@ -95,7 +95,7 @@ export default function HoverCardDemo() {
                     <HoverCardContent align={align} className="w-56">
                       <p className="font-medium">align {align}</p>
                       <p className="text-muted-foreground">
-                        Lines up with the link&apos;s {align}.
+                        Lines up with the link’s {align}.
                       </p>
                     </HoverCardContent>
                   </HoverCard>
@@ -112,7 +112,7 @@ export default function HoverCardDemo() {
             <div className={pad}>
               <Pinned>
                 {(pin) => (
-                  <HoverCard {...pin}>
+                  <HoverCard open={pin.open}>
                     <HoverCardTrigger
                       href="#hover-card-demo-hollis"
                       render={<a className={link} />}

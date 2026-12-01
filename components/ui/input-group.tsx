@@ -23,7 +23,7 @@ function InputGroup({
       "data-slot": "input-group",
       className: cn(
         inputGroupClassName,
-        "has-[:is(input,textarea):disabled]:cursor-not-allowed has-[:is(input,textarea):disabled]:bg-input/50 has-[:is(input,textarea):disabled]:opacity-50 has-[:is(input,textarea)[readonly]]:bg-muted/50 has-[>[data-align^=block]]:h-auto has-[>[data-align^=block]]:flex-col has-[>[data-align^=block]]:items-stretch has-[>textarea]:h-auto dark:has-[:is(input,textarea):disabled]:bg-input/80 has-[>[data-align=inline-end]]:[&>:is(input,textarea)]:pe-2 has-[>[data-align=inline-start]]:[&>:is(input,textarea)]:ps-2",
+        "has-[:is(input,textarea):disabled]:cursor-not-allowed has-[:is(input,textarea):disabled]:bg-input/50 has-[:is(input,textarea):disabled]:opacity-50 has-[:is(input,textarea)[readonly]]:bg-muted/50 has-[>[data-align^=block]]:h-auto has-[>[data-align^=block]]:flex-col has-[>[data-align^=block]]:items-stretch has-[>textarea]:h-auto has-[:is(input,textarea):disabled]:*:data-[slot=input-group-addon]:cursor-not-allowed dark:has-[:is(input,textarea):disabled]:bg-input/80 has-[:is(input,textarea):disabled]:**:data-disabled:opacity-100! has-[>[data-align=inline-end]]:[&>:is(input,textarea)]:pe-2 has-[>[data-align=inline-start]]:[&>:is(input,textarea)]:ps-2",
         className
       ),
       ...props,
@@ -35,7 +35,10 @@ function InputGroup({
 function InputGroupInput({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof InputPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof InputPrimitive>,
+  "className" | "children"
+> & {
   className?: string
 }) {
   return (
@@ -49,7 +52,10 @@ function InputGroupInput({
 function InputGroupTextarea({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof TextareaPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof TextareaPrimitive>,
+  "className" | "children"
+> & {
   className?: string
 }) {
   return (
@@ -85,20 +91,21 @@ function InputGroupAddon({
       "data-slot": "input-group-addon",
       "data-align": align,
       className: cn(
-        "flex shrink-0 cursor-text items-center gap-2 text-sm text-muted-foreground select-none data-[align=block-end]:order-last data-[align=block-end]:ps-3 data-[align=block-end]:pe-1.5 data-[align=block-end]:pb-1.5 data-[align=block-end]:has-[>button:first-child]:ps-1.5 data-[align=block-start]:order-first data-[align=block-start]:px-3 data-[align=block-start]:pt-2 data-[align=inline-end]:order-last data-[align=inline-end]:pe-3 data-[align=inline-end]:has-[>button]:pe-0.75 data-[align=inline-start]:order-first data-[align=inline-start]:ps-3 data-[align=inline-start]:has-[>button]:ps-0.75 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+        "flex shrink-0 cursor-text items-center gap-2 text-base text-muted-foreground select-none data-[align=block-end]:order-last data-[align=block-end]:ps-3 data-[align=block-end]:pe-1.5 data-[align=block-end]:pb-1.5 data-[align=block-end]:has-[>button:first-child]:ps-1.5 data-[align=block-start]:order-first data-[align=block-start]:px-3 data-[align=block-start]:pt-2 data-[align=inline-end]:order-last data-[align=inline-end]:pe-3 data-[align=inline-end]:has-[>button]:pe-0.75 data-[align=inline-start]:order-first data-[align=inline-start]:ps-3 data-[align=inline-start]:has-[>button]:ps-0.75 pointer-fine:text-sm [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
         className
       ),
       onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
         onMouseDown?.(event)
+        const addon = event.currentTarget
         const target = event.target as Element
-        if (
-          event.defaultPrevented ||
-          target.closest("button, a, input, textarea, select, [role=button]")
-        ) {
-          return
-        }
+        // React also passes on presses in a popup portaled out of the addon.
+        if (event.defaultPrevented || !addon.contains(target)) return
+        const control = target.closest(
+          "button, a, input, textarea, select, label, [role=button], [tabindex], [popover]"
+        )
+        if (control && addon.contains(control)) return
         event.preventDefault()
-        event.currentTarget
+        addon
           .closest("[data-slot=input-group]")
           ?.querySelector<HTMLElement>(":is(input, textarea)")
           ?.focus()
@@ -118,7 +125,10 @@ function InputGroupText({
     "span",
     {
       "data-slot": "input-group-text",
-      className: cn("text-sm text-muted-foreground", className),
+      className: cn(
+        "text-base text-muted-foreground pointer-fine:text-sm",
+        className
+      ),
       ...props,
     },
     render
@@ -127,11 +137,19 @@ function InputGroupText({
 
 /** A Button that fits inside the box. */
 function InputGroupButton({
+  className,
   variant = "ghost",
   size = "xs",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  return <Button variant={variant} size={size} {...props} />
+  return (
+    <Button
+      variant={variant}
+      size={size}
+      className={cn("rounded-sm", className)}
+      {...props}
+    />
+  )
 }
 
 export {

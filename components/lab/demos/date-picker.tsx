@@ -35,10 +35,14 @@ export default function DatePickerDemo() {
         title="Parts"
         note="Use Pin open in the header to hold this calendar open. Type a date and press Enter, or choose one."
       >
-        <Case label="all parts · open" className="mb-96 w-56">
+        <Case label="all parts · open" className="w-56 in-data-room:mb-96">
           <Pinned>
             {(pin) => (
-              <DatePicker today={today} defaultValue="2026-10-20" {...pin}>
+              <DatePicker
+                today={today}
+                defaultValue="2026-10-20"
+                open={pin.open}
+              >
                 <DatePickerGroup>
                   <DatePickerInput aria-label="Due date" />
                   <DatePickerClear />

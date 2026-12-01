@@ -99,7 +99,7 @@ export default function TableDemo() {
 
       <Demo
         title="Selection"
-        note="Checkbox column with selected rows. Checkboxes are static here."
+        note="Checkbox column with selected rows. Checking a row here does not select it."
         layout="stack"
       >
         <Case label='data-state="selected"' className="w-full">

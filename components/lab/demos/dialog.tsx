@@ -1,10 +1,12 @@
 "use client"
 
+import * as React from "react"
 import { SettingsIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -48,6 +50,8 @@ function Terms({ items }: { items: string[] }) {
 }
 
 export default function DialogDemo() {
+  const [editing, setEditing] = React.useState(false)
+
   return (
     <>
       <Demo
@@ -55,7 +59,7 @@ export default function DialogDemo() {
         note="Dialogs are modal, so none of them can be pinned. Open each one."
       >
         <Case label="header · form · footer · close">
-          <Dialog>
+          <Dialog open={editing} onOpenChange={(open) => setEditing(open)}>
             <DialogTrigger render={<Button variant="outline" />}>
               Edit profile
             </DialogTrigger>
@@ -63,10 +67,17 @@ export default function DialogDemo() {
               <DialogHeader>
                 <DialogTitle>Edit profile</DialogTitle>
                 <DialogDescription>
-                  Make changes to your profile here. Save when you are done.
+                  Your name shows on comments and invoices.
                 </DialogDescription>
               </DialogHeader>
-              <form id="dialog-demo-profile" className="grid gap-4">
+              <form
+                id="dialog-demo-profile"
+                className="grid gap-4"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  setEditing(false)
+                }}
+              >
                 <div className="grid gap-1.5">
                   <Label htmlFor="dialog-demo-name">Name</Label>
                   <Input id="dialog-demo-name" defaultValue="Ada Lovelace" />
@@ -80,7 +91,9 @@ export default function DialogDemo() {
                 <DialogClose render={<Button variant="outline" />}>
                   Cancel
                 </DialogClose>
-                <DialogClose render={<Button />}>Save changes</DialogClose>
+                <Button type="submit" form="dialog-demo-profile">
+                  Save changes
+                </Button>
               </DialogFooter>
             </DialogContent>
           </Dialog>
@@ -129,7 +142,7 @@ export default function DialogDemo() {
       </Demo>
 
       <Demo title="Content">
-        <Case label="scrolling body">
+        <Case label="DialogBody scrolls">
           <Dialog>
             <DialogTrigger render={<Button variant="outline" />}>
               Terms
@@ -141,9 +154,11 @@ export default function DialogDemo() {
                   Please read before you continue.
                 </DialogDescription>
               </DialogHeader>
-              <div className="-mx-6 flex max-h-72 flex-col gap-3 overflow-y-auto px-6">
-                <Terms items={paragraphs} />
-              </div>
+              <DialogBody>
+                <div className="flex flex-col gap-3">
+                  <Terms items={tall} />
+                </div>
+              </DialogBody>
               <DialogFooter>
                 <DialogClose render={<Button variant="outline" />}>
                   Decline
@@ -299,7 +314,7 @@ export default function DialogDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Behaviour">
+      <Demo title="Behavior">
         <Case label="close action pending">
           <Dialog>
             <DialogTrigger render={<Button variant="outline" />}>
@@ -435,7 +450,7 @@ export default function DialogDemo() {
               <DialogHeader>
                 <DialogTitle>Paramètres</DialogTitle>
                 <DialogDescription>
-                  Le bouton de fermeture s&apos;appelle « Fermer ».
+                  Le bouton de fermeture s’appelle « Fermer ».
                 </DialogDescription>
               </DialogHeader>
             </DialogContent>
@@ -454,6 +469,29 @@ export default function DialogDemo() {
                 </DialogDescription>
               </DialogHeader>
               <DialogFooter render={<footer />}>
+                <DialogClose render={<Button />}>Done</DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </Case>
+      </Demo>
+      <Demo
+        title="Sheet"
+        note={'presentation="auto" does this on small touch screens.'}
+      >
+        <Case label='presentation="sheet"'>
+          <Dialog presentation="sheet">
+            <DialogTrigger render={<Button variant="outline" />}>
+              As a sheet
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Share this page</DialogTitle>
+                <DialogDescription>
+                  Anyone with the link can view it.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
                 <DialogClose render={<Button />}>Done</DialogClose>
               </DialogFooter>
             </DialogContent>

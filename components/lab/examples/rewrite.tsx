@@ -15,13 +15,13 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 
 const draft =
-  "Hi Theo, I wanted to reach out because the invoice that we sent on October 1 has not been paid yet and it is now past due."
+  "Hi Marta, I wanted to reach out because the invoice that we sent on October 1 has not been paid yet and it is now past due."
 
 // Stands in for a model.
 const rewrites = {
-  Shorter: "Hi Theo, our October 1 invoice is past due. Can you pay it today?",
+  Shorter: "Hi Marta, our October 1 invoice is past due. Can you pay it today?",
   Friendlier:
-    "Hi Theo, hope your week is going well! Our October 1 invoice looks like it slipped by. Could you take a look when you have a minute?",
+    "Hi Marta, hope your week is going well! Our October 1 invoice looks like it slipped by. Could you take a look when you have a minute?",
 }
 
 type Style = keyof typeof rewrites
@@ -30,6 +30,8 @@ export default function Rewrite() {
   const [text, setText] = React.useState(draft)
   const [style, setStyle] = React.useState<Style | null>(null)
   const [length, setLength] = React.useState(0)
+  const [before, setBefore] = React.useState<string | null>(null)
+  const message = React.useRef<HTMLTextAreaElement>(null)
   const reply = style ? rewrites[style] : ""
   const status: MessageStatus =
     length === 0 ? "pending" : length < reply.length ? "streaming" : "done"
@@ -52,13 +54,22 @@ export default function Rewrite() {
         <div className="flex flex-col gap-4">
           <Field>
             <FieldLabel>Message</FieldLabel>
-            <Textarea value={text} onValueChange={(next) => setText(next)} />
+            <Textarea
+              ref={message}
+              value={text}
+              onValueChange={(next) => {
+                setText(next)
+                setBefore(null)
+              }}
+            />
           </Field>
           {style ? (
             <>
               <Message from="assistant" aria-label="Suggestion" status={status}>
                 {status === "pending" ? (
-                  <MessagePending>Writing…</MessagePending>
+                  <MessagePending announcement="Writing…">
+                    Writing…
+                  </MessagePending>
                 ) : (
                   <MessageContent>
                     <Markdown streaming={status === "streaming"}>
@@ -73,6 +84,8 @@ export default function Rewrite() {
                   disabled={status !== "done"}
                   focusableWhenDisabled
                   onClick={() => {
+                    message.current?.focus()
+                    setBefore(text)
                     setText(reply)
                     setStyle(null)
                   }}
@@ -82,7 +95,11 @@ export default function Rewrite() {
                 <Button
                   size="sm"
                   variant="ghost"
-                  onClick={() => setStyle(null)}
+                  autoFocus
+                  onClick={() => {
+                    message.current?.focus()
+                    setStyle(null)
+                  }}
                 >
                   Discard
                 </Button>
@@ -103,6 +120,19 @@ export default function Rewrite() {
                   {name}
                 </Button>
               ))}
+              {before === null ? null : (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    message.current?.focus()
+                    setText(before)
+                    setBefore(null)
+                  }}
+                >
+                  Undo
+                </Button>
+              )}
             </div>
           )}
         </div>

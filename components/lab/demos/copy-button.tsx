@@ -13,8 +13,23 @@ import { Case, Demo } from "../demo"
 
 const key = "acme_live_4f9a"
 
+/** Makes the next copy fail, as a browser without permission does. */
+function refuseOnce() {
+  const { clipboard } = navigator
+  // Without HTTPS there is no clipboard, and it fails by itself.
+  if (!clipboard) return
+  Object.defineProperty(clipboard, "writeText", {
+    configurable: true,
+    value: () => {
+      Reflect.deleteProperty(clipboard, "writeText")
+      return Promise.reject(new DOMException("Not allowed", "NotAllowedError"))
+    },
+  })
+}
+
 export default function CopyButtonDemo() {
   const [copied, setCopied] = React.useState("")
+  const [error, setError] = React.useState("")
 
   return (
     <>
@@ -60,6 +75,30 @@ export default function CopyButtonDemo() {
           <output className="text-sm text-muted-foreground">
             {copied ? `Copied ${copied}.` : null}
           </output>
+        </Case>
+        <Case label="failed · onCopyError">
+          <CopyButton
+            variant="outline"
+            value={key}
+            onClick={refuseOnce}
+            onCopyError={(reason) =>
+              setError(reason instanceof Error ? reason.name : "Error")
+            }
+          >
+            Copy key
+          </CopyButton>
+          <output className="text-sm text-muted-foreground">
+            {error ? `Failed: ${error}.` : null}
+          </output>
+        </Case>
+        <Case label="copiedLabel · failedLabel">
+          <CopyButton
+            variant="outline"
+            value={key}
+            label="Copy API key"
+            copiedLabel="API key copied"
+            failedLabel="Couldn’t copy the API key"
+          />
         </Case>
         <Case label="in an InputGroup" className="w-64">
           <InputGroup>

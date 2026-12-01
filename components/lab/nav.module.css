@@ -1,0 +1,42 @@
+/*
+ * The sidebar slides in from off the page once, on load: the panel, then each
+ * group a little after the one above it. Page changes keep it mounted, so it
+ * doesn't replay.
+ */
+.panel,
+.group {
+  animation-duration: calc(var(--duration-overlay) * 5);
+  animation-timing-function: var(--easing-enter);
+  animation-fill-mode: backwards;
+}
+
+.panel {
+  animation-name: panel;
+}
+
+.group {
+  animation-name: group;
+  animation-delay: calc(150ms + var(--order, 0) * 60ms);
+}
+
+/* The extra 0.5rem is the gap between the panel and the window's edge. */
+@keyframes panel {
+  from {
+    opacity: 0;
+    translate: calc(-100% - 0.5rem) 0;
+  }
+}
+
+@keyframes group {
+  from {
+    opacity: 0;
+    translate: -1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .group {
+    animation: none;
+  }
+}

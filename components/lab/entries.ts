@@ -1,0 +1,153 @@
+export type LabEntry = {
+  name: string
+  title: string
+  /** Popup components whose first example can be held open with the pin. */
+  pin?: boolean
+  /** For an example, which has no registry item to describe it. */
+  description?: string
+  /** For an example built from several components: the ones to install. */
+  parts?: string[]
+}
+
+export type LabGroup = { title: string; entries: LabEntry[] }
+
+/**
+ * Every component page, in the order the navigation shows them. It names no
+ * components, so the navigation can list them all without loading them.
+ * `lab-demo.tsx` maps each name to its page.
+ */
+export const labGroups: LabGroup[] = [
+  {
+    title: "Actions",
+    entries: [
+      { name: "button", title: "Button" },
+      { name: "copy-button", title: "Copy Button" },
+      { name: "toggle", title: "Toggle" },
+      { name: "toggle-group", title: "Toggle Group" },
+    ],
+  },
+  {
+    title: "Forms",
+    entries: [
+      { name: "calendar", title: "Calendar" },
+      { name: "checkbox", title: "Checkbox" },
+      { name: "combobox", title: "Combobox", pin: true },
+      { name: "date-picker", title: "Date Picker", pin: true },
+      { name: "field", title: "Field" },
+      { name: "file-input", title: "File Input" },
+      { name: "input", title: "Input" },
+      { name: "input-group", title: "Input Group" },
+      { name: "input-otp", title: "Input OTP" },
+      { name: "label", title: "Label" },
+      { name: "number-input", title: "Number Input" },
+      { name: "password-input", title: "Password Input" },
+      { name: "radio-group", title: "Radio Group" },
+      { name: "segmented-control", title: "Segmented Control" },
+      { name: "select", title: "Select", pin: true },
+      { name: "slider", title: "Slider" },
+      { name: "switch", title: "Switch" },
+      { name: "textarea", title: "Textarea" },
+    ],
+  },
+  {
+    title: "Overlays",
+    entries: [
+      { name: "alert-dialog", title: "Alert Dialog" },
+      { name: "dialog", title: "Dialog" },
+      { name: "drawer", title: "Drawer" },
+      { name: "hover-card", title: "Hover Card", pin: true },
+      { name: "overlay-host", title: "Overlay Host" },
+      { name: "popover", title: "Popover", pin: true },
+      { name: "sheet", title: "Sheet" },
+      { name: "tooltip", title: "Tooltip", pin: true },
+    ],
+  },
+  {
+    title: "Menus",
+    entries: [
+      { name: "command", title: "Command" },
+      { name: "context-menu", title: "Context Menu" },
+      { name: "dropdown-menu", title: "Dropdown Menu", pin: true },
+      { name: "menubar", title: "Menubar", pin: true },
+    ],
+  },
+  {
+    title: "Navigation",
+    entries: [
+      { name: "breadcrumb", title: "Breadcrumb" },
+      { name: "navigation-menu", title: "Navigation Menu", pin: true },
+      { name: "pagination", title: "Pagination" },
+      { name: "tabs", title: "Tabs" },
+    ],
+  },
+  {
+    title: "Feedback",
+    entries: [
+      { name: "alert", title: "Alert" },
+      { name: "empty", title: "Empty" },
+      { name: "progress", title: "Progress" },
+      { name: "skeleton", title: "Skeleton" },
+      { name: "spinner", title: "Spinner" },
+      { name: "toast", title: "Toast" },
+    ],
+  },
+  {
+    title: "Data display",
+    entries: [
+      { name: "avatar", title: "Avatar" },
+      { name: "badge", title: "Badge" },
+      { name: "kbd", title: "Kbd" },
+      { name: "table", title: "Table" },
+    ],
+  },
+  {
+    title: "Layout",
+    entries: [
+      { name: "accordion", title: "Accordion" },
+      { name: "aspect-ratio", title: "Aspect Ratio" },
+      { name: "card", title: "Card" },
+      { name: "collapsible", title: "Collapsible" },
+      { name: "resizable", title: "Resizable" },
+      { name: "scroll-area", title: "Scroll Area" },
+      { name: "separator", title: "Separator" },
+    ],
+  },
+  {
+    title: "AI",
+    entries: [
+      { name: "code-block", title: "Code Block" },
+      { name: "conversation", title: "Conversation" },
+      { name: "markdown", title: "Markdown" },
+      { name: "message", title: "Message" },
+      { name: "prompt-input", title: "Prompt Input" },
+    ],
+  },
+]
+
+/** Screens built from several components. */
+export const labExamples: LabEntry[] = [
+  {
+    name: "chat",
+    title: "Chat",
+    description:
+      "A whole screen on a fake stream: stop, try again, edit, attach files, and step between replies.",
+    parts: [
+      "conversation",
+      "message",
+      "markdown",
+      "prompt-input",
+      "copy-button",
+      "empty",
+      "input-group",
+    ],
+  },
+]
+
+export const labEntries = [
+  ...labGroups.flatMap((group) => group.entries),
+  ...labExamples,
+]
+
+export function getLabEntry(name: string) {
+  return labEntries.find((entry) => entry.name === name)
+}

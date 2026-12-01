@@ -5,6 +5,7 @@ import { Trash2Icon } from "lucide-react"
 import {
   AlertDialog,
   AlertDialogAction,
+  AlertDialogBody,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -39,8 +40,8 @@ export default function AlertDialogDemo() {
               <AlertDialogHeader>
                 <AlertDialogTitle>Delete this project?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This removes the project and its files for everyone. You
-                  can&apos;t undo this.
+                  This removes the project and its files for everyone. You can’t
+                  undo this.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
@@ -123,13 +124,41 @@ export default function AlertDialogDemo() {
                   Files she owns move to you, and her comments stay where they
                   are. If she is invited again, she starts with no access and
                   has to be added to each project. Pending invites she sent are
-                  cancelled, and anyone who joined through them keeps their
+                  canceled, and anyone who joined through them keeps their
                   access.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction>Remove from workspace</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </Case>
+        <Case label="AlertDialogBody scrolls">
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button variant="outline" />}>
+              Long list
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete 40 files?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  They are deleted for everyone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogBody>
+                <ul className="flex flex-col gap-3 text-sm">
+                  {Array.from({ length: 40 }, (_, index) => (
+                    <li key={index}>report-{index + 1}.csv</li>
+                  ))}
+                </ul>
+              </AlertDialogBody>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction variant="destructive">
+                  Delete files
+                </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
@@ -254,7 +283,7 @@ export default function AlertDialogDemo() {
               <AlertDialogHeader>
                 <AlertDialogTitle>Transfer ownership?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  Pick a new owner first.
+                  Choose a new owner first.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>

@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import { MenuIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -5,12 +8,14 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
   SheetFooter,
   SheetHandle,
   SheetHeader,
+  SheetOutlet,
   SheetOverlay,
   SheetShortcut,
   SheetTitle,
@@ -39,6 +44,8 @@ const places = [
 ]
 
 export default function SheetDemo() {
+  const [editing, setEditing] = React.useState(false)
+
   return (
     <>
       <Demo
@@ -54,9 +61,7 @@ export default function SheetDemo() {
               <SheetContent>
                 <SheetHeader>
                   <SheetTitle>Notifications</SheetTitle>
-                  <SheetDescription>
-                    You&apos;re all caught up.
-                  </SheetDescription>
+                  <SheetDescription>You’re all caught up.</SheetDescription>
                 </SheetHeader>
                 <SheetFooter>
                   <SheetClose render={<Button variant="outline" />}>
@@ -71,7 +76,7 @@ export default function SheetDemo() {
 
       <Demo title="Parts">
         <Case label="header · form · footer · close">
-          <Sheet>
+          <Sheet open={editing} onOpenChange={(open) => setEditing(open)}>
             <SheetTrigger render={<Button variant="outline" />}>
               Edit profile
             </SheetTrigger>
@@ -79,10 +84,17 @@ export default function SheetDemo() {
               <SheetHeader>
                 <SheetTitle>Edit profile</SheetTitle>
                 <SheetDescription>
-                  Make changes to your profile here. Save when you are done.
+                  Your name shows on comments and invoices.
                 </SheetDescription>
               </SheetHeader>
-              <form id="sheet-demo-profile" className="grid gap-4 px-4">
+              <form
+                id="sheet-demo-profile"
+                className="grid gap-4 px-4"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  setEditing(false)
+                }}
+              >
                 <div className="grid gap-1.5">
                   <Label htmlFor="sheet-demo-name">Name</Label>
                   <Input id="sheet-demo-name" defaultValue="Ada Lovelace" />
@@ -93,7 +105,9 @@ export default function SheetDemo() {
                 </div>
               </form>
               <SheetFooter>
-                <SheetClose render={<Button />}>Save changes</SheetClose>
+                <Button type="submit" form="sheet-demo-profile">
+                  Save changes
+                </Button>
                 <SheetClose render={<Button variant="outline" />}>
                   Cancel
                 </SheetClose>
@@ -155,7 +169,7 @@ export default function SheetDemo() {
       </Demo>
 
       <Demo title="Content">
-        <Case label="long · scrolling body">
+        <Case label="SheetBody scrolls">
           <Sheet>
             <SheetTrigger render={<Button variant="outline" />}>
               Scrolling body
@@ -167,11 +181,13 @@ export default function SheetDemo() {
                   The body scrolls, the footer stays.
                 </SheetDescription>
               </SheetHeader>
-              <ul className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 text-sm">
-                {sections.map((section) => (
-                  <li key={section}>{section}</li>
-                ))}
-              </ul>
+              <SheetBody>
+                <ul className="flex flex-col gap-3 text-sm">
+                  {sections.map((section) => (
+                    <li key={section}>{section}</li>
+                  ))}
+                </ul>
+              </SheetBody>
               <SheetFooter>
                 <SheetClose render={<Button variant="outline" />}>
                   Close
@@ -249,6 +265,31 @@ export default function SheetDemo() {
                 <SheetDescription>
                   Send this page to your team.
                 </SheetDescription>
+              </SheetHeader>
+            </SheetContent>
+          </Sheet>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Outlet"
+        layout="stack"
+        note="An outlet follows the sheet’s progress as it opens and drags."
+      >
+        <Case label="SheetOutlet" className="w-full max-w-sm">
+          <Sheet>
+            <SheetOutlet keyframes={{ scale: [1, 0.94] }} className="w-full">
+              <div className="flex items-center justify-between rounded-xl bg-muted p-4 text-sm">
+                Inbox
+                <SheetTrigger render={<Button size="sm" />}>
+                  Filter
+                </SheetTrigger>
+              </div>
+            </SheetOutlet>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle>Filters</SheetTitle>
+                <SheetDescription>Show unread mail only.</SheetDescription>
               </SheetHeader>
             </SheetContent>
           </Sheet>
@@ -346,7 +387,7 @@ export default function SheetDemo() {
               <SheetHeader render={<header />}>
                 <SheetTitle>Paramètres</SheetTitle>
                 <SheetDescription>
-                  Le bouton de fermeture s&apos;appelle « Fermer ».
+                  Le bouton de fermeture s’appelle « Fermer ».
                 </SheetDescription>
               </SheetHeader>
               <SheetFooter render={<footer />}>

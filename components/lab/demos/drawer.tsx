@@ -10,6 +10,7 @@ import {
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
+  DrawerGrip,
   DrawerHandle,
   DrawerHeader,
   DrawerOutlet,
@@ -55,6 +56,8 @@ function Places() {
 }
 
 export default function DrawerDemo() {
+  const [renaming, setRenaming] = React.useState(false)
+
   return (
     <>
       <Demo
@@ -147,7 +150,7 @@ export default function DrawerDemo() {
           </Drawer>
         </Case>
         <Case label="form">
-          <Drawer>
+          <Drawer open={renaming} onOpenChange={(open) => setRenaming(open)}>
             <DrawerTrigger render={<Button variant="outline" />}>
               Form
             </DrawerTrigger>
@@ -158,7 +161,10 @@ export default function DrawerDemo() {
               <form
                 id="drawer-demo-rename"
                 className="px-4"
-                onSubmit={(event) => event.preventDefault()}
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  setRenaming(false)
+                }}
               >
                 <Field>
                   <FieldLabel>Name</FieldLabel>
@@ -166,17 +172,35 @@ export default function DrawerDemo() {
                 </Field>
               </form>
               <DrawerFooter>
-                <DrawerClose render={<Button />}>Save name</DrawerClose>
+                <Button type="submit" form="drawer-demo-rename">
+                  Save name
+                </Button>
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
         </Case>
-        <Case label="showCloseButton · grip null">
+        <Case label="grip · DrawerGrip">
+          <Drawer>
+            <DrawerTrigger render={<Button variant="outline" />}>
+              Own grip
+            </DrawerTrigger>
+            <DrawerContent grip={<DrawerGrip className="w-16" />}>
+              <DrawerHeader>
+                <DrawerTitle>A wider grip</DrawerTitle>
+              </DrawerHeader>
+            </DrawerContent>
+          </Drawer>
+        </Case>
+        <Case label="showCloseButton · closeLabel · grip null">
           <Drawer>
             <DrawerTrigger render={<Button variant="outline" />}>
               Close button
             </DrawerTrigger>
-            <DrawerContent showCloseButton grip={null}>
+            <DrawerContent
+              showCloseButton
+              closeLabel="Close filters"
+              grip={null}
+            >
               <DrawerHeader>
                 <DrawerTitle>Filters</DrawerTitle>
                 <DrawerDescription>Narrow down the results.</DrawerDescription>
@@ -256,7 +280,7 @@ export default function DrawerDemo() {
       <Demo
         title="Outlet"
         layout="stack"
-        note="An outlet follows the drawer's progress as it opens and drags."
+        note="An outlet follows the drawer’s progress as it opens and drags."
       >
         <Case label="DrawerOutlet" className="w-full max-w-sm">
           <Drawer>

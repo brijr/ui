@@ -43,7 +43,9 @@ export default function Comments() {
             {comments.map((comment) => (
               <li key={comment.id} className="flex gap-3">
                 <Avatar className="size-8">
-                  <AvatarFallback>{comment.initials}</AvatarFallback>
+                  <AvatarFallback aria-hidden="true">
+                    {comment.initials}
+                  </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-baseline gap-x-2">
@@ -57,6 +59,9 @@ export default function Comments() {
               </li>
             ))}
           </ul>
+          <p aria-live="polite" className="sr-only">
+            {comments.length} comments
+          </p>
           <form
             onSubmit={(event) => {
               event.preventDefault()

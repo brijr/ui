@@ -3,6 +3,14 @@
 import * as React from "react"
 import { GlobeIcon } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 import {
   PromptInput,
   PromptInputAttach,
@@ -47,6 +55,7 @@ export default function PromptInputDemo() {
   const [files, setFiles] = React.useState(sample)
   const [status, setStatus] = React.useState<PromptInputStatus>("ready")
   const [failed, setFailed] = React.useState("")
+  const [rejected, setRejected] = React.useState("")
 
   return (
     <>
@@ -97,6 +106,21 @@ export default function PromptInputDemo() {
       >
         <Case label="attachments" className="w-full max-w-xl">
           <PromptInput attachments />
+        </Case>
+        <Case label="limits · onReject" className="w-full max-w-xl">
+          <PromptInput
+            attachments={{
+              accept: ".pdf",
+              maxSize: 1_000_000,
+              onReject: (list) =>
+                setRejected(
+                  list.map(({ file }) => file.name).join(", ") +
+                    " can’t be added. Choose PDFs under 1 MB."
+                ),
+            }}
+            onFilesChange={() => setRejected("")}
+          />
+          <p className="text-sm text-destructive">{rejected}</p>
         </Case>
         <Case label="with files" className="w-full max-w-xl">
           <PromptInput
@@ -150,6 +174,38 @@ export default function PromptInputDemo() {
             </PromptInputFooter>
           </PromptInput>
         </Case>
+        <Case
+          label="PromptInputSubmit · text · streaming"
+          className="w-full max-w-xl"
+        >
+          <PromptInput status="streaming" onStop={() => {}}>
+            <PromptInputTextarea aria-label="Task" />
+            <PromptInputFooter className="justify-end">
+              <PromptInputSubmit size="sm" stopLabel="Stop task">
+                Start task
+              </PromptInputSubmit>
+            </PromptInputFooter>
+          </PromptInput>
+        </Case>
+        <Case
+          label="PromptInputSubmit · text · no onStop"
+          className="w-full max-w-xl"
+        >
+          <PromptInput status="submitted">
+            <PromptInputTextarea aria-label="Task" />
+            <PromptInputFooter className="justify-end">
+              <PromptInputSubmit size="sm">Start task</PromptInputSubmit>
+            </PromptInputFooter>
+          </PromptInput>
+        </Case>
+        <Case label="sendLabel" className="w-full max-w-xl">
+          <PromptInput defaultValue="How much am I owed?">
+            <PromptInputTextarea />
+            <PromptInputFooter className="justify-end">
+              <PromptInputSubmit sendLabel="Ask" />
+            </PromptInputFooter>
+          </PromptInput>
+        </Case>
       </Demo>
 
       <Demo title="States" layout="stack">
@@ -167,6 +223,19 @@ export default function PromptInputDemo() {
         </Case>
         <Case label="disabled" className="w-full max-w-xl">
           <PromptInput disabled attachments defaultValue="Not now" />
+        </Case>
+        <Case label="in a Dialog · press its empty space">
+          <Dialog>
+            <DialogTrigger render={<Button variant="outline" />}>
+              Ask
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Ask about this invoice</DialogTitle>
+              </DialogHeader>
+              <PromptInput />
+            </DialogContent>
+          </Dialog>
         </Case>
       </Demo>
     </>

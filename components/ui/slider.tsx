@@ -6,10 +6,11 @@ import {
   SliderThumb,
   SliderTrack,
   SliderValue as SliderValuePrimitive,
+  createSliderController,
 } from "@ui-sdk/react/slider"
 import { cn } from "cn"
 
-function Slider({
+function Slider<Value extends number | number[] = number | number[]>({
   className,
   value,
   defaultValue,
@@ -20,7 +21,7 @@ function Slider({
   "aria-describedby": ariaDescribedBy,
   ...props
 }: Omit<
-  React.ComponentProps<typeof SliderPrimitive>,
+  React.ComponentProps<typeof SliderPrimitive<Value>>,
   "className" | "children"
 > & {
   className?: string
@@ -36,7 +37,7 @@ function Slider({
   const single = thumbCount === 1
 
   return (
-    <SliderPrimitive
+    <SliderPrimitive<Value>
       value={value}
       defaultValue={defaultValue}
       aria-label={single ? undefined : ariaLabel}
@@ -44,7 +45,7 @@ function Slider({
       aria-describedby={single ? undefined : ariaDescribedBy}
       className={cn(
         // The root dims everything inside it, so a FieldLabel in here must not dim itself again.
-        "group/slider relative flex w-full touch-none flex-col gap-2 select-none **:data-[slot=field-label]:opacity-100! data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:items-center",
+        "group/slider relative flex w-full flex-col gap-2 select-none data-readonly:[--primary:var(--muted-foreground)] **:data-[slot=field-label]:opacity-100! data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:items-center",
         className
       )}
       {...props}
@@ -62,7 +63,7 @@ function Slider({
               }
               aria-labelledby={single ? ariaLabelledBy : undefined}
               aria-describedby={single ? ariaDescribedBy : undefined}
-              className="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-(--elevation-control) transition-[color,box-shadow] outline-none group-has-aria-invalid/slider:border-destructive group-aria-invalid/slider:border-destructive hover:ring-4 hover:ring-ring/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/50 group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 data-disabled:pointer-events-none"
+              className="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-(--elevation-control) transition-[color,box-shadow] outline-none group-has-aria-invalid/slider:border-destructive group-aria-invalid/slider:border-destructive hover:ring-4 hover:ring-ring/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:transition-none group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 dark:group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 dark:group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 data-disabled:pointer-events-none"
             />
           ))}
         </SliderTrack>
@@ -85,4 +86,4 @@ function SliderValue({
   )
 }
 
-export { Slider, SliderValue }
+export { Slider, SliderValue, createSliderController }

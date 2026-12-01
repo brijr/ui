@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 import { Case, Demo } from "../demo"
@@ -293,7 +294,7 @@ export default function ToggleGroupDemo() {
 
       <Demo
         title="Item overrides"
-        note="An item's own variant or size wins over the group's."
+        note="An item’s own variant or size wins over the group’s."
       >
         <Case label="group default · one item outline">
           <ToggleGroup multiple aria-label="Formatting, one outline item">
@@ -325,6 +326,28 @@ export default function ToggleGroupDemo() {
             <ToggleGroupItem value="month">Month</ToggleGroupItem>
           </ToggleGroup>
         </Case>
+      </Demo>
+
+      <Demo
+        title="In a Field"
+        note="The Field names, describes and disables the group. It submits one value for each pressed item."
+      >
+        {(["default", "invalid", "disabled"] as const).map((state) => (
+          <Case key={state} label={state}>
+            <Field
+              name="days"
+              invalid={state === "invalid" || undefined}
+              disabled={state === "disabled"}
+            >
+              <FieldLabel>Days</FieldLabel>
+              <ToggleGroup variant="outline" multiple defaultValue={["sat"]}>
+                <ToggleGroupItem value="sat">Sat</ToggleGroupItem>
+                <ToggleGroupItem value="sun">Sun</ToggleGroupItem>
+              </ToggleGroup>
+              <FieldError>Choose a weekday.</FieldError>
+            </Field>
+          </Case>
+        ))}
       </Demo>
 
       <Demo title="Content" layout="stack">

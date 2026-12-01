@@ -178,7 +178,7 @@ export default function NavigationMenuDemo() {
         note="The default. One popup holds the open panel and resizes as you move between triggers. Use Pin open in the header to hold the pinned panels on this page open."
       >
         <Case label="viewport · Products open">
-          <div className="pb-60">
+          <div className="in-data-room:pb-60">
             <Pinned>
               {(pin) => (
                 <SiteMenu
@@ -191,7 +191,7 @@ export default function NavigationMenuDemo() {
           </div>
         </Case>
         <Case label="viewport · Resources open">
-          <div className="pb-48">
+          <div className="in-data-room:pb-48">
             <Pinned>
               {(pin) => (
                 <SiteMenu
@@ -211,7 +211,7 @@ export default function NavigationMenuDemo() {
         note="viewport also takes the element to render, so the shared popup can carry its own placement props. null works like false."
       >
         <Case label="viewport={<NavigationMenuViewport sideOffset={20} />} · Products open">
-          <div className="pb-64">
+          <div className="in-data-room:pb-64">
             <Pinned>
               {(pin) => (
                 <SiteMenu
@@ -231,7 +231,7 @@ export default function NavigationMenuDemo() {
         note="viewport={false}: each panel is its own popup, placed against its trigger."
       >
         <Case label="viewport false · Products open">
-          <div className="pb-60">
+          <div className="in-data-room:pb-60">
             <Pinned>
               {(pin) => (
                 <SiteMenu
@@ -255,9 +255,13 @@ export default function NavigationMenuDemo() {
             <Case
               key={`${side}-${align}`}
               label={`${side} · ${align}`}
-              className={side === "top" ? "mt-48 ml-40" : "ml-40"}
+              className={
+                side === "top"
+                  ? "in-data-room:mt-48 in-data-room:ml-40"
+                  : "in-data-room:ml-40"
+              }
             >
-              <div className={side === "bottom" ? "pb-48" : ""}>
+              <div className={side === "bottom" ? "in-data-room:pb-48" : ""}>
                 <Pinned>
                   {(pin) => (
                     <NavigationMenu

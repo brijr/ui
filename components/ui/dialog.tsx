@@ -10,6 +10,7 @@ import {
   DialogShortcut as DialogShortcutPrimitive,
   DialogTitle as DialogTitlePrimitive,
   DialogTrigger,
+  createDialogController,
 } from "@ui-sdk/react/dialog"
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { XIcon } from "lucide-react"
@@ -24,7 +25,7 @@ function DialogOverlay({
   return (
     <DialogBackdropPrimitive
       className={cn(
-        "fixed inset-0 bg-black/50 transition-opacity duration-(--duration-overlay) ease-(--easing-enter) data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:opacity-0 motion-reduce:transition-none",
+        "fixed inset-0 bg-black/50 transition-opacity duration-(--duration-overlay) ease-(--easing-enter) has-[+*>[data-presentation=sheet]]:transition-none data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:opacity-0 motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -32,14 +33,17 @@ function DialogOverlay({
   )
 }
 
-function DialogContent({
+function DialogContent<Payload = unknown>({
   className,
   children,
   showCloseButton = true,
   closeLabel = "Close",
   overlay = <DialogOverlay />,
   ...props
-}: Omit<React.ComponentProps<typeof DialogContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof DialogContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
   showCloseButton?: boolean
   /** The close button's accessible name. */
@@ -48,7 +52,7 @@ function DialogContent({
   overlay?: React.ReactElement | null
 }) {
   const closeButton = showCloseButton && (
-    <DialogClose className="absolute top-5 right-4 flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
+    <DialogClose className="absolute end-4 top-5.25 flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-100 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
       <XIcon aria-hidden="true" />
       <span className="sr-only">{closeLabel}</span>
     </DialogClose>
@@ -57,9 +61,9 @@ function DialogContent({
   return (
     <>
       {overlay}
-      <DialogContentPrimitive
+      <DialogContentPrimitive<Payload>
         className={cn(
-          "fixed top-1/2 left-1/2 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 text-popover-foreground shadow-(--elevation-overlay) transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none sm:max-w-lg",
+          "fixed top-[calc(50%-var(--keyboard-inset,0px)/2)] left-1/2 grid max-h-[calc(100dvh-2rem-var(--keyboard-inset,0px))] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 grid-cols-1 gap-4 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 wrap-break-word text-popover-foreground shadow-(--elevation-overlay) transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none has-[>[data-slot=dialog-body]]:flex has-[>[data-slot=dialog-body]]:flex-col data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:scale-95 data-starting-style:opacity-0 data-[presentation=sheet]:relative data-[presentation=sheet]:inset-auto data-[presentation=sheet]:mx-auto data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:translate-none data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[calc(1.5rem+env(safe-area-inset-bottom))] data-[presentation=sheet]:transition-none data-[presentation=sheet]:data-ending-style:scale-100 data-[presentation=sheet]:data-ending-style:opacity-100 data-[presentation=sheet]:data-starting-style:scale-100 data-[presentation=sheet]:data-starting-style:opacity-100 motion-reduce:transition-none max-sm:data-[presentation=sheet]:max-w-none sm:max-w-lg",
           className
         )}
         {...props}
@@ -91,8 +95,25 @@ function DialogHeader({
     "div",
     {
       "data-slot": "dialog-header",
+      className: cn("flex flex-col gap-1.5 pe-6 text-start", className),
+      ...props,
+    },
+    render
+  )
+}
+
+/** The part that scrolls, so the header and footer stay put. */
+function DialogBody({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "dialog-body",
       className: cn(
-        "flex flex-col gap-1.5 px-6 text-center sm:pr-6 sm:pl-0 sm:text-left",
+        "-mx-6 -my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-1",
         className
       ),
       ...props,
@@ -148,7 +169,7 @@ function DialogDescription({
 }) {
   return (
     <DialogDescriptionPrimitive
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm text-pretty text-muted-foreground", className)}
       {...props}
     />
   )
@@ -163,7 +184,7 @@ function DialogShortcut({
   return (
     <DialogShortcutPrimitive
       className={cn(
-        "text-xs tracking-widest text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
+        "text-xs text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
         className
       )}
       {...props}
@@ -173,6 +194,7 @@ function DialogShortcut({
 
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -182,4 +204,5 @@ export {
   DialogShortcut,
   DialogTitle,
   DialogTrigger,
+  createDialogController,
 }

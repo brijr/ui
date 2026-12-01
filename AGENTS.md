@@ -19,6 +19,8 @@ Never hard-code a duration, easing or shadow in `components/ui`. Use the variabl
 
 Status colors come from `success`, `warning`, `info` and `destructive`, never a palette color such as `text-emerald-600`. They have no `-foreground` pair: use them as text, an icon, or a 10% tint (20% in dark) behind their own text.
 
+`border-control` and `bg-control` draw the edge of a checkbox, radio, switch or drag handle, which has no text to find it by; keep the token at 3:1. Field boxes keep the lighter `border-input`. A state that only a shadow or background shows also needs a rule in the `forced-colors` block.
+
 When you add or change a component, update its page in `components/lab/demos/<name>.tsx` so every variant, size and state is visible at `/lab/<name>`.
 Small examples live in `components/lab/examples/<name>.tsx` and are listed in `index.ts` there. People copy these files, so they import only React, `lucide-react` and `@/components/ui/*`, never lab code. No password fields: they set off password managers on the page.
 # Accessibility floor
@@ -26,7 +28,8 @@ Small examples live in `components/lab/examples/<name>.tsx` and are listed in `i
 Keep these when you add or change a component in `components/ui`:
 
 - Focus uses `focus-visible:ring-3 focus-visible:ring-ring/50` (plus `focus-visible:border-ring` on bordered controls). The `ring` token is dark on purpose so the 50% halo reaches 3:1; do not lighten it. An invalid control also needs `aria-invalid:focus-visible:ring-destructive/60` so focus stays visible on errors.
-- Anything pressable under 44px gets a touch hit area: `relative pointer-coarse:after:absolute` with a negative `after:` inset sized to reach 44px. Rows in menus and selects use `pointer-coarse:py-3`.
+- Use logical properties (`ps`, `ms`, `start`, `text-start`) and `rtl:rotate-180` on chevrons that point along the text.
+- Anything pressable under 44px gets a touch hit area that does not cover a neighbour (widen the gap with `pointer-coarse:` or zero the facing inset): `relative pointer-coarse:after:absolute` with a negative `after:` inset sized to reach 44px. Rows in menus and selects use `pointer-coarse:py-3`.
 - Dialogs, sheets and menu popups must scroll when taller than the window (`max-h-…` with `overflow-y-auto`).
 - Text colors must pass 4.5:1 on the surface they sit on, including `muted-foreground` on `muted` and each status color on its own tint.
 # Component API conventions

@@ -23,7 +23,7 @@ const notifications = [
   "Status changes",
   "Due dates",
   "New members",
-  "Weekly digest",
+  "Weekly summary",
   "Product updates",
 ]
 

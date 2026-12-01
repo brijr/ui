@@ -13,6 +13,11 @@ import {
   type DatePickerMode,
   type DatePickerOptions,
 } from "@ui-sdk/react/date-picker"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import { type VariantProps } from "class-variance-authority"
 import { CalendarIcon, XIcon } from "lucide-react"
 import { cn } from "cn"
@@ -30,7 +35,15 @@ const DatePickerContext = React.createContext<{
   months: number | undefined
   box: HTMLElement | null
   setBox: (box: HTMLElement | null) => void
-}>({ mode: "single", months: undefined, box: null, setBox: () => {} })
+} | null>(null)
+
+function useDatePicker() {
+  const context = React.useContext(DatePickerContext)
+  if (!context) {
+    throw new Error("DatePicker parts must be used inside <DatePicker>.")
+  }
+  return context
+}
 
 type DatePickerProps<Mode extends DatePickerMode> = Omit<
   React.ComponentProps<typeof DatePickerPrimitive>,
@@ -94,43 +107,51 @@ function DatePicker<Mode extends DatePickerMode = "single">({
 function DatePickerGroup({
   className,
   children,
+  render,
   startLabel = "Start date",
   endLabel = "End date",
   ...props
-}: Omit<React.ComponentProps<"div">, "ref"> & {
+}: Omit<PartProps<"div">, "className" | "children"> & {
+  className?: string
+  children?: React.ReactNode
   startLabel?: string
   endLabel?: string
 }) {
-  const { mode, setBox } = React.useContext(DatePickerContext)
+  const { mode, setBox } = useDatePicker()
 
-  return (
-    <div
-      ref={setBox}
-      data-slot="date-picker-group"
-      className={cn(
-        inputGroupClassName,
-        "pr-0.75 has-[input[data-disabled]]:cursor-not-allowed has-[input[data-disabled]]:bg-input/50 has-[input[data-disabled]]:opacity-50 has-[input[readonly]]:bg-muted/50",
-        className
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          {mode === "range" ? (
-            <>
-              <DatePickerInput aria-label={startLabel} />
-              <span aria-hidden="true" className="text-muted-foreground">
-                –
-              </span>
-              <DatePickerInput end aria-label={endLabel} />
-            </>
-          ) : (
-            <DatePickerInput />
-          )}
-          <DatePickerTrigger />
-        </>
-      )}
-    </div>
+  return renderElement(
+    "div",
+    mergeProps(
+      { ref: setBox },
+      {
+        "data-slot": "date-picker-group",
+        className: cn(
+          inputGroupClassName,
+          "pe-0.75 has-[input[data-disabled]]:cursor-not-allowed has-[input[data-disabled]]:bg-input/50 has-[input[data-disabled]]:opacity-50 has-[input[readonly]]:bg-muted/50",
+          // The box dims alone.
+          "has-[input[data-disabled]]:**:data-disabled:opacity-100",
+          className
+        ),
+        ...props,
+        children: children ?? (
+          <>
+            {mode === "range" ? (
+              <>
+                <DatePickerInput aria-label={startLabel} />
+                <span aria-hidden="true" className="text-muted-foreground">
+                  –
+                </span>
+                <DatePickerInput end aria-label={endLabel} />
+              </>
+            ) : (
+              <DatePickerInput />
+            )}
+            <DatePickerTrigger />
+          </>
+        ),
+      }
+    ),
+    render
   )
 }
 
@@ -201,7 +222,7 @@ function DatePickerHint({
 }) {
   return (
     <DatePickerHintPrimitive
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm text-pretty text-muted-foreground", className)}
       {...props}
     />
   )
@@ -221,7 +242,7 @@ function DatePickerContent({
 > & {
   className?: string
 }) {
-  const { box, months } = React.useContext(DatePickerContext)
+  const { box, months } = useDatePicker()
 
   return (
     <DatePickerContentPrimitive
@@ -229,7 +250,7 @@ function DatePickerContent({
       sideOffset={sideOffset}
       anchor={anchor ?? box ?? undefined}
       className={cn(
-        "flex max-h-(--available-height) w-fit max-w-(--available-width) origin-(--transform-origin) flex-col gap-2 overflow-y-auto overscroll-contain rounded-xl bg-popover p-3 text-sm text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:scale-95 data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=sheet]:mx-auto data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:items-center data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:*:data-[slot=calendar-header]:w-full motion-reduce:transition-none",
+        "flex max-h-(--available-height) w-fit max-w-(--available-width) origin-(--transform-origin) flex-col gap-2 overflow-y-auto overscroll-contain rounded-xl bg-popover p-3 text-sm text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:scale-95 data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=sheet]:mx-auto data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:max-w-lg data-[presentation=sheet]:items-center data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[calc(0.75rem+env(safe-area-inset-bottom))] data-[presentation=sheet]:*:data-[slot=calendar-header]:w-full motion-reduce:transition-none",
         className
       )}
       {...props}

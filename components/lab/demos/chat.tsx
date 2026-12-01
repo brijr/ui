@@ -59,7 +59,7 @@ const answers = [
 
 | Invoice | Customer | Due | Amount |
 | --- | --- | --- | --- |
-| 1042 | Hollis Grant | Oct 20 | $240.00 |
+| 1042 | Noor Haddad | Oct 20 | $240.00 |
 | 1043 | Acme | Oct 24 | $600.00 |
 | 1045 | Northwind | Nov 2 | $400.00 |
 
@@ -100,6 +100,7 @@ let nextId = 1
 export default function ChatDemo() {
   const [turns, setTurns] = React.useState<Turn[]>([])
   const [editing, setEditing] = React.useState<number | null>(null)
+  const [rejected, setRejected] = React.useState("")
   const [controller] = React.useState(createConversationController)
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   const asked = React.useRef(0)
@@ -125,6 +126,8 @@ export default function ChatDemo() {
 
   /** Types an answer into the newest reply of a turn. */
   function stream(id: number, prompt: string) {
+    // Only one reply streams at a time.
+    clearTimeout(timer.current)
     const known = suggestions.indexOf(prompt)
     const answer =
       answers[(known === -1 ? asked.current++ : known) % answers.length]
@@ -182,19 +185,23 @@ export default function ChatDemo() {
   function stop() {
     clearTimeout(timer.current)
     if (!last || last.from !== "assistant") return
-    if (last.replies[last.replies.length - 1] === "") {
-      setTurns((list) => list.slice(0, -1))
-    } else {
+    if (last.replies[last.replies.length - 1] !== "") {
       update(last.id, (turn) => ({ ...turn, status: "done" }))
+    } else if (last.replies.length > 1) {
+      // Back to the reply before the one that hadn't started.
+      update(last.id, (turn) => ({
+        ...turn,
+        status: "done",
+        replies: turn.replies.slice(0, -1),
+        shown: turn.replies.length - 2,
+      }))
+    } else {
+      setTurns((list) => list.slice(0, -1))
     }
   }
 
   return (
-    <Demo
-      title="Chat"
-      layout="stack"
-      note="A whole screen on a fake stream: stop, try again, edit, attach files, and step between replies."
-    >
+    <Demo title="Chat" layout="stack">
       <div className="flex h-160 w-full flex-col overflow-hidden rounded-xl border bg-background">
         <Conversation controller={controller}>
           <ConversationContent>
@@ -226,8 +233,8 @@ export default function ChatDemo() {
                 <Message key={turn.id} from="user">
                   {turn.files.length > 0 ? (
                     <MessageAttachments>
-                      {turn.files.map((name) => (
-                        <MessageAttachment key={name} name={name} />
+                      {turn.files.map((name, file) => (
+                        <MessageAttachment key={file} name={name} />
                       ))}
                     </MessageAttachments>
                   ) : null}
@@ -240,11 +247,9 @@ export default function ChatDemo() {
                         send(text, turn.files, turns.slice(0, index))
                       }}
                     />
-                  ) : (
+                  ) : turn.text ? (
                     <>
-                      {turn.text ? (
-                        <MessageContent>{turn.text}</MessageContent>
-                      ) : null}
+                      <MessageContent>{turn.text}</MessageContent>
                       <MessageActions showOnHover>
                         <CopyButton
                           value={turn.text}
@@ -254,13 +259,14 @@ export default function ChatDemo() {
                         <MessageAction
                           aria-label="Edit message"
                           disabled={busy}
+                          focusableWhenDisabled
                           onClick={() => setEditing(turn.id)}
                         >
                           <PencilIcon />
                         </MessageAction>
                       </MessageActions>
                     </>
-                  )}
+                  ) : null}
                 </Message>
               ) : (
                 <Message key={turn.id} from="assistant" status={turn.status}>
@@ -276,13 +282,15 @@ export default function ChatDemo() {
                   {turn.status === "error" ? (
                     <MessageError>
                       <span className="flex-1">The connection was lost.</span>
-                      <Button
-                        size="xs"
-                        variant="destructive"
-                        onClick={() => again(turn.id, index, true)}
-                      >
-                        Try again
-                      </Button>
+                      {index === turns.length - 1 ? (
+                        <Button
+                          size="xs"
+                          variant="outline"
+                          onClick={() => again(turn.id, index, true)}
+                        >
+                          Try again
+                        </Button>
+                      ) : null}
                     </MessageError>
                   ) : null}
                   {turn.status === "done" ? (
@@ -315,19 +323,33 @@ export default function ChatDemo() {
           </ConversationContent>
         </Conversation>
         <div className="mx-auto w-full max-w-3xl px-4 pb-4">
+          {rejected ? (
+            <p className="pb-2 text-sm wrap-anywhere text-destructive">
+              {rejected}
+            </p>
+          ) : null}
           <PromptInput
-            attachments={{ maxFiles: 4, maxSize: 5_000_000 }}
+            attachments={{
+              maxFiles: 4,
+              maxSize: 5_000_000,
+              onReject: (list) =>
+                setRejected(
+                  `${list.map(({ file }) => file.name).join(", ")} can’t be added. Attach up to 4 files under 5 MB each.`
+                ),
+            }}
+            onFilesChange={() => setRejected("")}
             status={status}
             onStop={stop}
             history={turns.flatMap((turn) =>
               turn.from === "user" && turn.text ? [turn.text] : []
             )}
-            onSubmit={({ text, files }) =>
+            onSubmit={({ text, files }) => {
+              setRejected("")
               send(
                 text,
                 files.map((file) => file.name)
               )
-            }
+            }}
           />
         </div>
       </div>
@@ -362,11 +384,13 @@ function EditTurn({
           value={value}
           onValueChange={(next) => setValue(next)}
           onKeyDown={(event) => {
-            if (event.key === "Escape") onCancel()
+            if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+              onCancel()
+            }
           }}
         />
         <InputGroupAddon align="block-end">
-          <InputGroupButton className="ml-auto" onClick={onCancel}>
+          <InputGroupButton className="ms-auto" onClick={onCancel}>
             Cancel
           </InputGroupButton>
           <InputGroupButton type="submit" variant="default">

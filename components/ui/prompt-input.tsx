@@ -23,7 +23,7 @@ import { Spinner } from "@/components/ui/spinner"
 type PromptInputStatus = "ready" | "submitted" | "streaming" | "error"
 type PromptInputMessage = { text: string; files: File[] }
 
-type PromptInputAttachments = Pick<
+type PromptInputAttachmentLimits = Pick<
   React.ComponentProps<typeof FileInputPrimitive>,
   "accept" | "maxFiles" | "maxSize" | "minSize" | "validate" | "onReject"
 >
@@ -70,10 +70,11 @@ function PromptInput({
   children,
   ...props
 }: Omit<
-  React.ComponentProps<"form">,
-  "defaultValue" | "onSubmit" | "className"
+  PartProps<"form">,
+  "defaultValue" | "onSubmit" | "className" | "children"
 > & {
   className?: string
+  children?: React.ReactNode
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
@@ -91,7 +92,7 @@ function PromptInput({
   /** What was sent before, oldest first. ArrowUp brings it back. */
   history?: readonly string[]
   /** Takes files. An object sets their limits. */
-  attachments?: boolean | PromptInputAttachments
+  attachments?: boolean | PromptInputAttachmentLimits
 }) {
   const [innerValue, setInnerValue] = React.useState(defaultValue)
   const [innerFiles, setInnerFiles] = React.useState<File[]>([])
@@ -137,17 +138,18 @@ function PromptInput({
     const sent = { text: value.trim(), files }
     const result = onSubmit?.(sent)
     setValue("")
-    setFiles([])
+    if (files.length > 0) setFiles([])
     pastRef.current?.reset()
     if (!result) return
 
     const restore = () => {
       const now = latest.current
-      // Keep anything typed since.
-      if (now.value === "") now.setValue(value)
-      if (now.files.length === 0) now.setFiles(files)
+      // Keep the next message, if one was started. The two never mix.
+      if (now.value !== "" || now.files.length > 0) return
+      now.setValue(value)
+      if (files.length > 0) now.setFiles(files)
     }
-    result.then(
+    Promise.resolve(result).then(
       (outcome) => {
         if (outcome === false) restore()
       },
@@ -186,18 +188,15 @@ function PromptInput({
     "data-disabled": disabled || undefined,
     className: cn(
       inputGroupClassName,
-      "h-auto cursor-text flex-col items-stretch rounded-xl data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 data-dragging:border-ring data-dragging:bg-muted/50"
+      "h-auto cursor-text flex-col items-stretch rounded-2xl data-drag-accept:border-ring data-drag-accept:bg-muted/50 data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 dark:data-drag-accept:bg-muted/50 dark:data-drag-reject:bg-destructive/20 data-disabled:**:data-disabled:opacity-100"
     ),
     onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
       // The box's own space, not a control in it.
-      const target = event.target as Element
-      if (
-        target.closest(
-          "button, a, input, textarea, select, [role], [tabindex]:not(form)"
-        )
-      ) {
-        return
-      }
+      const box = event.currentTarget
+      const control = (event.target as Element).closest(
+        "button, a, input, textarea, select, label, [role], [tabindex]"
+      )
+      if (control && control !== box && box.contains(control)) return
       event.preventDefault()
       controller.focus()
     },
@@ -205,7 +204,7 @@ function PromptInput({
 
   return (
     <PromptInputContext.Provider value={context}>
-      <form
+      <PromptInputForm
         data-slot="prompt-input"
         data-status={status}
         className={cn("w-full min-w-0", className)}
@@ -227,9 +226,13 @@ function PromptInput({
         ) : (
           <div {...box}>{content}</div>
         )}
-      </form>
+      </PromptInputForm>
     </PromptInputContext.Provider>
   )
+}
+
+function PromptInputForm({ render, ...props }: PartProps<"form">) {
+  return renderElement("form", props, render)
 }
 
 const touchQuery = "(hover: none) and (pointer: coarse)"
@@ -259,6 +262,7 @@ function PromptInputTextarea({
 }: Omit<
   React.ComponentProps<typeof TextareaPrimitive>,
   | "className"
+  | "children"
   | "value"
   | "defaultValue"
   | "onValueChange"
@@ -288,7 +292,7 @@ function PromptInputTextarea({
         if (!event.defaultPrevented) onHistoryKey(event)
       }}
       className={cn(
-        "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:pointer-fine:text-sm",
+        "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-fine:text-sm",
         className
       )}
       {...props}
@@ -307,7 +311,7 @@ function PromptInputFooter({
     {
       "data-slot": "prompt-input-footer",
       className: cn(
-        "flex min-w-0 items-center justify-between gap-2 p-2",
+        "flex min-w-0 items-center justify-between gap-2 p-2 pointer-coarse:gap-3",
         className
       ),
       ...props,
@@ -326,7 +330,7 @@ function PromptInputTools({
     {
       "data-slot": "prompt-input-tools",
       className: cn(
-        "flex min-w-0 flex-wrap items-center gap-1 text-muted-foreground",
+        "flex min-w-0 flex-wrap items-center gap-1 text-muted-foreground pointer-coarse:gap-3",
         className
       ),
       ...props,
@@ -378,12 +382,17 @@ function PromptInputAttachments({
   )
 }
 
-/** Sends, or stops the reply while one is on its way. */
+/**
+ * Sends, or stops the reply while one is on its way. For a text button, give
+ * it text and a `size` that isn't an icon's.
+ */
 function PromptInputSubmit({
   size = "icon-sm",
-  sendLabel = "Send",
+  sendLabel,
   stopLabel = "Stop",
   onClick,
+  onKeyDown,
+  onMouseDown,
   children,
   ...props
 }: Omit<
@@ -396,31 +405,55 @@ function PromptInputSubmit({
 }) {
   const { busy, empty, disabled, onStop } = usePromptInput()
   const stops = busy && onStop !== undefined
+  // Text is its own name. An icon isn't.
+  const text =
+    typeof children === "string" ||
+    (children != null && !size?.startsWith("icon"))
 
   return (
     <Button
       type="submit"
       size={size}
-      aria-label={busy ? stopLabel : sendLabel}
+      aria-label={
+        stops ? stopLabel : (sendLabel ?? (text ? undefined : "Send"))
+      }
       disabled={disabled || (busy ? !stops : empty)}
       focusableWhenDisabled
       onClick={(event, details) => {
         onClick?.(event, details)
-        if (!busy || event.defaultPrevented) return
-        event.preventDefault()
-        // The second press of a double click on Send isn't a Stop.
-        if (event.detail < 2) onStop?.()
+        if (event.defaultPrevented) return
+        // The button changes meaning, so the second press of a double click
+        // on Send isn't a Stop, or the other way around.
+        const second = event.detail > 1
+        if (busy || second) event.preventDefault()
+        if (busy && !second) onStop?.()
+      }}
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        // Nor is Enter held down.
+        if (event.repeat && event.key === "Enter") event.preventDefault()
+      }}
+      onMouseDown={(event) => {
+        onMouseDown?.(event)
+        // Focus stays in the text, and a phone's keyboard stays up.
+        if (event.button === 0) event.preventDefault()
       }}
       {...props}
     >
-      {children ??
-        (stops ? (
-          <SquareIcon aria-hidden="true" className="size-3 fill-current" />
-        ) : busy ? (
-          <Spinner aria-hidden />
+      {stops ? (
+        text ? (
+          stopLabel
         ) : (
-          <ArrowUpIcon aria-hidden="true" />
-        ))}
+          <SquareIcon aria-hidden="true" className="size-3 fill-current" />
+        )
+      ) : busy ? (
+        <>
+          <Spinner aria-hidden data-icon={text ? "inline-start" : undefined} />
+          {text ? children : null}
+        </>
+      ) : (
+        (children ?? <ArrowUpIcon aria-hidden="true" />)
+      )}
     </Button>
   )
 }

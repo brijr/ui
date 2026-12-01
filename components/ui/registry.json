@@ -57,7 +57,7 @@
       "title": "Card",
       "description": "A content container with header, body, and footer slots.",
       "author": "brijr",
-      "dependencies": ["cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "card.tsx", "type": "registry:ui" }]
     },
     {
@@ -116,7 +116,12 @@
       "title": "Alert",
       "description": "A callout for user attention.",
       "author": "brijr",
-      "dependencies": ["class-variance-authority", "cn"],
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
       "files": [{ "path": "alert.tsx", "type": "registry:ui" }]
     },
     {
@@ -140,7 +145,7 @@
       "title": "Aspect Ratio",
       "description": "Constrains content to a fixed width-to-height ratio.",
       "author": "brijr",
-      "dependencies": ["cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "aspect-ratio.tsx", "type": "registry:ui" }]
     },
     {
@@ -315,7 +320,7 @@
       "title": "Skeleton",
       "description": "A placeholder shown while content loads.",
       "author": "brijr",
-      "dependencies": ["cn"],
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [{ "path": "skeleton.tsx", "type": "registry:ui" }]
     },
     {
@@ -333,8 +338,11 @@
       "title": "Table",
       "description": "A set of styled table primitives.",
       "author": "brijr",
-      "dependencies": ["cn"],
-      "files": [{ "path": "table.tsx", "type": "registry:ui" }]
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [
+        { "path": "table.tsx", "type": "registry:ui" },
+        { "path": "table-container.tsx", "type": "registry:ui" }
+      ]
     },
     {
       "name": "tabs",
@@ -551,7 +559,7 @@
         "cn",
         "lucide-react"
       ],
-      "registryDependencies": ["brijr/ui/button"],
+      "registryDependencies": ["brijr/ui/spinner", "brijr/ui/button"],
       "files": [{ "path": "toast.tsx", "type": "registry:ui" }]
     },
     {
@@ -575,7 +583,7 @@
       "title": "Copy Button",
       "description": "Copies text and shows and announces the result, built on UI SDK.",
       "author": "brijr",
-      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "lucide-react"],
+      "dependencies": ["@ui-sdk/core", "lucide-react"],
       "registryDependencies": ["brijr/ui/button"],
       "files": [
         {

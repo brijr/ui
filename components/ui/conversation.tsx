@@ -1,5 +1,3 @@
-"use client"
-
 import * as React from "react"
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import {
@@ -78,7 +76,7 @@ function ConversationScrollButton({
       aria-label={label}
       className={cn(
         buttonVariants({ variant: "outline", size: "icon-sm" }),
-        "absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border-transparent bg-popover text-popover-foreground opacity-0 shadow-(--elevation-popup) not-data-disabled:active:not-aria-[haspopup]:translate-y-0 data-visible:opacity-100 dark:border-transparent dark:bg-popover",
+        "absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border-0 bg-popover text-popover-foreground opacity-0 shadow-(--elevation-popup) active:bg-muted not-data-disabled:active:not-aria-[haspopup]:translate-y-0 data-visible:opacity-100 dark:bg-popover dark:not-data-disabled:hover:bg-muted dark:active:bg-muted",
         className
       )}
       {...props}

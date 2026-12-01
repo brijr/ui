@@ -1,3 +1,5 @@
+"use client"
+
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -21,7 +23,7 @@ export default function Usage() {
     <Card>
       <CardHeader>
         <CardTitle render={<h3 />}>Usage</CardTitle>
-        <CardDescription>Resets December 1.</CardDescription>
+        <CardDescription>Emails reset November 1.</CardDescription>
         <CardAction>
           <Button size="sm" variant="outline">
             Upgrade
@@ -35,7 +37,9 @@ export default function Usage() {
               key={label}
               value={used}
               max={of}
-              aria-valuetext={`${used.toLocaleString("en-US")} of ${of.toLocaleString("en-US")}${unit}`}
+              getValueLabel={() =>
+                `${used.toLocaleString("en-US")} of ${of.toLocaleString("en-US")}${unit}${used / of > 0.9 ? ", almost full" : ""}`
+              }
             >
               <ProgressLabel>{label}</ProgressLabel>
               {used / of > 0.9 ? (

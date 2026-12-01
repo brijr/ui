@@ -8,7 +8,7 @@ const sizes = ["sm", "default"] as const
 const settings = [
   { id: "comments", label: "Comments", on: true },
   { id: "mentions", label: "Mentions", on: true },
-  { id: "digest", label: "Weekly digest", on: false },
+  { id: "summary", label: "Weekly summary", on: false },
   { id: "marketing", label: "Product announcements", on: false },
 ]
 

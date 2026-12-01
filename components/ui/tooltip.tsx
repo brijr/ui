@@ -10,26 +10,29 @@ import {
 import { cn } from "cn"
 
 function Tooltip({
-  delay = 300,
+  delay = 500,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive>) {
   return <TooltipPrimitive delay={delay} {...props} />
 }
 
-function TooltipContent({
+function TooltipContent<Payload = unknown>({
   className,
   side = "top",
   sideOffset = 6,
   ...props
-}: Omit<React.ComponentProps<typeof TooltipContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof TooltipContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
 }) {
   return (
-    <TooltipContentPrimitive
+    <TooltipContentPrimitive<Payload>
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "w-fit origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1 text-xs text-balance text-primary-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-instant:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        "w-fit max-w-xs origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1 text-xs text-balance wrap-break-word text-primary-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-instant:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
         className
       )}
       {...props}

@@ -40,7 +40,7 @@ export default function Tasks() {
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 pointer-coarse:gap-6">
             {tasks.map((task) => (
               <Field key={task.id} orientation="horizontal">
                 <Checkbox

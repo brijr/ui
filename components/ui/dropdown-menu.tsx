@@ -6,6 +6,7 @@ import {
   MenuGroup,
   MenuGroupLabel as MenuGroupLabelPrimitive,
   MenuItem as MenuItemPrimitive,
+  MenuItemIcon,
   MenuItemIndicator,
   MenuRadioGroup,
   MenuRadioItem as MenuRadioItemPrimitive,
@@ -15,7 +16,9 @@ import {
   MenuSubContent as MenuSubContentPrimitive,
   MenuSubTrigger as MenuSubTriggerPrimitive,
   MenuTrigger,
+  createMenuController,
 } from "@ui-sdk/react/menu"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react"
 import { cn } from "cn"
 
@@ -29,22 +32,34 @@ const DropdownMenuRadioGroup = MenuRadioGroup
 
 const DropdownMenuSub = MenuSub
 
-function DropdownMenuContent({
+const DropdownMenuItemIcon = MenuItemIcon
+
+const contentClassName =
+  "max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 wrap-anywhere text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:scale-95 data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-starting-style:opacity-0 motion-reduce:transition-none"
+
+const indicatorItemClassName =
+  "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 ps-8 pe-2 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ms-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:whitespace-nowrap *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+
+function DropdownMenuContent<Payload = unknown>({
   className,
   align = "start",
   side = "bottom",
   sideOffset = 4,
   ...props
-}: Omit<React.ComponentProps<typeof MenuContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof MenuContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
 }) {
   return (
-    <MenuContentPrimitive
+    <MenuContentPrimitive<Payload>
       align={align}
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        contentClassName,
+        "data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[calc(0.25rem+env(safe-area-inset-bottom))]",
         className
       )}
       {...props}
@@ -70,7 +85,7 @@ function DropdownMenuItem({
       data-inset={inset || undefined}
       destructive={variant === "destructive"}
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-destructive:text-destructive data-highlighted:bg-accent data-highlighted:text-accent-foreground data-destructive:data-highlighted:bg-destructive/10 data-[inset]:pl-8 *:data-[slot=menu-shortcut]:ml-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:tracking-widest *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-destructive:text-destructive data-highlighted:bg-accent data-highlighted:text-accent-foreground data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive data-[inset]:ps-8 *:data-[slot=menu-shortcut]:ms-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:whitespace-nowrap *:data-[slot=menu-shortcut]:text-muted-foreground data-destructive:*:data-[slot=menu-shortcut]:text-current pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-destructive:[&_svg:not([class*='text-'])]:text-destructive",
         className
       )}
       {...props}
@@ -91,13 +106,10 @@ function DropdownMenuCheckboxItem({
 }) {
   return (
     <MenuCheckboxItemPrimitive
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 pr-2 pl-8 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ml-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:tracking-widest *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(indicatorItemClassName, className)}
       {...props}
     >
-      <MenuItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
+      <MenuItemIndicator className="pointer-events-none absolute start-2 flex size-4 items-center justify-center">
         <CheckIcon className="size-4" />
       </MenuItemIndicator>
       {children}
@@ -118,13 +130,10 @@ function DropdownMenuRadioItem({
 }) {
   return (
     <MenuRadioItemPrimitive
-      className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 pr-2 pl-8 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ml-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:tracking-widest *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        className
-      )}
+      className={cn(indicatorItemClassName, className)}
       {...props}
     >
-      <MenuItemIndicator className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
+      <MenuItemIndicator className="pointer-events-none absolute start-2 flex size-4 items-center justify-center">
         <CircleIcon className="size-2 fill-current" />
       </MenuItemIndicator>
       {children}
@@ -135,18 +144,24 @@ function DropdownMenuRadioItem({
 function DropdownMenuLabel({
   className,
   inset,
+  render,
   ...props
-}: React.ComponentProps<"div"> & { inset?: boolean }) {
-  return (
-    <div
-      data-slot="dropdown-menu-label"
-      data-inset={inset || undefined}
-      className={cn(
-        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:pl-8",
+}: Omit<PartProps<"div">, "className"> & {
+  className?: string
+  inset?: boolean
+}) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "dropdown-menu-label",
+      "data-inset": inset || undefined,
+      className: cn(
+        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:ps-8",
         className
-      )}
-      {...props}
-    />
+      ),
+      ...props,
+    },
+    render
   )
 }
 
@@ -162,7 +177,7 @@ function DropdownMenuGroupLabel({
     <MenuGroupLabelPrimitive
       data-inset={inset || undefined}
       className={cn(
-        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:pl-8",
+        "px-2 py-1.5 text-xs text-muted-foreground data-[inset]:ps-8",
         className
       )}
       {...props}
@@ -193,7 +208,7 @@ function DropdownMenuShortcut({
   return (
     <MenuShortcutPrimitive
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground",
+        "ms-auto text-xs whitespace-nowrap text-muted-foreground",
         className
       )}
       {...props}
@@ -218,29 +233,37 @@ function DropdownMenuSubTrigger({
     <MenuSubTriggerPrimitive
       data-inset={inset || undefined}
       className={cn(
-        "flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[inset]:pl-8 pointer-coarse:py-3 data-open:bg-accent data-open:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-[inset]:ps-8 pointer-coarse:py-3 data-open:bg-accent data-open:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
     >
       {children}
-      <ChevronRightIcon aria-hidden="true" className="ml-auto size-4" />
+      <ChevronRightIcon
+        aria-hidden="true"
+        className="ms-auto size-4 rtl:rotate-180"
+      />
     </MenuSubTriggerPrimitive>
   )
 }
 
-function DropdownMenuSubContent({
+function DropdownMenuSubContent<Payload = unknown>({
   className,
   sideOffset = 4,
   ...props
-}: Omit<React.ComponentProps<typeof MenuSubContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof MenuSubContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
 }) {
   return (
-    <MenuSubContentPrimitive
+    <MenuSubContentPrimitive<Payload>
       sideOffset={sideOffset}
       className={cn(
-        "max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        contentClassName,
+        // In a sheet it shows inside its parent, which is the box and scrolls.
+        "data-[presentation=sheet]:max-h-none data-[presentation=sheet]:overflow-visible data-[presentation=sheet]:rounded-none data-[presentation=sheet]:p-0 data-[presentation=sheet]:shadow-none",
         className
       )}
       {...props}
@@ -255,6 +278,7 @@ export {
   DropdownMenuGroup,
   DropdownMenuGroupLabel,
   DropdownMenuItem,
+  DropdownMenuItemIcon,
   DropdownMenuCheckboxItem,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -264,4 +288,5 @@ export {
   DropdownMenuSub,
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
+  createMenuController,
 }

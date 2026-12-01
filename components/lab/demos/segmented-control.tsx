@@ -124,6 +124,15 @@ export default function SegmentedControlDemo() {
             <ViewItems />
           </SegmentedControl>
         </Case>
+        <Case label="invalid">
+          <Field invalid>
+            <FieldLabel>View</FieldLabel>
+            <SegmentedControl>
+              <ViewItems />
+            </SegmentedControl>
+            <FieldError>Choose a view.</FieldError>
+          </Field>
+        </Case>
         <Case label="controlled">
           <SegmentedControl<View>
             aria-label="Controlled"

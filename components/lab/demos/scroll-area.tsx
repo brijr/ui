@@ -161,7 +161,7 @@ export default function ScrollAreaDemo() {
       <Demo
         title="Scrollbar slot"
         layout="stack"
-        note="ScrollArea renders a vertical ScrollBar through its scrollbar prop. Pass the bars you want, or null to keep the browser's own."
+        note="ScrollArea renders a vertical ScrollBar through its scrollbar prop. Pass the bars you want, or null to keep the browser’s own."
       >
         <Case
           label='scrollbar={<ScrollBar orientation="horizontal" />}'

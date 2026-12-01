@@ -27,8 +27,10 @@ import {
   ComboboxValue,
   ComboboxValueIcon,
   createComboboxController,
+  type ComboboxOptions,
   type ListData,
 } from "@ui-sdk/react/combobox"
+import { useFieldControl } from "@ui-sdk/react/field"
 import { CheckIcon, ChevronDownIcon, SearchIcon, XIcon } from "lucide-react"
 import { cn } from "cn"
 import {
@@ -46,7 +48,7 @@ function ComboboxFieldLabel({
   return (
     <ComboboxLabelPrimitive
       className={cn(
-        "text-sm leading-snug font-medium select-none data-disabled:opacity-50",
+        "text-sm font-medium select-none data-disabled:opacity-50",
         className
       )}
       {...props}
@@ -80,11 +82,11 @@ function ComboboxInput({
         className={cn(
           inputClassName,
           "data-readonly:bg-muted/50",
-          clear && trigger ? "pr-17" : clear || trigger ? "pr-9" : null
+          clear && trigger ? "pe-17" : clear || trigger ? "pe-9" : null
         )}
         {...props}
       />
-      <div className="absolute right-1 flex items-center">
+      <div className="absolute end-1 flex items-center">
         {clear}
         {trigger}
       </div>
@@ -133,12 +135,15 @@ function ComboboxClear({
 /**
  * A button that shows the value and opens the list, for a combobox whose input
  * is a `ComboboxSearch` in the popup. Wire it with `useComboboxPopup` and name
- * it with `aria-label`.
+ * it with `aria-label` or a Field's label. The name is read before the value.
  */
 function ComboboxTrigger({
   className,
   size = "default",
   children,
+  id,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
   ...props
 }: Omit<
   React.ComponentProps<typeof ComboboxTriggerPrimitive>,
@@ -148,17 +153,27 @@ function ComboboxTrigger({
   children?: React.ReactNode
   size?: "sm" | "default"
 }) {
+  const madeId = React.useId()
+  const triggerId = id ?? madeId
+  // A name on a button replaces its content, so each kind is joined to the value instead.
+  const field = useFieldControl()
+  const named = labelledBy ?? field?.props({ id: triggerId })["aria-labelledby"]
+
   return (
     <ComboboxTriggerPrimitive
+      id={triggerId}
+      aria-haspopup="listbox"
+      aria-labelledby={named ? `${named} ${triggerId}` : undefined}
       data-size={size}
       className={cn(
-        "relative flex w-fit max-w-full items-center justify-between gap-2 rounded-lg border border-input bg-transparent px-3 py-1 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-readonly:bg-muted/50 data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:px-2.5 *:data-[slot=combobox-value]:min-w-0 *:data-[slot=combobox-value]:flex-1 *:data-[slot=combobox-value]:truncate *:data-[slot=combobox-value]:text-left dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.25 pointer-coarse:data-[size=sm]:after:-inset-y-1.75 data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex w-fit max-w-full items-center justify-between gap-2 rounded-lg border border-input bg-transparent py-1 ps-3 pe-2.5 text-base whitespace-nowrap transition-colors outline-none select-none not-data-disabled:not-data-readonly:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:not-data-readonly:active:bg-muted aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-readonly:bg-muted/50 data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:ps-2.5 data-[size=sm]:pe-2 *:data-[slot=combobox-value]:min-w-0 *:data-[slot=combobox-value]:flex-1 *:data-[slot=combobox-value]:truncate *:data-[slot=combobox-value]:text-start dark:bg-input/30 dark:not-data-disabled:not-data-readonly:hover:bg-input/50 dark:not-data-disabled:not-data-readonly:active:bg-input/50 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.25 pointer-coarse:data-[size=sm]:after:-inset-y-1.75 pointer-fine:text-sm data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
     >
+      {label && !named ? <span className="sr-only">{label}, </span> : null}
       {children}
-      <ChevronDownIcon aria-hidden="true" className="size-4 opacity-50" />
+      <ChevronDownIcon aria-hidden="true" className="size-4" />
     </ComboboxTriggerPrimitive>
   )
 }
@@ -186,24 +201,35 @@ function ComboboxSearch({
       <ComboboxInputPrimitive
         autoFocus
         aria-label={label}
-        className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground md:pointer-fine:text-sm"
+        className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground pointer-fine:text-sm"
         {...props}
       />
     </div>
   )
 }
 
+type ComboboxPopupOptions = Pick<
+  ComboboxOptions,
+  "onQueryChange" | "onOpenChange" | "onOpenChangeComplete"
+>
+
 /**
  * Wires a combobox whose input is in its popup: the popup lines up with the
  * trigger, the search starts empty with a match highlighted,
  * and focus returns to the trigger.
+ *
+ * Your own handlers for these changes go in its options.
  *
  *     const popup = useComboboxPopup()
  *     <Combobox {...popup.root}>
  *       <ComboboxTrigger {...popup.trigger} aria-label="Country">…
  *       <ComboboxContent {...popup.content}>…
  */
-function useComboboxPopup() {
+function useComboboxPopup({
+  onQueryChange,
+  onOpenChange,
+  onOpenChangeComplete,
+}: ComboboxPopupOptions = {}) {
   const [trigger, setTrigger] = React.useState<HTMLButtonElement | null>(null)
   const [query, setQuery] = React.useState("")
 
@@ -211,11 +237,24 @@ function useComboboxPopup() {
     root: {
       autoHighlight: "always" as const,
       query,
-      onQueryChange: (next: string) => setQuery(next),
-      onOpenChange: (open: boolean) => {
-        if (open) setQuery("")
+      onQueryChange: (
+        ...[next, details]: Parameters<
+          NonNullable<ComboboxPopupOptions["onQueryChange"]>
+        >
+      ) => {
+        onQueryChange?.(next, details)
+        if (!details.canceled) setQuery(next)
+      },
+      onOpenChange: (
+        ...[open, details]: Parameters<
+          NonNullable<ComboboxPopupOptions["onOpenChange"]>
+        >
+      ) => {
+        onOpenChange?.(open, details)
+        if (open && !details.canceled) setQuery("")
       },
       onOpenChangeComplete: (open: boolean) => {
+        onOpenChangeComplete?.(open)
         // Leave focus where a press outside the popup has put it.
         const active = trigger?.ownerDocument.activeElement
         if (!open && (!active || active === trigger?.ownerDocument.body)) {
@@ -239,7 +278,7 @@ function ComboboxChips({
     <ComboboxChipsPrimitive
       className={cn(
         inputGroupClassName,
-        "h-auto min-h-9 flex-wrap gap-1 px-1.25 py-1 has-data-[slot=combobox-chips-overflow]:flex-nowrap has-data-[slot=combobox-chips-overflow]:overflow-hidden has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:shrink-0",
+        "h-auto min-h-9 flex-wrap gap-1 px-1.25 py-1 has-data-[slot=combobox-chips-overflow]:flex-nowrap has-data-[slot=combobox-chips-overflow]:overflow-hidden has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:shrink-0 pointer-coarse:gap-2",
         className
       )}
       {...props}
@@ -256,7 +295,7 @@ function ComboboxChipsInput({
   return (
     <ComboboxInputPrimitive
       className={cn(
-        "h-6.5 min-w-20 flex-1 bg-transparent px-1.75 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed md:pointer-fine:text-sm",
+        "h-6.5 min-w-20 flex-1 bg-transparent px-1.75 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-coarse:h-9 pointer-fine:text-sm",
         className
       )}
       {...props}
@@ -287,12 +326,17 @@ function ComboboxChip({
   return (
     <ComboboxChipPrimitive
       className={cn(
-        "flex h-6.5 max-w-full min-w-0 items-center gap-0.5 rounded-md bg-secondary pl-2 text-xs font-medium text-secondary-foreground outline-none not-has-data-[slot=combobox-chip-remove]:pr-2 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "flex h-6.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-secondary ps-2 text-xs font-medium text-secondary-foreground outline-none select-none not-has-data-[slot=combobox-chip-remove]:pe-2 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-9",
         className
       )}
       {...props}
     >
-      <span className="truncate">{children}</span>
+      <span
+        className="truncate"
+        title={typeof children === "string" ? children : undefined}
+      >
+        {children}
+      </span>
       {remove}
     </ComboboxChipPrimitive>
   )
@@ -311,7 +355,7 @@ function ComboboxChipRemove({
   return (
     <ComboboxChipRemovePrimitive
       className={cn(
-        "relative inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors outline-none not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+        "relative inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:size-9 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1 pointer-coarse:after:-start-2 pointer-coarse:after:end-0 data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}
@@ -356,7 +400,7 @@ function ComboboxContent({
     <ComboboxContentPrimitive
       sideOffset={sideOffset}
       className={cn(
-        "flex max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:scale-95 data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none motion-reduce:transition-none",
+        "flex max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:scale-95 data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -433,7 +477,7 @@ function ComboboxLabel({
 }
 
 const itemClassName =
-  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 pr-8 pl-2 text-sm outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
+  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-none select-none in-data-[modality=keyboard]:data-[highlighted]:inset-ring-2 in-data-[modality=keyboard]:data-[highlighted]:inset-ring-ring/50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
 
 function ComboboxItem<T = string>({
   className,
@@ -452,7 +496,7 @@ function ComboboxItem<T = string>({
       {...props}
     >
       {children}
-      <ComboboxItemIndicator className="absolute right-2 flex size-3.5 items-center justify-center">
+      <ComboboxItemIndicator className="absolute end-2 flex size-4 items-center justify-center">
         <CheckIcon aria-hidden="true" className="size-4" />
       </ComboboxItemIndicator>
     </ComboboxItemPrimitive>
@@ -469,7 +513,7 @@ function ComboboxItemText({
   return (
     <ComboboxItemTextPrimitive
       className={cn(
-        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:font-medium [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
         className
       )}
       {...props}

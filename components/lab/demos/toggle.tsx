@@ -66,7 +66,7 @@ export default function ToggleDemo() {
         <Case label="outline · pressed">
           <Toggle variant="outline" defaultPressed>
             <PinIcon />
-            Pinned
+            Pin
           </Toggle>
         </Case>
       </Demo>

@@ -8,18 +8,21 @@ import {
   NavigationMenuList as NavigationMenuListPrimitive,
   NavigationMenuTrigger as NavigationMenuTriggerPrimitive,
   NavigationMenuViewport as NavigationMenuViewportPrimitive,
+  createNavigationMenuController,
 } from "@ui-sdk/react/navigation-menu"
 import { cva } from "class-variance-authority"
 import { ChevronDownIcon } from "lucide-react"
 import { cn } from "cn"
 
-function NavigationMenu({
+function NavigationMenu<T extends string = string>({
   className,
   children,
+  delay = 200,
+  closeDelay = 150,
   viewport = true,
   ...props
 }: Omit<
-  React.ComponentProps<typeof NavigationMenuPrimitive>,
+  React.ComponentProps<typeof NavigationMenuPrimitive<T>>,
   "className" | "children"
 > & {
   className?: string
@@ -34,8 +37,10 @@ function NavigationMenu({
   const hasViewport = viewport !== false && viewport !== null
 
   return (
-    <NavigationMenuPrimitive
-      data-viewport={hasViewport}
+    <NavigationMenuPrimitive<T>
+      delay={delay}
+      closeDelay={closeDelay}
+      data-viewport={hasViewport || undefined}
       className={cn(
         "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
         className
@@ -86,7 +91,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group inline-flex h-9 w-max items-center justify-center gap-1.5 rounded-lg bg-background px-3 py-2 text-sm font-medium transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-open:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50"
+  "group relative inline-flex h-9 w-max items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 data-open:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50"
 )
 
 function NavigationMenuTrigger({
@@ -104,12 +109,12 @@ function NavigationMenuTrigger({
     <NavigationMenuTriggerPrimitive
       className={cn(
         navigationMenuTriggerStyle(),
-        "group/navigation-menu-trigger",
+        "group/navigation-menu-trigger pe-2.5",
         className
       )}
       {...props}
     >
-      {children}{" "}
+      {children}
       <ChevronDownIcon
         className="relative top-px size-3 transition-transform duration-(--duration-layout) ease-(--easing-move) group-data-[open]/navigation-menu-trigger:rotate-180"
         aria-hidden="true"
@@ -130,7 +135,7 @@ function NavigationMenuContent({
   return (
     <NavigationMenuContentPrimitive
       className={cn(
-        "max-h-[var(--available-height,var(--panel-height))] w-max max-w-[calc(100vw-2rem)] overflow-y-auto p-2 transition-[opacity,scale] duration-(--duration-layout) ease-(--easing-enter) outline-none group-data-[viewport=false]/navigation-menu:origin-(--transform-origin) group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:text-popover-foreground group-data-[viewport=false]/navigation-menu:shadow-(--elevation-popup) group-data-[viewport=true]/navigation-menu:absolute group-data-[viewport=true]/navigation-menu:start-0 group-data-[viewport=true]/navigation-menu:top-0 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) group-data-[viewport=false]/navigation-menu:data-ending-style:scale-95 data-starting-style:opacity-0 group-data-[viewport=false]/navigation-menu:data-starting-style:scale-95 motion-reduce:transition-none",
+        "max-h-[var(--available-height,var(--panel-height))] w-max max-w-[calc(100vw-2rem)] overflow-y-auto p-2 transition-[opacity,scale] duration-(--duration-layout) ease-(--easing-enter) outline-none group-not-data-viewport/navigation-menu:origin-(--transform-origin) group-not-data-viewport/navigation-menu:rounded-xl group-not-data-viewport/navigation-menu:bg-popover group-not-data-viewport/navigation-menu:text-popover-foreground group-not-data-viewport/navigation-menu:shadow-(--elevation-popup) group-not-data-viewport/navigation-menu:not-data-ending-style:duration-(--duration-popup) group-data-viewport/navigation-menu:absolute group-data-viewport/navigation-menu:start-0 group-data-viewport/navigation-menu:top-0 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) group-not-data-viewport/navigation-menu:data-ending-style:scale-95 data-starting-style:opacity-0 group-not-data-viewport/navigation-menu:data-starting-style:scale-95 motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -152,7 +157,7 @@ function NavigationMenuViewport({
     <NavigationMenuViewportPrimitive
       sideOffset={sideOffset}
       className={cn(
-        "h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) transition-[width,height,left,top,opacity,scale] duration-(--duration-layout) ease-(--easing-enter) outline-none [--panel-height:var(--available-height)] data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        "h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) transition-[width,height,left,top,opacity,scale] duration-(--duration-layout) [transition-timing-function:var(--easing-move),var(--easing-move),var(--easing-move),var(--easing-move),var(--easing-enter),var(--easing-enter)] outline-none [--panel-height:var(--available-height)] data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -172,7 +177,7 @@ function NavigationMenuLink({
   return (
     <NavigationMenuLinkPrimitive
       className={cn(
-        "flex flex-col gap-1 rounded-md p-2 text-sm transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[current]:bg-muted/50 data-[current]:text-foreground [&_svg:not([class*='size-'])]:size-4",
+        "flex flex-col gap-1 rounded-sm p-2 text-sm outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[current]:bg-muted/50 data-[current]:text-foreground pointer-coarse:py-3 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -190,4 +195,5 @@ export {
   NavigationMenuLinkIcon,
   NavigationMenuViewport,
   navigationMenuTriggerStyle,
+  createNavigationMenuController,
 }

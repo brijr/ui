@@ -32,7 +32,7 @@ function DrawerOverlay({
   )
 }
 
-function DrawerContent({
+function DrawerContent<Payload = unknown>({
   className,
   children,
   showCloseButton = false,
@@ -40,7 +40,10 @@ function DrawerContent({
   overlay = <DrawerOverlay />,
   grip = <DrawerGrip />,
   ...props
-}: Omit<React.ComponentProps<typeof DrawerContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof DrawerContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
   showCloseButton?: boolean
   /** The close button's accessible name. */
@@ -54,7 +57,7 @@ function DrawerContent({
   grip?: React.ReactElement | null
 }) {
   const closeButton = showCloseButton && (
-    <DrawerClose className="absolute top-3.5 right-3.5 flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
+    <DrawerClose className="absolute end-3.5 top-3.25 mt-[env(safe-area-inset-top)] flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none group-data-[side=bottom]/drawer:mt-0 group-data-[side=bottom]/drawer:group-has-[>:is([data-slot=drawer-grip],[data-slot=drawer-handle])]/drawer:top-7.25 group-data-[side=left]/drawer:ml-[env(safe-area-inset-left)] group-data-[side=right]/drawer:mr-[env(safe-area-inset-right)] after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-100 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
       <XIcon aria-hidden="true" />
       <span className="sr-only">{closeLabel}</span>
     </DrawerClose>
@@ -63,10 +66,11 @@ function DrawerContent({
   return (
     <>
       {overlay}
-      <DrawerContentPrimitive
+      <DrawerContentPrimitive<Payload>
+        data-close-button={showCloseButton || undefined}
         className={cn(
           // The first shadow extends the surface past the edge, so a drag beyond the largest point opens no gap.
-          "group/drawer relative flex max-h-[calc(100dvh-3rem)] w-full flex-col overflow-y-auto overscroll-contain bg-popover text-popover-foreground shadow-(--elevation-overlay) outline-none data-[side=bottom]:mx-auto data-[side=bottom]:rounded-t-2xl data-[side=bottom]:pb-[env(safe-area-inset-bottom)] data-[side=bottom]:shadow-[0_6rem_0_var(--popover),var(--elevation-overlay)] data-[side=left]:max-h-dvh data-[side=left]:w-3/4 data-[side=right]:max-h-dvh data-[side=right]:w-3/4 data-[side=top]:mx-auto data-[side=top]:rounded-b-2xl data-[side=top]:shadow-[0_-6rem_0_var(--popover),var(--elevation-overlay)] data-[side=left]:*:data-[slot=drawer-grip]:hidden data-[side=right]:*:data-[slot=drawer-grip]:hidden data-[side=top]:*:data-[slot=drawer-grip]:order-last data-[side=top]:*:data-[slot=drawer-handle]:order-last sm:data-[side=bottom]:max-w-lg sm:data-[side=left]:max-w-sm sm:data-[side=right]:max-w-sm sm:data-[side=top]:max-w-lg",
+          "group/drawer relative flex max-h-[calc(100dvh-3rem)] w-full flex-col overflow-y-auto overscroll-contain bg-popover wrap-break-word text-popover-foreground shadow-(--elevation-overlay) outline-none data-[side=bottom]:mx-auto data-[side=bottom]:rounded-t-2xl data-[side=bottom]:pb-[env(safe-area-inset-bottom)] data-[side=bottom]:shadow-[0_6rem_0_var(--popover),var(--elevation-overlay)] data-[side=left]:max-h-dvh data-[side=left]:w-3/4 data-[side=left]:pt-[env(safe-area-inset-top)] data-[side=left]:pb-[env(safe-area-inset-bottom)] data-[side=left]:pl-[env(safe-area-inset-left)] data-[side=left]:shadow-[-6rem_0_0_var(--popover),var(--elevation-overlay)] data-[side=right]:max-h-dvh data-[side=right]:w-3/4 data-[side=right]:pt-[env(safe-area-inset-top)] data-[side=right]:pr-[env(safe-area-inset-right)] data-[side=right]:pb-[env(safe-area-inset-bottom)] data-[side=right]:shadow-[6rem_0_0_var(--popover),var(--elevation-overlay)] data-[side=top]:mx-auto data-[side=top]:rounded-b-2xl data-[side=top]:pt-[env(safe-area-inset-top)] data-[side=top]:shadow-[0_-6rem_0_var(--popover),var(--elevation-overlay)] data-[side=left]:*:data-[slot=drawer-grip]:hidden data-[side=right]:*:data-[slot=drawer-grip]:hidden data-[side=top]:*:data-[slot=drawer-grip]:order-last data-[side=top]:*:data-[slot=drawer-handle]:order-last sm:data-[side=bottom]:max-w-lg sm:data-[side=left]:max-w-sm sm:data-[side=right]:max-w-sm sm:data-[side=top]:max-w-lg",
           className
         )}
         {...props}
@@ -122,7 +126,7 @@ function DrawerHandle({
   return (
     <DrawerHandlePrimitive
       className={cn(
-        "relative mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-foreground/15 outline-none after:absolute after:-inset-x-1 after:-inset-y-5 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-control outline-none after:absolute after:-inset-x-1 after:-top-3 after:-bottom-7 group-data-[side=top]/drawer:after:-top-7 group-data-[side=top]/drawer:after:-bottom-3 focus-visible:ring-3 focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -141,7 +145,7 @@ function DrawerHeader({
       "data-slot": "drawer-header",
       className: cn(
         // A bar above it already makes the room at the top.
-        "flex flex-col gap-1.5 p-4 group-data-[side=bottom]/drawer:[[data-slot=drawer-grip]+&]:pt-1 group-data-[side=bottom]/drawer:[[data-slot=drawer-handle]+&]:pt-1",
+        "flex flex-col gap-1.5 p-4 group-data-close-button/drawer:pe-12 group-data-[side=bottom]/drawer:[[data-slot=drawer-grip]+&]:pt-1 group-data-[side=bottom]/drawer:[[data-slot=drawer-handle]+&]:pt-1",
         className
       ),
       ...props,
@@ -194,7 +198,10 @@ function DrawerTitle({
 }) {
   return (
     <DrawerTitlePrimitive
-      className={cn("text-base font-medium text-foreground", className)}
+      className={cn(
+        "text-base leading-snug font-medium text-balance text-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -211,7 +218,7 @@ function DrawerDescription({
 }) {
   return (
     <DrawerDescriptionPrimitive
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm text-pretty text-muted-foreground", className)}
       {...props}
     />
   )
@@ -226,7 +233,7 @@ function DrawerShortcut({
   return (
     <DrawerShortcutPrimitive
       className={cn(
-        "text-xs tracking-widest text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
+        "text-xs text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
         className
       )}
       {...props}

@@ -28,7 +28,7 @@ export default function InputDemo() {
         <Case label="disabled" className="w-full max-w-sm">
           <Input
             aria-label="Disabled"
-            defaultValue="Can't edit this"
+            defaultValue="Can’t edit this"
             disabled
           />
         </Case>

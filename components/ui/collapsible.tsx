@@ -3,6 +3,7 @@ import {
   Collapsible,
   CollapsiblePanel as CollapsiblePanelPrimitive,
   CollapsibleTrigger,
+  createCollapsibleController,
 } from "@ui-sdk/react/collapsible"
 import { cn } from "cn"
 
@@ -15,7 +16,8 @@ function CollapsibleContent({
   return (
     <CollapsiblePanelPrimitive
       className={cn(
-        "h-(--collapsible-panel-height) overflow-hidden text-sm transition-[height] duration-(--duration-layout) ease-(--easing-move) data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
+        // The side padding keeps focus rings inside the clip.
+        "-mx-1 h-(--collapsible-panel-height) overflow-hidden px-1 text-sm transition-[height] duration-(--duration-layout) ease-(--easing-move) data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -23,4 +25,9 @@ function CollapsibleContent({
   )
 }
 
-export { Collapsible, CollapsibleTrigger, CollapsibleContent }
+export {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+  createCollapsibleController,
+}

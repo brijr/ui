@@ -18,13 +18,13 @@ import { type VariantProps } from "class-variance-authority"
 import {
   CircleCheckIcon,
   InfoIcon,
-  Loader2Icon,
   OctagonXIcon,
   TriangleAlertIcon,
   XIcon,
 } from "lucide-react"
 import { cn } from "cn"
 import { buttonVariants } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
 
 // --toast-gap is the space between toasts in an expanded stack, and how far
 // the ones behind peek out of a collapsed one. --toast-direction points from
@@ -47,7 +47,7 @@ function renderToast(item: ToastData<React.ReactNode>) {
           action={item.cancel.onCancel}
           className={cn(
             buttonVariants({ variant: "ghost", size: "xs" }),
-            "static -my-0.5 w-auto opacity-100"
+            "static w-auto opacity-100"
           )}
         >
           {item.cancel.label}
@@ -86,7 +86,7 @@ function Toast({
   return (
     <ToastPrimitive
       className={cn(
-        "absolute inset-x-0 z-[calc(100-var(--toast-index))] flex h-(--toast-height) [translate:var(--toast-swipe-x,0px)_calc(var(--toast-y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] items-start gap-2.5 overflow-hidden rounded-xl bg-popover py-3 pr-3 pl-3.5 text-sm text-popover-foreground shadow-(--elevation-popup) transition-[translate,scale,opacity,height] duration-(--duration-overlay) ease-(--easing-enter) outline-none select-none [--toast-y:calc(var(--toast-direction)*var(--toast-index)*var(--toast-gap))] not-data-expanded:not-data-front:h-(--toast-front-height) group-data-[side=bottom]/toast-region:bottom-0 group-data-[side=top]/toast-region:top-0 focus-visible:ring-3 focus-visible:ring-ring/50 data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-expanded:scale-100 data-expanded:[--toast-y:calc(var(--toast-direction)*(var(--toast-offset)+var(--toast-index)*var(--toast-gap)))] data-starting-style:transition-none data-starting-style:not-data-front:opacity-0 data-starting-style:data-front:[--toast-y:calc(var(--toast-direction)*-100%)] data-swiping:transition-none data-[swipe-direction=down]:data-ending-style:[translate:0_100%] data-[swipe-direction=left]:data-ending-style:[translate:-100%_var(--toast-y)] data-[swipe-direction=right]:data-ending-style:[translate:100%_var(--toast-y)] data-[swipe-direction=up]:data-ending-style:[translate:0_-100%] motion-reduce:transition-[opacity]",
+        "absolute inset-x-0 z-[calc(100-var(--toast-index))] flex h-(--toast-height) [translate:var(--toast-swipe-x,0px)_calc(var(--toast-y)+var(--toast-swipe-y,0px))] scale-[calc(1-var(--toast-index)*0.05)] items-start gap-2.5 overflow-hidden rounded-xl bg-popover py-3 ps-3.5 pe-3 text-sm text-popover-foreground shadow-(--elevation-popup) transition-[translate,scale,opacity,height] duration-(--duration-overlay) ease-(--easing-enter) outline-none select-none [--toast-y:calc(var(--toast-direction)*var(--toast-index)*var(--toast-gap))] not-data-expanded:not-data-front:h-(--toast-front-height) group-data-[side=bottom]/toast-region:bottom-0 group-data-[side=top]/toast-region:top-0 focus-visible:ring-3 focus-visible:ring-ring/50 data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-ending-style:not-data-[swipe-direction]:[translate:0_calc(var(--toast-y)-var(--toast-direction)*0.5rem)] data-expanded:scale-100 data-expanded:[--toast-y:calc(var(--toast-direction)*(var(--toast-offset)+var(--toast-index)*var(--toast-gap)))] data-starting-style:opacity-0 data-starting-style:transition-none data-starting-style:data-front:[--toast-y:calc(var(--toast-direction)*-100%)] data-swiping:transition-none data-[swipe-direction=down]:data-ending-style:[translate:0_100%] data-[swipe-direction=left]:data-ending-style:[translate:-100%_var(--toast-y)] data-[swipe-direction=right]:data-ending-style:[translate:100%_var(--toast-y)] data-[swipe-direction=up]:data-ending-style:[translate:0_-100%] motion-reduce:transition-none",
         className
       )}
       {...props}
@@ -99,9 +99,7 @@ const toastIcons = {
   info: <InfoIcon className="text-info" />,
   warning: <TriangleAlertIcon className="text-warning" />,
   error: <OctagonXIcon className="text-destructive" />,
-  loading: (
-    <Loader2Icon className="animate-spin text-muted-foreground motion-reduce:animate-none" />
-  ),
+  loading: <Spinner aria-hidden className="text-muted-foreground" />,
 } as const
 
 /** The icon for a toast's type. Renders nothing for a default toast, unless it has children. */
@@ -177,7 +175,7 @@ function ToastAction({
   VariantProps<typeof buttonVariants> & { className?: string }) {
   return (
     <ToastActionPrimitive
-      className={cn(buttonVariants({ variant, size }), "-my-0.5", className)}
+      className={cn(buttonVariants({ variant, size }), "-my-1", className)}
       {...props}
     />
   )
@@ -196,7 +194,7 @@ function ToastClose({
       // A close button with its own text is named by it.
       aria-label={label ?? (children == null ? "Close" : undefined)}
       className={cn(
-        "relative -my-1 flex size-7 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none data-pending:cursor-progress pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [&_svg:not([class*='size-'])]:size-4",
+        "relative -my-1 flex size-7 shrink-0 items-center justify-center rounded-md opacity-70 transition-opacity outline-none hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-100 disabled:pointer-events-none data-pending:cursor-progress pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

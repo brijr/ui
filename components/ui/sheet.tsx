@@ -8,9 +8,11 @@ import {
   DrawerContent as DrawerContentPrimitive,
   DrawerDescription as DrawerDescriptionPrimitive,
   DrawerHandle as DrawerHandlePrimitive,
+  DrawerOutlet as SheetOutlet,
   DrawerShortcut as DrawerShortcutPrimitive,
   DrawerTitle as DrawerTitlePrimitive,
   DrawerTrigger as SheetTrigger,
+  createDrawerController as createSheetController,
 } from "@ui-sdk/react/drawer"
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { XIcon } from "lucide-react"
@@ -37,14 +39,17 @@ function SheetOverlay({
   )
 }
 
-function SheetContent({
+function SheetContent<Payload = unknown>({
   className,
   children,
   showCloseButton = true,
   closeLabel = "Close",
   overlay = <SheetOverlay />,
   ...props
-}: Omit<React.ComponentProps<typeof DrawerContentPrimitive>, "className"> & {
+}: Omit<
+  React.ComponentProps<typeof DrawerContentPrimitive<Payload>>,
+  "className"
+> & {
   className?: string
   showCloseButton?: boolean
   /** The close button's accessible name. */
@@ -53,7 +58,7 @@ function SheetContent({
   overlay?: React.ReactElement | null
 }) {
   const closeButton = showCloseButton && (
-    <SheetClose className="absolute top-3.5 right-3.5 flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
+    <SheetClose className="absolute end-3.5 top-3.25 mt-[env(safe-area-inset-top)] flex size-7 items-center justify-center rounded-md opacity-70 transition-opacity outline-none group-data-[side=bottom]/sheet:mt-0 group-data-[side=left]/sheet:ml-[env(safe-area-inset-left)] group-data-[side=right]/sheet:mr-[env(safe-area-inset-right)] after:absolute after:-inset-2 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:opacity-100 disabled:pointer-events-none [&_svg:not([class*='size-'])]:size-4">
       <XIcon aria-hidden="true" />
       <span className="sr-only">{closeLabel}</span>
     </SheetClose>
@@ -62,9 +67,10 @@ function SheetContent({
   return (
     <>
       {overlay}
-      <DrawerContentPrimitive
+      <DrawerContentPrimitive<Payload>
         className={cn(
-          "relative flex max-h-dvh flex-col gap-4 overflow-y-auto overscroll-contain bg-popover text-popover-foreground shadow-(--elevation-overlay) outline-none data-[side=left]:w-3/4 data-[side=right]:w-3/4 sm:data-[side=left]:max-w-sm sm:data-[side=right]:max-w-sm",
+          // The first shadow extends the surface past the edge, so a drag beyond the largest point opens no gap.
+          "group/sheet relative flex max-h-dvh flex-col gap-4 overflow-y-auto overscroll-contain bg-popover pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] wrap-break-word text-popover-foreground shadow-(--elevation-overlay) outline-none data-[side=bottom]:pt-0 data-[side=bottom]:shadow-[0_6rem_0_var(--popover),var(--elevation-overlay)] data-[side=left]:w-3/4 data-[side=left]:pl-[env(safe-area-inset-left)] data-[side=left]:shadow-[-6rem_0_0_var(--popover),var(--elevation-overlay)] data-[side=right]:w-3/4 data-[side=right]:pr-[env(safe-area-inset-right)] data-[side=right]:shadow-[6rem_0_0_var(--popover),var(--elevation-overlay)] data-[side=top]:pb-0 data-[side=top]:shadow-[0_-6rem_0_var(--popover),var(--elevation-overlay)] sm:data-[side=left]:max-w-sm sm:data-[side=right]:max-w-sm",
           className
         )}
         {...props}
@@ -96,7 +102,7 @@ function SheetHandle({
   return (
     <DrawerHandlePrimitive
       className={cn(
-        "relative mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-foreground/15 outline-none after:absolute after:inset-x-0 after:-inset-y-5 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-control outline-none after:absolute after:inset-x-0 after:-top-4 after:-bottom-5.5 focus-visible:ring-3 focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -113,7 +119,27 @@ function SheetHeader({
     "div",
     {
       "data-slot": "sheet-header",
-      className: cn("flex flex-col gap-1.5 p-4 pr-12", className),
+      className: cn("flex flex-col gap-1.5 p-4 pe-12", className),
+      ...props,
+    },
+    render
+  )
+}
+
+/** The part that scrolls, so the header and footer stay put. */
+function SheetBody({
+  className,
+  render,
+  ...props
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  return renderElement(
+    "div",
+    {
+      "data-slot": "sheet-body",
+      className: cn(
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4",
+        className
+      ),
       ...props,
     },
     render
@@ -144,7 +170,10 @@ function SheetTitle({
 }) {
   return (
     <DrawerTitlePrimitive
-      className={cn("text-base font-medium text-foreground", className)}
+      className={cn(
+        "text-base leading-snug font-medium text-balance text-foreground",
+        className
+      )}
       {...props}
     />
   )
@@ -161,7 +190,7 @@ function SheetDescription({
 }) {
   return (
     <DrawerDescriptionPrimitive
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm text-pretty text-muted-foreground", className)}
       {...props}
     />
   )
@@ -176,7 +205,7 @@ function SheetShortcut({
   return (
     <DrawerShortcutPrimitive
       className={cn(
-        "text-xs tracking-widest text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
+        "text-xs text-muted-foreground in-[.bg-primary]:text-primary-foreground/70 in-[.text-destructive]:text-current",
         className
       )}
       {...props}
@@ -192,8 +221,11 @@ export {
   SheetContent,
   SheetHandle,
   SheetHeader,
+  SheetBody,
   SheetFooter,
   SheetTitle,
   SheetDescription,
   SheetShortcut,
+  SheetOutlet,
+  createSheetController,
 }

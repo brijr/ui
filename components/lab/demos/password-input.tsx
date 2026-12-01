@@ -63,10 +63,11 @@ export default function PasswordInputDemo() {
         <Case label="toggle text" className="w-64">
           <PasswordInput>
             <PasswordInputControl aria-label="PIN" />
-            <PasswordInputToggle aria-label="Show PIN" className="w-auto">
+            <PasswordInputToggle className="w-auto">
               {(state) => (
                 <span className="px-2 text-xs">
                   {state.visible ? "Hide" : "Show"}
+                  <span className="sr-only"> PIN</span>
                 </span>
               )}
             </PasswordInputToggle>

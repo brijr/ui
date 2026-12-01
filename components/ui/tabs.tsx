@@ -5,6 +5,7 @@ import {
   TabsList as TabsListPrimitive,
   TabsPanel as TabsPanelPrimitive,
   TabsTab as TabsTabPrimitive,
+  createTabsController,
 } from "@ui-sdk/react/tabs"
 import { cn } from "cn"
 
@@ -42,7 +43,9 @@ function TabsList({
   return (
     <TabsListPrimitive
       className={cn(
-        "relative inline-flex h-9 w-fit items-center justify-center rounded-lg bg-muted p-0.5 text-muted-foreground data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+        // A row too long for its container scrolls, and clips at its edges. On
+        // touch it grows, since a hit area can't reach past them.
+        "group/tabs-list relative isolate inline-flex h-9 w-fit max-w-full items-center justify-center-safe rounded-lg bg-muted p-0.5 text-muted-foreground data-[orientation=horizontal]:[scrollbar-width:none] data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch pointer-coarse:data-[orientation=horizontal]:h-11",
         className
       )}
       {...props}
@@ -62,7 +65,7 @@ function TabsIndicator({
   return (
     <TabsIndicatorPrimitive
       className={cn(
-        "absolute top-(--active-tab-top) left-(--active-tab-left) z-0 h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-background shadow-(--elevation-control) transition-[top,left,width,height] duration-(--duration-layout) ease-(--easing-move) data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-foreground/15",
+        "absolute top-(--active-tab-top) left-(--active-tab-left) z-0 h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-background shadow-(--elevation-control) transition-[top,left,width,height] duration-(--duration-layout) ease-(--easing-move) not-data-visible:hidden group-has-focus-visible/tabs-list:transition-none data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-foreground/15",
         className
       )}
       {...props}
@@ -79,7 +82,7 @@ function TabsTrigger({
   return (
     <TabsTabPrimitive
       className={cn(
-        "relative z-1 inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-[orientation=vertical]:h-8 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start data-[selected]:text-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative z-1 inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:text-foreground data-[orientation=vertical]:h-8 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start data-[selected]:text-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5 pointer-coarse:data-[orientation=vertical]:h-11 pointer-coarse:data-[orientation=vertical]:after:inset-y-0 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
@@ -96,7 +99,7 @@ function TabsContent({
   return (
     <TabsPanelPrimitive
       className={cn(
-        "flex-1 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "min-w-0 flex-1 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
         className
       )}
       {...props}
@@ -104,4 +107,11 @@ function TabsContent({
   )
 }
 
-export { Tabs, TabsList, TabsIndicator, TabsTrigger, TabsContent }
+export {
+  Tabs,
+  TabsList,
+  TabsIndicator,
+  TabsTrigger,
+  TabsContent,
+  createTabsController,
+}

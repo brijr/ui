@@ -20,7 +20,7 @@ export default function OverlayHostDemo() {
 
   return (
     <>
-      <OverlayHost />
+      <OverlayHost toast={{ side: "bottom", align: "center" }} />
 
       <Demo
         title="Confirm"
@@ -70,11 +70,27 @@ export default function OverlayHostDemo() {
             Leave
           </Button>
         </Case>
+        <Case label="cancelLabel">
+          <Button
+            variant="outline"
+            onClick={async () => {
+              const agreed = await confirm({
+                title: "Discard this draft?",
+                confirmLabel: "Discard",
+                cancelLabel: "Keep editing",
+                variant: "destructive",
+              })
+              setAnswer(agreed ? "Discarded." : "Kept.")
+            }}
+          >
+            Discard
+          </Button>
+        </Case>
         <output className="text-sm text-muted-foreground">{answer}</output>
       </Demo>
 
       <Demo title="Toast" note="The shared toast() shows in the host.">
-        <Case label="toast()">
+        <Case label='toast() · toast={{ side: "bottom", align: "center" }}'>
           <Button variant="outline" onClick={() => toast("Event created")}>
             Show toast
           </Button>

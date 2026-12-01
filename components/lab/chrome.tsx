@@ -1,165 +1,188 @@
 import Link from "next/link"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
-import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-import { LabSection } from "../style-lab"
-import s from "../style-lab.module.css"
-import { labEntries, type LabEntry } from "./demos"
+import { labExamples, labGroups, type LabEntry } from "./entries"
 import { LabNav } from "./nav"
+import { LabPageFrame } from "./page-frame"
+import s from "./page.module.css"
 import { PinToggle } from "./pin"
+import { LabSection } from "./section"
 
-type Neighbour = { href: string; title: string }
+type PageLink = { href: string; title: string }
 
-const toNeighbour = (entry: LabEntry): Neighbour => ({
+const toLink = (entry: LabEntry): PageLink => ({
   href: `/lab/${entry.name}`,
   title: entry.title,
 })
 
-const components = labEntries.filter((entry) => !entry.parts)
-const examples = labEntries.filter((entry) => entry.parts)
+const navPages = [
+  { href: "/", title: "Overview" },
+  { href: "/examples", title: "Examples" },
+  ...labExamples.map(toLink),
+]
 
-const navGroups = [
+const navGroups = labGroups.map((group) => ({
+  title: group.title,
+  items: group.entries.map(toLink),
+}))
+
+/** The overview lists the components by name, as an index. */
+const indexSections = [
   {
     title: "Examples",
     items: [
-      { href: "/examples", title: "Small pieces" },
-      ...examples.map(toNeighbour),
+      { href: "/examples", title: "All examples" },
+      ...labExamples.map(toLink),
     ],
   },
-  { title: "Components", items: components.map(toNeighbour) },
+  {
+    title: "Components",
+    items: navGroups
+      .flatMap((group) => group.items)
+      .sort((a, b) => a.title.localeCompare(b.title)),
+  },
 ]
 
-/** The pages before and after a component. The overview comes before the first. */
-function getNeighbours(entry: LabEntry): {
-  previous: Neighbour
-  next?: Neighbour
-} {
-  const index = labEntries.indexOf(entry)
-  const before = labEntries[index - 1]
-  const after = labEntries[index + 1]
-
-  return {
-    previous: before ? toNeighbour(before) : { href: "/", title: "Overview" },
-    next: after ? toNeighbour(after) : undefined,
-  }
+/** The pages before and after one, in the order the navigation lists them. */
+function getNeighbours(href: string): { previous?: PageLink; next?: PageLink } {
+  const all = [...navPages, ...navGroups.flatMap((group) => group.items)]
+  const index = all.findIndex((page) => page.href === href)
+  return { previous: all[index - 1], next: all[index + 1] }
 }
 
 /** Wraps every page with the lab navigation. */
 export function LabShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="lg:flex">
-      <LabNav groups={navGroups} />
-      <main className="min-w-0 flex-1">{children}</main>
+      <a
+        href="#main"
+        className="fixed top-2 left-2 z-20 -translate-y-16 rounded-md bg-background px-3 py-2 text-sm font-medium shadow-(--elevation-popup) outline-none focus:translate-y-0 focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        Skip to content
+      </a>
+      <LabNav pages={navPages} groups={navGroups} />
+      <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+        {children}
+      </main>
     </div>
   )
 }
 
-export function LabComponentHeader({ entry }: { entry: LabEntry }) {
-  const { previous, next } = getNeighbours(entry)
+export function installCommand(entry: LabEntry) {
+  const names = entry.parts ?? [entry.name]
+  return `npx shadcn@latest add ${names.map((name) => `@brijr/${name}`).join(" ")}`
+}
 
-  return (
-    <header className={s.header}>
-      <p className={cn(s.label, "text-sm font-medium")}>
-        <Link className="underline-offset-4 hover:underline" href="/">
-          Lab
-        </Link>
-      </p>
-      <div className={s.body}>
-        <div
-          className={cn(
-            s.spanAll,
-            "flex flex-wrap items-start justify-between gap-x-4 gap-y-3"
-          )}
-        >
-          <div className="flex min-w-0 flex-1 basis-64 flex-col gap-2">
-            <h1 className="text-lg font-medium tracking-tight">
-              {entry.title}
-            </h1>
-            <pre className="overflow-x-auto font-mono text-xs text-muted-foreground">
-              npx shadcn@latest add{" "}
-              {(entry.parts ?? [entry.name])
-                .map((name) => `@brijr/${name}`)
-                .join(" ")}
-            </pre>
-          </div>
-          <div className="flex items-center gap-1">
-            {entry.pin ? <PinToggle /> : null}
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={`Previous: ${previous.title}`}
-              render={<Link href={previous.href} prefetch={false} />}
-            >
-              <ChevronLeftIcon />
-            </Button>
-            {next ? (
-              <Button
-                variant="ghost"
-                size="icon-sm"
-                aria-label={`Next: ${next.title}`}
-                render={<Link href={next.href} prefetch={false} />}
-              >
-                <ChevronRightIcon />
-              </Button>
-            ) : (
-              <Button variant="ghost" size="icon-sm" aria-label="Next" disabled>
-                <ChevronRightIcon />
-              </Button>
-            )}
-            <ThemeToggle />
-          </div>
-        </div>
-      </div>
-    </header>
+function Step({
+  label,
+  page,
+  children,
+}: {
+  label: string
+  page?: PageLink
+  children: React.ReactNode
+}) {
+  return page ? (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label={`${label}: ${page.title}`}
+      render={<Link href={page.href} prefetch={false} />}
+    >
+      {children}
+    </Button>
+  ) : (
+    <Button variant="ghost" size="icon-sm" aria-label={label} disabled>
+      {children}
+    </Button>
   )
 }
 
-/** Previous and next links for the foot of a component page. */
-export function LabPager({ entry }: { entry: LabEntry }) {
-  const { previous, next } = getNeighbours(entry)
+function PagerLink({
+  label,
+  page,
+  className,
+}: {
+  label: string
+  page: PageLink
+  className?: string
+}) {
+  return (
+    <Link
+      href={page.href}
+      prefetch={false}
+      className={cn(
+        "group flex flex-col gap-1 rounded-sm text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        className
+      )}
+    >
+      <span className="font-mono text-xs text-muted-foreground">{label}</span>
+      <span className="font-medium underline-offset-4 group-hover:underline">
+        {page.title}
+      </span>
+    </Link>
+  )
+}
+
+/** A page in the navigation, with links to the pages before and after it. */
+export function LabPage({
+  href,
+  title,
+  command,
+  lead,
+  pin = false,
+  children,
+}: {
+  href: string
+  title: string
+  command?: string
+  lead?: React.ReactNode
+  /** Shows the button that holds the page's popups open. */
+  pin?: boolean
+  children: React.ReactNode
+}) {
+  const { previous, next } = getNeighbours(href)
 
   return (
-    <nav aria-label="Previous and next page" className={s.section}>
-      <div className={s.body}>
-        <div className={cn(s.spanAll, "flex justify-between gap-4")}>
-          <Link
-            href={previous.href}
-            prefetch={false}
-            className="group flex flex-col gap-1 text-sm"
-          >
-            <span className="font-mono text-xs text-muted-foreground">
-              Previous
-            </span>
-            <span className="font-medium underline-offset-4 group-hover:underline">
-              {previous.title}
-            </span>
-          </Link>
+    <LabPageFrame
+      title={title}
+      command={command}
+      lead={lead}
+      actions={
+        <>
+          {pin ? <PinToggle /> : null}
+          <Step label="Previous" page={previous}>
+            <ChevronLeftIcon className="rtl:rotate-180" />
+          </Step>
+          <Step label="Next" page={next}>
+            <ChevronRightIcon className="rtl:rotate-180" />
+          </Step>
+        </>
+      }
+    >
+      {children}
+      <nav aria-label="Previous and next page" className={s.pager}>
+        <div className="flex justify-between gap-4">
+          {previous ? <PagerLink label="Previous" page={previous} /> : null}
           {next ? (
-            <Link
-              href={next.href}
-              prefetch={false}
-              className="group flex flex-col items-end gap-1 text-sm"
-            >
-              <span className="font-mono text-xs text-muted-foreground">
-                Next
-              </span>
-              <span className="font-medium underline-offset-4 group-hover:underline">
-                {next.title}
-              </span>
-            </Link>
+            <PagerLink
+              label="Next"
+              page={next}
+              className="ms-auto items-end text-end"
+            />
           ) : null}
         </div>
-      </div>
-    </nav>
+      </nav>
+    </LabPageFrame>
   )
 }
 
 /** Links to every page, for the overview. */
 export function LabIndex() {
-  return navGroups.map((group) => (
+  return indexSections.map((group) => (
     <LabSection key={group.title} title={group.title}>
       {group.items.map((item) => (
         <Link

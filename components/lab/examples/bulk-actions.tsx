@@ -5,6 +5,7 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
+import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import {
   Table,
   TableBody,
@@ -26,18 +27,22 @@ const start = [
 export default function BulkActions() {
   const [files, setFiles] = React.useState(start)
   const [selected, setSelected] = React.useState<string[]>(["contract.pdf"])
-  const all = files.length > 0 && selected.length === files.length
+  const all = selected.length === files.length
 
   function remove() {
-    const before = files
-    const count = selected.length
-    setFiles(files.filter((file) => !selected.includes(file.name)))
+    const gone = selected
+    const count = gone.length
+    setFiles((list) => list.filter((file) => !gone.includes(file.name)))
     setSelected([])
     toast(count === 1 ? "1 file deleted" : `${count} files deleted`, {
       action: {
         label: "Undo",
         onAction: () => {
-          setFiles(before)
+          setFiles((list) =>
+            start.filter(
+              (file) => gone.includes(file.name) || list.includes(file)
+            )
+          )
         },
       },
     })
@@ -50,69 +55,84 @@ export default function BulkActions() {
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-3">
-          <div className="flex min-h-8 items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
             <span aria-live="polite" className="text-muted-foreground">
               {selected.length > 0
                 ? `${selected.length} selected`
-                : `${files.length} files`}
+                : `${files.length} ${files.length === 1 ? "file" : "files"}`}
             </span>
-            {selected.length > 0 ? (
-              <Button size="sm" variant="destructive" onClick={remove}>
-                Delete
-              </Button>
-            ) : null}
+            <Button
+              size="sm"
+              variant="destructive"
+              disabled={selected.length === 0}
+              focusableWhenDisabled
+              onClick={remove}
+            >
+              Delete
+            </Button>
           </div>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>
-                  <Checkbox
-                    aria-label="Select all files"
-                    disabled={files.length === 0}
-                    checked={
-                      all ? true : selected.length > 0 ? "indeterminate" : false
-                    }
-                    onCheckedChange={() =>
-                      setSelected(all ? [] : files.map((file) => file.name))
-                    }
-                  />
-                </TableHead>
-                <TableHead className="w-full">Name</TableHead>
-                <TableHead className="text-right">Size</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {files.map(({ name, size }) => {
-                const checked = selected.includes(name)
-                return (
-                  <TableRow
-                    key={name}
-                    data-state={checked ? "selected" : undefined}
-                  >
-                    <TableCell>
-                      <Checkbox
-                        aria-label={`Select ${name}`}
-                        checked={checked}
-                        onCheckedChange={() =>
-                          setSelected(
-                            checked
-                              ? selected.filter((item) => item !== name)
-                              : [...selected, name]
-                          )
-                        }
-                      />
-                    </TableCell>
-                    <TableCell>{name}</TableCell>
-                    <TableCell className="text-right">
-                      <span className="text-muted-foreground tabular-nums">
-                        {size}
-                      </span>
-                    </TableCell>
-                  </TableRow>
-                )
-              })}
-            </TableBody>
-          </Table>
+          {files.length === 0 ? (
+            <Empty>
+              <EmptyHeader>
+                <EmptyTitle>No files</EmptyTitle>
+              </EmptyHeader>
+            </Empty>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>
+                    <Checkbox
+                      aria-label="Select all files"
+                      checked={
+                        all
+                          ? true
+                          : selected.length > 0
+                            ? "indeterminate"
+                            : false
+                      }
+                      onCheckedChange={() =>
+                        setSelected(all ? [] : files.map((file) => file.name))
+                      }
+                    />
+                  </TableHead>
+                  <TableHead className="w-full">Name</TableHead>
+                  <TableHead className="text-right">Size</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {files.map(({ name, size }) => {
+                  const checked = selected.includes(name)
+                  return (
+                    <TableRow
+                      key={name}
+                      data-state={checked ? "selected" : undefined}
+                    >
+                      <TableCell>
+                        <Checkbox
+                          aria-label={`Select ${name}`}
+                          checked={checked}
+                          onCheckedChange={() =>
+                            setSelected(
+                              checked
+                                ? selected.filter((item) => item !== name)
+                                : [...selected, name]
+                            )
+                          }
+                        />
+                      </TableCell>
+                      <TableCell>{name}</TableCell>
+                      <TableCell className="text-right">
+                        <span className="text-muted-foreground tabular-nums">
+                          {size}
+                        </span>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
+              </TableBody>
+            </Table>
+          )}
         </div>
       </CardContent>
     </Card>

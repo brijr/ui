@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { BellIcon } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
 import {
   SegmentedControl,
@@ -12,6 +14,7 @@ import {
   ToastAction,
   ToastClose,
   ToastDescription,
+  ToastIcon,
   ToastRegion,
   ToastTitle,
   createToaster,
@@ -37,6 +40,7 @@ export default function ToastDemo() {
   // A queue of its own, so leaving the page takes its toasts along.
   const [toast] = React.useState(() => createToaster())
   const [messageToast] = React.useState(() => createToaster())
+  const [iconToast] = React.useState(() => createToaster())
   const [side, setSide] = React.useState<Side>("bottom")
   const [align, setAlign] = React.useState<Align>("end")
   const count = React.useRef(0)
@@ -45,8 +49,9 @@ export default function ToastDemo() {
     () => () => {
       toast.dismiss()
       messageToast.dismiss()
+      iconToast.dismiss()
     },
-    [toast, messageToast]
+    [toast, messageToast, iconToast]
   )
 
   return (
@@ -72,6 +77,26 @@ export default function ToastDemo() {
               <ToastDescription />
             </div>
             <ToastAction variant="default" />
+            <ToastClose />
+          </Toast>
+        )}
+      </ToastRegion>
+
+      <ToastRegion
+        toaster={iconToast}
+        side="top"
+        align="start"
+        aria-label="Reminders"
+        shortcut={null}
+      >
+        {() => (
+          <Toast>
+            <ToastIcon>
+              <BellIcon />
+            </ToastIcon>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <ToastTitle />
+            </div>
             <ToastClose />
           </Toast>
         )}
@@ -259,6 +284,14 @@ export default function ToastDemo() {
             }
           >
             New message
+          </Button>
+        </Case>
+        <Case label="ToastIcon">
+          <Button
+            variant="outline"
+            onClick={() => iconToast("Call with Ines in 10 minutes")}
+          >
+            New reminder
           </Button>
         </Case>
       </Demo>

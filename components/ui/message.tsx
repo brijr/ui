@@ -2,7 +2,11 @@
 
 import * as React from "react"
 import { announce } from "@ui-sdk/core"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -100,28 +104,25 @@ function MessageHeader({
 
 function MessageContent({
   className,
-  ref,
+  render,
   ...props
-}: React.ComponentProps<"div">) {
+}: Omit<PartProps<"div">, "className"> & { className?: string }) {
   const setContent = React.useContext(MessageContext)
-  const inner = React.useRef<HTMLDivElement>(null)
-  React.useImperativeHandle(ref, () => inner.current as HTMLDivElement)
 
-  React.useLayoutEffect(() => {
-    setContent?.(inner.current)
-    return () => setContent?.(null)
-  }, [setContent])
-
-  return (
-    <div
-      ref={inner}
-      data-slot="message-content"
-      className={cn(
-        "flex w-full min-w-0 flex-col gap-3 text-sm leading-relaxed wrap-break-word group-data-[from=user]/message:w-fit group-data-[from=user]/message:max-w-full group-data-[from=user]/message:rounded-xl group-data-[from=user]/message:bg-muted group-data-[from=user]/message:px-4 group-data-[from=user]/message:py-2.5 group-data-[from=user]/message:whitespace-pre-wrap",
-        className
-      )}
-      {...props}
-    />
+  return renderElement(
+    "div",
+    mergeProps(
+      { ref: setContent },
+      {
+        "data-slot": "message-content",
+        className: cn(
+          "w-full min-w-0 text-sm leading-relaxed wrap-break-word group-data-[from=user]/message:w-fit group-data-[from=user]/message:max-w-[min(100%,36em)] group-data-[from=user]/message:rounded-xl group-data-[from=user]/message:bg-muted group-data-[from=user]/message:px-4 group-data-[from=user]/message:py-2.5 group-data-[from=user]/message:whitespace-pre-wrap [&>*+:is(div,figure,p,pre,ol,ul,table,details,section)]:mt-3",
+          className
+        ),
+      },
+      props
+    ),
+    render
   )
 }
 
@@ -129,11 +130,12 @@ function MessageContent({
 function MessagePending({
   className,
   children = "Thinking…",
-  announcement = "Thinking…",
+  announcement = typeof children === "string" ? children : "Thinking…",
   render,
   ...props
-}: Omit<PartProps<"div">, "className"> & {
+}: Omit<PartProps<"div">, "className" | "children"> & {
   className?: string
+  children?: React.ReactNode
   announcement?: string | null
 }) {
   React.useEffect(() => {
@@ -145,7 +147,7 @@ function MessagePending({
     {
       "data-slot": "message-pending",
       className: cn(
-        "flex items-center gap-2 text-sm text-muted-foreground",
+        "flex items-center gap-2 text-sm leading-relaxed text-muted-foreground",
         className
       ),
       ...props,
@@ -166,14 +168,17 @@ function MessageError({
   children,
   render,
   ...props
-}: Omit<PartProps<"div">, "className"> & { className?: string }) {
+}: Omit<PartProps<"div">, "className" | "children"> & {
+  className?: string
+  children?: React.ReactNode
+}) {
   return renderElement(
     "div",
     {
       "data-slot": "message-error",
       role: "alert",
       className: cn(
-        "flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-destructive/10 py-1.5 pr-1.5 pl-3 text-sm text-destructive dark:bg-destructive/20 [&>svg]:size-4 [&>svg]:shrink-0",
+        "flex w-full min-w-0 items-center gap-3 rounded-xl bg-destructive/10 py-1.5 ps-3 pe-1.5 text-sm wrap-anywhere text-destructive dark:bg-destructive/20 [&>svg]:size-4 [&>svg]:shrink-0",
         className
       ),
       ...props,
@@ -204,7 +209,7 @@ function MessageActions({
       "data-slot": "message-actions",
       "data-show-on-hover": showOnHover || undefined,
       className: cn(
-        "flex min-h-7 items-center gap-0.5 text-muted-foreground group-not-data-[from=user]/message:-ms-1.5 pointer-fine:data-show-on-hover:-mb-5 pointer-fine:data-show-on-hover:opacity-0 pointer-fine:data-show-on-hover:transition-opacity pointer-fine:data-show-on-hover:group-hover/message:opacity-100 pointer-fine:data-show-on-hover:group-has-focus-visible/message:opacity-100 pointer-fine:data-show-on-hover:has-aria-expanded:opacity-100",
+        "flex min-h-7 items-center gap-0.5 text-muted-foreground group-not-data-[from=user]/message:-ms-1.5 pointer-coarse:gap-4 [@media(hover:hover)_and_(pointer:fine)]:data-show-on-hover:-mb-5 [@media(hover:hover)_and_(pointer:fine)]:data-show-on-hover:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:data-show-on-hover:transition-opacity [@media(hover:hover)_and_(pointer:fine)]:data-show-on-hover:group-hover/message:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:data-show-on-hover:group-has-focus-visible/message:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:data-show-on-hover:has-aria-expanded:opacity-100",
         className
       ),
       ...props,
@@ -229,63 +234,85 @@ function MessageBranches({
   count,
   onValueChange,
   getLabel = (index, total) => `${index + 1} of ${total}`,
+  previousLabel = "Previous reply",
+  nextLabel = "Next reply",
   "aria-label": label = "Replies",
+  render,
   ...props
-}: Omit<React.ComponentProps<"div">, "children"> & {
+}: Omit<PartProps<"div">, "className" | "children"> & {
+  className?: string
   /** Which reply shows, from 0. */
   value: number
   count: number
   onValueChange: (value: number) => void
   getLabel?: (index: number, count: number) => string
+  previousLabel?: string
+  nextLabel?: string
 }) {
   if (count < 2) return null
 
-  return (
-    <div
-      data-slot="message-branches"
-      role="group"
-      aria-label={label}
-      className={cn("flex items-center", className)}
-      {...props}
-    >
+  const children = (
+    <>
       <MessageAction
-        aria-label="Previous reply"
+        aria-label={previousLabel}
         disabled={value <= 0}
         focusableWhenDisabled
         onClick={() => onValueChange(value - 1)}
       >
-        <ChevronLeftIcon aria-hidden="true" />
+        <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
       </MessageAction>
-      <span
-        aria-live="polite"
-        className="text-xs text-muted-foreground tabular-nums"
-      >
-        {getLabel(value, count)}
+      <span className="inline-grid justify-items-center text-xs text-muted-foreground tabular-nums *:col-start-1 *:row-start-1">
+        {/* Holds the widest label's width, so Next stays under the pointer. */}
+        <span aria-hidden="true" className="invisible">
+          {getLabel(count - 1, count)}
+        </span>
+        <span aria-live="polite">{getLabel(value, count)}</span>
       </span>
       <MessageAction
-        aria-label="Next reply"
+        aria-label={nextLabel}
         disabled={value >= count - 1}
         focusableWhenDisabled
         onClick={() => onValueChange(value + 1)}
       >
-        <ChevronRightIcon aria-hidden="true" />
+        <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
       </MessageAction>
-    </div>
+    </>
+  )
+
+  return renderElement(
+    "div",
+    {
+      "data-slot": "message-branches",
+      role: "group",
+      "aria-label": label,
+      className: cn("flex items-center", className),
+      ...props,
+      children,
+    },
+    render
   )
 }
 
 function MessageAttachments({
   className,
   "aria-label": label = "Attachments",
+  render,
   ...props
-}: React.ComponentProps<"ul">) {
-  return (
-    <ul
-      data-slot="message-attachments"
-      aria-label={label}
-      className={cn("flex max-w-full flex-wrap gap-1", className)}
-      {...props}
-    />
+}: Omit<PartProps<"ul">, "className"> & { className?: string }) {
+  return renderElement(
+    "ul",
+    {
+      "data-slot": "message-attachments",
+      // Safari drops the list role along with the bullets.
+      role: "list",
+      "aria-label": label,
+      className: cn(
+        "flex max-w-full flex-wrap gap-1 pointer-coarse:has-[a]:gap-y-3",
+        className
+      ),
+      ...props,
+    },
+    render
   )
 }
 
@@ -294,10 +321,15 @@ function MessageAttachment({
   className,
   name,
   href,
+  link,
+  render,
   ...props
-}: Omit<React.ComponentProps<"li">, "children"> & {
+}: Omit<PartProps<"li">, "className" | "children"> & {
+  className?: string
   name: string
   href?: string
+  /** Replaces the link's `a`, like with a router's link. */
+  link?: React.ReactElement
 }) {
   const content = (
     <>
@@ -311,27 +343,31 @@ function MessageAttachment({
   const box =
     "flex h-8 max-w-56 min-w-0 items-center gap-2 rounded-lg border px-2.5 text-sm"
 
-  return (
-    <li
-      data-slot="message-attachment"
-      className={cn("min-w-0", className)}
-      title={name}
-      {...props}
-    >
-      {href ? (
-        <a
-          href={href}
-          className={cn(
-            box,
-            "relative transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1.75"
-          )}
-        >
-          {content}
-        </a>
+  return renderElement(
+    "li",
+    {
+      "data-slot": "message-attachment",
+      className: cn("min-w-0", className),
+      title: name,
+      ...props,
+      children: href ? (
+        renderElement(
+          "a",
+          {
+            href,
+            className: cn(
+              box,
+              "relative transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.75"
+            ),
+            children: content,
+          },
+          link
+        )
       ) : (
         <span className={box}>{content}</span>
-      )}
-    </li>
+      ),
+    },
+    render
   )
 }
 

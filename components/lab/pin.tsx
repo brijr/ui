@@ -22,20 +22,23 @@ export function usePinned() {
 }
 
 /**
- * Holds a popup open so it can be inspected. Spread the props onto the popup
+ * Holds a popup open so it can be inspected. Space kept for it, like
+ * `in-data-room:pb-32`, only applies while pinned. Spread the props onto the popup
  * root: `<Pinned>{(pin) => <Tooltip {...pin}>…</Tooltip>}</Pinned>`.
  * The subtree remounts when the pin flips, so the root never switches between
- * controlled and uncontrolled.
+ * controlled and uncontrolled. `modal={false}` keeps the page usable around a
+ * pinned menu or select, which would otherwise swallow every press outside it,
+ * Unpin included. A root without a `modal` prop takes `open={pin.open}`.
  */
 export function Pinned({
   children,
 }: {
-  children: (pin: { open?: true }) => React.ReactNode
+  children: (pin: { open?: true; modal?: false }) => React.ReactNode
 }) {
   const pinned = usePinned()
   return (
     <React.Fragment key={pinned ? "pinned" : "free"}>
-      {children(pinned ? { open: true } : {})}
+      {children(pinned ? { open: true, modal: false } : {})}
     </React.Fragment>
   )
 }
@@ -47,7 +50,6 @@ export function PinToggle() {
     <Button
       variant="ghost"
       size="sm"
-      aria-pressed={pinned}
       onClick={() => {
         if (pinned) {
           history.replaceState(null, "", window.location.pathname)

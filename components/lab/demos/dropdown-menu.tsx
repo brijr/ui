@@ -20,6 +20,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuGroupLabel,
   DropdownMenuItem,
+  DropdownMenuItemIcon,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -35,12 +36,12 @@ import { Case, Demo } from "../demo"
 import { Pinned } from "../pin"
 
 // `room` goes around the case, `pad` sits above the caption, so a pinned menu
-// covers neither its neighbours nor its own caption.
+// covers neither its neighbors nor its own caption.
 const sides = [
-  { side: "top", room: "mt-32", pad: "" },
-  { side: "right", room: "my-12", pad: "" },
-  { side: "bottom", room: "", pad: "pb-32" },
-  { side: "left", room: "my-12 ml-40", pad: "" },
+  { side: "top", room: "in-data-room:mt-32", pad: "" },
+  { side: "right", room: "in-data-room:my-12", pad: "" },
+  { side: "bottom", room: "", pad: "in-data-room:pb-32" },
+  { side: "left", room: "in-data-room:my-12 in-data-room:ml-40", pad: "" },
 ] as const
 
 const aligns = ["start", "center", "end"] as const
@@ -68,7 +69,7 @@ export default function DropdownMenuDemo() {
           label="icons · shortcuts · disabled · destructive"
           className="w-60"
         >
-          <div className="pb-96">
+          <div className="in-data-room:pb-96">
             <Pinned>
               {(pin) => (
                 <DropdownMenu {...pin}>
@@ -79,23 +80,23 @@ export default function DropdownMenuDemo() {
                   <DropdownMenuContent className="w-56">
                     <DropdownMenuLabel>File</DropdownMenuLabel>
                     <DropdownMenuItem>
-                      <PencilIcon />
+                      <DropdownMenuItemIcon>
+                        <PencilIcon />
+                      </DropdownMenuItemIcon>
                       Rename
-                      <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
+                      <DropdownMenuShortcut>F2</DropdownMenuShortcut>
                     </DropdownMenuItem>
-                    <DropdownMenuItem>
+                    <DropdownMenuItem shortcut="mod+d">
                       <CopyIcon />
                       Duplicate
-                      <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
                     </DropdownMenuItem>
                     <DropdownMenuItem shortcut="mod+shift+c">
                       <LinkIcon />
                       Copy link
                     </DropdownMenuItem>
-                    <DropdownMenuItem disabled>
+                    <DropdownMenuItem disabled shortcut="mod+p">
                       <ShareIcon />
                       Publish
-                      <DropdownMenuShortcut>⌘P</DropdownMenuShortcut>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem>Without icon</DropdownMenuItem>
@@ -104,10 +105,12 @@ export default function DropdownMenuDemo() {
                       inset={"{false}"} · not inset
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem variant="destructive">
+                    <DropdownMenuItem
+                      variant="destructive"
+                      shortcut="mod+backspace"
+                    >
                       <Trash2Icon />
                       Delete
-                      <DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
                     </DropdownMenuItem>
                     <DropdownMenuItem variant="destructive" disabled>
                       Delete forever
@@ -119,7 +122,7 @@ export default function DropdownMenuDemo() {
           </div>
         </Case>
         <Case label="checkbox · radio · group labels" className="w-60">
-          <div className="pb-96">
+          <div className="in-data-room:pb-96">
             <Pinned>
               {(pin) => (
                 <DropdownMenu {...pin}>
@@ -174,7 +177,7 @@ export default function DropdownMenuDemo() {
           </div>
         </Case>
         <Case label="submenu" className="w-60">
-          <div className="pb-96">
+          <div className="in-data-room:pb-96">
             <Pinned>
               {(pin) => (
                 <DropdownMenu {...pin}>
@@ -256,7 +259,7 @@ export default function DropdownMenuDemo() {
       >
         {aligns.map((align) => (
           <Case key={align} label={align}>
-            <div className="pb-32">
+            <div className="in-data-room:pb-32">
               <Pinned>
                 {(pin) => (
                   <DropdownMenu {...pin}>
@@ -281,7 +284,7 @@ export default function DropdownMenuDemo() {
         note="Content caps at the available height and scrolls. The second case caps itself with max-h-64."
       >
         <Case label="30 items" className="w-60">
-          <div className="pb-72">
+          <div className="in-data-room:pb-72">
             <DropdownMenu>
               <DropdownMenuTrigger render={<Button variant="outline" />}>
                 Open file
@@ -295,7 +298,7 @@ export default function DropdownMenuDemo() {
           </div>
         </Case>
         <Case label="max-h-64" className="w-60">
-          <div className="pb-72">
+          <div className="in-data-room:pb-72">
             <Pinned>
               {(pin) => (
                 <DropdownMenu {...pin}>
@@ -332,9 +335,8 @@ export default function DropdownMenuDemo() {
               Long
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-              <DropdownMenuItem>
+              <DropdownMenuItem shortcut="mod+shift+m">
                 Move to the shared folder for the whole design team
-                <DropdownMenuShortcut>⌘⇧M</DropdownMenuShortcut>
               </DropdownMenuItem>
               <DropdownMenuItem>Short</DropdownMenuItem>
             </DropdownMenuContent>
@@ -346,9 +348,8 @@ export default function DropdownMenuDemo() {
               Wrapped
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56">
-              <DropdownMenuItem>
+              <DropdownMenuItem shortcut="mod+shift+m">
                 Move to the shared folder for the whole design team
-                <DropdownMenuShortcut>⌘⇧M</DropdownMenuShortcut>
               </DropdownMenuItem>
               <DropdownMenuItem>Short</DropdownMenuItem>
             </DropdownMenuContent>
@@ -431,6 +432,28 @@ export default function DropdownMenuDemo() {
             <DropdownMenuTrigger>Plain</DropdownMenuTrigger>
             <DropdownMenuContent>
               <ShortItems />
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Case>
+      </Demo>
+      <Demo
+        title="Sheet"
+        note={'presentation="auto" does this on small touch screens.'}
+      >
+        <Case label='presentation="sheet"'>
+          <DropdownMenu presentation="sheet">
+            <DropdownMenuTrigger render={<Button variant="outline" />}>
+              As a sheet
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <ShortItems />
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>
+                <DropdownMenuSubContent>
+                  <DropdownMenuItem>Copy link</DropdownMenuItem>
+                  <DropdownMenuItem>Email</DropdownMenuItem>
+                </DropdownMenuSubContent>
+              </DropdownMenuSub>
             </DropdownMenuContent>
           </DropdownMenu>
         </Case>

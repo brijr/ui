@@ -19,6 +19,8 @@ function addCommand(code: string) {
   const names = [...code.matchAll(/@\/components\/ui\/([\w-]+)/g)].map(
     ([, name]) => `@brijr/${name}`
   )
+  // A toast needs an OverlayHost on the page, which the file doesn't import.
+  if (names.includes("@brijr/toast")) names.push("@brijr/overlay-host")
   return `npx shadcn@latest add ${[...new Set(names)].join(" ")}`
 }
 

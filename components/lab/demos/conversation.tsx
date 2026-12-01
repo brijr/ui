@@ -1,11 +1,13 @@
 "use client"
 
 import * as React from "react"
+import { ChevronsDownIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
   Conversation,
   ConversationContent,
+  ConversationScrollButton,
   createConversationController,
 } from "@/components/ui/conversation"
 import {
@@ -98,6 +100,22 @@ export default function ConversationDemo() {
             <Conversation aria-label="Short conversation">
               <ConversationContent>
                 <Turns count={2} />
+              </ConversationContent>
+            </Conversation>
+          </Frame>
+        </Case>
+        <Case label="own ConversationScrollButton" className="w-full max-w-xl">
+          <Frame>
+            <Conversation
+              aria-label="Conversation with its own button"
+              scrollButton={
+                <ConversationScrollButton aria-label="Newest message">
+                  <ChevronsDownIcon aria-hidden="true" />
+                </ConversationScrollButton>
+              }
+            >
+              <ConversationContent>
+                <Turns count={8} />
               </ConversationContent>
             </Conversation>
           </Frame>

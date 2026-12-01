@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { MoveIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -16,6 +17,7 @@ import {
   NumberInputGroup,
   NumberInputIncrement,
   NumberInputScrubArea,
+  NumberInputScrubAreaCursor,
 } from "@/components/ui/number-input"
 
 import { Case, Demo } from "../demo"
@@ -101,11 +103,46 @@ export default function NumberInputDemo() {
         </Case>
       </Demo>
 
+      <Demo title="Scrub cursor" note="Drag a letter to see its cursor.">
+        <Case label="cursor" className="w-32">
+          <NumberInput defaultValue={120}>
+            <NumberInputGroup>
+              <NumberInputScrubArea
+                cursor={
+                  <NumberInputScrubAreaCursor>
+                    <MoveIcon />
+                  </NumberInputScrubAreaCursor>
+                }
+              >
+                <span aria-hidden="true">Y</span>
+              </NumberInputScrubArea>
+              <NumberInputControl aria-label="Y position" />
+            </NumberInputGroup>
+          </NumberInput>
+        </Case>
+        <Case label="cursor null" className="w-32">
+          <NumberInput defaultValue={24}>
+            <NumberInputGroup>
+              <NumberInputScrubArea cursor={null}>
+                <span aria-hidden="true">Z</span>
+              </NumberInputScrubArea>
+              <NumberInputControl aria-label="Z position" />
+            </NumberInputGroup>
+          </NumberInput>
+        </Case>
+      </Demo>
+
       <Demo title="States">
         <Case label="at min" className="w-36">
           <Field className="w-full">
             <FieldLabel>At min</FieldLabel>
             <NumberInput defaultValue={0} min={0} />
+          </Field>
+        </Case>
+        <Case label="at max" className="w-36">
+          <Field className="w-full">
+            <FieldLabel>At max</FieldLabel>
+            <NumberInput defaultValue={10} max={10} />
           </Field>
         </Case>
         <Case label="placeholder" className="w-36">

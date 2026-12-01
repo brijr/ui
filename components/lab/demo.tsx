@@ -1,11 +1,10 @@
 import { cn } from "@/lib/utils"
 
-import { LabSection } from "../style-lab"
-import s from "../style-lab.module.css"
+import s from "./page.module.css"
+import { LabSection } from "./section"
 
 /**
- * One row of a component page: a title in the label column and the specimens
- * in the body. `row` wraps specimens side by side; `stack` gives each one the
+ * One section of a component page: a title over its specimens. `row` wraps specimens side by side; `stack` gives each one the
  * full width.
  */
 export function Demo({
@@ -32,7 +31,7 @@ export function Demo({
         className={cn(
           s.spanAll,
           layout === "row"
-            ? "flex flex-wrap items-end gap-x-6 gap-y-6"
+            ? "flex flex-wrap items-start gap-x-6 gap-y-6"
             : "flex flex-col gap-6"
         )}
       >
