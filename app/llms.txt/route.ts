@@ -151,6 +151,10 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
   - \`AccordionTrigger\`: \`header\` (defaults to \`h3\`)
 - **Generic value roots:** \`Tabs<T>\`, \`Accordion<T>\`, \`RadioGroup<T>\`, \`ToggleGroup<T>\`, \`CheckboxGroup<T>\`, \`SegmentedControl<T>\`, \`Select<T>\`, and \`Combobox<T>\` are generic in their value type.
 
+## Examples
+
+Working pieces to copy, with source, at ${SITE_URL}/examples: sign in, verify code, account menu, feedback, team members, invite people, share link, comments, plan picker, usage, invoices, order, tasks, filtered list, upload, schedule, AI rewrite, notifications, delete confirmation, bulk actions, API keys, setup checklist.
+
 ## AI chat
 
 Use \`Conversation\`, \`Message\`, \`Markdown\`, \`CodeBlock\` and \`PromptInput\`; full example at ${SITE_URL}/lab/chat. They take plain text and a \`status\`, and depend on no AI library.

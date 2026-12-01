@@ -20,6 +20,7 @@ Never hard-code a duration, easing or shadow in `components/ui`. Use the variabl
 Status colors come from `success`, `warning`, `info` and `destructive`, never a palette color such as `text-emerald-600`. They have no `-foreground` pair: use them as text, an icon, or a 10% tint (20% in dark) behind their own text.
 
 When you add or change a component, update its page in `components/lab/demos/<name>.tsx` so every variant, size and state is visible at `/lab/<name>`.
+Small examples live in `components/lab/examples/<name>.tsx` and are listed in `index.ts` there. People copy these files, so they import only React, `lucide-react` and `@/components/ui/*`, never lab code. No password fields: they set off password managers on the page.
 # Accessibility floor
 
 Keep these when you add or change a component in `components/ui`:

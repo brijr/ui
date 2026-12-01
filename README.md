@@ -146,7 +146,7 @@ Wrap a control in a `Field` and the label, help text, error and invalid state ar
 
 The home page is the style lab. Tokens are in `app/globals.css`. Primitives are in `components/ui`. Change a variable or a component, refresh, then ship it through the registry.
 
-Whole screens built from the kit are under Examples, starting with `/lab/chat`. Every component also has its own page at `/lab/<name>` showing each variant, size, state and side. On popup pages, **Pin open** in the header (or `#pin` on the URL) holds the popups open so you can inspect them. Demos live in `components/lab/demos`, one file per component. The list down the left side stays put on every page, and the arrows in each page header step to the previous and next component.
+Small working pieces built from the kit, like a plan picker or a filtered list, are at `/examples`, each with its code to copy. `/lab/chat` is a whole chat screen. Every component also has its own page at `/lab/<name>` showing each variant, size, state and side. On popup pages, **Pin open** in the header (or `#pin` on the URL) holds the popups open so you can inspect them. Demos live in `components/lab/demos`, one file per component. The list down the left side stays put on every page, and the arrows in each page header step to the previous and next component.
 
 ### AI components
 

@@ -22,7 +22,13 @@ const components = labEntries.filter((entry) => !entry.parts)
 const examples = labEntries.filter((entry) => entry.parts)
 
 const navGroups = [
-  { title: "Examples", items: examples.map(toNeighbour) },
+  {
+    title: "Examples",
+    items: [
+      { href: "/examples", title: "Small pieces" },
+      ...examples.map(toNeighbour),
+    ],
+  },
   { title: "Components", items: components.map(toNeighbour) },
 ]
 
