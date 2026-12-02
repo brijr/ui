@@ -21,8 +21,16 @@
         "shadcn",
         "tw-animate-css"
       ],
+      "devDependencies": ["@shadcn/lint", "@typescript-eslint/parser"],
       "registryDependencies": ["brijr/ui/utils"],
-      "docs": "1. Add `@layer ui-sdk;` as line 1 of your global stylesheet (above `@import \"tailwindcss\";`).\n2. Add components with `npx shadcn@latest add @brijr/<name>` (e.g. `@brijr/button`, `@brijr/field`, `@brijr/dialog`).\n3. Read https://ui.bridger.to/llms.txt (and `node_modules/@ui-sdk/react/docs/llms.txt`) for UI SDK usage, tokens, and API conventions.",
+      "files": [
+        {
+          "path": "lint/eslint.config.mjs",
+          "type": "registry:file",
+          "target": "eslint.config.mjs"
+        }
+      ],
+      "docs": "1. Add `@layer ui-sdk;` as line 1 of your global stylesheet (above `@import \"tailwindcss\";`).\n2. Add components with `npx shadcn@latest add @brijr/<name>` (e.g. `@brijr/button`, `@brijr/field`, `@brijr/dialog`).\n3. Run `npm run lint` after UI changes. eslint.config.mjs now checks that pages use the kit's components, variants and tokens, and keeps Next.js's rules.\n4. Read https://ui.bridger.to/llms.txt (and `node_modules/@ui-sdk/react/docs/llms.txt`) for UI SDK usage, tokens, and API conventions.",
       "config": {
         "style": "brijr",
         "iconLibrary": "lucide",

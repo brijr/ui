@@ -33,6 +33,8 @@ npx shadcn@latest init ${SITE_URL}
 npx shadcn@latest add @brijr/button @brijr/field @brijr/input @brijr/dialog
 \`\`\`
 
+\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run \`npm run lint\` after UI changes and fix what it reports: each message names the kit component, variant or token to use instead.
+
 **Required CSS step (manual):** Add \`@layer ui-sdk;\` as line 1 of your global stylesheet, above \`@import "tailwindcss";\`, so app utilities always override UI SDK's runtime behavior rules:
 
 \`\`\`css

@@ -21,6 +21,8 @@ Status colors come from `success`, `warning`, `info` and `destructive`, never a 
 
 `border-control` and `bg-control` draw the edge of a checkbox, radio, switch or drag handle, which has no text to find it by; keep the token at 3:1. Field boxes keep the lighter `border-input`. A state that only a shadow or background shows also needs a rule in the `forced-colors` block.
 
+`lint/eslint.config.mjs` is the lint config `shadcn init` installs in apps that use the kit. When you change a `shadcn/*` rule in `eslint.config.mjs`, make the same change there.
+
 When you add or change a component, update its page in `components/lab/demos/<name>.tsx` so every variant, size and state is visible at `/lab/<name>`.
 Small examples live in `components/lab/examples/<name>.tsx` and are listed in `index.ts` there. People copy these files, so they import only React, `lucide-react` and `@/components/ui/*`, never lab code. No password fields: they set off password managers on the page.
 # Accessibility floor
