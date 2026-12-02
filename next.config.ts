@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
       "./components/ui/**/*",
       "./lib/**/*",
       "./hooks/**/*",
+      "./lint/**/*",
     ],
   },
   async redirects() {
