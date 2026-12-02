@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import { ChevronLeftIcon, ChevronRightIcon, FileCodeIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -71,6 +71,8 @@ export function LabShell({ children }: { children: React.ReactNode }) {
   )
 }
 
+const repo = "https://github.com/brijr/ui/blob/main"
+
 export function installCommand(entry: LabEntry) {
   const names = entry.parts ?? [entry.name]
   return `npx shadcn@latest add ${names.map((name) => `@brijr/${name}`).join(" ")}`
@@ -134,6 +136,7 @@ export function LabPage({
   command,
   lead,
   pin = false,
+  source,
   children,
 }: {
   href: string
@@ -142,6 +145,8 @@ export function LabPage({
   lead?: React.ReactNode
   /** Shows the button that holds the page's popups open. */
   pin?: boolean
+  /** The file the page shows, from the root of the repo. */
+  source?: string
   children: React.ReactNode
 }) {
   const { previous, next } = getNeighbours(href)
@@ -153,6 +158,18 @@ export function LabPage({
       lead={lead}
       actions={
         <>
+          {source ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              render={
+                <a href={`${repo}/${source}`} title={`${source} on GitHub`} />
+              }
+            >
+              <FileCodeIcon data-icon="inline-start" />
+              Source
+            </Button>
+          ) : null}
           {pin ? <PinToggle /> : null}
           <Step label="Previous" page={previous}>
             <ChevronLeftIcon className="rtl:rotate-180" />

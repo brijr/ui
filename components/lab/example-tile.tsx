@@ -24,6 +24,18 @@ function addCommand(code: string) {
   return `npx shadcn@latest add ${[...new Set(names)].join(" ")}`
 }
 
+import { highlight } from "./highlight"
+
+function Highlighted({ code, lang }: { code: string; lang: "tsx" | "bash" }) {
+  // Each token sets --l and --d; this picks the theme's.
+  return (
+    <span
+      className="*:text-(--l) dark:*:text-(--d)"
+      dangerouslySetInnerHTML={{ __html: highlight(code, lang) }}
+    />
+  )
+}
+
 /** One example, with its source a press away. */
 export function ExampleTile({
   name,
@@ -36,6 +48,8 @@ export function ExampleTile({
   code: string
   children: React.ReactNode
 }) {
+  const command = addCommand(code)
+
   return (
     <div id={name} className="flex min-w-0 scroll-mt-16 flex-col gap-2">
       {children}
@@ -63,16 +77,23 @@ export function ExampleTile({
               </DialogDescription>
             </DialogHeader>
             <div className="flex min-w-0 flex-col gap-3">
-              <CodeBlock code={addCommand(code)} language="bash">
+              <CodeBlock code={command} language="bash">
                 <CodeBlockHeader />
-                <CodeBlockContent wrap />
+                <CodeBlockContent wrap>
+                  <Highlighted code={command} lang="bash" />
+                </CodeBlockContent>
               </CodeBlock>
               <CodeBlock
                 code={code}
                 filename={`${name}.tsx`}
                 language="tsx"
                 className="max-h-96"
-              />
+              >
+                <CodeBlockHeader />
+                <CodeBlockContent>
+                  <Highlighted code={code} lang="tsx" />
+                </CodeBlockContent>
+              </CodeBlock>
             </div>
           </DialogContent>
         </Dialog>

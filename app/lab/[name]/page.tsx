@@ -18,12 +18,18 @@ export function generateStaticParams() {
   return labEntries.map(({ name }) => ({ name }))
 }
 
+async function getItem(entry: LabEntry) {
+  return (await loadRegistry()).items?.find((item) => item.name === entry.name)
+}
+
 async function getDescription(entry: LabEntry) {
-  const items = (await loadRegistry()).items
-  return (
-    entry.description ??
-    items?.find((item) => item.name === entry.name)?.description
-  )
+  return entry.description ?? (await getItem(entry))?.description
+}
+
+/** The component's first file, or the page itself for an example. */
+async function getSource(entry: LabEntry) {
+  if (entry.parts) return `components/lab/demos/${entry.name}.tsx`
+  return (await getItem(entry))?.files?.[0]?.path
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,6 +52,7 @@ export default async function Page({ params }: Props) {
       command={installCommand(entry)}
       lead={await getDescription(entry)}
       pin={entry.pin}
+      source={await getSource(entry)}
     >
       <LabDemo name={name} />
     </LabPage>
