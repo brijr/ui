@@ -13,7 +13,12 @@
         "class-variance-authority",
         "cn"
       ],
-      "files": [{ "path": "button.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "button.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "input",
@@ -22,7 +27,12 @@
       "description": "A text input primitive built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "input.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "label",
@@ -31,7 +41,12 @@
       "description": "A form label.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "label.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "label.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "field",
@@ -40,7 +55,12 @@
       "description": "Connects a control to its label, description and error, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "field.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "field.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "textarea",
@@ -49,7 +69,12 @@
       "description": "A multiline text field.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "textarea.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "card",
@@ -58,7 +83,12 @@
       "description": "A content container with header, body, and footer slots.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "card.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "card.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "badge",
@@ -72,7 +102,12 @@
         "class-variance-authority",
         "cn"
       ],
-      "files": [{ "path": "badge.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "separator",
@@ -81,7 +116,12 @@
       "description": "A visual divider.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "separator.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "checkbox",
@@ -90,7 +130,12 @@
       "description": "A checkbox primitive built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "checkbox.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "switch",
@@ -99,7 +144,12 @@
       "description": "A switch primitive built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "switch.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "accordion",
@@ -108,7 +158,12 @@
       "description": "A stack of collapsible panels built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "accordion.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "alert",
@@ -122,7 +177,12 @@
         "class-variance-authority",
         "cn"
       ],
-      "files": [{ "path": "alert.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "alert-dialog",
@@ -137,7 +197,12 @@
         "cn"
       ],
       "registryDependencies": ["brijr/ui/button"],
-      "files": [{ "path": "alert-dialog.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "aspect-ratio",
@@ -146,7 +211,12 @@
       "description": "Constrains content to a fixed width-to-height ratio.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "aspect-ratio.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "avatar",
@@ -155,7 +225,12 @@
       "description": "An image with a text fallback, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "avatar.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "breadcrumb",
@@ -164,7 +239,12 @@
       "description": "A navigation trail showing the current location.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "breadcrumb.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "collapsible",
@@ -173,7 +253,12 @@
       "description": "A single panel that expands and collapses, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "collapsible.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "context-menu",
@@ -182,7 +267,12 @@
       "description": "A menu triggered by right click, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "context-menu.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "dialog",
@@ -191,7 +281,12 @@
       "description": "A modal overlay for focused tasks, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "dialog.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "dropdown-menu",
@@ -200,7 +295,12 @@
       "description": "A menu of actions triggered by a button, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "dropdown-menu.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "hover-card",
@@ -209,7 +309,12 @@
       "description": "A preview card shown on hover, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "hover-card.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "input-otp",
@@ -218,7 +323,12 @@
       "description": "A one-time password field, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "input-otp.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "menubar",
@@ -227,7 +337,12 @@
       "description": "A horizontal set of menus, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "menubar.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "navigation-menu",
@@ -242,7 +357,12 @@
         "cn",
         "lucide-react"
       ],
-      "files": [{ "path": "navigation-menu.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "pagination",
@@ -258,7 +378,12 @@
         "lucide-react"
       ],
       "registryDependencies": ["brijr/ui/button"],
-      "files": [{ "path": "pagination.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "popover",
@@ -267,7 +392,12 @@
       "description": "A floating panel anchored to a trigger, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "popover.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "meter",
@@ -276,7 +406,12 @@
       "description": "A bar that shows a measurement within a known range, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "meter.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "progress",
@@ -285,7 +420,12 @@
       "description": "A bar that shows task completion, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "progress.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "radio-group",
@@ -294,7 +434,12 @@
       "description": "A set of mutually exclusive options, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "radio-group.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "rating",
@@ -303,7 +448,12 @@
       "description": "A row of stars for picking or showing a score, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "rating.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "rating.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "scroll-area",
@@ -312,7 +462,12 @@
       "description": "A scrollable region with custom scrollbars, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "scroll-area.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "select",
@@ -321,7 +476,12 @@
       "description": "A dropdown for choosing one option, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "select.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "select.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "listbox",
@@ -330,7 +490,12 @@
       "description": "An always-visible list for choosing one option or several, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "listbox.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "listbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "sheet",
@@ -339,7 +504,12 @@
       "description": "A dialog that slides in from an edge, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "sheet.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "skeleton",
@@ -348,7 +518,12 @@
       "description": "A placeholder shown while content loads.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "skeleton.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "slider",
@@ -357,7 +532,12 @@
       "description": "A control for selecting a value from a range, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "slider.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "table",
@@ -367,8 +547,14 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [
-        { "path": "table.tsx", "type": "registry:ui" },
-        { "path": "table-container.tsx", "type": "registry:ui" }
+        {
+          "path": "table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "table-container.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -378,7 +564,12 @@
       "description": "Toggle between related panels, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "tabs.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toggle",
@@ -392,7 +583,12 @@
         "class-variance-authority",
         "cn"
       ],
-      "files": [{ "path": "toggle.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toggle-group",
@@ -407,7 +603,12 @@
         "cn"
       ],
       "registryDependencies": ["brijr/ui/toggle"],
-      "files": [{ "path": "toggle-group.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "tooltip",
@@ -416,7 +617,12 @@
       "description": "A small popup with supplementary info, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "tooltip.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "calendar",
@@ -426,7 +632,12 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "registryDependencies": ["brijr/ui/button"],
-      "files": [{ "path": "calendar.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "combobox",
@@ -436,7 +647,12 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "registryDependencies": ["brijr/ui/input"],
-      "files": [{ "path": "combobox.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "command",
@@ -446,7 +662,12 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "registryDependencies": ["brijr/ui/dialog"],
-      "files": [{ "path": "command.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "command.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "date-picker",
@@ -466,7 +687,12 @@
         "brijr/ui/calendar",
         "brijr/ui/input"
       ],
-      "files": [{ "path": "date-picker.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "drawer",
@@ -475,7 +701,12 @@
       "description": "A bottom sheet you can swipe away, with snap points, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "files": [{ "path": "drawer.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "empty",
@@ -489,7 +720,12 @@
         "class-variance-authority",
         "cn"
       ],
-      "files": [{ "path": "empty.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "file-input",
@@ -505,7 +741,12 @@
         "lucide-react"
       ],
       "registryDependencies": ["brijr/ui/button"],
-      "files": [{ "path": "file-input.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "file-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "kbd",
@@ -514,7 +755,12 @@
       "description": "A keyboard key or chord.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "kbd.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "number-input",
@@ -524,7 +770,12 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "registryDependencies": ["brijr/ui/input"],
-      "files": [{ "path": "number-input.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "overlay-host",
@@ -534,7 +785,12 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "registryDependencies": ["brijr/ui/alert-dialog", "brijr/ui/toast"],
-      "files": [{ "path": "overlay-host.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "overlay-host.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "password-input",
@@ -544,7 +800,12 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "registryDependencies": ["brijr/ui/input"],
-      "files": [{ "path": "password-input.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "password-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "resizable",
@@ -553,7 +814,12 @@
       "description": "Panels people can resize and collapse, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "resizable.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "segmented-control",
@@ -562,7 +828,12 @@
       "description": "One of a few options in a row, with a sliding indicator, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "files": [{ "path": "segmented-control.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "spinner",
@@ -571,7 +842,12 @@
       "description": "A loading indicator.",
       "author": "brijr",
       "dependencies": ["cn", "lucide-react"],
-      "files": [{ "path": "spinner.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toast",
@@ -587,7 +863,12 @@
         "lucide-react"
       ],
       "registryDependencies": ["brijr/ui/spinner", "brijr/ui/button"],
-      "files": [{ "path": "toast.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "input-group",
@@ -717,7 +998,12 @@
         "brijr/ui/scroll-area",
         "brijr/ui/sheet"
       ],
-      "files": [{ "path": "sidebar.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     },
     {
       "name": "toolbar",
@@ -732,7 +1018,66 @@
         "cn"
       ],
       "registryDependencies": ["brijr/ui/input", "brijr/ui/toggle"],
-      "files": [{ "path": "toolbar.tsx", "type": "registry:ui" }]
+      "files": [
+        {
+          "path": "toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "A list of dated events with markers, for activity feeds and progress, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "A hierarchy of expandable rows with selection and checkboxes, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "files": [
+        {
+          "path": "tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides that page with native scrolling, buttons, indicators and keys, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [
+        {
+          "path": "carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

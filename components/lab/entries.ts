@@ -82,6 +82,7 @@ export const labGroups: LabGroup[] = [
       { name: "pagination", title: "Pagination" },
       { name: "sidebar", title: "Sidebar" },
       { name: "tabs", title: "Tabs" },
+      { name: "tree", title: "Tree" },
     ],
   },
   {
@@ -101,8 +102,10 @@ export const labGroups: LabGroup[] = [
     entries: [
       { name: "avatar", title: "Avatar" },
       { name: "badge", title: "Badge" },
+      { name: "carousel", title: "Carousel" },
       { name: "kbd", title: "Kbd" },
       { name: "table", title: "Table" },
+      { name: "timeline", title: "Timeline" },
     ],
   },
   {

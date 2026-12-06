@@ -136,6 +136,9 @@ Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \
 | \`Toolbar\`, \`ToolbarButton\`, \`ToolbarLink\`, \`ToolbarInput\` \`size\` | \`default\`, \`sm\`, \`lg\` |
 | \`AlertDialogAction\`, \`AlertDialogCancel\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
 | \`PaginationLink\` \`size\` | the same as Button |
+| \`CarouselPrevious\`, \`CarouselNext\`, \`CarouselPlayToggle\` \`variant\`, \`size\` | the same as Button (default \`outline\`, \`icon-sm\`) |
+| \`Carousel\`, \`Timeline\` \`orientation\` | \`horizontal\`, \`vertical\` (Carousel defaults to \`horizontal\`, Timeline to \`vertical\`) |
+| \`TimelineMarker\` \`variant\` | \`default\`, \`success\`, \`warning\`, \`info\`, \`destructive\` |
 
 ## Critical differences from Radix / stock shadcn
 
