@@ -270,6 +270,15 @@
       "files": [{ "path": "popover.tsx", "type": "registry:ui" }]
     },
     {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A bar that shows a measurement within a known range, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [{ "path": "meter.tsx", "type": "registry:ui" }]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
@@ -288,6 +297,15 @@
       "files": [{ "path": "radio-group.tsx", "type": "registry:ui" }]
     },
     {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "A row of stars for picking or showing a score, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "files": [{ "path": "rating.tsx", "type": "registry:ui" }]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:ui",
       "title": "Scroll Area",
@@ -304,6 +322,15 @@
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "files": [{ "path": "select.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "listbox",
+      "type": "registry:ui",
+      "title": "Listbox",
+      "description": "An always-visible list for choosing one option or several, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "files": [{ "path": "listbox.tsx", "type": "registry:ui" }]
     },
     {
       "name": "sheet",
