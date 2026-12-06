@@ -22,7 +22,7 @@ export default async function Page() {
           <code className="font-mono text-xs text-foreground">@brijr</code>{" "}
           namespace, or read{" "}
           <a
-            className="font-mono text-xs text-foreground underline underline-offset-4"
+            className="font-mono text-xs text-foreground underline decoration-brand underline-offset-4"
             href="/llms.txt"
           >
             /llms.txt

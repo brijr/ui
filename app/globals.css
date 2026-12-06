@@ -25,6 +25,7 @@
     --color-chart-1: var(--chart-1);
     --color-ring: var(--ring);
     --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
     --color-input: var(--input);
     --color-control: var(--control);
     --color-border: var(--border);
@@ -88,8 +89,13 @@
     /* The edge of a checkbox, radio or switch, which has no text to find it by. Keep it at 3:1. */
     --control: oklch(0.64 0.011 57);
     --ring: oklch(0.216 0.006 56.043);
-    /* The one accent: selection, the text caret and charts. 3:1 on white, so never text. */
+    /*
+     * The one accent: checked controls, link underlines, selection, the caret
+     * and charts. 3:1 on white, so it never sets text, and brand-foreground on
+     * it is for icons and thumbs only.
+     */
     --brand: oklch(0.6837 0.212 40.59);
+    --brand-foreground: oklch(1 0 0);
     --chart-1: oklch(0.837 0.128 66.29);
     --chart-2: oklch(0.705 0.213 47.604);
     --chart-3: oklch(0.646 0.222 41.116);
@@ -161,6 +167,7 @@
     --control: oklch(1 0 0 / 36%);
     --ring: oklch(0.869 0.005 56.366);
     --brand: oklch(0.6837 0.212 40.59);
+    --brand-foreground: oklch(1 0 0);
     --chart-1: oklch(0.837 0.128 66.29);
     --chart-2: oklch(0.705 0.213 47.604);
     --chart-3: oklch(0.646 0.222 41.116);

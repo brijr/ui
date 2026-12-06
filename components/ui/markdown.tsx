@@ -148,7 +148,7 @@ function MarkdownLink({
       target: external ? "_blank" : undefined,
       rel: external ? "noopener noreferrer nofollow" : undefined,
       className: cn(
-        "rounded-sm underline underline-offset-4 outline-none hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+        "rounded-sm underline decoration-brand underline-offset-4 outline-none hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
         className
       ),
       ...withoutNode(props),

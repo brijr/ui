@@ -122,7 +122,7 @@ function PagerLink({
       )}
     >
       <span className="font-mono text-xs text-muted-foreground">{label}</span>
-      <span className="font-medium underline-offset-4 group-hover:underline">
+      <span className="font-medium decoration-brand underline-offset-4 group-hover:underline">
         {page.title}
       </span>
     </Link>
@@ -208,7 +208,7 @@ export function LabIndex() {
           prefetch={false}
           className={cn(
             s.span3,
-            "text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+            "text-sm text-muted-foreground decoration-brand underline-offset-4 hover:text-foreground hover:underline"
           )}
         >
           {item.title}

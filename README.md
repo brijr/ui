@@ -191,6 +191,8 @@ const Reply = React.memo(({ text }: { text: string }) => (
 
 ### Status colors
 
+`brand` is the kit's one accent: an orange that checked checkboxes, radios and switches fill with, and that links, text selection, the caret and charts use. It reaches 3:1 on white, enough for a fill, a border or an underline (`decoration-brand`) but not for text. `brand-foreground` is the icon color on a brand fill.
+
 `success`, `warning`, `info` and `destructive` are tokens, each with a light and a dark value that passes 4.5:1 as text on the page, on a card, and on its own tint. Use them instead of palette colors: `text-success`, and `bg-success/10 text-success dark:bg-success/20` for a tint. Badge and Alert take them as a `variant`, and toasts as `toast.success()` and friends (`toast.error()` is destructive). They have no `-foreground` pair; don't put text on the solid color.
 
 ### Contrast

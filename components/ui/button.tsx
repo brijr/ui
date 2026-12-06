@@ -20,7 +20,7 @@ const buttonVariants = cva(
           "not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:not-data-disabled:hover:bg-muted/50",
         destructive:
           "bg-destructive/10 text-destructive not-data-disabled:hover:bg-destructive/15 focus-visible:border-destructive focus-visible:ring-destructive/60 data-pending:opacity-100 dark:bg-destructive/20 dark:not-data-disabled:hover:bg-destructive/25 dark:focus-visible:ring-destructive/70",
-        link: "text-primary underline-offset-4 not-data-disabled:hover:underline",
+        link: "text-primary decoration-brand underline-offset-4 not-data-disabled:hover:underline",
       },
       size: {
         default:
