@@ -1,5 +1,5 @@
-/* UI SDK injects a little behavior CSS into this layer; declaring it first lets your styles win. */
-@layer ui-sdk;
+/* Declares UI SDK's cascade layer first, so your styles win over its behavior CSS. */
+@import "@ui-sdk/core/layer.css";
 
 @import "tailwindcss";
 @import "tw-animate-css";

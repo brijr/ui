@@ -33,12 +33,12 @@ npx shadcn@latest add brijr/ui/button brijr/ui/dialog
 
 Components that build on other components (alert dialog, command, date picker) pull those in from the same source.
 
-### 3. Declare the UI SDK layer (recommended)
+### 3. Import the UI SDK layer
 
-UI SDK adds a few behavior rules at runtime in a cascade layer named `ui-sdk`. Put this on the first line of your global stylesheet, above `@import "tailwindcss"`, so your own styles always win over it:
+UI SDK keeps its behavior rules in a cascade layer named `ui-sdk`. Put this on the first line of your global stylesheet, above `@import "tailwindcss"`. It declares the layer first, so your own styles always win over it, and keeps closed content hidden before the page hydrates:
 
 ```css
-@layer ui-sdk;
+@import "@ui-sdk/core/layer.css";
 ```
 
 ### For agents
