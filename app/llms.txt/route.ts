@@ -131,6 +131,9 @@ Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \
 | \`Sheet\`, \`Drawer\` \`side\` | \`top\`, \`right\`, \`bottom\`, \`left\` (Sheet defaults to \`right\`, Drawer to \`bottom\`) |
 | \`AlertDialogAction\`, \`AlertDialogCancel\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
 | \`PaginationLink\` \`size\` | the same as Button |
+| \`CarouselPrevious\`, \`CarouselNext\`, \`CarouselPlayToggle\` \`variant\`, \`size\` | the same as Button (default \`outline\`, \`icon-sm\`) |
+| \`Carousel\`, \`Timeline\` \`orientation\` | \`horizontal\`, \`vertical\` (Carousel defaults to \`horizontal\`, Timeline to \`vertical\`) |
+| \`TimelineMarker\` \`variant\` | \`default\`, \`success\`, \`warning\`, \`info\`, \`destructive\` |
 
 ## Critical differences from Radix / stock shadcn
 

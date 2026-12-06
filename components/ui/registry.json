@@ -677,6 +677,45 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "A list of dated events with markers, for activity feeds and progress, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [{ "path": "timeline.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "A hierarchy of expandable rows with selection and checkboxes, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "files": [{ "path": "tree.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides that page with native scrolling, buttons, indicators and keys, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [{ "path": "carousel.tsx", "type": "registry:ui" }]
     }
   ]
 }

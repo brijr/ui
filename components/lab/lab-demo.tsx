@@ -16,6 +16,7 @@ const demos: Record<string, ComponentType> = {
   button: dynamic(() => import("./demos/button")),
   calendar: dynamic(() => import("./demos/calendar")),
   card: dynamic(() => import("./demos/card")),
+  carousel: dynamic(() => import("./demos/carousel")),
   checkbox: dynamic(() => import("./demos/checkbox")),
   "code-block": dynamic(() => import("./demos/code-block")),
   collapsible: dynamic(() => import("./demos/collapsible")),
@@ -62,10 +63,12 @@ const demos: Record<string, ComponentType> = {
   table: dynamic(() => import("./demos/table")),
   tabs: dynamic(() => import("./demos/tabs")),
   textarea: dynamic(() => import("./demos/textarea")),
+  timeline: dynamic(() => import("./demos/timeline")),
   toast: dynamic(() => import("./demos/toast")),
   toggle: dynamic(() => import("./demos/toggle")),
   "toggle-group": dynamic(() => import("./demos/toggle-group")),
   tooltip: dynamic(() => import("./demos/tooltip")),
+  tree: dynamic(() => import("./demos/tree")),
   chat: dynamic(() => import("./demos/chat")),
 }
 
