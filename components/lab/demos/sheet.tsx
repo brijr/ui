@@ -269,6 +269,41 @@ export default function SheetDemo() {
             </SheetContent>
           </Sheet>
         </Case>
+        <Case label="nested">
+          <Sheet>
+            <SheetTrigger render={<Button variant="outline" />}>
+              Nested
+            </SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle>Project</SheetTitle>
+                <SheetDescription>
+                  A second sheet pushes this one back.
+                </SheetDescription>
+              </SheetHeader>
+              <SheetFooter>
+                <Sheet>
+                  <SheetTrigger render={<Button variant="outline" />}>
+                    Members
+                  </SheetTrigger>
+                  <SheetContent>
+                    <SheetHeader>
+                      <SheetTitle>Members</SheetTitle>
+                      <SheetDescription>
+                        Close this one and the project steps forward again.
+                      </SheetDescription>
+                    </SheetHeader>
+                    <SheetFooter>
+                      <SheetClose render={<Button variant="outline" />}>
+                        Done
+                      </SheetClose>
+                    </SheetFooter>
+                  </SheetContent>
+                </Sheet>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        </Case>
       </Demo>
 
       <Demo
