@@ -116,7 +116,7 @@ function NavigationMenuTrigger({
     >
       {children}
       <ChevronDownIcon
-        className="relative top-px size-3 transition-transform duration-(--duration-layout) ease-(--easing-move) group-data-[open]/navigation-menu-trigger:rotate-180"
+        className="relative top-px size-3 duration-(--duration-layout) ease-(--easing-move) group-data-[open]/navigation-menu-trigger:rotate-180 motion-safe:transition-[rotate]"
         aria-hidden="true"
       />
     </NavigationMenuTriggerPrimitive>
@@ -135,7 +135,12 @@ function NavigationMenuContent({
   return (
     <NavigationMenuContentPrimitive
       className={cn(
-        "max-h-[var(--available-height,var(--panel-height))] w-max max-w-[calc(100vw-2rem)] overflow-y-auto p-2 transition-[opacity,scale] duration-(--duration-layout) ease-(--easing-enter) outline-none group-not-data-viewport/navigation-menu:origin-(--transform-origin) group-not-data-viewport/navigation-menu:rounded-xl group-not-data-viewport/navigation-menu:bg-popover group-not-data-viewport/navigation-menu:text-popover-foreground group-not-data-viewport/navigation-menu:shadow-(--elevation-popup) group-not-data-viewport/navigation-menu:not-data-ending-style:duration-(--duration-popup) group-data-viewport/navigation-menu:absolute group-data-viewport/navigation-menu:start-0 group-data-viewport/navigation-menu:top-0 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) group-not-data-viewport/navigation-menu:data-ending-style:scale-95 data-starting-style:opacity-0 group-not-data-viewport/navigation-menu:data-starting-style:scale-95 motion-reduce:transition-none",
+        // In the viewport, panels move with the viewport's timing: a panel
+        // taking over from another slides in from the side of the trigger it
+        // came from while the viewport resizes. UI SDK marks the outgoing
+        // panel as ending a frame before it says which way it goes, so its
+        // timing can't depend on data-motion.
+        "max-h-[var(--available-height,var(--panel-height))] w-max max-w-[calc(100vw-2rem)] overflow-y-auto p-2 transition-[opacity,scale,translate] duration-(--duration-popup) ease-(--easing-enter) outline-none [--navigation-menu-slide:2rem] group-not-data-viewport/navigation-menu:origin-(--transform-origin) group-not-data-viewport/navigation-menu:rounded-xl group-not-data-viewport/navigation-menu:bg-popover group-not-data-viewport/navigation-menu:text-popover-foreground group-not-data-viewport/navigation-menu:shadow-(--elevation-popup) group-data-viewport/navigation-menu:absolute group-data-viewport/navigation-menu:start-0 group-data-viewport/navigation-menu:top-0 group-data-viewport/navigation-menu:duration-(--duration-layout) group-data-viewport/navigation-menu:ease-(--easing-move) data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) group-data-viewport/navigation-menu:data-ending-style:duration-(--duration-layout) data-starting-style:opacity-0 motion-safe:group-not-data-viewport/navigation-menu:data-ending-style:scale-97 motion-safe:group-not-data-viewport/navigation-menu:data-starting-style:scale-95 motion-safe:group-data-viewport/navigation-menu:data-[motion=from-end]:data-starting-style:translate-x-(--navigation-menu-slide) motion-safe:group-data-viewport/navigation-menu:data-[motion=from-start]:data-starting-style:-translate-x-(--navigation-menu-slide) motion-safe:group-data-viewport/navigation-menu:data-[motion=to-end]:data-ending-style:translate-x-(--navigation-menu-slide) motion-safe:group-data-viewport/navigation-menu:data-[motion=to-start]:data-ending-style:-translate-x-(--navigation-menu-slide) rtl:[--navigation-menu-slide:-2rem]",
         className
       )}
       {...props}
@@ -157,7 +162,9 @@ function NavigationMenuViewport({
     <NavigationMenuViewportPrimitive
       sideOffset={sideOffset}
       className={cn(
-        "h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) transition-[width,height,left,top,opacity,scale] duration-(--duration-layout) [transition-timing-function:var(--easing-move),var(--easing-move),var(--easing-move),var(--easing-move),var(--easing-enter),var(--easing-enter)] outline-none [--panel-height:var(--available-height)] data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        // Opening and closing fade and scale like any popup. Following the
+        // open item resizes and moves it, which reduced motion leaves out.
+        "h-(--viewport-height) w-(--viewport-width) origin-(--transform-origin) overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) transition-[opacity] duration-[var(--duration-popup),var(--duration-popup),var(--duration-layout),var(--duration-layout),var(--duration-layout),var(--duration-layout)] ease-[var(--easing-enter),var(--easing-enter),var(--easing-move),var(--easing-move),var(--easing-move),var(--easing-move)] outline-none [--panel-height:var(--available-height)] data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:opacity-0 motion-safe:transition-[opacity,scale,width,height,left,top] motion-safe:data-ending-style:scale-97 motion-safe:data-starting-style:scale-95",
         className
       )}
       {...props}
