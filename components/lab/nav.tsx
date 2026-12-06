@@ -8,6 +8,7 @@ import { createDialogController } from "@/components/ui/dialog"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
 
+import { BrandMark } from "./brand-mark"
 import { LabNavBar } from "./nav-menu"
 import { LabNavPalette, LabNavSearch } from "./nav-palette"
 import s from "./nav.module.css"
@@ -72,6 +73,14 @@ export function LabNav({
           )}
         >
           <div className={s.group}>
+            <Link
+              href="/"
+              prefetch={false}
+              className="mx-2 mt-3 mb-1 flex items-center gap-2 rounded-sm px-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <BrandMark className="h-4 w-auto" />
+              brijr/ui
+            </Link>
             <div className="px-2 pt-2">
               <LabNavSearch controller={palette} />
             </div>
@@ -120,6 +129,12 @@ export function LabNav({
               ))}
             </div>
           </ScrollArea>
+          <a
+            href="https://bridger.to"
+            className="mx-2 mt-2 rounded-sm px-2 py-1 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            By Bridger Tower
+          </a>
         </div>
       </nav>
       <LabNavPalette pages={pages} groups={groups} controller={palette} />

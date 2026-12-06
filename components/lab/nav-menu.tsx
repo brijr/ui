@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/drawer"
 import { cn } from "@/lib/utils"
 
+import { BrandMark } from "./brand-mark"
 import type { LabNavGroup, LabNavItem } from "./nav"
 
 /** Below 1024px: a bar with search and a drawer that lists every page. */
@@ -53,8 +54,9 @@ export function LabNavBar({
       <Link
         href="/"
         prefetch={false}
-        className="relative me-auto rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
+        className="relative me-auto flex items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
       >
+        <BrandMark className="h-4 w-auto" />
         brijr/ui
       </Link>
       <DialogTrigger
