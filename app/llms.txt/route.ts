@@ -134,12 +134,14 @@ Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \
 | \`SidebarMenuButton\` \`size\` | \`default\`, \`sm\`, \`lg\` |
 | \`Toolbar\` \`variant\` | \`default\`, \`outline\` |
 | \`Toolbar\`, \`ToolbarButton\`, \`ToolbarLink\`, \`ToolbarInput\` \`size\` | \`default\`, \`sm\`, \`lg\` |
-| \`AlertDialogAction\`, \`AlertDialogCancel\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
+| \`AlertDialogAction\`, \`AlertDialogCancel\`, \`ColorPickerEyeDropper\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`ImageCropperFlip\`, \`ImageCropperRotate\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
 | \`PaginationLink\` \`size\` | the same as Button |
 | \`CarouselPrevious\`, \`CarouselNext\`, \`CarouselPlayToggle\` \`variant\`, \`size\` | the same as Button (default \`outline\`, \`icon-sm\`) |
 | \`Carousel\`, \`Timeline\` \`orientation\` | \`horizontal\`, \`vertical\` (Carousel defaults to \`horizontal\`, Timeline to \`vertical\`) |
 | \`TimelineMarker\` \`variant\` | \`default\`, \`success\`, \`warning\`, \`info\`, \`destructive\` |
 | \`TokenInputToken\` \`variant\` | the same as Badge (defaults to \`secondary\`) |
+| \`ChartTooltipContent\` \`indicator\` | \`dot\`, \`line\`, \`dashed\` |
+| \`ColorPickerSwatch\` \`size\` | \`default\`, \`sm\` |
 
 ## Critical differences from Radix / stock shadcn
 
