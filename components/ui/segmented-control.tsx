@@ -50,7 +50,9 @@ function SegmentedControlIndicator({
   return (
     <SegmentedControlIndicatorPrimitive
       className={cn(
-        "absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) -z-1 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) rounded-md bg-background shadow-(--elevation-control) transition-[top,left,width,height] duration-(--duration-layout) ease-(--easing-move) not-data-visible:hidden group-has-focus-visible/segmented-control:transition-none data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-foreground/15",
+        // It slides by transform and resizes to the item. It doesn't slide into
+        // its first place, or after an arrow key: the marker lands with focus.
+        "absolute top-0 left-0 -z-1 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) translate-x-(--segmented-control-indicator-left) translate-y-(--segmented-control-indicator-top) rounded-md bg-background shadow-(--elevation-control) duration-(--duration-layout) ease-(--easing-move) not-data-visible:hidden group-has-focus-visible/segmented-control:duration-0 data-[activation-direction=none]:duration-0 motion-safe:transition-[translate,width,height] dark:bg-foreground/15",
         className
       )}
       {...props}
@@ -70,7 +72,7 @@ function SegmentedControlItem({
   return (
     <SegmentedControlItemPrimitive
       className={cn(
-        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-data-[orientation=vertical]/segmented-control:h-8 group-data-[orientation=vertical]/segmented-control:flex-none group-data-[orientation=vertical]/segmented-control:justify-start not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 group-aria-invalid/segmented-control:focus-visible:ring-destructive/60 not-data-disabled:active:text-foreground dark:group-aria-invalid/segmented-control:focus-visible:ring-destructive/70 pointer-coarse:group-data-[orientation=vertical]/segmented-control:h-11 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 pointer-coarse:group-data-[orientation=vertical]/segmented-control:after:inset-y-0 pointer-coarse:group-data-[orientation=horizontal]/segmented-control:group-data-[size=sm]/segmented-control:after:-inset-y-2 data-checked:text-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-has-focus-visible/segmented-control:duration-0 group-data-[orientation=vertical]/segmented-control:h-8 group-data-[orientation=vertical]/segmented-control:flex-none group-data-[orientation=vertical]/segmented-control:justify-start not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 group-aria-invalid/segmented-control:focus-visible:ring-destructive/60 not-data-disabled:active:text-foreground dark:group-aria-invalid/segmented-control:focus-visible:ring-destructive/70 pointer-coarse:group-data-[orientation=vertical]/segmented-control:h-11 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 pointer-coarse:group-data-[orientation=vertical]/segmented-control:after:inset-y-0 pointer-coarse:group-data-[orientation=horizontal]/segmented-control:group-data-[size=sm]/segmented-control:after:-inset-y-2 data-checked:text-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

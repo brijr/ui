@@ -191,7 +191,8 @@ function CarouselIndicator({
     <CarouselIndicatorPrimitive
       className={cn(
         // The current page's dot stretches, so it reads without color too.
-        "relative h-2 w-2 shrink-0 cursor-pointer rounded-full border border-transparent bg-control transition-[width,background-color] duration-(--duration-layout) ease-(--easing-move) outline-none after:absolute after:-inset-1 hover:bg-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:w-5 data-[selected]:bg-primary motion-reduce:transition-none pointer-coarse:after:-inset-4.5",
+        // Under reduced motion it snaps to length and only the color fades.
+        "relative h-2 w-2 shrink-0 cursor-pointer rounded-full border border-transparent bg-control transition-[background-color] duration-(--duration-state) ease-(--easing-state) outline-none after:absolute after:-inset-1 hover:bg-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:w-5 data-[selected]:bg-primary motion-safe:transition-[width,background-color] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) pointer-coarse:after:-inset-4.5",
         className
       )}
       {...props}

@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   Resizable as ResizablePrimitive,
@@ -14,8 +16,20 @@ function Resizable({
 }: Omit<React.ComponentProps<typeof ResizablePrimitive>, "className"> & {
   className?: string
 }) {
+  // A saved layout is restored once the group attaches, after the first
+  // paint. Panels animate only from the frame after, so a page never loads
+  // moving.
+  const [settled, setSettled] = React.useState(false)
+  React.useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setSettled(true))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   return (
     <ResizablePrimitive
+      data-settled={settled || undefined}
       className={cn("size-full min-w-0", className)}
       {...props}
     />
@@ -30,7 +44,13 @@ function ResizablePanel({
 }) {
   return (
     <ResizablePanelPrimitive
-      className={cn("min-h-0 min-w-0 overflow-auto", className)}
+      className={cn(
+        // Collapsing and expanding animate. A drag doesn't, so the handle
+        // stays under the pointer, except for the snap when it crosses into a
+        // collapse. Nor do the arrow keys or Enter on a focused handle.
+        "min-h-0 min-w-0 overflow-auto transition-none duration-(--duration-layout) ease-(--easing-move) in-data-dragging:duration-0 [:has(>[data-slot=resizable-handle]:focus-visible)>&]:duration-0 [[data-dragging]:has(>[data-collapsed]+[data-dragging],>[data-dragging]+[data-collapsed])>&]:duration-(--duration-layout) motion-safe:[[data-settled]>&]:transition-[flex-basis]",
+        className
+      )}
       {...props}
     />
   )

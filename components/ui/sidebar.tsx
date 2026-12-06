@@ -190,7 +190,7 @@ function Sidebar({
       className: cn(
         // Clip rather than hide the overflow, so the panel inside stays sticky.
         // The panel is pinned to the edge facing the page and slides out past the other.
-        "group/sidebar flex w-(--sidebar-width) shrink-0 overflow-clip text-sidebar-foreground transition-[width] duration-(--duration-layout) ease-(--easing-move) data-[collapsible=icon]:w-(--sidebar-width-icon) data-[collapsible=offcanvas]:w-0 data-[side=left]:justify-end data-[side=right]:order-last",
+        "group/sidebar flex w-(--sidebar-width) shrink-0 overflow-clip text-sidebar-foreground duration-(--duration-layout) ease-(--easing-move) data-[collapsible=icon]:w-(--sidebar-width-icon) data-[collapsible=offcanvas]:w-0 data-[side=left]:justify-end data-[side=right]:order-last motion-safe:transition-[width]",
         followsWindow && "max-md:hidden",
         className
       ),
@@ -199,7 +199,7 @@ function Sidebar({
         <div
           data-slot="sidebar-panel"
           inert={collapsed && collapsible === "offcanvas"}
-          className="sticky top-0 flex h-svh max-h-full w-(--sidebar-width) shrink-0 flex-col border-sidebar-border bg-sidebar transition-[width] duration-(--duration-layout) ease-(--easing-move) group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon) group-data-[side=left]/sidebar:border-e group-data-[side=right]/sidebar:border-s"
+          className="sticky top-0 flex h-svh max-h-full w-(--sidebar-width) shrink-0 flex-col border-sidebar-border bg-sidebar duration-(--duration-layout) ease-(--easing-move) group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon) group-data-[side=left]/sidebar:border-e group-data-[side=right]/sidebar:border-s motion-safe:transition-[width]"
         >
           {children}
         </div>
@@ -341,7 +341,7 @@ function SidebarGroupLabel({
     {
       "data-slot": "sidebar-group-label",
       className: cn(
-        "relative flex h-8 w-full shrink-0 items-center gap-2 rounded-md px-2 text-start text-xs font-medium whitespace-nowrap text-sidebar-foreground/70 transition-[margin,opacity,visibility] duration-(--duration-layout) ease-(--easing-move) outline-none group-data-[collapsible=icon]/sidebar:invisible group-data-[collapsible=icon]/sidebar:-mt-8 group-data-[collapsible=icon]/sidebar:opacity-0 focus-visible:ring-3 focus-visible:ring-ring/50 [button]:hover:bg-sidebar-accent [button]:hover:text-sidebar-accent-foreground [button]:pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:shrink-0 aria-expanded:[&>svg:last-child]:rotate-90 rtl:aria-[expanded=false]:[&>svg:last-child]:rotate-180 [&[aria-expanded]>svg:last-child]:ms-auto [&[aria-expanded]>svg:last-child]:transition-[rotate]",
+        "relative flex h-8 w-full shrink-0 items-center gap-2 rounded-md px-2 text-start text-xs font-medium whitespace-nowrap text-sidebar-foreground/70 transition-[opacity,visibility] duration-(--duration-state) ease-(--easing-state) outline-none group-data-[collapsible=icon]/sidebar:invisible group-data-[collapsible=icon]/sidebar:-mt-8 group-data-[collapsible=icon]/sidebar:opacity-0 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-[margin,opacity,visibility] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) [button]:hover:bg-sidebar-accent [button]:hover:text-sidebar-accent-foreground [button]:pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:shrink-0 aria-expanded:[&>svg:last-child]:rotate-90 rtl:aria-[expanded=false]:[&>svg:last-child]:rotate-180 [&[aria-expanded]>svg:last-child]:ms-auto [&[aria-expanded]>svg:last-child]:duration-(--duration-layout) [&[aria-expanded]>svg:last-child]:ease-(--easing-move) motion-safe:[&[aria-expanded]>svg:last-child]:transition-[rotate]",
         className
       ),
       ...props,
@@ -414,7 +414,7 @@ function SidebarMenuButton({
       "aria-current": isActive ? "page" : undefined,
       type: render ? undefined : "button",
       className: cn(
-        "flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sidebar-foreground transition-colors outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground forced-colors:data-active:bg-[color:Highlight] forced-colors:data-active:text-[color:HighlightText] forced-colors:data-active:forced-color-adjust-none [&>span]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
+        "flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sidebar-foreground outline-none hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground forced-colors:data-active:bg-[color:Highlight] forced-colors:data-active:text-[color:HighlightText] forced-colors:data-active:forced-color-adjust-none [&>span]:truncate [&>span]:transition-opacity [&>span]:duration-(--duration-state) [&>span]:ease-(--easing-state) group-data-[collapsible=icon]/sidebar:[&>span]:opacity-0 [&>svg]:size-4 [&>svg]:shrink-0",
         menuButtonSizes[size],
         className
       ),
