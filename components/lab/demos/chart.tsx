@@ -39,7 +39,7 @@ const visitsConfig = {
 } satisfies ChartConfig
 
 const revenueConfig = {
-  revenue: { label: "Revenue", color: "var(--chart-3)" },
+  revenue: { label: "Revenue", color: "var(--chart-1)" },
 } satisfies ChartConfig
 
 const indicators = ["dot", "line", "dashed"] as const
@@ -139,8 +139,8 @@ export default function ChartDemo() {
         <Case label="line · two series" className="w-full max-w-xl">
           <ChartContainer
             config={{
-              desktop: { label: "Desktop", color: "var(--chart-2)" },
-              mobile: { label: "Mobile", color: "var(--chart-5)" },
+              desktop: { label: "Desktop", color: "var(--chart-1)" },
+              mobile: { label: "Mobile", color: "var(--chart-2)" },
             }}
             aria-label="Desktop and mobile visits by month"
             className="h-56"
