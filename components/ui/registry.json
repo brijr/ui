@@ -677,6 +677,35 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "An app sidebar that collapses to icons or slides away, and becomes a sheet on small screens.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": [
+        "brijr/ui/button",
+        "brijr/ui/scroll-area",
+        "brijr/ui/sheet"
+      ],
+      "files": [{ "path": "sidebar.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of buttons, toggles, menus and fields with one tab stop and arrow keys between them, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
+      "registryDependencies": ["brijr/ui/input", "brijr/ui/toggle"],
+      "files": [{ "path": "toolbar.tsx", "type": "registry:ui" }]
     }
   ]
 }

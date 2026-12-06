@@ -55,6 +55,7 @@ const demos: Record<string, ComponentType> = {
   select: dynamic(() => import("./demos/select")),
   separator: dynamic(() => import("./demos/separator")),
   sheet: dynamic(() => import("./demos/sheet")),
+  sidebar: dynamic(() => import("./demos/sidebar")),
   skeleton: dynamic(() => import("./demos/skeleton")),
   slider: dynamic(() => import("./demos/slider")),
   spinner: dynamic(() => import("./demos/spinner")),
@@ -65,6 +66,7 @@ const demos: Record<string, ComponentType> = {
   toast: dynamic(() => import("./demos/toast")),
   toggle: dynamic(() => import("./demos/toggle")),
   "toggle-group": dynamic(() => import("./demos/toggle-group")),
+  toolbar: dynamic(() => import("./demos/toolbar")),
   tooltip: dynamic(() => import("./demos/tooltip")),
   chat: dynamic(() => import("./demos/chat")),
 }
