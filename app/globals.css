@@ -63,19 +63,19 @@
     /* Native controls, scrollbars and autofill follow the theme. */
     color-scheme: light;
     --background: oklch(1 0 0);
-    --foreground: oklch(0.147 0.004 49.25);
+    --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.147 0.004 49.25);
+    --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.147 0.004 49.25);
-    --primary: oklch(0.216 0.006 56.043);
-    --primary-foreground: oklch(0.985 0.001 106.423);
-    --secondary: oklch(0.97 0.001 106.424);
-    --secondary-foreground: oklch(0.216 0.006 56.043);
-    --muted: oklch(0.97 0.001 106.424);
-    --muted-foreground: oklch(0.53 0.012 58);
-    --accent: oklch(0.97 0.001 106.424);
-    --accent-foreground: oklch(0.216 0.006 56.043);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.53 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
     /*
      * Status. Each is a text and icon color that also tints its own surface:
      * 10% in light mode and 20% in dark, as destructive does.
@@ -84,32 +84,32 @@
     --success: oklch(0.49 0.125 152);
     --warning: oklch(0.5 0.105 65);
     --info: oklch(0.5 0.16 255);
-    --border: oklch(0.923 0.003 48.717);
-    --input: oklch(0.923 0.003 48.717);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
     /* The edge of a checkbox, radio or switch, which has no text to find it by. Keep it at 3:1. */
-    --control: oklch(0.64 0.011 57);
-    --ring: oklch(0.216 0.006 56.043);
+    --control: oklch(0.64 0 0);
+    --ring: oklch(0.205 0 0);
     /*
-     * The one accent: checked controls, link underlines, selection, the caret
-     * and charts. 3:1 on white, so it never sets text, and brand-foreground on
-     * it is for icons and thumbs only.
+     * The accent: checked controls, link underlines, selection, the caret and
+     * charts. It matches primary; a theme can make it a color that keeps 3:1
+     * on the page. brand-foreground is for icons and thumbs on it.
      */
-    --brand: oklch(0.6837 0.212 40.59);
-    --brand-foreground: oklch(1 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.47 0.157 37.304);
-    --chart-3: oklch(0.553 0.195 38.402);
-    --chart-4: oklch(0.705 0.213 47.604);
-    --chart-5: oklch(0.837 0.128 66.29);
+    --brand: oklch(0.205 0 0);
+    --brand-foreground: oklch(0.985 0 0);
+    --chart-1: oklch(0.205 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.371 0 0);
+    --chart-4: oklch(0.708 0 0);
+    --chart-5: oklch(0.87 0 0);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0.001 106.423);
-    --sidebar-foreground: oklch(0.147 0.004 49.25);
-    --sidebar-primary: oklch(0.216 0.006 56.043);
-    --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-    --sidebar-accent: oklch(0.97 0.001 106.424);
-    --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
-    --sidebar-border: oklch(0.923 0.003 48.717);
-    --sidebar-ring: oklch(0.709 0.01 56.259);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
 
     /*
      * Motion. Durations are named for what moves, not how fast it is:
@@ -133,31 +133,31 @@
      * Elevation. Popups and overlays draw their own edge as a 1px ring in the
      * shadow, so they take no border. Controls keep a real border.
      */
-    --elevation-control: 0 1px 2px 0 rgb(28 25 23 / 0.05);
+    --elevation-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --elevation-popup:
-        0 0 0 1px rgb(28 25 23 / 0.06), 0 1px 3px rgb(28 25 23 / 0.06),
-        0 8px 20px -6px rgb(28 25 23 / 0.12);
+        0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.06),
+        0 8px 20px -6px rgb(0 0 0 / 0.12);
     --elevation-overlay:
-        0 0 0 1px rgb(28 25 23 / 0.06), 0 2px 6px rgb(28 25 23 / 0.06),
-        0 24px 48px -12px rgb(28 25 23 / 0.2);
+        0 0 0 1px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06),
+        0 24px 48px -12px rgb(0 0 0 / 0.2);
 }
 
 .dark {
     color-scheme: dark;
-    --background: oklch(0.147 0.004 49.25);
-    --foreground: oklch(0.985 0.001 106.423);
-    --card: oklch(0.216 0.006 56.043);
-    --card-foreground: oklch(0.985 0.001 106.423);
-    --popover: oklch(0.216 0.006 56.043);
-    --popover-foreground: oklch(0.985 0.001 106.423);
-    --primary: oklch(0.923 0.003 48.717);
-    --primary-foreground: oklch(0.216 0.006 56.043);
-    --secondary: oklch(0.268 0.007 34.298);
-    --secondary-foreground: oklch(0.985 0.001 106.423);
-    --muted: oklch(0.268 0.007 34.298);
-    --muted-foreground: oklch(0.709 0.01 56.259);
-    --accent: oklch(0.268 0.007 34.298);
-    --accent-foreground: oklch(0.985 0.001 106.423);
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.74 0.155 22.216);
     --success: oklch(0.75 0.16 155);
     --warning: oklch(0.8 0.145 78);
@@ -165,22 +165,22 @@
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
     --control: oklch(1 0 0 / 36%);
-    --ring: oklch(0.869 0.005 56.366);
-    --brand: oklch(0.6837 0.212 40.59);
-    --brand-foreground: oklch(1 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.837 0.128 66.29);
-    --chart-3: oklch(0.705 0.213 47.604);
-    --chart-4: oklch(0.553 0.195 38.402);
-    --chart-5: oklch(0.47 0.157 37.304);
-    --sidebar: oklch(0.216 0.006 56.043);
-    --sidebar-foreground: oklch(0.985 0.001 106.423);
-    --sidebar-primary: oklch(0.6837 0.212 40.59);
-    --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-    --sidebar-accent: oklch(0.268 0.007 34.298);
-    --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
+    --ring: oklch(0.87 0 0);
+    --brand: oklch(0.922 0 0);
+    --brand-foreground: oklch(0.205 0 0);
+    --chart-1: oklch(0.922 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.708 0 0);
+    --chart-4: oklch(0.439 0 0);
+    --chart-5: oklch(0.371 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.922 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.553 0.013 58.071);
+    --sidebar-ring: oklch(0.556 0 0);
 
     /* Drop shadows vanish on dark surfaces, so each level becomes a ring. */
     --elevation-control: 0 0 #0000;
@@ -203,18 +203,18 @@
 /* More contrast: stronger edges, and a menu highlight that is easy to find. */
 @media (prefers-contrast: more) {
     :root {
-        --border: oklch(0.6 0.012 57);
-        --input: oklch(0.5 0.012 58);
-        --control: oklch(0.4 0.01 60);
-        --accent: oklch(0.869 0.005 56.366);
-        --muted-foreground: oklch(0.35 0.01 60);
+        --border: oklch(0.6 0 0);
+        --input: oklch(0.5 0 0);
+        --control: oklch(0.4 0 0);
+        --accent: oklch(0.87 0 0);
+        --muted-foreground: oklch(0.35 0 0);
     }
     .dark {
         --border: oklch(1 0 0 / 45%);
         --input: oklch(1 0 0 / 55%);
         --control: oklch(1 0 0 / 70%);
-        --accent: oklch(0.4 0.01 60);
-        --muted-foreground: oklch(0.85 0.005 56);
+        --accent: oklch(0.4 0 0);
+        --muted-foreground: oklch(0.85 0 0);
     }
 }
 

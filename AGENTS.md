@@ -17,7 +17,7 @@ Kit files must stay framework-agnostic: no `next/*` imports under `components/ui
 
 Never hard-code a duration, easing or shadow in `components/ui`. Use the variables defined in `app/globals.css`: `duration-(--duration-popup)`, `ease-(--easing-enter)`, `shadow-(--elevation-popup)` and their siblings (the README lists what each is for). Name the transitioned properties; do not use `transition-all`. Popups and overlays take no `border`, because the elevation token draws their edge. A new token goes in both `app/globals.css` and the `base` item in `registry.json`.
 
-`brand` is the one accent: checked controls, link underlines, selection, the caret and charts. It is 3:1 on white, so never use it for text; `brand-foreground` is for an icon or thumb on a brand fill. Checked controls take it by setting `--primary` on their root, as the read-only override does.
+`brand` is the accent: checked controls, link underlines, selection, the caret and charts. It matches `primary` by default so apps can recolor it; never use it for text, and keep any value at 3:1 on the page. `brand-foreground` is for an icon or thumb on a brand fill. Checked controls take it by setting `--primary` on their root, as the read-only override does.
 
 Status colors come from `success`, `warning`, `info` and `destructive`, never a palette color such as `text-emerald-600`. They have no `-foreground` pair: use them as text, an icon, or a 10% tint (20% in dark) behind their own text.
 
