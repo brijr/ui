@@ -115,9 +115,16 @@
      * Motion. Durations are named for what moves, not how fast it is:
      *   state    hover, press, focus and checked changes
      *   popup    menus, popovers, tooltips, selects
-     *   overlay  dialogs and their backdrops
+     *   overlay  dialogs, alert dialogs, toasts and their backdrops
      *   layout   things already on screen that resize or travel
-     * Exits run about a quarter faster than enters.
+     * Exits run about a quarter faster than enters, on the same curve: a
+     * short ease-out exit is already quiet, so there is no exit easing.
+     * Drawers and sheets move on UI SDK's spring, so they take no token.
+     *
+     * Easings:
+     *   state  a soft ease-out (quad), so a hover or press answers at once
+     *   enter  a strong ease-out, for anything appearing or leaving
+     *   move   ease-in-out (cubic), for things travelling on screen
      */
     --duration-state: 150ms;
     --duration-popup: 150ms;
@@ -125,7 +132,7 @@
     --duration-overlay: 200ms;
     --duration-overlay-exit: 150ms;
     --duration-layout: 200ms;
-    --easing-state: cubic-bezier(0.4, 0, 0.2, 1);
+    --easing-state: cubic-bezier(0.25, 0.46, 0.45, 0.94);
     --easing-enter: cubic-bezier(0.32, 0.72, 0, 1);
     --easing-move: cubic-bezier(0.645, 0.045, 0.355, 1);
 

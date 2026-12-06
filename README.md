@@ -207,17 +207,19 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 
 | Token | Used for |
 | --- | --- |
-| `--duration-state`, `--easing-state` | Hover, press and checked changes. Focus rings appear at once. Every bare `transition-*` utility uses these by default. |
-| `--duration-popup`, `--duration-popup-exit` | Menus, popovers, tooltips, selects |
-| `--duration-overlay`, `--duration-overlay-exit` | Dialogs and their backdrops |
-| `--duration-layout` | Things already on screen that resize or travel: accordion panels, the tabs indicator |
-| `--easing-enter` | Anything entering or leaving |
+| `--duration-state`, `--easing-state` | Hover, press and checked changes: 150ms on a soft ease-out. Focus rings appear at once. Every bare `transition-*` utility uses these by default. |
+| `--duration-popup`, `--duration-popup-exit` | Menus, popovers, tooltips, selects: 150ms in, 120ms out |
+| `--duration-overlay`, `--duration-overlay-exit` | Dialogs, alert dialogs, toasts and their backdrops: 200ms in, 150ms out |
+| `--duration-layout` | Things already on screen that resize or travel: accordion panels, the tabs indicator. 200ms. |
+| `--easing-enter` | Anything entering or leaving. Exits use it too, made quieter by their shorter duration. |
 | `--easing-move` | Anything moving or resizing in place |
 | `--elevation-control` | Bordered controls resting on the page |
 | `--elevation-popup` | Menus, popovers, tooltips |
 | `--elevation-overlay` | Dialogs and sheets |
 
 In a component, reference them with Tailwind's variable shorthand: `shadow-(--elevation-popup)`, `duration-(--duration-popup)`, `ease-(--easing-enter)`. Callers can still override them with ordinary utilities such as `shadow-none`.
+
+Drawers and sheets take no motion token: UI SDK moves them on a spring, so a drag hands its speed to the release.
 
 Popups and overlays draw their edge as a 1px ring inside the elevation token, so they take no `border`. In dark mode each level becomes a ring, because drop shadows disappear on dark surfaces. Under `prefers-reduced-motion`, movement stops but feedback stays: components put `scale`, `translate` and `rotate` behind `motion-safe:`, so popups and overlays still fade and colors still change, and `--duration-layout` drops to `0ms`.
 

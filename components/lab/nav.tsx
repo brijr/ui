@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils"
 import { BrandMark } from "./brand-mark"
 import { LabNavBar } from "./nav-menu"
 import { LabNavPalette, LabNavSearch } from "./nav-palette"
-import s from "./nav.module.css"
 
 export type LabNavItem = { href: string; title: string }
 export type LabNavGroup = { title: string; items: LabNavItem[] }
@@ -66,13 +65,8 @@ export function LabNav({
         aria-label="Lab pages"
         className="sticky top-0 hidden h-svh w-56 shrink-0 py-2 ps-2 lg:block"
       >
-        <div
-          className={cn(
-            "flex h-full flex-col rounded-xl bg-muted pb-2",
-            s.panel
-          )}
-        >
-          <div className={s.group}>
+        <div className="flex h-full flex-col rounded-xl bg-muted pb-2">
+          <div>
             <Link
               href="/"
               prefetch={false}
@@ -101,11 +95,7 @@ export function LabNav({
           >
             <div className="flex flex-col gap-3 px-2 pb-2">
               {groups.map((group, index) => (
-                <div
-                  key={group.title}
-                  className={s.group}
-                  style={{ "--order": index + 1 } as React.CSSProperties}
-                >
+                <div key={group.title}>
                   <p
                     id={`lab-nav-${index}`}
                     className="sticky top-0 bg-muted px-2 py-1 font-mono text-xs text-muted-foreground"

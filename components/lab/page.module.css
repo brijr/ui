@@ -125,31 +125,5 @@
     max-height: calc(100svh - 4.25rem);
     padding-block: 2rem;
     overflow: hidden auto;
-    animation: contents var(--duration-overlay) var(--easing-enter) backwards;
-  }
-
-  /* On load each link slides in after the one above, like the sidebar's groups. */
-  .contents[data-first] {
-    animation: none;
-  }
-
-  .contents[data-first] :is(p, li) {
-    animation: contents calc(var(--duration-overlay) * 5) var(--easing-enter)
-      calc(var(--order, 0) * 20ms) backwards;
-    --from: 1rem;
-  }
-}
-
-@keyframes contents {
-  from {
-    opacity: 0;
-    translate: var(--from, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contents,
-  .contents[data-first] :is(p, li) {
-    animation: none;
   }
 }

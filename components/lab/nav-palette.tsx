@@ -84,14 +84,16 @@ export function LabNavPalette({
   )
 }
 
-/** The sidebar's search button. Cmd+K or Ctrl+K presses it. */
+/**
+ * The sidebar's search button. Cmd+K or Ctrl+K presses it. Its name comes from
+ * its text, since a label would not contain the shortcut shown beside it.
+ */
 export function LabNavSearch({ controller }: { controller: DialogController }) {
   const shortcut = !ownShortcut.includes(usePathname())
 
   return (
     <DialogTrigger
       controller={controller}
-      aria-label="Search pages"
       shortcut={shortcut ? "mod+k" : undefined}
       render={<Button variant="outline" className="w-full justify-start" />}
     >

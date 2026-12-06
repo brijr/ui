@@ -248,7 +248,7 @@ export function StyleLab() {
               <div className="h-2 flex-1 rounded-full bg-muted pr-2">
                 <div
                   className={cn(
-                    "size-full transition-transform group-has-data-pressed/motion:translate-x-full",
+                    "size-full group-has-data-pressed/motion:translate-x-full motion-safe:transition-transform",
                     className
                   )}
                 >

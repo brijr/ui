@@ -74,9 +74,11 @@ export function LabPageFrame({
 /**
  * Makes the jump a link is about to take smooth. The link still does the jump,
  * so the URL, Back and the next Tab stop stay right, and nothing else on the
- * page scrolls smoothly.
+ * page scrolls smoothly. A jump from the keyboard (a click with no pointer
+ * behind it, so `detail` is 0) or under reduced motion stays instant.
  */
-function smoothNextScroll() {
+function smoothNextScroll(event: React.MouseEvent) {
+  if (event.detail === 0) return
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
   const root = document.documentElement
   root.style.scrollBehavior = "smooth"
@@ -85,9 +87,6 @@ function smoothNextScroll() {
     root.style.scrollBehavior = ""
   }, 100)
 }
-
-// Whether a list has come in since the site loaded.
-let entered = false
 
 /** Links to each section, with the one being read marked. */
 function Contents({
@@ -99,7 +98,6 @@ function Contents({
     { id: string; title: string }[]
   >([])
   const [current, setCurrent] = React.useState("")
-  const [first] = React.useState(() => !entered)
   const pinned = usePinned()
 
   React.useEffect(() => {
@@ -140,31 +138,20 @@ function Contents({
     }
   }, [pageRef])
 
-  React.useEffect(() => {
-    entered = true
-  }, [])
-
   if (sections.length < 2) return null
 
   return (
-    <nav
-      aria-label="On this page"
-      className={s.contents}
-      data-first={first || undefined}
-    >
+    <nav aria-label="On this page" className={s.contents}>
       <p className="px-2 pb-1 font-mono text-xs text-muted-foreground">
         On this page
       </p>
       <ul className="flex flex-col">
-        {sections.map((section, index) => (
-          <li
-            key={section.id}
-            style={{ "--order": index + 1 } as React.CSSProperties}
-          >
+        {sections.map((section) => (
+          <li key={section.id}>
             <a
               href={`#${section.id}`}
               onClick={(event) => {
-                smoothNextScroll()
+                smoothNextScroll(event)
                 // The pin is in the URL's hash, so a section can't replace it.
                 if (!pinned) return
                 event.preventDefault()
