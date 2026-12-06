@@ -10,6 +10,7 @@ import {
   ResizablePanel,
   createResizableController,
 } from "@/components/ui/resizable"
+import { ScrollArea } from "@/components/ui/scroll-area"
 
 import { Case, Demo } from "../demo"
 
@@ -137,11 +138,13 @@ export default function ResizableDemo() {
           <Frame>
             <Resizable>
               <ResizablePanel defaultSize={50} minSize={20}>
-                <Pane>
-                  {Array.from({ length: 20 }, (_, index) => (
-                    <p key={index}>Line {index + 1}</p>
-                  ))}
-                </Pane>
+                <ScrollArea aria-label="Lines" className="h-full">
+                  <Pane>
+                    {Array.from({ length: 20 }, (_, index) => (
+                      <p key={index}>Line {index + 1}</p>
+                    ))}
+                  </Pane>
+                </ScrollArea>
               </ResizablePanel>
               <ResizableHandle aria-label="Resize lines" />
               <ResizablePanel minSize={20}>

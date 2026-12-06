@@ -157,15 +157,29 @@ function MarkdownLink({
   )
 }
 
+/**
+ * A task list's checkbox. Parsers render it with no name, so it gets one; its
+ * checked state already says whether the task is done.
+ */
+function MarkdownInput(props: React.ComponentProps<"input">) {
+  return props.type === "checkbox" ? (
+    <input aria-label="Done" {...props} />
+  ) : (
+    <input {...props} />
+  )
+}
+
 /** For a parser's `components` option. */
 const markdownComponents = {
   a: MarkdownLink,
+  input: MarkdownInput,
   pre: MarkdownPre,
   table: MarkdownTable,
 }
 
 export {
   Markdown,
+  MarkdownInput,
   MarkdownLink,
   MarkdownPre,
   MarkdownTable,
