@@ -41,7 +41,45 @@ function Menubar({
   )
 }
 
-const MenubarMenu = Menu
+/**
+ * A menu that another one in the bar takes over closes with `submenu-switch`.
+ * The bar holds `data-switching` from then until the new menu has opened, so
+ * the switch shows at once instead of one menu fading out as the next grows in.
+ */
+function MenubarMenu({
+  onOpenChange,
+  onOpenChangeComplete,
+  ...props
+}: React.ComponentProps<typeof Menu>) {
+  const bar = React.useRef<Element | null>(null)
+
+  return (
+    <Menu
+      {...props}
+      onOpenChange={(open, details) => {
+        onOpenChange?.(open, details)
+        const target = details.event?.target
+        if (details.canceled || !(target instanceof Element)) {
+          return
+        }
+        // The same event closes the old menu and opens the new one.
+        const event = String(details.event?.timeStamp)
+        bar.current = target.closest("[data-slot=menubar]")
+        if (!open && details.reason === "submenu-switch") {
+          bar.current?.setAttribute("data-switching", event)
+        } else if (bar.current?.getAttribute("data-switching") !== event) {
+          bar.current?.removeAttribute("data-switching")
+        }
+      }}
+      onOpenChangeComplete={(open) => {
+        onOpenChangeComplete?.(open)
+        if (open) {
+          bar.current?.removeAttribute("data-switching")
+        }
+      }}
+    />
+  )
+}
 
 const MenubarGroup = MenuGroup
 
@@ -69,7 +107,7 @@ function MenubarTrigger({
 }
 
 const contentClassName =
-  "max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 wrap-anywhere text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
+  "max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 wrap-anywhere text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:opacity-0 motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95 group-data-switching/menubar:data-ending-style:duration-0"
 
 const indicatorItemClassName =
   "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 ps-8 pe-2 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ms-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:whitespace-nowrap *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
@@ -89,7 +127,12 @@ function MenubarContent<Payload = unknown>({
     <MenuContentPrimitive<Payload>
       align={align}
       sideOffset={sideOffset}
-      className={cn(contentClassName, "min-w-48", className)}
+      className={cn(
+        contentClassName,
+        // A menu that takes over from another shows from its first frame.
+        "min-w-48 group-data-switching/menubar:duration-0 group-data-switching/menubar:data-starting-style:opacity-100 group-data-switching/menubar:motion-safe:data-starting-style:scale-100",
+        className
+      )}
       {...props}
     />
   )
