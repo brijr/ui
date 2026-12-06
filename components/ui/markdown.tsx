@@ -20,7 +20,7 @@ function Markdown({
   ...props
 }: Omit<PartProps<"div">, "className"> & {
   className?: string
-  /** Shows a caret at the end while more is on its way. */
+  /** Shows a blinking caret at the end while more is on its way. */
   streaming?: boolean
 }) {
   return renderElement(
@@ -42,8 +42,8 @@ function Markdown({
         "[&_:is(blockquote,del)_:not(pre)>code]:text-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-foreground/5 [&_:not(pre)>code]:box-decoration-clone [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.875em] dark:[&_:not(pre)>code]:bg-foreground/10 [&_a:not([data-slot])]:underline [&_a:not([data-slot])]:underline-offset-4 [&_del]:text-muted-foreground [&_del>code]:text-foreground [&_strong]:font-medium",
         // Quotes, rules and images.
         "[&_blockquote]:border-s-2 [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground [&_img]:max-w-full [&_img]:rounded-lg [&_img]:outline-1 [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10 [&>hr]:border-border",
-        // The caret, after the last line of text.
-        "data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:ms-1 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:inline-block data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:h-[1em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:w-0.5 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:translate-y-[0.15em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:bg-current",
+        // The caret, after the last line of text. It blinks, and holds still under reduced motion.
+        "data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:ms-1 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:inline-block data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:h-[1em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:w-0.5 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:translate-y-[0.15em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:bg-current motion-safe:data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:animate-caret-blink",
         className
       ),
       ...props,

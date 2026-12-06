@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   Avatar as AvatarPrimitive,
@@ -6,16 +8,31 @@ import {
 } from "@ui-sdk/react/avatar"
 import { cn } from "cn"
 
+/**
+ * An image that arrives after the fallback has shown fades in over the
+ * fallback's color. One that is ready when the avatar mounts, like a cached
+ * image on page load, shows at once.
+ */
 function Avatar({
   className,
+  onLoadingStatusChange,
   ...props
 }: Omit<React.ComponentProps<typeof AvatarPrimitive>, "className"> & {
   className?: string
 }) {
+  const [fade, setFade] = React.useState(false)
+
   return (
     <AvatarPrimitive
+      data-fade={fade || undefined}
+      onLoadingStatusChange={(status, details) => {
+        // Only an image that isn't ready yet passes through "loading"; a
+        // cached one goes straight to "loaded".
+        if (status === "loading") setFade(true)
+        onLoadingStatusChange?.(status, details)
+      }}
       className={cn(
-        "@container relative flex size-9 shrink-0 overflow-hidden rounded-full",
+        "group/avatar @container relative flex size-9 shrink-0 overflow-hidden rounded-full data-fade:bg-muted",
         className
       )}
       {...props}
@@ -35,7 +52,7 @@ function AvatarImage({
   return (
     <AvatarImagePrimitive
       className={cn(
-        "aspect-square size-full rounded-[inherit] object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10",
+        "aspect-square size-full rounded-[inherit] object-cover outline-1 -outline-offset-1 outline-black/10 group-data-fade/avatar:transition-opacity group-data-fade/avatar:duration-(--duration-overlay) group-data-fade/avatar:ease-(--easing-enter) dark:outline-white/10",
         className
       )}
       {...props}

@@ -24,9 +24,25 @@ const MessageContext = React.createContext<
   ((content: HTMLElement | null) => void) | undefined
 >(undefined)
 
+const entered = new WeakSet<Element>()
+
+/**
+ * Runs as the message is attached, before it is painted. A conversation is
+ * marked ready only after the commit it mounted in, so the messages it starts
+ * with stay still and later ones enter.
+ */
+function enterOnce(element: HTMLElement | null) {
+  if (!element || entered.has(element)) return
+  entered.add(element)
+  if (element.closest("[data-slot=scroll-area][data-ready]")) {
+    element.setAttribute("data-enter", "")
+  }
+}
+
 /**
  * One turn. When an assistant message goes from `streaming` to `done`, screen
- * readers hear its content once.
+ * readers hear its content once. Added to a `Conversation` that is already on
+ * the page, it fades and rises in; the ones it mounted with stay still.
  */
 function Message({
   className,
@@ -62,20 +78,22 @@ function Message({
     <MessageContext.Provider value={setContent}>
       {renderElement(
         "article",
-        {
-          "data-slot": "message",
-          "data-from": from,
-          "data-status": status,
-          "aria-label": label,
-          "aria-busy":
-            status === "pending" || status === "streaming" || undefined,
-          className: cn(
-            "group/message flex w-full min-w-0 flex-col items-start gap-2",
-            className
-          ),
-          ...props,
-          children,
-        },
+        mergeProps(
+          { ref: enterOnce },
+          {
+            "data-slot": "message",
+            "data-from": from,
+            "data-status": status,
+            "aria-label": label,
+            "aria-busy":
+              status === "pending" || status === "streaming" || undefined,
+            className: cn(
+              "group/message flex w-full min-w-0 flex-col items-start gap-2 data-enter:animate-in data-enter:duration-(--duration-overlay) data-enter:ease-(--easing-enter) data-enter:fade-in motion-safe:data-enter:slide-in-from-bottom-2",
+              className
+            ),
+          },
+          { ...props, children }
+        ),
         render
       )}
     </MessageContext.Provider>

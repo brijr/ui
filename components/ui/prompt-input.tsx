@@ -440,21 +440,61 @@ function PromptInputSubmit({
       }}
       {...props}
     >
-      {stops ? (
-        text ? (
-          stopLabel
-        ) : (
-          <SquareIcon aria-hidden="true" className="size-3 fill-current" />
-        )
+      {!text ? (
+        <SubmitIcons
+          shown={stops ? "stop" : busy ? "busy" : "send"}
+          stoppable={onStop !== undefined}
+        >
+          {children ?? <ArrowUpIcon aria-hidden="true" />}
+        </SubmitIcons>
+      ) : stops ? (
+        stopLabel
       ) : busy ? (
         <>
-          <Spinner aria-hidden data-icon={text ? "inline-start" : undefined} />
-          {text ? children : null}
+          <Spinner aria-hidden data-icon="inline-start" />
+          {children}
         </>
       ) : (
-        (children ?? <ArrowUpIcon aria-hidden="true" />)
+        children
       )}
     </Button>
+  )
+}
+
+/**
+ * Send, the spinner and Stop share one cell and cross-fade, so the swap reads
+ * as one control changing. Nothing unmounts, and a hidden spinner stops turning.
+ */
+function SubmitIcons({
+  shown,
+  stoppable,
+  children,
+}: {
+  shown: "send" | "busy" | "stop"
+  stoppable: boolean
+  children: React.ReactNode
+}) {
+  const icon =
+    "col-start-1 row-start-1 grid place-items-center opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) motion-safe:scale-30 data-shown:opacity-100 data-shown:blur-none motion-safe:data-shown:scale-100"
+
+  return (
+    <span aria-hidden="true" className="grid place-items-center">
+      <span data-shown={shown === "send" || undefined} className={icon}>
+        {children}
+      </span>
+      {stoppable ? (
+        <span data-shown={shown === "stop" || undefined} className={icon}>
+          <SquareIcon className="size-3 fill-current" />
+        </span>
+      ) : (
+        <span data-shown={shown === "busy" || undefined} className={icon}>
+          <Spinner
+            aria-hidden
+            className={shown === "busy" ? undefined : "paused!"}
+          />
+        </span>
+      )}
+    </span>
   )
 }
 

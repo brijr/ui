@@ -7,7 +7,8 @@ const sizes = { sm: "0.875rem", default: "1rem", lg: "1.5rem" } as const
 /**
  * Named "Loading" for screen readers. It isn't a live region: to announce the
  * wait, put it in one with text. Beside text that already says so, pass `aria-hidden` to make it decorative. `size` sets the svg's own width and
- * height, so a Button, Badge or a `size-*` class can still size it.
+ * height, so a Button, Badge or a `size-*` class can still size it. It turns
+ * at a constant speed, and pulses in place under reduced motion.
  */
 function Spinner({
   className,
@@ -29,7 +30,7 @@ function Spinner({
       aria-label={decorative ? undefined : label}
       aria-hidden={decorative || undefined}
       className={cn(
-        "shrink-0 animate-spin motion-reduce:animate-none",
+        "shrink-0 motion-safe:animate-spin motion-reduce:animate-pulse",
         className
       )}
       {...props}

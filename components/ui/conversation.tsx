@@ -1,5 +1,11 @@
+"use client"
+
 import * as React from "react"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import {
   ScrollAreaScrollToEnd,
   createScrollAreaController,
@@ -13,6 +19,9 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
  * The scrolling thread. It keeps the newest message in view until someone
  * scrolls up. It needs a height. Nothing in it is announced as it streams:
  * `Message` reads each reply once, when it is finished.
+ *
+ * Messages that are there when it mounts appear at once. It marks itself
+ * `data-ready` after that, and a `Message` added later fades and rises in.
  */
 function Conversation({
   className,
@@ -37,9 +46,17 @@ function Conversation({
           {scrollButton}
         </>
       }
-      {...props}
+      {...mergeProps({ ref: markReady }, props)}
     />
   )
+}
+
+/**
+ * Marks the conversation ready once the commit it mounted in is done, so the
+ * messages it started with stay still.
+ */
+function markReady(element: HTMLDivElement | null) {
+  if (element) queueMicrotask(() => element.setAttribute("data-ready", ""))
 }
 
 /** The column of messages. */
@@ -62,7 +79,7 @@ function ConversationContent({
   )
 }
 
-/** Shows while the newest message is out of view. */
+/** Fades in while the newest message is out of view, and out a little faster. */
 function ConversationScrollButton({
   className,
   children,
@@ -76,7 +93,7 @@ function ConversationScrollButton({
       aria-label={label}
       className={cn(
         buttonVariants({ variant: "outline", size: "icon-sm" }),
-        "absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border-0 bg-popover text-popover-foreground opacity-0 shadow-(--elevation-popup) active:bg-muted not-data-disabled:active:not-aria-[haspopup]:translate-y-0 data-visible:opacity-100 dark:bg-popover dark:not-data-disabled:hover:bg-muted dark:active:bg-muted",
+        "absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border-0 bg-popover text-popover-foreground opacity-0 shadow-(--elevation-popup) transition-[opacity,background-color] duration-(--duration-popup-exit) ease-(--easing-enter) active:bg-muted not-data-disabled:active:not-aria-[haspopup]:translate-y-0 data-visible:opacity-100 data-visible:duration-(--duration-popup) dark:bg-popover dark:not-data-disabled:hover:bg-muted dark:active:bg-muted",
         className
       )}
       {...props}
