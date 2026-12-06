@@ -15,6 +15,9 @@ import {
   inputGroupControlClassName,
 } from "@/components/ui/input"
 
+const swapIconClassName =
+  "col-start-1 row-start-1 opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 data-shown:blur-none motion-safe:not-data-shown:scale-30"
+
 /**
  * Empty, it renders the input and the toggle, which a `Field` names. Without a
  * Field, write the parts out and give `PasswordInputControl` an `aria-label`.
@@ -77,12 +80,19 @@ function PasswordInputToggle({
       {...props}
     >
       {children ??
-        ((state) =>
-          state.visible ? (
-            <EyeOffIcon aria-hidden="true" />
-          ) : (
-            <EyeIcon aria-hidden="true" />
-          ))}
+        ((state) => (
+          // Both icons stay in the page and cross-fade, so the swap can reverse.
+          <span aria-hidden="true" className="grid place-items-center">
+            <EyeIcon
+              data-shown={!state.visible || undefined}
+              className={swapIconClassName}
+            />
+            <EyeOffIcon
+              data-shown={state.visible || undefined}
+              className={swapIconClassName}
+            />
+          </span>
+        ))}
     </PasswordInputTogglePrimitive>
   )
 }

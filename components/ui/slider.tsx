@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   Slider as SliderPrimitive,
@@ -9,6 +11,44 @@ import {
   createSliderController,
 } from "@ui-sdk/react/slider"
 import { cn } from "cn"
+
+const thumbSelector = '[data-slot="slider-thumb"]'
+
+/**
+ * A press on the track jumps the nearest thumb there. With this on the control
+ * it glides instead, until the pointer moves 3px and the drag follows it 1:1.
+ * Drags and arrow keys never glide.
+ */
+function glideOnTrackPress(event: React.PointerEvent<HTMLDivElement>) {
+  const control = event.currentTarget
+  if (event.button !== 0 || (event.target as Element).closest(thumbSelector)) {
+    return
+  }
+  const { clientX, clientY } = event
+  const doc = control.ownerDocument
+  control.setAttribute("data-gliding", "")
+  const stop = () => {
+    control.removeAttribute("data-gliding")
+    doc.removeEventListener("pointermove", onMove)
+    doc.removeEventListener("pointerup", onUp)
+    doc.removeEventListener("pointercancel", stop)
+    control.removeEventListener("keydown", stop)
+  }
+  const onMove = (move: PointerEvent) => {
+    if (Math.hypot(move.clientX - clientX, move.clientY - clientY) > 3) stop()
+  }
+  // Let the glide finish after a quick click, then stop gliding.
+  const onUp = () => {
+    doc.removeEventListener("pointermove", onMove)
+    Promise.allSettled(
+      control.getAnimations({ subtree: true }).map((glide) => glide.finished)
+    ).then(stop)
+  }
+  doc.addEventListener("pointermove", onMove)
+  doc.addEventListener("pointerup", onUp)
+  doc.addEventListener("pointercancel", stop)
+  control.addEventListener("keydown", stop)
+}
 
 function Slider<Value extends number | number[] = number | number[]>({
   className,
@@ -51,9 +91,12 @@ function Slider<Value extends number | number[] = number | number[]>({
       {...props}
     >
       {children}
-      <SliderControl className="flex w-full items-center px-2 py-2 pointer-coarse:py-3.5 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col pointer-coarse:data-vertical:px-3.5 pointer-coarse:data-vertical:py-2">
+      <SliderControl
+        onPointerDown={glideOnTrackPress}
+        className="flex w-full items-center px-2 py-2 pointer-coarse:py-3.5 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col pointer-coarse:data-vertical:px-3.5 pointer-coarse:data-vertical:py-2"
+      >
         <SliderTrack className="h-1.5 w-full grow rounded-full bg-foreground/10 group-has-aria-invalid/slider:bg-destructive/20 group-aria-invalid/slider:bg-destructive/20 data-vertical:h-full data-vertical:w-1.5">
-          <SliderIndicator className="rounded-full bg-primary group-has-aria-invalid/slider:bg-destructive group-aria-invalid/slider:bg-destructive" />
+          <SliderIndicator className="rounded-full bg-primary group-has-aria-invalid/slider:bg-destructive group-aria-invalid/slider:bg-destructive in-data-gliding:transition-[left,right,bottom,width,height] in-data-gliding:duration-(--duration-layout) in-data-gliding:ease-(--easing-move)" />
           {Array.from({ length: thumbCount }, (_, index) => (
             <SliderThumb
               key={index}
@@ -63,7 +106,7 @@ function Slider<Value extends number | number[] = number | number[]>({
               }
               aria-labelledby={single ? ariaLabelledBy : undefined}
               aria-describedby={single ? ariaDescribedBy : undefined}
-              className="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-(--elevation-control) transition-[color,box-shadow] outline-none group-has-aria-invalid/slider:border-destructive group-aria-invalid/slider:border-destructive hover:ring-4 hover:ring-ring/20 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:transition-none group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 dark:group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 dark:group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 data-disabled:pointer-events-none"
+              className="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-(--elevation-control) transition-[color,box-shadow] outline-none group-has-aria-invalid/slider:border-destructive group-aria-invalid/slider:border-destructive hover:ring-4 hover:ring-ring/20 in-data-gliding:transition-[left,right,bottom,translate,color,box-shadow] in-data-gliding:duration-(--duration-layout) in-data-gliding:ease-(--easing-move) has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:transition-none group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 dark:group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 dark:group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 data-disabled:pointer-events-none"
             />
           ))}
         </SliderTrack>
