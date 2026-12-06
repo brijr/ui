@@ -82,7 +82,7 @@ function ProgressIndicator({
     <ProgressIndicatorPrimitive
       className={cn(
         "h-full rounded-full bg-primary duration-(--duration-layout) ease-(--easing-move) not-data-indeterminate:w-full! not-data-indeterminate:translate-x-[calc(var(--progress-value)_-_100%)] motion-safe:transition-[translate] rtl:not-data-indeterminate:translate-x-[calc(100%_-_var(--progress-value))]",
-        "motion-safe:data-indeterminate:w-1/3 motion-safe:data-indeterminate:-translate-x-full motion-safe:data-indeterminate:animate-out motion-safe:data-indeterminate:ease-linear motion-safe:data-indeterminate:animation-duration-[1.5s] motion-safe:data-indeterminate:repeat-infinite motion-safe:data-indeterminate:slide-out-to-right-[400%] rtl:motion-safe:data-indeterminate:translate-x-full rtl:motion-safe:data-indeterminate:slide-out-to-left-[400%]",
+        "motion-safe:data-indeterminate:w-1/3 motion-safe:data-indeterminate:-translate-x-full motion-safe:data-indeterminate:animate-out motion-safe:data-indeterminate:ease-linear motion-safe:data-indeterminate:animation-duration-(--duration-loop) motion-safe:data-indeterminate:repeat-infinite motion-safe:data-indeterminate:slide-out-to-right-[400%] rtl:motion-safe:data-indeterminate:translate-x-full rtl:motion-safe:data-indeterminate:slide-out-to-left-[400%]",
         "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-pulse",
         className
       )}
