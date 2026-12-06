@@ -63,6 +63,12 @@ function ProgressTrack({
   )
 }
 
+/**
+ * A full-width fill slid back from the end by the rest of the value, so a
+ * change moves it rather than resizing it. With no value, a third of the
+ * track sweeps across at a constant speed; under reduced motion the whole
+ * track pulses instead.
+ */
 function ProgressIndicator({
   className,
   ...props
@@ -75,7 +81,9 @@ function ProgressIndicator({
   return (
     <ProgressIndicatorPrimitive
       className={cn(
-        "h-full rounded-full bg-primary transition-[width] duration-(--duration-layout) ease-(--easing-move) data-indeterminate:w-full data-indeterminate:animate-pulse motion-reduce:transition-none motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:opacity-40",
+        "h-full rounded-full bg-primary duration-(--duration-layout) ease-(--easing-move) not-data-indeterminate:w-full! not-data-indeterminate:translate-x-[calc(var(--progress-value)_-_100%)] motion-safe:transition-[translate] rtl:not-data-indeterminate:translate-x-[calc(100%_-_var(--progress-value))]",
+        "motion-safe:data-indeterminate:w-1/3 motion-safe:data-indeterminate:-translate-x-full motion-safe:data-indeterminate:animate-out motion-safe:data-indeterminate:ease-linear motion-safe:data-indeterminate:animation-duration-[1.5s] motion-safe:data-indeterminate:repeat-infinite motion-safe:data-indeterminate:slide-out-to-right-[400%] rtl:motion-safe:data-indeterminate:translate-x-full rtl:motion-safe:data-indeterminate:slide-out-to-left-[400%]",
+        "motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-pulse",
         className
       )}
       {...props}

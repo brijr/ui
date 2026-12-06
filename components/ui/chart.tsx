@@ -4,8 +4,16 @@ import * as React from "react"
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { cn } from "cn"
 import {
+  Area,
+  Bar,
+  Funnel,
   Legend,
+  Line,
+  Pie,
+  Radar,
+  RadialBar,
   ResponsiveContainer,
+  Scatter,
   Tooltip,
   type LegendPayload,
   type TooltipPayloadEntry,
@@ -34,11 +42,50 @@ function useChart() {
   return context
 }
 
+const series = new Set<unknown>([
+  Area,
+  Bar,
+  Funnel,
+  Line,
+  Pie,
+  Radar,
+  RadialBar,
+  Scatter,
+])
+
+/** Every data set the chart draws: its own, then each series' own, like a Pie's. */
+function dataOf(chart: React.ReactElement<Record<string, unknown>>) {
+  return [
+    chart.props.data,
+    ...(React.Children.map(chart.props.children as React.ReactNode, (child) =>
+      React.isValidElement<{ data?: unknown }>(child) ? child.props.data : null
+    ) ?? []),
+  ]
+}
+
+/** The layout tokens, in the form Recharts takes. Reduced motion makes the duration 0. */
+function layoutMotion() {
+  const style = getComputedStyle(document.documentElement)
+  const duration = style.getPropertyValue("--duration-layout").trim()
+  return {
+    // Recharts takes milliseconds; the token may be written in either unit.
+    animationDuration:
+      (parseFloat(duration) || 0) * (duration.endsWith("ms") ? 1 : 1000),
+    animationEasing: style.getPropertyValue("--easing-move").trim() as
+      `cubic-bezier(${string})` | undefined,
+  }
+}
+
 /**
  * Sizes a Recharts chart to its box and gives each series in `config` a
  * `--color-<key>` variable, so the chart fills with `var(--color-desktop)`.
  * `aria-label` names the chart, which takes focus and steps through its
  * points with the arrow keys.
+ *
+ * The chart draws in place when it mounts. Once its data changes, its series
+ * move to the new values over `--duration-layout` with `--easing-move`. The
+ * tooltip follows the pointer and arrow keys without lag. A series or tooltip
+ * that sets its own `isAnimationActive` keeps it.
  */
 function ChartContainer({
   className,
@@ -64,6 +111,17 @@ function ChartContainer({
     ])
   )
 
+  // The data it mounted with. Animation starts once any of it is replaced.
+  const [initial] = React.useState(() => dataOf(children))
+  const data = dataOf(children)
+  const changed =
+    data.length !== initial.length ||
+    data.some((value, index) => value !== initial[index])
+  const motion = React.useMemo(
+    () => (changed ? layoutMotion() : null),
+    [changed]
+  )
+
   // Recharts puts the name on its focusable surface, the element the
   // accessibility layer moves through with the keyboard.
   const chart = React.cloneElement(children, {
@@ -71,6 +129,26 @@ function ChartContainer({
     "aria-label": ariaLabel ?? children.props["aria-label"],
     "aria-labelledby": ariaLabelledBy ?? children.props["aria-labelledby"],
     "aria-describedby": ariaDescribedBy ?? children.props["aria-describedby"],
+    children: React.Children.map(
+      children.props.children as React.ReactNode,
+      (child) => {
+        if (!React.isValidElement<Record<string, unknown>>(child)) return child
+        if (child.type === Tooltip) {
+          return React.cloneElement(child, {
+            isAnimationActive: child.props.isAnimationActive ?? false,
+          })
+        }
+        if (!series.has(child.type)) return child
+        return React.cloneElement(child, {
+          isAnimationActive:
+            child.props.isAnimationActive ?? (motion ? "auto" : false),
+          animationDuration:
+            child.props.animationDuration ?? motion?.animationDuration,
+          animationEasing:
+            child.props.animationEasing ?? motion?.animationEasing,
+        })
+      }
+    ),
   })
 
   return renderElement(

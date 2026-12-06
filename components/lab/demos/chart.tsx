@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   Area,
   AreaChart,
@@ -12,6 +13,7 @@ import {
   YAxis,
 } from "recharts"
 
+import { Button } from "@/components/ui/button"
 import {
   ChartContainer,
   ChartLegend,
@@ -43,6 +45,47 @@ const revenueConfig = {
 } satisfies ChartConfig
 
 const indicators = ["dot", "line", "dashed"] as const
+
+const weeks = [
+  [12, 18, 9, 22, 15, 20, 11],
+  [20, 9, 16, 12, 24, 8, 18],
+  [8, 14, 21, 17, 10, 23, 13],
+]
+const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+function Weeks() {
+  const [week, setWeek] = React.useState(0)
+
+  return (
+    <>
+      <ChartContainer
+        config={revenueConfig}
+        aria-label={`Orders by day, week ${week + 1}`}
+        className="h-56"
+      >
+        <BarChart
+          data={days.map((day, index) => ({
+            day,
+            revenue: weeks[week][index],
+          }))}
+        >
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="day" tickLine={false} axisLine={false} />
+          <YAxis tickLine={false} axisLine={false} width={32} />
+          <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+          <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
+        </BarChart>
+      </ChartContainer>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => setWeek((n) => (n + 1) % weeks.length)}
+      >
+        Next week
+      </Button>
+    </>
+  )
+}
 
 export default function ChartDemo() {
   return (
@@ -223,6 +266,16 @@ export default function ChartDemo() {
               <Bar dataKey="mobile" fill="var(--color-mobile)" radius={2} />
             </BarChart>
           </ChartContainer>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Data changes"
+        layout="stack"
+        note="A chart draws in place when the page loads. When its data changes, the bars move to the new values over --duration-layout, and at once under reduced motion."
+      >
+        <Case label="new data · bars move" className="w-full max-w-xl">
+          <Weeks />
         </Case>
       </Demo>
     </>

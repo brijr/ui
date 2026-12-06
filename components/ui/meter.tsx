@@ -63,6 +63,10 @@ function MeterTrack({
   )
 }
 
+/**
+ * A full-width fill slid back by the rest of the value, so a change moves it
+ * rather than resizing it.
+ */
 function MeterIndicator({
   className,
   ...props
@@ -72,7 +76,7 @@ function MeterIndicator({
   return (
     <MeterIndicatorPrimitive
       className={cn(
-        "absolute inset-y-0 rounded-full bg-primary transition-[width] duration-(--duration-layout) ease-(--easing-move) motion-reduce:transition-none forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
+        "absolute inset-y-0 w-full! translate-x-[calc(var(--meter-value)_-_100%)] rounded-full bg-primary duration-(--duration-layout) ease-(--easing-move) motion-safe:transition-[translate] rtl:translate-x-[calc(100%_-_var(--meter-value))] forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
         className
       )}
       {...props}

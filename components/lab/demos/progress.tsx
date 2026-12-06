@@ -1,5 +1,8 @@
 "use client"
 
+import * as React from "react"
+
+import { Button } from "@/components/ui/button"
 import {
   Progress,
   ProgressIndicator,
@@ -11,6 +14,34 @@ import {
 import { Case, Demo } from "../demo"
 
 const values = [0, 33, 66, 100] as const
+
+function Changing() {
+  const [value, setValue] = React.useState<number | null>(20)
+
+  return (
+    <>
+      <Progress value={value}>
+        <ProgressLabel>Uploading files</ProgressLabel>
+        <ProgressValue />
+      </Progress>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setValue((n) => Math.min((n ?? 0) + 20, 100))}
+        >
+          Add 20
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setValue(0)}>
+          Reset
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setValue(null)}>
+          Indeterminate
+        </Button>
+      </div>
+    </>
+  )
+}
 
 export default function ProgressDemo() {
   return (
@@ -179,6 +210,16 @@ export default function ProgressDemo() {
         </Case>
         <Case label="w-full" className="w-full">
           <Progress value={60} aria-label="Full width" />
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Changes"
+        layout="stack"
+        note="The fill slides to each new value over --duration-layout, and jumps under reduced motion. Indeterminate sweeps at a constant speed; under reduced motion it pulses in place."
+      >
+        <Case label="value changes" className="w-full max-w-sm">
+          <Changing />
         </Case>
       </Demo>
     </>

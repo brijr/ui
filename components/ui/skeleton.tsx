@@ -1,6 +1,10 @@
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { cn } from "cn"
 
+/**
+ * Holds the space of what is loading. It pulses in opacity only, so it keeps
+ * pulsing under reduced motion.
+ */
 function Skeleton({
   className,
   render,
@@ -10,10 +14,7 @@ function Skeleton({
     "div",
     {
       "data-slot": "skeleton",
-      className: cn(
-        "animate-pulse rounded-md bg-foreground/10 motion-reduce:animate-none",
-        className
-      ),
+      className: cn("animate-pulse rounded-md bg-foreground/10", className),
       ...props,
     },
     render

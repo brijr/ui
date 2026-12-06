@@ -1,7 +1,11 @@
+"use client"
+
+import * as React from "react"
 import { UserIcon } from "lucide-react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 
 import { Case, Demo } from "../demo"
 import { exampleImage } from "../example-image"
@@ -13,6 +17,25 @@ const people = [
 ]
 
 const [ada, grace] = people
+
+/** A fresh URL each time, so the image always arrives after the fallback. */
+function LateImage() {
+  const [load, setLoad] = React.useState(0)
+
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar key={load}>
+        {load > 0 ? (
+          <AvatarImage src={`${ada.src}?load=${load}`} alt={ada.name} />
+        ) : null}
+        <AvatarFallback>{ada.initials}</AvatarFallback>
+      </Avatar>
+      <Button size="sm" variant="outline" onClick={() => setLoad((n) => n + 1)}>
+        Load image
+      </Button>
+    </div>
+  )
+}
 
 export default function AvatarDemo() {
   return (
@@ -26,6 +49,9 @@ export default function AvatarDemo() {
             <AvatarImage src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
+        </Case>
+        <Case label="image · arrives late · fades in">
+          <LateImage />
         </Case>
         <Case label="image · error">
           <Avatar>
