@@ -27,7 +27,7 @@ function HoverCardContent<Payload = unknown>({
       sideOffset={sideOffset}
       className={cn(
         // The arrow hangs outside the popup, so one with an arrow can't scroll.
-        "w-64 max-w-(--available-width) origin-(--transform-origin) overscroll-contain rounded-xl bg-popover p-4 text-sm wrap-break-word text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none not-has-[>[data-slot=hover-card-arrow]]:max-h-(--available-height) not-has-[>[data-slot=hover-card-arrow]]:overflow-y-auto data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        "w-64 max-w-(--available-width) origin-(--transform-origin) overscroll-contain rounded-xl bg-popover p-4 text-sm wrap-break-word text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none not-has-[>[data-slot=hover-card-arrow]]:max-h-(--available-height) not-has-[>[data-slot=hover-card-arrow]]:overflow-y-auto data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:opacity-0 motion-safe:data-ending-style:scale-97 motion-safe:data-starting-style:scale-95",
         className
       )}
       {...props}

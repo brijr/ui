@@ -165,7 +165,9 @@ function TokenInputMenuContent({
     <TriggerMenuContentPrimitive
       sideOffset={sideOffset}
       className={cn(
-        "flex max-h-(--available-height) w-64 max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",
+        // Typing opens and closes this menu, often several times a word, so
+        // it appears and goes at once instead of animating.
+        "flex max-h-(--available-height) w-64 max-w-(--available-width) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none",
         className
       )}
       {...props}
