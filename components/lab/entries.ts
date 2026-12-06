@@ -30,9 +30,11 @@ export const labGroups: LabGroup[] = [
   {
     title: "Forms",
     entries: [
+      { name: "autocomplete", title: "Autocomplete", pin: true },
       { name: "calendar", title: "Calendar" },
       { name: "checkbox", title: "Checkbox" },
       { name: "combobox", title: "Combobox", pin: true },
+      { name: "date-input", title: "Date Input" },
       { name: "date-picker", title: "Date Picker", pin: true },
       { name: "field", title: "Field" },
       { name: "file-input", title: "File Input" },
@@ -50,6 +52,8 @@ export const labGroups: LabGroup[] = [
       { name: "slider", title: "Slider" },
       { name: "switch", title: "Switch" },
       { name: "textarea", title: "Textarea" },
+      { name: "time-input", title: "Time Input" },
+      { name: "token-input", title: "Token Input" },
     ],
   },
   {

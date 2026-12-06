@@ -139,6 +139,7 @@ Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \
 | \`CarouselPrevious\`, \`CarouselNext\`, \`CarouselPlayToggle\` \`variant\`, \`size\` | the same as Button (default \`outline\`, \`icon-sm\`) |
 | \`Carousel\`, \`Timeline\` \`orientation\` | \`horizontal\`, \`vertical\` (Carousel defaults to \`horizontal\`, Timeline to \`vertical\`) |
 | \`TimelineMarker\` \`variant\` | \`default\`, \`success\`, \`warning\`, \`info\`, \`destructive\` |
+| \`TokenInputToken\` \`variant\` | the same as Badge (defaults to \`secondary\`) |
 
 ## Critical differences from Radix / stock shadcn
 

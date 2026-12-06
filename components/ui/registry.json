@@ -655,6 +655,16 @@
       ]
     },
     {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A text field that suggests as you type, where any text is valid, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/input"],
+      "files": [{ "path": "autocomplete.tsx", "type": "registry:ui" }]
+    },
+    {
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
@@ -693,6 +703,16 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "date-input",
+      "type": "registry:ui",
+      "title": "Date Input",
+      "description": "A date typed one part at a time, in the locale's order, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/input"],
+      "files": [{ "path": "date-input.tsx", "type": "registry:ui" }]
     },
     {
       "name": "drawer",
@@ -869,6 +889,32 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "time-input",
+      "type": "registry:ui",
+      "title": "Time Input",
+      "description": "A time of day typed one part at a time, on the locale's clock, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/date-input"],
+      "files": [{ "path": "time-input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "description": "A text field that holds tokens, like mentions and files, with a menu that suggests them, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/badge"],
+      "files": [{ "path": "token-input.tsx", "type": "registry:ui" }]
     },
     {
       "name": "input-group",
