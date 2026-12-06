@@ -50,7 +50,7 @@ const ContextMenuSub = MenuSub
 const ContextMenuItemIcon = MenuItemIcon
 
 const contentClassName =
-  "max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 wrap-anywhere text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
+  "max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 wrap-anywhere text-popover-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) outline-none data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-starting-style:opacity-0 motion-safe:data-ending-style:scale-95 motion-safe:data-starting-style:scale-95"
 
 const indicatorItemClassName =
   "relative flex cursor-default items-center gap-2 rounded-lg py-1.5 ps-8 pe-2 text-sm outline-none select-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground *:data-[slot=menu-shortcut]:ms-auto *:data-[slot=menu-shortcut]:text-xs *:data-[slot=menu-shortcut]:whitespace-nowrap *:data-[slot=menu-shortcut]:text-muted-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
