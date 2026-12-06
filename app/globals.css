@@ -188,14 +188,14 @@
     --elevation-overlay: 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 
-/* Reduced motion turns every duration token off in one place. */
+/*
+ * Reduced motion removes movement, not feedback. Components put scale,
+ * translate and rotate behind motion-safe:, so popups and overlays still fade
+ * and colors still change, all within 200ms. Layout motion (heights, widths,
+ * slides of things already on screen) stops.
+ */
 @media (prefers-reduced-motion: reduce) {
     :root {
-        --duration-state: 0ms;
-        --duration-popup: 0ms;
-        --duration-popup-exit: 0ms;
-        --duration-overlay: 0ms;
-        --duration-overlay-exit: 0ms;
         --duration-layout: 0ms;
     }
 }

@@ -219,7 +219,7 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 
 In a component, reference them with Tailwind's variable shorthand: `shadow-(--elevation-popup)`, `duration-(--duration-popup)`, `ease-(--easing-enter)`. Callers can still override them with ordinary utilities such as `shadow-none`.
 
-Popups and overlays draw their edge as a 1px ring inside the elevation token, so they take no `border`. In dark mode each level becomes a ring, because drop shadows disappear on dark surfaces. Under `prefers-reduced-motion`, every duration token is set to `0ms` in one place.
+Popups and overlays draw their edge as a 1px ring inside the elevation token, so they take no `border`. In dark mode each level becomes a ring, because drop shadows disappear on dark surfaces. Under `prefers-reduced-motion`, movement stops but feedback stays: components put `scale`, `translate` and `rotate` behind `motion-safe:`, so popups and overlays still fade and colors still change, and `--duration-layout` drops to `0ms`.
 
 ```bash
 npm run dev
