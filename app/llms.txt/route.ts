@@ -129,8 +129,10 @@ Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \
 | \`InputGroupAddon\` \`align\` | \`inline-start\`, \`inline-end\`, \`block-start\`, \`block-end\` |
 | \`Field\` \`orientation\` | \`vertical\`, \`horizontal\` |
 | \`Sheet\`, \`Drawer\` \`side\` | \`top\`, \`right\`, \`bottom\`, \`left\` (Sheet defaults to \`right\`, Drawer to \`bottom\`) |
-| \`AlertDialogAction\`, \`AlertDialogCancel\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
+| \`AlertDialogAction\`, \`AlertDialogCancel\`, \`ColorPickerEyeDropper\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`ImageCropperFlip\`, \`ImageCropperRotate\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
 | \`PaginationLink\` \`size\` | the same as Button |
+| \`ChartTooltipContent\` \`indicator\` | \`dot\`, \`line\`, \`dashed\` |
+| \`ColorPickerSwatch\` \`size\` | \`default\`, \`sm\` |
 
 ## Critical differences from Radix / stock shadcn
 

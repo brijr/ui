@@ -31,10 +31,12 @@ export const labGroups: LabGroup[] = [
     entries: [
       { name: "calendar", title: "Calendar" },
       { name: "checkbox", title: "Checkbox" },
+      { name: "color-picker", title: "Color Picker" },
       { name: "combobox", title: "Combobox", pin: true },
       { name: "date-picker", title: "Date Picker", pin: true },
       { name: "field", title: "Field" },
       { name: "file-input", title: "File Input" },
+      { name: "image-cropper", title: "Image Cropper" },
       { name: "input", title: "Input" },
       { name: "input-group", title: "Input Group" },
       { name: "input-otp", title: "Input OTP" },
@@ -96,6 +98,7 @@ export const labGroups: LabGroup[] = [
     entries: [
       { name: "avatar", title: "Avatar" },
       { name: "badge", title: "Badge" },
+      { name: "chart", title: "Chart" },
       { name: "kbd", title: "Kbd" },
       { name: "table", title: "Table" },
     ],

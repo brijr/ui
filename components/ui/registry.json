@@ -677,6 +677,62 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "Picks a color with an area, channel sliders, a text field and presets, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/button", "brijr/ui/input"],
+      "files": [
+        {
+          "path": "color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "description": "Chooses the part of an image to keep, by moving a selection or panning and zooming under a frame, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [
+        {
+          "path": "image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Recharts in the kit's tokens: a container that names each series' color, a tooltip and a legend.",
+      "author": "brijr",
+      "dependencies": ["recharts", "@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [
+        {
+          "path": "chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
