@@ -108,7 +108,7 @@ function CopyStatusIcon({
         <Icon
           key={name}
           data-shown={name === status || undefined}
-          className="col-start-1 row-start-1 scale-30 opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:scale-100 data-shown:opacity-100 data-shown:blur-none"
+          className="col-start-1 row-start-1 opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 data-shown:blur-none motion-safe:not-data-shown:scale-30"
         />
       ))}
     </span>
