@@ -129,6 +129,11 @@ Variants: \`default\`, \`outline\`. Sizes: \`default\`, \`sm\`, \`lg\`. A lone \
 | \`InputGroupAddon\` \`align\` | \`inline-start\`, \`inline-end\`, \`block-start\`, \`block-end\` |
 | \`Field\` \`orientation\` | \`vertical\`, \`horizontal\` |
 | \`Sheet\`, \`Drawer\` \`side\` | \`top\`, \`right\`, \`bottom\`, \`left\` (Sheet defaults to \`right\`, Drawer to \`bottom\`) |
+| \`Sidebar\` \`side\` | \`left\`, \`right\` (defaults to \`left\`; follows the page's direction) |
+| \`Sidebar\` \`collapsible\` | \`offcanvas\`, \`icon\` |
+| \`SidebarMenuButton\` \`size\` | \`default\`, \`sm\`, \`lg\` |
+| \`Toolbar\` \`variant\` | \`default\`, \`outline\` |
+| \`Toolbar\`, \`ToolbarButton\`, \`ToolbarLink\`, \`ToolbarInput\` \`size\` | \`default\`, \`sm\`, \`lg\` |
 | \`AlertDialogAction\`, \`AlertDialogCancel\`, \`CopyButton\`, \`DatePickerPreset\`, \`FileInputTrigger\`, \`InputGroupButton\`, \`MessageAction\`, \`PromptInputAttach\`, \`PromptInputSubmit\`, \`ToastAction\` \`variant\`, \`size\` | the same as Button |
 | \`PaginationLink\` \`size\` | the same as Button |
 

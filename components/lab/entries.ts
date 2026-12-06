@@ -24,6 +24,7 @@ export const labGroups: LabGroup[] = [
       { name: "copy-button", title: "Copy Button" },
       { name: "toggle", title: "Toggle" },
       { name: "toggle-group", title: "Toggle Group" },
+      { name: "toolbar", title: "Toolbar" },
     ],
   },
   {
@@ -79,6 +80,7 @@ export const labGroups: LabGroup[] = [
       { name: "breadcrumb", title: "Breadcrumb" },
       { name: "navigation-menu", title: "Navigation Menu", pin: true },
       { name: "pagination", title: "Pagination" },
+      { name: "sidebar", title: "Sidebar" },
       { name: "tabs", title: "Tabs" },
     ],
   },
