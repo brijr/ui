@@ -65,7 +65,9 @@ function TabsIndicator({
   return (
     <TabsIndicatorPrimitive
       className={cn(
-        "absolute top-(--active-tab-top) left-(--active-tab-left) z-0 h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-background shadow-(--elevation-control) transition-[top,left,width,height] duration-(--duration-layout) ease-(--easing-move) not-data-visible:hidden group-has-focus-visible/tabs-list:transition-none data-[activation-direction=none]:transition-none motion-reduce:transition-none dark:bg-foreground/15",
+        // It slides by transform and resizes to the tab. It doesn't slide into
+        // its first place, or after an arrow key: the marker lands with focus.
+        "absolute top-0 left-0 z-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded-md bg-background shadow-(--elevation-control) duration-(--duration-layout) ease-(--easing-move) not-data-visible:hidden group-has-focus-visible/tabs-list:duration-0 data-[activation-direction=none]:duration-0 motion-safe:transition-[translate,width,height] dark:bg-foreground/15",
         className
       )}
       {...props}
@@ -82,7 +84,7 @@ function TabsTrigger({
   return (
     <TabsTabPrimitive
       className={cn(
-        "relative z-1 inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:text-foreground data-[orientation=vertical]:h-8 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start data-[selected]:text-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5 pointer-coarse:data-[orientation=vertical]:h-11 pointer-coarse:data-[orientation=vertical]:after:inset-y-0 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative z-1 inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-has-focus-visible/tabs-list:duration-0 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:text-foreground data-[orientation=vertical]:h-8 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start data-[selected]:text-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5 pointer-coarse:data-[orientation=vertical]:h-11 pointer-coarse:data-[orientation=vertical]:after:inset-y-0 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

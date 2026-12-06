@@ -59,8 +59,9 @@ function TreeItem({
     <TreeItemPrimitive
       className={cn(
         // Focus stays on the item, which holds its children too, so its own
-        // row draws the ring.
-        "outline-none [&:focus-visible>[data-slot=tree-label]]:ring-3 [&:focus-visible>[data-slot=tree-label]]:ring-ring/50",
+        // row draws the ring. Groups opened from the keyboard, with the arrow
+        // keys, open at once.
+        "outline-none [&:focus-visible_[data-slot=tree-group]]:duration-0 [&:focus-visible_[data-slot=tree-indicator]]:duration-0 [&:focus-visible>[data-slot=tree-label]]:ring-3 [&:focus-visible>[data-slot=tree-label]]:ring-ring/50",
         className
       )}
       {...props}
@@ -79,7 +80,7 @@ function TreeItemLabel({
       className={cn(
         // Rows indent by --tree-level. A leaf skips the indicator's width, so
         // its text lines up with its sibling branches'.
-        "flex w-full min-w-0 cursor-default items-center gap-1.5 rounded-md py-1.5 ps-[calc((var(--tree-level,1)_-_1)*1rem_+_0.5rem)] pe-2 text-start transition-colors outline-none select-none ring-inset not-data-[branch]:ps-[calc((var(--tree-level,1)_-_1)*1rem_+_1.875rem)] hover:bg-accent hover:text-accent-foreground data-[current]:bg-accent data-[current]:font-medium data-[current]:text-accent-foreground data-[pending]:cursor-progress data-[selected]:bg-accent data-[selected]:font-medium data-[selected]:text-accent-foreground forced-colors:data-[current]:bg-[Highlight] forced-colors:data-[current]:text-[HighlightText] forced-colors:data-[current]:forced-color-adjust-none forced-colors:data-[selected]:bg-[Highlight] forced-colors:data-[selected]:text-[HighlightText] forced-colors:data-[selected]:forced-color-adjust-none pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&>span]:min-w-0 [&>span]:truncate",
+        "flex w-full min-w-0 cursor-default items-center gap-1.5 rounded-md py-1.5 ps-[calc((var(--tree-level,1)_-_1)*1rem_+_0.5rem)] pe-2 text-start outline-none select-none ring-inset not-data-[branch]:ps-[calc((var(--tree-level,1)_-_1)*1rem_+_1.875rem)] hover:bg-accent hover:text-accent-foreground data-[current]:bg-accent data-[current]:font-medium data-[current]:text-accent-foreground data-[pending]:cursor-progress data-[selected]:bg-accent data-[selected]:font-medium data-[selected]:text-accent-foreground forced-colors:data-[current]:bg-[Highlight] forced-colors:data-[current]:text-[HighlightText] forced-colors:data-[current]:forced-color-adjust-none forced-colors:data-[selected]:bg-[Highlight] forced-colors:data-[selected]:text-[HighlightText] forced-colors:data-[selected]:forced-color-adjust-none pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&>span]:min-w-0 [&>span]:truncate",
         className
       )}
       {...props}
@@ -100,7 +101,7 @@ function TreeItemIndicator({
   return (
     <TreeItemIndicatorPrimitive
       className={cn(
-        "relative flex size-4 shrink-0 items-center justify-center text-muted-foreground transition-transform duration-(--duration-layout) ease-(--easing-move) data-[expanded]:rotate-90 motion-reduce:transition-none rtl:rotate-180 pointer-coarse:me-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5",
+        "relative flex size-4 shrink-0 items-center justify-center text-muted-foreground duration-(--duration-layout) ease-(--easing-move) data-[expanded]:rotate-90 motion-safe:transition-[rotate] rtl:rotate-180 pointer-coarse:me-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5",
         className
       )}
       {...props}
@@ -150,7 +151,7 @@ function TreeGroup({
   return (
     <TreeGroupPrimitive
       className={cn(
-        "flex h-(--tree-group-height) flex-col gap-px overflow-hidden pt-px transition-[height] duration-(--duration-layout) ease-(--easing-move) data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
+        "flex h-(--tree-group-height) flex-col gap-px overflow-hidden pt-px transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move)",
         className
       )}
       {...props}

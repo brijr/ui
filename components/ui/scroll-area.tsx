@@ -63,7 +63,7 @@ function ScrollBar({
   return (
     <ScrollAreaScrollbarPrimitive
       className={cn(
-        "flex touch-none p-px opacity-0 transition-opacity select-none data-visible:opacity-100 motion-reduce:transition-none data-horizontal:h-2.5 data-horizontal:flex-col data-vertical:w-2.5",
+        "flex touch-none p-px opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-state) select-none data-visible:opacity-100 data-horizontal:h-2.5 data-horizontal:flex-col data-vertical:w-2.5",
         className
       )}
       {...props}
