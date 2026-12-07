@@ -14,6 +14,44 @@ async function optional(name) {
   }
 }
 
+const css = await optional("@eslint/css")
+
+// UI SDK's cascade layer must be declared before Tailwind's, so app styles win over it.
+const layerFirst = {
+  meta: { type: "problem", messages: { layerFirst: 'Put `@import "@ui-sdk/core/layer.css";` on line 1, above `@import "tailwindcss"`. It declares UI SDK\'s cascade layer first, so your styles win over its behavior rules, and hides closed content before the page hydrates.' } },
+  create(context) {
+    return {
+      StyleSheet(node) {
+        const imports = node.children.filter((child) => child.type === "Atrule" && child.name === "import")
+        const text = (child) => context.sourceCode.getText(child)
+        if (!imports.some((child) => /["']tailwindcss["']/.test(text(child)))) return
+        const first = node.children[0]
+        if (first && /@ui-sdk\/core\/layer\.css/.test(text(first))) return
+        context.report({ node: first ?? node, messageId: "layerFirst" })
+      },
+    }
+  },
+}
+
+// Theme colors have light and dark values in :root and .dark. A page that sets its own has no dark value.
+const colorToken = /^--(?:background|foreground|card|popover|primary|secondary|muted|accent|destructive|border|input|ring|brand|success|warning|info|chart-\d|control|sidebar|elevation)(?:-[a-z-]+)?$/
+const themeSelector = /^(?::root|\.dark)$/
+const noTokenOverride = {
+  meta: { type: "problem", messages: { override: "Don't redefine {{name}} here: it has no dark value, so dark mode breaks. Change theme colors in :root and .dark in the global stylesheet, both together, or use the tokens as they are." } },
+  create(context) {
+    return {
+      Rule(node) {
+        if (themeSelector.test(context.sourceCode.getText(node.prelude).trim())) return
+        for (const child of node.block.children) {
+          if (child.type === "Declaration" && colorToken.test(child.property)) {
+            context.report({ node: child, messageId: "override", data: { name: child.property } })
+          }
+        }
+      },
+    }
+  },
+}
+
 const add = (name) => `\`npx shadcn@latest add @brijr/${name}\``
 
 // UI SDK entries that hold helpers, not components.
@@ -122,5 +160,16 @@ export default defineConfig([
       ],
     },
   },
+  ...(css.languages
+    ? [
+        {
+          files: ["**/*.css"],
+          language: "css/css",
+          languageOptions: { tolerant: true },
+          plugins: { css, brijr: { rules: { "layer-first": layerFirst, "no-token-override": noTokenOverride } } },
+          rules: { "brijr/layer-first": "error", "brijr/no-token-override": "error" },
+        },
+      ]
+    : []),
   globalIgnores([".next/**", "out/**", "build/**", "dist/**", "next-env.d.ts"]),
 ])

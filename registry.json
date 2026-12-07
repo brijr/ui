@@ -21,7 +21,7 @@
         "shadcn",
         "tw-animate-css"
       ],
-      "devDependencies": ["@shadcn/lint", "@typescript-eslint/parser"],
+      "devDependencies": ["@shadcn/lint", "@typescript-eslint/parser", "@eslint/css"],
       "registryDependencies": ["brijr/ui/utils", "brijr/ui/font-inter-tight"],
       "files": [
         {

@@ -33,7 +33,7 @@ npx shadcn@latest init ${SITE_URL}
 npx shadcn@latest add @brijr/button @brijr/field @brijr/input @brijr/dialog
 \`\`\`
 
-\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run \`npm run lint\` after UI changes and fix what it reports: each message names the kit component, variant or token to use instead.
+\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run \`npm run lint\` after UI changes and fix what it reports: each message names the kit component, variant or token to use instead. It lints CSS too: it reports a missing UI SDK layer import and theme colors redefined outside \`:root\` and \`.dark\`.
 
 **Required CSS step (manual):** Add \`@import "@ui-sdk/core/layer.css";\` as line 1 of your global stylesheet, above \`@import "tailwindcss";\`. It declares UI SDK's cascade layer first, so app utilities always override its behavior rules, and keeps closed content hidden before hydration:
 
