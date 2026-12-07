@@ -1,4 +1,4 @@
-import { Geist_Mono, Instrument_Sans } from "next/font/google"
+import { Geist_Mono, Manrope } from "next/font/google"
 import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
@@ -49,7 +49,7 @@ export const viewport: Viewport = {
   ],
 }
 
-const fontSans = Instrument_Sans({
+const fontSans = Manrope({
   subsets: ["latin"],
   variable: "--font-sans",
 })

@@ -26,10 +26,7 @@
         "@typescript-eslint/parser",
         "@eslint/css"
       ],
-      "registryDependencies": [
-        "brijr/ui/utils",
-        "brijr/ui/font-instrument-sans"
-      ],
+      "registryDependencies": ["brijr/ui/utils", "brijr/ui/font-manrope"],
       "files": [
         {
           "path": "lint/eslint.config.mjs",
@@ -250,15 +247,15 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "font-instrument-sans",
+      "name": "font-manrope",
       "type": "registry:font",
-      "title": "Instrument Sans",
+      "title": "Manrope",
       "description": "The kit's typeface, loaded as the app's sans font.",
       "author": "brijr",
       "font": {
-        "family": "Instrument Sans",
+        "family": "Manrope",
         "provider": "google",
-        "import": "Instrument_Sans",
+        "import": "Manrope",
         "variable": "--font-sans",
         "subsets": ["latin"]
       }
