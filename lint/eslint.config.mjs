@@ -97,10 +97,6 @@ export default defineConfig([
               message: `brijr/ui already has this component; the list is at https://ui.bridger.to/llms.txt (${add("<name>")}).`,
             },
             {
-              group: ["recharts"],
-              message: `Use <Chart> from @/components/ui/chart (${add("chart")}). It colors series from the chart tokens and animates only when the data changes.`,
-            },
-            {
               group: ["embla-carousel", "embla-carousel-*", "swiper", "swiper/*", "react-slick", "keen-slider", "keen-slider/*"],
               message: `Use <Carousel> from @/components/ui/carousel (${add("carousel")}).`,
             },
