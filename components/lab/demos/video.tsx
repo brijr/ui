@@ -6,16 +6,15 @@ import { Button } from "@/components/ui/button"
 import { Video, VideoControl, YouTubeEmbed } from "@/components/ui/video"
 
 import { Case, Demo } from "../demo"
+import { art } from "../example-image"
 
-const clip =
-  "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower"
-const poster = "/lab/flower-poster.jpg"
+const poster = art.clouds.poster
 
 function Sources() {
   return (
     <>
-      <source src={`${clip}.webm`} type="video/webm" />
-      <source src={`${clip}.mp4`} type="video/mp4" />
+      <source src={art.clouds.webm} type="video/webm" />
+      <source src={art.clouds.mp4} type="video/mp4" />
     </>
   )
 }
@@ -26,7 +25,12 @@ function Embed() {
 
   return (
     <div className="flex w-full flex-col items-start gap-3">
-      <YouTubeEmbed key={round} videoId="aqz-KE-bpKQ" title="Big Buck Bunny" />
+      <YouTubeEmbed
+        key={round}
+        videoId="aqz-KE-bpKQ"
+        title="Big Buck Bunny"
+        poster={art.hudson.src}
+      />
       <Button
         size="sm"
         variant="outline"

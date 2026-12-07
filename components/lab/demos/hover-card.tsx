@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/hover-card"
 
 import { Case, Demo } from "../demo"
-import { exampleImage } from "../example-image"
+import { art } from "../example-image"
 import { Pinned } from "../pin"
 
 // `room` goes around the case, `pad` sits above the caption, so a pinned card
@@ -31,7 +31,7 @@ function Profile() {
   return (
     <div className="flex gap-3">
       <Avatar>
-        <AvatarImage src={exampleImage.src} alt="" />
+        <AvatarImage src={art.avatars.sun} alt="" />
         <AvatarFallback>HG</AvatarFallback>
       </Avatar>
       <div className="flex flex-col gap-1">

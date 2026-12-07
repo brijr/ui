@@ -7,22 +7,11 @@ import { Button } from "@/components/ui/button"
 import { ThemedImage } from "@/components/ui/themed-image"
 
 import { Case, Demo } from "../demo"
+import { art } from "../example-image"
 
-const scene = {
-  light: "/lab/scene-light.svg",
-  dark: "/lab/scene-dark.svg",
-  alt: "Green hills under the sky",
-  width: 640,
-  height: 400,
-}
+const scene = art.themed
 
-const mark = {
-  light: "/lab/mark-light.svg",
-  dark: "/lab/mark-dark.svg",
-  alt: "Acme",
-  width: 120,
-  height: 40,
-}
+const detail = art.themedSmall
 
 /** A fresh URL each time, so the image always arrives late. */
 function LateImage() {
@@ -62,12 +51,15 @@ export default function ThemedImageDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Logo" note="No outline or rounding.">
-        <Case label="outline={false}">
-          <ThemedImage {...mark} outline={false} />
+      <Demo
+        title="No outline"
+        note="For a logo or anything with its own edge: no outline or rounding."
+      >
+        <Case label="outline={false} · size-16">
+          <ThemedImage {...detail} outline={false} className="size-16" />
         </Case>
-        <Case label="outline={false} · h-6">
-          <ThemedImage {...mark} outline={false} className="h-6 w-auto" />
+        <Case label="outline={false} · size-8">
+          <ThemedImage {...detail} outline={false} className="size-8" />
         </Case>
       </Demo>
 

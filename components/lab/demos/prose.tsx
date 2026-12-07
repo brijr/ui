@@ -3,10 +3,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { Prose } from "@/components/ui/prose"
 
 import { Case, Demo } from "../demo"
-import { exampleImage } from "../example-image"
-
-const poster =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='640' height='360' fill='%23e5e5e5'/%3E%3C/svg%3E"
+import { art } from "../example-image"
 
 /** Stands in for an article a CMS or MDX renders: plain HTML, no classes. */
 function Article() {
@@ -60,10 +57,10 @@ function Article() {
       <figure>
         {/* eslint-disable-next-line @next/next/no-img-element -- what an MDX renderer outputs */}
         <img
-          src={exampleImage.src}
-          alt={exampleImage.alt}
-          width={exampleImage.width / 2}
-          height={exampleImage.height / 2}
+          src={art.thistle.src}
+          alt={art.thistle.alt}
+          width={art.thistle.width / 2}
+          height={art.thistle.height / 2}
         />
         <figcaption>
           The new home page leads with a single photograph.
@@ -113,7 +110,16 @@ function Article() {
         language="ts"
       />
       <figure>
-        <video controls muted playsInline preload="none" poster={poster} />
+        <video
+          controls
+          muted
+          playsInline
+          preload="none"
+          poster={art.clouds.poster}
+        >
+          <source src={art.clouds.webm} type="video/webm" />
+          <source src={art.clouds.mp4} type="video/mp4" />
+        </video>
         <figcaption>A walkthrough of the new case study page.</figcaption>
       </figure>
       <p>
@@ -160,7 +166,12 @@ export default function ProseDemo() {
             </ul>
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element -- what an MDX renderer outputs */}
-              <img src={poster} alt="An empty chart" width={320} height={180} />
+              <img
+                src={art.hudson.src}
+                alt={art.hudson.alt}
+                width={320}
+                height={180}
+              />
               <figcaption>Captions drop to text-xs at this size.</figcaption>
             </figure>
           </Prose>

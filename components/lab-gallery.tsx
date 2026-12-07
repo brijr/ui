@@ -11,7 +11,7 @@ import s from "./lab/page.module.css"
 import { LabSection } from "./lab/section"
 import { cn } from "@/lib/utils"
 
-import { exampleImage } from "./lab/example-image"
+import { art } from "./lab/example-image"
 
 import {
   Accordion,
@@ -269,7 +269,7 @@ export function LabGallery() {
       <LabSection title="Avatar & Skeleton">
         <div className={cn(s.spanAll, "flex items-center gap-6")}>
           <Avatar>
-            <AvatarImage src={exampleImage.src} alt="" loading="lazy" />
+            <AvatarImage src={art.avatars.bird} alt="" loading="lazy" />
             <AvatarFallback>AL</AvatarFallback>
           </Avatar>
           <div className="flex items-center gap-3">

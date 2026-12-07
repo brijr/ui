@@ -15,7 +15,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 import { Case, Demo } from "../demo"
-import { exampleImage } from "../example-image"
+import { art } from "../example-image"
 
 const sizes = ["default", "sm"] as const
 
@@ -144,8 +144,8 @@ export default function CardDemo() {
           <Card className="w-full">
             {/* eslint-disable-next-line @next/next/no-img-element -- Card styles a leading <img> */}
             <img
-              src={exampleImage.src}
-              alt={exampleImage.alt}
+              src={art.dusk.src}
+              alt={art.dusk.alt}
               className="aspect-video w-full object-cover"
             />
             <CardHeader>

@@ -3,7 +3,7 @@ import Image from "next/image"
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 
 import { Case, Demo } from "../demo"
-import { exampleImage } from "../example-image"
+import { art } from "../example-image"
 
 const ratios = [
   { label: "16 / 9", value: 16 / 9 },
@@ -23,8 +23,8 @@ function Block({ label }: { label: string }) {
 function Photo() {
   return (
     <Image
-      src={exampleImage.src}
-      alt={exampleImage.alt}
+      src={art.lake.src}
+      alt={art.lake.alt}
       fill
       unoptimized
       loading="eager"

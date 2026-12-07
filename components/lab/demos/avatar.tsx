@@ -8,12 +8,12 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 
 import { Case, Demo } from "../demo"
-import { exampleImage } from "../example-image"
+import { art } from "../example-image"
 
 const people = [
-  { name: "Ada Lovelace", initials: "AL", src: exampleImage.src },
-  { name: "Grace Hopper", initials: "GH", src: exampleImage.src },
-  { name: "Linus Torvalds", initials: "LT", src: exampleImage.src },
+  { name: "Ada Lovelace", initials: "AL", src: art.avatars.bird },
+  { name: "Grace Hopper", initials: "GH", src: art.avatars.tower },
+  { name: "Linus Torvalds", initials: "LT", src: art.avatars.walkers },
 ]
 
 const [ada, grace] = people
