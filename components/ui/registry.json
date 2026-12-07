@@ -1358,6 +1358,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "lightbox",
+      "type": "registry:ui",
+      "title": "Lightbox",
+      "description": "A thumbnail that opens its image at full size over the page, built on UI SDK.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "files": [
+        {
+          "path": "lightbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

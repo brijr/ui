@@ -92,6 +92,7 @@ const demos: Record<string, ComponentType> = {
   "themed-image": dynamic(() => import("./demos/themed-image")),
   prose: dynamic(() => import("./demos/prose")),
   marquee: dynamic(() => import("./demos/marquee")),
+  lightbox: dynamic(() => import("./demos/lightbox")),
 }
 
 /** The page for one entry in `entries.ts`. */
