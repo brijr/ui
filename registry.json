@@ -21,8 +21,15 @@
         "shadcn",
         "tw-animate-css"
       ],
-      "devDependencies": ["@shadcn/lint", "@typescript-eslint/parser", "@eslint/css"],
-      "registryDependencies": ["brijr/ui/utils", "brijr/ui/font-inter-tight"],
+      "devDependencies": [
+        "@shadcn/lint",
+        "@typescript-eslint/parser",
+        "@eslint/css"
+      ],
+      "registryDependencies": [
+        "brijr/ui/utils",
+        "brijr/ui/font-instrument-sans"
+      ],
       "files": [
         {
           "path": "lint/eslint.config.mjs",
@@ -243,15 +250,15 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "font-inter-tight",
+      "name": "font-instrument-sans",
       "type": "registry:font",
-      "title": "Inter Tight",
+      "title": "Instrument Sans",
       "description": "The kit's typeface, loaded as the app's sans font.",
       "author": "brijr",
       "font": {
-        "family": "Inter Tight",
+        "family": "Instrument Sans",
         "provider": "google",
-        "import": "Inter_Tight",
+        "import": "Instrument_Sans",
         "variable": "--font-sans",
         "subsets": ["latin"]
       }

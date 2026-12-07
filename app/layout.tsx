@@ -1,4 +1,4 @@
-import { Geist_Mono, Inter_Tight } from "next/font/google"
+import { Geist_Mono, Instrument_Sans } from "next/font/google"
 import type { Metadata, Viewport } from "next"
 
 import "./globals.css"
@@ -49,7 +49,10 @@ export const viewport: Viewport = {
   ],
 }
 
-const fontSans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans" })
+const fontSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
