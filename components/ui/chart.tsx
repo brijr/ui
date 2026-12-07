@@ -263,9 +263,7 @@ function ChartTooltipContent({
         className
       )}
     >
-      {heading != null && !inline ? (
-        <div className="font-medium">{heading}</div>
-      ) : null}
+      {heading != null && !inline ? <div>{heading}</div> : null}
       <div className="grid gap-1.5">
         {payload
           .filter((item) => item.type !== "none")
@@ -308,15 +306,13 @@ function ChartTooltipContent({
                       )}
                     >
                       <div className="grid min-w-0 gap-1.5 leading-tight">
-                        {inline ? (
-                          <div className="font-medium">{heading}</div>
-                        ) : null}
+                        {inline ? <div>{heading}</div> : null}
                         <span className="text-muted-foreground">
                           {itemConfig?.label ?? item.name}
                         </span>
                       </div>
                       {item.value != null ? (
-                        <span className="font-mono font-medium text-foreground tabular-nums">
+                        <span className="font-mono text-foreground tabular-nums">
                           {typeof item.value === "number"
                             ? item.value.toLocaleString()
                             : String(item.value)}

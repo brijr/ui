@@ -92,7 +92,7 @@ function ProductsPanel() {
             <NavigationMenuLinkIcon>
               <Icon />
             </NavigationMenuLinkIcon>
-            <span className="font-medium">{title}</span>
+            <span>{title}</span>
             <span className="text-muted-foreground">{description}</span>
           </NavigationMenuLink>
         </li>
@@ -306,7 +306,7 @@ export default function NavigationMenuDemo() {
         <Case label="title · description">
           <LinkHost label="title · description">
             <NavigationMenuLink href={href("described")} className="w-56">
-              <span className="font-medium">Analytics</span>
+              <span>Analytics</span>
               <span className="text-muted-foreground">
                 See how people find and use your product.
               </span>
@@ -319,7 +319,7 @@ export default function NavigationMenuDemo() {
               <NavigationMenuLinkIcon>
                 <BookOpenIcon />
               </NavigationMenuLinkIcon>
-              <span className="font-medium">Guides</span>
+              <span>Guides</span>
             </NavigationMenuLink>
           </LinkHost>
         </Case>

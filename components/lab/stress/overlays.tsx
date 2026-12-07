@@ -887,7 +887,7 @@ function HoverCardFixture({ data }: { data: Dataset }) {
         <AvatarFallback>{p.initials}</AvatarFallback>
       </Avatar>
       <div className="flex min-w-0 flex-col gap-1">
-        <span className="font-medium">{p.name}</span>
+        <span>{p.name}</span>
         <span className="text-muted-foreground">{p.email}</span>
         {p.bio ? <p>{p.bio}</p> : null}
       </div>
@@ -999,7 +999,7 @@ function NavigationMenuFixture({ data }: { data: Dataset }) {
                         <NavigationMenuLinkIcon>
                           <SparklesIcon />
                         </NavigationMenuLinkIcon>
-                        <span className="font-medium">{title}</span>
+                        <span>{title}</span>
                         {description ? (
                           <span className="text-muted-foreground">
                             {description}
@@ -1044,7 +1044,7 @@ function SidebarFixture({ data }: { data: Dataset }) {
                     <SparklesIcon className="size-4" aria-hidden="true" />
                   </span>
                   <span className="flex flex-col leading-tight">
-                    <span className="truncate font-medium">{ws.name}</span>
+                    <span className="truncate">{ws.name}</span>
                     <span className="truncate text-xs">{ws.plan}</span>
                   </span>
                   <ChevronsUpDownIcon aria-hidden="true" className="ms-auto" />
@@ -1101,7 +1101,7 @@ function SidebarFixture({ data }: { data: Dataset }) {
                     <AvatarFallback>{p.initials}</AvatarFallback>
                   </Avatar>
                   <span className="flex flex-col leading-tight">
-                    <span className="truncate font-medium">{p.name}</span>
+                    <span className="truncate">{p.name}</span>
                     <span className="truncate text-xs">{p.email}</span>
                   </span>
                   <ChevronsUpDownIcon aria-hidden="true" className="ms-auto" />
@@ -1113,7 +1113,7 @@ function SidebarFixture({ data }: { data: Dataset }) {
         <SidebarInset render={<div />}>
           <div className="flex items-center gap-2 p-4">
             <SidebarTrigger />
-            <span className="truncate text-sm font-medium">{ws.name}</span>
+            <span className="truncate text-sm">{ws.name}</span>
           </div>
         </SidebarInset>
       </SidebarProvider>

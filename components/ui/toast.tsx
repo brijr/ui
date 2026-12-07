@@ -150,7 +150,7 @@ function ToastTitle({
 }) {
   return (
     <ToastTitlePrimitive
-      className={cn("font-medium text-pretty wrap-break-word", className)}
+      className={cn("text-pretty wrap-break-word", className)}
       {...props}
     />
   )

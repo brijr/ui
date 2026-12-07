@@ -47,10 +47,7 @@ function ComboboxFieldLabel({
 }) {
   return (
     <ComboboxLabelPrimitive
-      className={cn(
-        "text-sm font-medium select-none data-disabled:opacity-50",
-        className
-      )}
+      className={cn("text-sm select-none data-disabled:opacity-50", className)}
       {...props}
     />
   )
@@ -326,7 +323,7 @@ function ComboboxChip({
   return (
     <ComboboxChipPrimitive
       className={cn(
-        "flex h-6.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-secondary ps-2 text-xs font-medium text-secondary-foreground outline-none select-none not-has-data-[slot=combobox-chip-remove]:pe-2 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-9",
+        "flex h-6.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-secondary ps-2 text-xs text-secondary-foreground outline-none select-none not-has-data-[slot=combobox-chip-remove]:pe-2 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-9",
         className
       )}
       {...props}
@@ -379,7 +376,7 @@ function ComboboxChipsOverflow({
   return (
     <ComboboxChipsOverflowPrimitive
       className={cn(
-        "shrink-0 px-1 text-xs font-medium text-muted-foreground tabular-nums",
+        "shrink-0 px-1 text-xs text-muted-foreground tabular-nums",
         className
       )}
       {...props}
@@ -538,7 +535,7 @@ function ComboboxSelectAll({
 }) {
   return (
     <ComboboxSelectAllPrimitive
-      className={cn(itemClassName, "font-medium", className)}
+      className={cn(itemClassName, className)}
       {...props}
     />
   )

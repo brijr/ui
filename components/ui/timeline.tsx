@@ -117,7 +117,7 @@ function TimelineTitle({
   return (
     <TimelineTitlePrimitive
       className={cn(
-        "leading-5 font-medium text-pretty wrap-break-word data-[upcoming]:text-muted-foreground",
+        "leading-5 text-pretty wrap-break-word data-[upcoming]:text-muted-foreground",
         className
       )}
       {...props}

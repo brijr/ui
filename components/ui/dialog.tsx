@@ -149,10 +149,7 @@ function DialogTitle({
 }) {
   return (
     <DialogTitlePrimitive
-      className={cn(
-        "text-base leading-snug font-medium text-balance",
-        className
-      )}
+      className={cn("text-base leading-snug text-balance", className)}
       {...props}
     />
   )

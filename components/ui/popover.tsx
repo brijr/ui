@@ -43,7 +43,7 @@ function PopoverTitle({
 }) {
   return (
     <PopoverTitlePrimitive
-      className={cn("font-medium text-balance text-foreground", className)}
+      className={cn("text-balance text-foreground", className)}
       {...props}
     />
   )

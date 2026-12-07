@@ -24,7 +24,7 @@ function RailLink({ item, current }: { item: LabNavItem; current: boolean }) {
       className={cn(
         "block scroll-mt-9 scroll-mb-16 rounded-sm px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         current
-          ? "bg-background font-medium text-foreground"
+          ? "bg-background text-foreground"
           : "text-muted-foreground hover:bg-background/60 hover:text-foreground active:bg-background/60 active:text-foreground"
       )}
     >
@@ -70,7 +70,7 @@ export function LabNav({
             <Link
               href="/"
               prefetch={false}
-              className="mx-2 mt-3 mb-1 flex items-center gap-2 rounded-sm px-2 text-sm font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="mx-2 mt-3 mb-1 flex items-center gap-2 rounded-sm px-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <BrandMark className="h-4 w-auto" />
               brijr/ui

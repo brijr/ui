@@ -359,7 +359,7 @@ function CompleteForm() {
               <Field orientation="horizontal">
                 <RadioGroupItem value={plan.value} />
                 <FieldContent>
-                  <span className="font-medium">{plan.label}</span>
+                  <span>{plan.label}</span>
                   <FieldDescription>{plan.description}</FieldDescription>
                 </FieldContent>
               </Field>
@@ -526,7 +526,7 @@ export default function FieldDemo() {
                 <Field orientation="horizontal">
                   <RadioGroupItem value={plan.value} />
                   <FieldContent>
-                    <span className="font-medium">{plan.label}</span>
+                    <span>{plan.label}</span>
                     <FieldDescription>{plan.description}</FieldDescription>
                   </FieldContent>
                 </Field>

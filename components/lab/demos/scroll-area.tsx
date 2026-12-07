@@ -30,7 +30,7 @@ const albums = [
 function Tags() {
   return (
     <div className="flex flex-col p-3 text-sm">
-      <p className="pb-2 font-medium">Tags</p>
+      <p className="pb-2">Tags</p>
       {tags.map((tag) => (
         <p key={tag} className="border-t py-1.5 font-mono text-xs">
           {tag}

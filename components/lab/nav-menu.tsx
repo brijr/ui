@@ -60,7 +60,7 @@ export function LabNavBar({
       <Link
         href="/"
         prefetch={false}
-        className="relative me-auto flex items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
+        className="relative me-auto flex items-center gap-2 rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
       >
         <BrandMark className="h-4 w-auto" />
         brijr/ui
@@ -112,7 +112,7 @@ export function LabNavBar({
                           className={cn(
                             "flex min-h-11 scroll-mt-10 items-center rounded-md px-2 py-1 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
                             pathname === item.href
-                              ? "bg-muted font-medium"
+                              ? "bg-muted"
                               : "hover:bg-muted/50 active:bg-muted"
                           )}
                         >

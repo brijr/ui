@@ -68,7 +68,7 @@ export default function Comments({
                   </Avatar>
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-baseline gap-x-2">
-                      <span dir="auto" className="font-medium wrap-anywhere">
+                      <span dir="auto" className="wrap-anywhere">
                         {comment.name}
                       </span>
                       <span className="text-xs text-muted-foreground">

@@ -175,7 +175,7 @@ export default function CardDemo() {
               </CardAction>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-medium tabular-nums">$48,210.00</p>
+              <p className="text-2xl tabular-nums">$48,210.00</p>
             </CardContent>
           </Card>
         </Case>
@@ -270,7 +270,7 @@ export default function CardDemo() {
                 <CardDescription>{plan.note}</CardDescription>
               </CardHeader>
               <CardContent className="flex-1">
-                <p className="text-2xl font-medium">{plan.price}</p>
+                <p className="text-2xl">{plan.price}</p>
               </CardContent>
               <CardFooter>
                 <Button

@@ -156,10 +156,7 @@ export default function SliderDemo() {
             thumbLabels={["Minimum price", "Maximum price"]}
           >
             <div className="flex items-center justify-between gap-4">
-              <span
-                id="slider-demo-price-label"
-                className="text-sm font-medium"
-              >
+              <span id="slider-demo-price-label" className="text-sm">
                 Price
               </span>
               <SliderValue />

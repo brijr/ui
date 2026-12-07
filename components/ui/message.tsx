@@ -111,7 +111,7 @@ function MessageHeader({
     {
       "data-slot": "message-header",
       className: cn(
-        "flex min-w-0 items-center gap-2 text-sm font-medium [&_time]:text-xs [&_time]:font-normal [&_time]:text-muted-foreground",
+        "flex min-w-0 items-center gap-2 text-sm [&_time]:text-xs [&_time]:text-muted-foreground",
         className
       ),
       ...props,

@@ -200,7 +200,7 @@ function DrawerTitle({
   return (
     <DrawerTitlePrimitive
       className={cn(
-        "text-base leading-snug font-medium text-balance text-foreground",
+        "text-base leading-snug text-balance text-foreground",
         className
       )}
       {...props}

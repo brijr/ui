@@ -85,10 +85,7 @@ function EmptyTitle({
     "div",
     {
       "data-slot": "empty-title",
-      className: cn(
-        "font-medium text-balance wrap-anywhere text-foreground",
-        className
-      ),
+      className: cn("text-balance wrap-anywhere text-foreground", className),
       ...props,
     },
     render

@@ -132,7 +132,7 @@ export default function FilterList({
                   key={project.name}
                   className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
                 >
-                  <span className="truncate font-medium">{project.name}</span>
+                  <span className="truncate">{project.name}</span>
                   <Badge
                     variant={variants[project.status as keyof typeof variants]}
                   >

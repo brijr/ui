@@ -52,7 +52,7 @@ function AlertTitle({
     "div",
     {
       "data-slot": "alert-title",
-      className: cn("col-start-2 min-h-4 font-medium text-balance", className),
+      className: cn("col-start-2 min-h-4 text-balance", className),
       ...props,
     },
     render

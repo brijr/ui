@@ -581,7 +581,7 @@ function CarouselFixture({ data }: { data: Dataset }) {
                   <span className="text-xs text-muted-foreground tabular-nums">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-lg font-medium">{name}</span>
+                  <span className="text-lg">{name}</span>
                 </div>
               </CarouselItem>
             ))}

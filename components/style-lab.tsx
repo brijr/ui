@@ -182,7 +182,7 @@ export function StyleLab() {
       </LabSection>
 
       <LabSection title="Type">
-        <p className={cn(s.spanAll, "text-lg font-medium tracking-tight")}>
+        <p className={cn(s.spanAll, "text-lg tracking-tight")}>
           Statement size for the page title only.
         </p>
         <p className={cn(s.spanAll, "text-sm text-pretty")}>

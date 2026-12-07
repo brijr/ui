@@ -68,7 +68,7 @@ export default function ToastDemo() {
           <Toast>
             <span
               aria-hidden="true"
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs"
             >
               {(item.data as { initials: string }).initials}
             </span>

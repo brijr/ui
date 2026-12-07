@@ -69,10 +69,7 @@ function TableFooter({
     "tfoot",
     {
       "data-slot": "table-footer",
-      className: cn(
-        "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
-        className
-      ),
+      className: cn("border-t bg-muted/50 [&>tr]:last:border-b-0", className),
       ...props,
     },
     render
@@ -108,7 +105,7 @@ function TableHead({
     {
       "data-slot": "table-head",
       className: cn(
-        "h-10 px-2.5 text-start align-middle font-medium whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pe-0",
+        "h-10 px-2.5 text-start align-middle whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pe-0",
         className
       ),
       ...props,

@@ -60,10 +60,7 @@ function AutocompleteFieldLabel({
 }) {
   return (
     <AutocompleteLabelPrimitive
-      className={cn(
-        "text-sm font-medium select-none data-disabled:opacity-50",
-        className
-      )}
+      className={cn("text-sm select-none data-disabled:opacity-50", className)}
       {...props}
     />
   )

@@ -105,7 +105,7 @@ export default function InvitePeople({
             </div>
           </form>
           <div className="flex flex-col gap-1">
-            <h4 id={pending} aria-live="polite" className="font-medium">
+            <h4 id={pending} aria-live="polite">
               {invites.length > 0
                 ? `${invites.length} pending`
                 : "No pending invites"}

@@ -98,10 +98,7 @@ function ProgressLabel({
   className?: string
 }) {
   return (
-    <ProgressLabelPrimitive
-      className={cn("text-sm font-medium", className)}
-      {...props}
-    />
+    <ProgressLabelPrimitive className={cn("text-sm", className)} {...props} />
   )
 }
 

@@ -178,7 +178,7 @@ export default function AvatarDemo() {
               <AvatarFallback aria-hidden>{ada.initials}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col">
-              <span className="text-sm font-medium">{ada.name}</span>
+              <span className="text-sm">{ada.name}</span>
               <span className="text-sm text-muted-foreground">
                 ada@example.com
               </span>
@@ -191,7 +191,7 @@ export default function AvatarDemo() {
               <AvatarImage loading="lazy" src={grace.src} alt="" />
               <AvatarFallback aria-hidden>{grace.initials}</AvatarFallback>
             </Avatar>
-            <span className="text-sm font-medium">{grace.name}</span>
+            <span className="text-sm">{grace.name}</span>
             <Badge variant="secondary">Admin</Badge>
           </div>
         </Case>
@@ -200,7 +200,7 @@ export default function AvatarDemo() {
             <Avatar>
               <AvatarFallback aria-hidden>MW</AvatarFallback>
             </Avatar>
-            <span className="truncate text-sm font-medium">
+            <span className="truncate text-sm">
               Maximilian Wolfeschlegelsteinhausenbergerdorff
             </span>
           </div>

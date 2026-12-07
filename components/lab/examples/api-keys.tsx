@@ -101,7 +101,7 @@ export default function ApiKeys({ start = issued }: { start?: Key[] }) {
                     className="flex items-center gap-2 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span className="min-w-0 wrap-break-word">
                           {key.name}
                         </span>

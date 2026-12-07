@@ -90,12 +90,7 @@ function MeterLabel({
 }: Omit<React.ComponentProps<typeof MeterLabelPrimitive>, "className"> & {
   className?: string
 }) {
-  return (
-    <MeterLabelPrimitive
-      className={cn("text-sm font-medium", className)}
-      {...props}
-    />
-  )
+  return <MeterLabelPrimitive className={cn("text-sm", className)} {...props} />
 }
 
 function MeterValue({

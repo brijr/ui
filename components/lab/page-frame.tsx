@@ -35,7 +35,7 @@ export function LabPageFrame({
       <header className={s.header}>
         <div className={s.headerInner}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 className="text-lg font-medium tracking-tight">{title}</h1>
+            <h1 className="text-lg tracking-tight">{title}</h1>
             {command ? (
               <div className="order-last flex w-full min-w-0 items-center gap-1 sm:order-none sm:w-auto sm:flex-1">
                 <code className="truncate font-mono text-xs text-muted-foreground">
@@ -161,7 +161,7 @@ function Contents({
               className={cn(
                 "block rounded-sm px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                 current === section.id
-                  ? "font-medium text-foreground"
+                  ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >

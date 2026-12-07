@@ -14,7 +14,7 @@ export function LabSection({
 }) {
   return (
     <section id={sectionId(title)} className={s.section}>
-      <h2 className="text-base font-medium">{title}</h2>
+      <h2 className="text-base">{title}</h2>
       <div className={s.body}>{children}</div>
     </section>
   )

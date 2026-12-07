@@ -65,7 +65,7 @@ export default function TableDemo() {
                   data-state={invoice.id === "INV-002" ? "selected" : undefined}
                 >
                   <TableCell>
-                    <span className="font-medium">{invoice.id}</span>
+                    <span>{invoice.id}</span>
                   </TableCell>
                   <TableCell>
                     <Badge
@@ -137,7 +137,7 @@ export default function TableDemo() {
                     />
                   </TableCell>
                   <TableCell>
-                    <span className="font-medium">{name}</span>
+                    <span>{name}</span>
                   </TableCell>
                   <TableCell>{email}</TableCell>
                   <TableCell>{role}</TableCell>
@@ -217,7 +217,7 @@ export default function TableDemo() {
               {["api", "web", "worker"].map((service, row) => (
                 <TableRow key={service}>
                   <TableCell>
-                    <span className="font-medium">{service}</span>
+                    <span>{service}</span>
                   </TableCell>
                   {regions.map((region, col) => (
                     <TableCell key={region} className="text-right">

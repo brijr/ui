@@ -70,7 +70,7 @@ function AppSidebar({
                 <SparklesIcon className="size-4" aria-hidden="true" />
               </span>
               <span className="flex flex-col leading-tight">
-                <span className="truncate font-medium">Acme</span>
+                <span className="truncate">Acme</span>
                 <span className="truncate text-xs">Enterprise</span>
               </span>
             </SidebarMenuButton>
@@ -158,7 +158,7 @@ function Page({ title, trigger }: { title: string; trigger: "start" | "end" }) {
     <>
       <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
         {trigger === "start" ? <SidebarTrigger /> : null}
-        <span className="flex-1 truncate text-sm font-medium">{title}</span>
+        <span className="flex-1 truncate text-sm">{title}</span>
         {trigger === "end" ? (
           <SidebarTrigger>
             <PanelRightIcon aria-hidden="true" className="rtl:rotate-180" />

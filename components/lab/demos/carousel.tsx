@@ -25,7 +25,7 @@ function Tile({ name, index }: { name: string; index: number }) {
       <span className="text-xs text-muted-foreground tabular-nums">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <span className="text-lg font-medium">{name}</span>
+      <span className="text-lg">{name}</span>
     </div>
   )
 }
@@ -233,7 +233,7 @@ export default function CarouselDemo() {
                         <span className="text-xs text-muted-foreground tabular-nums">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-lg font-medium">{name}</span>
+                        <span className="text-lg">{name}</span>
                       </div>
                     </CarouselItem>
                   ))}

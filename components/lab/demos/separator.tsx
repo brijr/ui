@@ -29,7 +29,7 @@ export default function SeparatorDemo() {
         <Case label="horizontal" className="w-72">
           <div className="flex w-full flex-col gap-3 text-sm">
             <div>
-              <p className="font-medium">Hollis Grant</p>
+              <p>Hollis Grant</p>
               <p className="text-muted-foreground">Design engineer</p>
             </div>
             <Separator />
@@ -119,9 +119,7 @@ export default function SeparatorDemo() {
               <div key={stat.label} className="flex items-stretch gap-4">
                 {index > 0 ? <Separator orientation="vertical" /> : null}
                 <div className="flex flex-col">
-                  <span className="text-lg font-medium tabular-nums">
-                    {stat.value}
-                  </span>
+                  <span className="text-lg tabular-nums">{stat.value}</span>
                   <span className="text-xs text-muted-foreground">
                     {stat.label}
                   </span>

@@ -219,7 +219,7 @@ export default function RadioGroupDemo() {
         </Case>
         <Case label="with descriptions" className="w-full max-w-sm">
           <div className="flex w-full flex-col gap-3">
-            <p id="radio-group-demo-plan" className="text-sm font-medium">
+            <p id="radio-group-demo-plan" className="text-sm">
               Plan
             </p>
             <RadioGroup
@@ -251,7 +251,7 @@ export default function RadioGroupDemo() {
         </Case>
         <Case label="aria-invalid · error text">
           <div className="flex flex-col gap-3">
-            <p id="radio-group-demo-invalid" className="text-sm font-medium">
+            <p id="radio-group-demo-invalid" className="text-sm">
               Contact method
             </p>
             <RadioGroup

@@ -139,10 +139,7 @@ function CalendarHeading({
   return (
     <CalendarHeadingPrimitive
       render={render}
-      className={cn(
-        "flex-1 text-center text-sm font-medium tabular-nums",
-        className
-      )}
+      className={cn("flex-1 text-center text-sm tabular-nums", className)}
       {...props}
     />
   )

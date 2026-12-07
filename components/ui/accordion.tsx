@@ -53,7 +53,7 @@ function AccordionTrigger({
     <AccordionHeaderPrimitive className="flex" render={header}>
       <AccordionTriggerPrimitive
         className={cn(
-          "group/accordion-trigger flex min-w-0 flex-1 items-center justify-between gap-4 rounded-md py-3.5 text-start text-sm font-medium wrap-anywhere underline-offset-4 outline-none select-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:underline data-disabled:pointer-events-none data-disabled:opacity-50",
+          "group/accordion-trigger flex min-w-0 flex-1 items-center justify-between gap-4 rounded-md py-3.5 text-start text-sm wrap-anywhere underline-offset-4 outline-none select-none hover:underline focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:underline data-disabled:pointer-events-none data-disabled:opacity-50",
           className
         )}
         {...props}

@@ -73,7 +73,7 @@ export default function OrderSummary({ start = cart }: { start?: Item[] }) {
                   className="flex flex-wrap items-center gap-x-3 gap-y-2"
                 >
                   <div className="min-w-40 flex-1 wrap-break-word">
-                    <p className="font-medium">{item.name}</p>
+                    <p>{item.name}</p>
                     <p className="text-muted-foreground">
                       {[item.detail, dollars(item.price)]
                         .filter(Boolean)
@@ -132,7 +132,7 @@ export default function OrderSummary({ start = cart }: { start?: Item[] }) {
         )}
       </CardContent>
       <CardFooter className="justify-between gap-2">
-        <span aria-live="polite" className="font-medium tabular-nums">
+        <span aria-live="polite" className="tabular-nums">
           <span className="font-normal text-muted-foreground">Total</span>{" "}
           {dollars(total)}
         </span>

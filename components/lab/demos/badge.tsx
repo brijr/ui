@@ -134,7 +134,7 @@ export default function BadgeDemo() {
       <Demo title="Inline">
         <Case label="next to a heading">
           <div className="flex items-center gap-2">
-            <h3 className="text-base font-medium">Billing</h3>
+            <h3 className="text-base">Billing</h3>
             <Badge variant="secondary">Beta</Badge>
           </div>
         </Case>

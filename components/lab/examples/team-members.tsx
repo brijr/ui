@@ -91,9 +91,7 @@ export default function TeamMembers({ people = team }: { people?: Member[] }) {
                 </Avatar>
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="min-w-0 font-medium wrap-break-word">
-                      {name}
-                    </span>
+                    <span className="min-w-0 wrap-break-word">{name}</span>
                     <Badge variant={role === "Owner" ? "secondary" : "outline"}>
                       {role}
                     </Badge>

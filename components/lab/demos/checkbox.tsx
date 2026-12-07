@@ -141,7 +141,7 @@ export default function CheckboxDemo() {
       >
         <Case label="parent · indeterminate">
           <div className="flex flex-col gap-3">
-            <p id="checkbox-demo-toppings" className="text-sm font-medium">
+            <p id="checkbox-demo-toppings" className="text-sm">
               Toppings
             </p>
             <CheckboxGroup
@@ -166,10 +166,7 @@ export default function CheckboxDemo() {
         </Case>
         <Case label="group · disabled">
           <div className="flex flex-col gap-3">
-            <p
-              id="checkbox-demo-toppings-disabled"
-              className="text-sm font-medium"
-            >
+            <p id="checkbox-demo-toppings-disabled" className="text-sm">
               Toppings
             </p>
             <CheckboxGroup

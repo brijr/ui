@@ -59,7 +59,7 @@ export function LabShell({ children }: { children: React.ReactNode }) {
     <div className="lg:flex">
       <a
         href="#main"
-        className="fixed top-2 left-2 z-20 -translate-y-16 rounded-md bg-background px-3 py-2 text-sm font-medium shadow-(--elevation-popup) outline-none focus:translate-y-0 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="fixed top-2 left-2 z-20 -translate-y-16 rounded-md bg-background px-3 py-2 text-sm shadow-(--elevation-popup) outline-none focus:translate-y-0 focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         Skip to content
       </a>
@@ -126,7 +126,7 @@ function PagerLink({
       )}
     >
       <span className="font-mono text-xs text-muted-foreground">{label}</span>
-      <span className="font-medium decoration-brand underline-offset-4 group-hover:underline group-active:underline">
+      <span className="decoration-brand underline-offset-4 group-hover:underline group-active:underline">
         {page.title}
       </span>
     </Link>

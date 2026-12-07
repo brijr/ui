@@ -889,7 +889,7 @@ function RadioFixture({ data }: { data: Dataset }) {
                 <Field orientation="horizontal" className="w-full">
                   <RadioGroupItem value={item.value} />
                   <FieldContent>
-                    <span className="font-medium">{item.label}</span>
+                    <span>{item.label}</span>
                     {item.description ? (
                       <FieldDescription>{item.description}</FieldDescription>
                     ) : null}

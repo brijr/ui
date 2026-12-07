@@ -25,7 +25,7 @@ const sides = [
 
 const aligns = ["start", "center", "end"] as const
 
-const link = "font-medium underline underline-offset-4"
+const link = "underline underline-offset-4"
 
 function Profile() {
   return (
@@ -35,7 +35,7 @@ function Profile() {
         <AvatarFallback>HG</AvatarFallback>
       </Avatar>
       <div className="flex flex-col gap-1">
-        <p className="font-medium">Hollis Grant</p>
+        <p>Hollis Grant</p>
         <p className="text-muted-foreground">
           Design engineer on the payments team.
         </p>
@@ -93,7 +93,7 @@ export default function HoverCardDemo() {
                       Release notes for version 4.2, published last week
                     </HoverCardTrigger>
                     <HoverCardContent align={align} className="w-56">
-                      <p className="font-medium">align {align}</p>
+                      <p>align {align}</p>
                       <p className="text-muted-foreground">
                         Lines up with the link’s {align}.
                       </p>
@@ -152,7 +152,7 @@ export default function HoverCardDemo() {
               Long
             </HoverCardTrigger>
             <HoverCardContent>
-              <p className="font-medium">Billing migration</p>
+              <p>Billing migration</p>
               <p className="text-muted-foreground">
                 Moves every workspace from monthly invoices to usage-based
                 billing. Workspaces on annual plans keep their current terms

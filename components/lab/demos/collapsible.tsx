@@ -25,7 +25,7 @@ function Repos({
       className="flex w-72 flex-col"
     >
       <div className="flex items-center justify-between gap-4 px-3">
-        <span className="text-sm font-medium">4 starred repositories</span>
+        <span className="text-sm">4 starred repositories</span>
         <CollapsibleTrigger
           render={<Button variant="ghost" size="icon-sm" />}
           aria-label="Repositories"

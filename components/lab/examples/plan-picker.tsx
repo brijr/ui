@@ -82,7 +82,7 @@ export default function PlanPicker({
                 <Field orientation="horizontal" className="w-full">
                   <RadioGroupItem value={item.value} />
                   <FieldContent>
-                    <span className="flex justify-between gap-2 font-medium">
+                    <span className="flex justify-between gap-2">
                       {item.label}
                       <span className="tabular-nums">{price(item.month)}</span>
                     </span>
