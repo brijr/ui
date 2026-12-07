@@ -18,7 +18,12 @@ function AspectRatio({
     {
       "data-slot": "aspect-ratio",
       style: { aspectRatio: ratio, ...style },
-      className: cn("relative w-full", className),
+      className: cn(
+        // A photo gets a faint inner edge, so a light one doesn't bleed into
+        // the page; it follows the image's own rounding.
+        "relative w-full *:[img,video]:outline-1 *:[img,video]:-outline-offset-1 *:[img,video]:outline-black/10 dark:*:[img,video]:outline-white/10",
+        className
+      ),
       ...props,
     },
     render
