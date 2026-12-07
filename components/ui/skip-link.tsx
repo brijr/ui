@@ -1,0 +1,53 @@
+"use client"
+
+import * as React from "react"
+import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import { cn } from "cn"
+
+/**
+ * The first thing in the page for keyboard users: hidden until it has focus,
+ * then a pill at the top that jumps past the header. Point `href` at the
+ * main content's id.
+ */
+function SkipLink({
+  href = "#main",
+  className,
+  render,
+  children = "Skip to content",
+  onClick,
+  ...props
+}: Omit<PartProps<"a">, "className" | "children"> & {
+  className?: string
+  children?: React.ReactNode
+}) {
+  return renderElement(
+    "a",
+    {
+      "data-slot": "skip-link",
+      href,
+      className: cn(
+        "fixed start-2 top-2 z-50 rounded-full bg-background px-3 py-1.5 text-sm text-foreground shadow-(--elevation-popup) outline-none not-focus:sr-only focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
+        className
+      ),
+      // The browser follows the hash; focus goes along too, so the next Tab
+      // starts after the header in every browser.
+      onClick(event: React.MouseEvent<HTMLAnchorElement>) {
+        onClick?.(event)
+        if (event.defaultPrevented || !href.startsWith("#")) return
+        const target = document.getElementById(
+          decodeURIComponent(href.slice(1))
+        )
+        if (!target) return
+        if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+          target.setAttribute("tabindex", "-1")
+        }
+        target.focus()
+      },
+      children,
+      ...props,
+    },
+    render
+  )
+}
+
+export { SkipLink }

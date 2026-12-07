@@ -129,6 +129,20 @@ export const labGroups: LabGroup[] = [
     ],
   },
   {
+    title: "Website",
+    entries: [
+      { name: "marquee", title: "Marquee" },
+      { name: "mobile-nav", title: "Mobile Nav" },
+      { name: "prose", title: "Prose" },
+      { name: "share-button", title: "Share Button" },
+      { name: "site-header", title: "Site Header" },
+      { name: "skip-link", title: "Skip Link" },
+      { name: "theme-toggle", title: "Theme Toggle" },
+      { name: "themed-image", title: "Themed Image" },
+      { name: "video", title: "Video" },
+    ],
+  },
+  {
     title: "AI",
     entries: [
       { name: "code-block", title: "Code Block" },

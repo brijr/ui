@@ -1,0 +1,116 @@
+"use client"
+
+import * as React from "react"
+
+import { ShareButton } from "@/components/ui/share-button"
+
+import { Case, Demo } from "../demo"
+
+const url = "https://ui.bridger.to/lab/share-button"
+
+/** Hides the share sheet for one press, so it copies instead. */
+function skipSheetOnce() {
+  if (!("share" in navigator)) return
+  Object.defineProperty(navigator, "share", {
+    configurable: true,
+    value: undefined,
+  })
+  setTimeout(() => Reflect.deleteProperty(navigator, "share"))
+}
+
+/** Makes the next copy fail, as a browser without permission does. */
+function refuseOnce() {
+  const { clipboard } = navigator
+  // Without HTTPS there is no clipboard, and it fails by itself.
+  if (!clipboard) return
+  Object.defineProperty(clipboard, "writeText", {
+    configurable: true,
+    value: () => {
+      Reflect.deleteProperty(clipboard, "writeText")
+      return Promise.reject(new DOMException("Not allowed", "NotAllowedError"))
+    },
+  })
+}
+
+export default function ShareButtonDemo() {
+  const [shared, setShared] = React.useState("")
+  const [copied, setCopied] = React.useState("")
+  const [error, setError] = React.useState("")
+
+  return (
+    <>
+      <Demo
+        title="Icon"
+        note="On a phone it opens the share sheet. Where there is none, it copies the link and screen readers hear “Link copied”."
+      >
+        {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
+          <Case key={size} label={size}>
+            <ShareButton url={url} size={size} />
+          </Case>
+        ))}
+        <Case label="outline">
+          <ShareButton url={url} variant="outline" />
+        </Case>
+        <Case label="disabled">
+          <ShareButton url={url} disabled />
+        </Case>
+      </Demo>
+
+      <Demo title="Text" note="Children make it a text button.">
+        <Case label="sm">
+          <ShareButton url={url} variant="outline">
+            Share
+          </ShareButton>
+        </Case>
+        <Case label="default">
+          <ShareButton url={url} variant="secondary" size="default">
+            Share this page
+          </ShareButton>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Behavior"
+        note="The last two skip the share sheet, to show the copy result."
+      >
+        <Case label="title · text · onShared · onCopied">
+          <ShareButton
+            variant="outline"
+            title="Share Button"
+            text="Opens the share sheet, or copies the link."
+            onShared={(data) => setShared(data.url ?? "")}
+            onCopied={setCopied}
+          >
+            Share this page
+          </ShareButton>
+          <output className="text-sm text-muted-foreground">
+            {shared ? `Shared ${shared}.` : copied ? `Copied ${copied}.` : null}
+          </output>
+        </Case>
+        <Case label="copied">
+          <ShareButton variant="outline" url={url} onClick={skipSheetOnce}>
+            Share
+          </ShareButton>
+        </Case>
+        <Case label="failed · onCopyError">
+          <ShareButton
+            variant="outline"
+            url={url}
+            onClick={() => {
+              skipSheetOnce()
+              refuseOnce()
+            }}
+            onCopyError={(reason) =>
+              setError(reason instanceof Error ? reason.name : "Error")
+            }
+          >
+            Share
+          </ShareButton>
+          <output className="text-sm text-muted-foreground">
+            {error ? `Failed: ${error}.` : null}
+          </output>
+        </Case>
+      </Demo>
+    </>
+  )
+}

@@ -1007,7 +1007,11 @@
       "description": "Typography and parts for rendered Markdown. Bring your own parser.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "registryDependencies": ["brijr/ui/code-block", "brijr/ui/scroll-area"],
+      "registryDependencies": [
+        "brijr/ui/code-block",
+        "brijr/ui/prose",
+        "brijr/ui/scroll-area"
+      ],
       "files": [
         {
           "path": "markdown.tsx",
@@ -1216,6 +1220,141 @@
       "files": [
         {
           "path": "chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:ui",
+      "title": "Site Header",
+      "description": "A page header that marks itself once the page scrolls, for a sticky site header.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [
+        {
+          "path": "site-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "mobile-nav",
+      "type": "registry:ui",
+      "title": "Mobile Nav",
+      "description": "A menu button that opens the site's links in a sheet on small screens, and closes when a link is chosen.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/sheet", "brijr/ui/button"],
+      "files": [
+        {
+          "path": "mobile-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:ui",
+      "title": "Theme Toggle",
+      "description": "A button that switches between light and dark, and returns to the system scheme when it matches.",
+      "author": "brijr",
+      "dependencies": ["cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [
+        {
+          "path": "theme-toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skip-link",
+      "type": "registry:ui",
+      "title": "Skip Link",
+      "description": "A link that appears on focus and moves keyboard focus past the header to the main content.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "cn"],
+      "files": [
+        {
+          "path": "skip-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-button",
+      "type": "registry:ui",
+      "title": "Share Button",
+      "description": "Opens the device's share sheet, or copies the link where there is none.",
+      "author": "brijr",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["brijr/ui/button", "brijr/ui/copy-button"],
+      "files": [
+        {
+          "path": "share-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "type": "registry:ui",
+      "title": "Video",
+      "description": "A video that reserves its space, pauses off screen and for reduced motion, plus a YouTube embed that loads on play.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "files": [
+        {
+          "path": "video.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "themed-image",
+      "type": "registry:ui",
+      "title": "Themed Image",
+      "description": "An image with a light and a dark version that follows the page's theme.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "files": [
+        {
+          "path": "themed-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prose",
+      "type": "registry:ui",
+      "title": "Prose",
+      "description": "Styles rendered HTML or MDX, such as an article or a docs page, with the kit's type and colors.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "prose.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "A row that scrolls on a loop, with a pause control, and stands still for reduced motion.",
+      "author": "brijr",
+      "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/button"],
+      "files": [
+        {
+          "path": "marquee.tsx",
           "type": "registry:ui"
         }
       ]

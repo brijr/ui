@@ -1,0 +1,109 @@
+"use client"
+
+import * as React from "react"
+import { Share2Icon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { CopyStatusIcon, useCopyStatus } from "@/components/ui/copy-button"
+
+/**
+ * Opens the device's share sheet. Where there is none, or it can't take the
+ * link, it copies the link and shows and announces the result.
+ * With children it is a text button; without, it is an icon named by `label`.
+ */
+function ShareButton({
+  url,
+  title,
+  text,
+  label = "Share",
+  copiedLabel = "Link copied",
+  failedLabel = "Couldn’t copy the link",
+  onShared,
+  onCopied,
+  onCopyError,
+  onClick,
+  variant = "ghost",
+  size,
+  children,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof Button>,
+  "title" | "aria-label" | "children"
+> & {
+  /** The link to share. Defaults to the page's address when pressed. */
+  url?: string
+  /** The title the share sheet passes on, such as the page's heading. */
+  title?: string
+  /** A line of text the share sheet passes on with the link. */
+  text?: string
+  /** The icon button's accessible name. */
+  label?: string
+  /** What screen readers hear after copying. */
+  copiedLabel?: string
+  /** What screen readers hear when the browser refuses to copy. */
+  failedLabel?: string
+  /** Runs once the share sheet has sent the link. */
+  onShared?: (data: ShareData) => void
+  onCopied?: (url: string) => void
+  onCopyError?: (error: unknown) => void
+  children?: React.ReactNode
+}) {
+  const [status, finish] = useCopyStatus()
+  // A second press while the sheet is open would fail, so it waits.
+  const sharing = React.useRef(false)
+
+  async function share() {
+    if (sharing.current) return
+    const link = url ?? window.location.href
+    const data: ShareData = { url: link, title, text }
+
+    if (
+      typeof navigator.share === "function" &&
+      (!navigator.canShare || navigator.canShare(data))
+    ) {
+      sharing.current = true
+      try {
+        await navigator.share(data)
+        onShared?.(data)
+        return
+      } catch (error) {
+        // Closing the sheet is a choice, not a failure.
+        if (error instanceof DOMException && error.name === "AbortError") return
+      } finally {
+        sharing.current = false
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(link)
+    } catch (error) {
+      finish("failed", failedLabel)
+      onCopyError?.(error)
+      return
+    }
+    finish("copied", copiedLabel)
+    onCopied?.(link)
+  }
+
+  return (
+    <Button
+      variant={variant}
+      size={size ?? (children == null ? "icon-sm" : "sm")}
+      data-status={status}
+      aria-label={children == null ? label : undefined}
+      onClick={(event, details) => {
+        onClick?.(event, details)
+        if (!event.defaultPrevented) void share()
+      }}
+      {...props}
+    >
+      <CopyStatusIcon
+        status={status}
+        icon={Share2Icon}
+        data-icon={children == null ? undefined : "inline-start"}
+      />
+      {children}
+    </Button>
+  )
+}
+
+export { ShareButton }

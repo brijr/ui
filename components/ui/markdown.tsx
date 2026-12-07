@@ -6,6 +6,7 @@ import {
   CodeBlockContent,
   CodeBlockHeader,
 } from "@/components/ui/code-block"
+import { proseVariants } from "@/components/ui/prose"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 
 /**
@@ -29,19 +30,11 @@ function Markdown({
       "data-slot": "markdown",
       "data-streaming": streaming || undefined,
       className: cn(
-        "w-full min-w-0 text-sm leading-relaxed wrap-break-word whitespace-normal",
-        // Space between blocks, and inside quotes and list items.
-        "[&_blockquote>*+*]:mt-2 [&_li>*+:is(p,h1,h2,h3,h4,h5,h6)]:mt-2 [&_li>:is(ol,ul)]:mt-1 [&_li>:is(pre,figure,blockquote,div)]:mt-2 [&>*+*]:mt-4 [&>*+:is(h1,h2,h3,h4,h5,h6)]:mt-6 [&>:is(h1,h2,h3,h4,h5,h6)+*]:mt-2",
-        // Line length. Fences and tables keep the full width.
-        "[&>:is(p,ol,ul,blockquote)]:max-w-[36em]",
-        // Headings and wrapping.
-        "[&_:is(p,li)]:text-pretty [&>:is(h1,h2,h3,h4,h5,h6)]:font-medium [&>:is(h1,h2,h3,h4,h5,h6)]:text-balance [&>h1]:text-xl [&>h1]:leading-snug [&>h1]:tracking-[-0.01em] [&>h2]:text-base [&>h2]:leading-snug",
-        // Lists. A checkbox sits where the marker would.
-        "[&_:is(li,li>p)>input]:-ms-5 [&_:is(li,li>p)>input]:me-0.5 [&_:is(li,li>p)>input]:size-3.5 [&_li+li]:mt-1 [&_li::marker]:text-muted-foreground [&_li::marker]:tabular-nums [&_li:has(>:is(p,pre,figure,blockquote,div))+li]:mt-2 [&_li:has(>input,>p>input)]:list-none [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:list-disc [&_ul]:ps-5",
-        // Inline.
-        "[&_:is(blockquote,del)_:not(pre)>code]:text-foreground [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-foreground/5 [&_:not(pre)>code]:box-decoration-clone [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.875em] dark:[&_:not(pre)>code]:bg-foreground/10 [&_a:not([data-slot])]:underline [&_a:not([data-slot])]:underline-offset-4 [&_del]:text-muted-foreground [&_del>code]:text-foreground [&_strong]:font-medium",
-        // Quotes, rules and images.
-        "[&_blockquote]:border-s-2 [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground [&_img]:max-w-full [&_img]:rounded-lg [&_img]:outline-1 [&_img]:-outline-offset-1 [&_img]:outline-black/10 dark:[&_img]:outline-white/10 [&>hr]:border-border",
+        proseVariants({ size: "sm" }),
+        // Chat replies cap their line length and rank headings by weight.
+        "[&>:is(h1,h2,h3,h4,h5,h6)]:font-medium [&>:is(p,ol,ul,blockquote)]:max-w-[36em]",
+        // A link a parser renders without MarkdownLink.
+        "[&_a:not([data-slot])]:underline [&_a:not([data-slot])]:underline-offset-4",
         // The caret, after the last line of text. It blinks, and holds still under reduced motion.
         "data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:ms-1 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:inline-block data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:h-[1em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:w-0.5 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:translate-y-[0.15em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:bg-current motion-safe:data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:animate-caret-blink",
         className

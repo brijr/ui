@@ -83,6 +83,15 @@ const demos: Record<string, ComponentType> = {
   tooltip: dynamic(() => import("./demos/tooltip")),
   tree: dynamic(() => import("./demos/tree")),
   chat: dynamic(() => import("./demos/chat")),
+  "site-header": dynamic(() => import("./demos/site-header")),
+  "mobile-nav": dynamic(() => import("./demos/mobile-nav")),
+  "theme-toggle": dynamic(() => import("./demos/theme-toggle")),
+  "skip-link": dynamic(() => import("./demos/skip-link")),
+  "share-button": dynamic(() => import("./demos/share-button")),
+  video: dynamic(() => import("./demos/video")),
+  "themed-image": dynamic(() => import("./demos/themed-image")),
+  prose: dynamic(() => import("./demos/prose")),
+  marquee: dynamic(() => import("./demos/marquee")),
 }
 
 /** The page for one entry in `entries.ts`. */

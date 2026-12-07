@@ -39,15 +39,7 @@ function CopyButton({
   onCopyError?: (error: unknown) => void
   children?: React.ReactNode
 }) {
-  const [status, setStatus] = React.useState<CopyStatus>("idle")
-  // Counts presses, so pressing again restarts the wait.
-  const [press, setPress] = React.useState(0)
-
-  React.useEffect(() => {
-    if (status === "idle") return
-    const timer = setTimeout(() => setStatus("idle"), 2000)
-    return () => clearTimeout(timer)
-  }, [status, press])
+  const [status, finish] = useCopyStatus()
 
   async function copy() {
     const text = typeof value === "function" ? value() : value
@@ -60,12 +52,6 @@ function CopyButton({
     }
     finish("copied", copiedLabel)
     onCopied?.(text)
-  }
-
-  function finish(next: CopyStatus, message: string) {
-    setStatus(next)
-    setPress((count) => count + 1)
-    announce(message)
   }
 
   return (
@@ -89,22 +75,50 @@ function CopyButton({
   )
 }
 
-const copyIcons = [
-  ["idle", CopyIcon],
-  ["copied", CheckIcon],
-  ["failed", XIcon],
-] as const
+/**
+ * The result of the last press. `finish` shows it for two seconds and
+ * announces `message`. ShareButton uses it too.
+ */
+function useCopyStatus() {
+  const [status, setStatus] = React.useState<CopyStatus>("idle")
+  // Counts presses, so pressing again restarts the wait.
+  const [press, setPress] = React.useState(0)
 
+  React.useEffect(() => {
+    if (status === "idle") return
+    const timer = setTimeout(() => setStatus("idle"), 2000)
+    return () => clearTimeout(timer)
+  }, [status, press])
+
+  function finish(next: CopyStatus, message: string) {
+    setStatus(next)
+    setPress((count) => count + 1)
+    announce(message)
+  }
+
+  return [status, finish] as const
+}
+
+/** Swaps `icon` for a check or an X to show the result. */
 function CopyStatusIcon({
   status,
+  icon = CopyIcon,
   ...props
 }: {
   status: CopyStatus
+  /** What shows before a press. */
+  icon?: React.ComponentType<React.ComponentProps<"svg">>
   "data-icon"?: "inline-start"
 }) {
+  const icons = [
+    ["idle", icon],
+    ["copied", CheckIcon],
+    ["failed", XIcon],
+  ] as const
+
   return (
     <span aria-hidden="true" className="grid place-items-center" {...props}>
-      {copyIcons.map(([name, Icon]) => (
+      {icons.map(([name, Icon]) => (
         <Icon
           key={name}
           data-shown={name === status || undefined}
@@ -115,4 +129,4 @@ function CopyStatusIcon({
   )
 }
 
-export { CopyButton }
+export { CopyButton, CopyStatusIcon, useCopyStatus, type CopyStatus }
