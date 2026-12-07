@@ -16,6 +16,9 @@ async function optional(name) {
 
 const add = (name) => `\`npx shadcn@latest add @brijr/${name}\``
 
+// UI SDK entries that hold helpers, not components.
+const helpers = ["agent", "async-options", "color", "date", "history", "image", "number", "observe", "shortcuts", "text-match"]
+
 // Native elements the kit already styles, with the part to use instead.
 const elements = [
   ["button", `Use <Button> from @/components/ui/button (${add("button")}). It brings the kit's variants, sizes, focus ring and pending state.`],
@@ -89,7 +92,8 @@ export default defineConfig([
         {
           patterns: [
             {
-              group: ["@ui-sdk/*"],
+              // Helpers with no styled part, like cropImage and useShortcut, stay importable.
+              regex: `^@ui-sdk/(?!(?:react|core)/(?:${helpers.join("|")})$)`,
               message: `Use the styled part from @/components/ui (${add("<name>")}); the list is at https://ui.bridger.to/llms.txt. @ui-sdk/* is for building new parts inside components/ui.`,
             },
             {

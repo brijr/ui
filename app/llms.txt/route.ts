@@ -58,6 +58,8 @@ npx shadcn@latest view @brijr/dialog
 
 Once installed, also read \`node_modules/@ui-sdk/react/docs/llms.txt\` for primitive behavior details.
 
+Import components from \`@/components/ui\`, never from \`@ui-sdk/*\`. UI SDK's helper entries have no styled part and are imported directly: \`cropImage\` from \`@ui-sdk/react/image\` for ImageCropper, \`useAsyncOptions\` from \`@ui-sdk/react/async-options\`, \`useShortcut\` from \`@ui-sdk/react/shortcuts\`, \`createAgent\` from \`@ui-sdk/react/agent\`, and the \`date\`, \`color\`, \`number\`, \`history\`, \`observe\` and \`text-match\` entries.
+
 ## Tokens and visual rules
 
 Use semantic tokens only. Never hardcode hex/Tailwind palette colors (like \`bg-neutral-100\` or \`text-gray-500\`), raw durations (\`duration-200\`), raw shadows (\`shadow-md\`), or \`transition-all\`.
