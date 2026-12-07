@@ -9,9 +9,15 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = {
   metadataBase: new URL("https://ui.bridger.to"),
   title: { default: "brijr/ui", template: "%s · brijr/ui" },
-  description: "A shadcn component registry built on UI SDK.",
-  openGraph: { siteName: "brijr/ui", type: "website" },
-  twitter: { card: "summary_large_image" },
+  description:
+    "Accessible React components for shadcn, built on UI SDK and Tailwind CSS v4. Copy the source into any React 19 app.",
+  applicationName: "brijr/ui",
+  authors: [{ name: "Bridger Tower", url: "https://bridger.to" }],
+  creator: "Bridger Tower",
+  // No title or description here: Next fills og:title and og:description
+  // from each page's own, and setting them would pin every page to the root's.
+  openGraph: { siteName: "brijr/ui", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image", creator: "@bridgertower" },
   alternates: {
     canonical: "./",
     types: {
