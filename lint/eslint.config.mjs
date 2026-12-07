@@ -18,6 +18,15 @@ async function optional(name) {
 
 const css = await optional("@eslint/css")
 
+// The stylesheet `shadcn init` wrote the theme into, from components.json.
+function globalStylesheet(cwd) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(cwd, "components.json"), "utf8")).tailwind?.css
+  } catch {
+    return undefined
+  }
+}
+
 // UI SDK's cascade layer must be declared before Tailwind's, so app styles win over it.
 // Agents lint only the files they touched, so any linted file checks the stylesheet, once per run.
 let layerChecked = false
@@ -28,9 +37,9 @@ const layerFirst = {
       Program(node) {
         if (layerChecked) return
         layerChecked = true
-        let file, text
+        const file = globalStylesheet(context.cwd)
+        let text
         try {
-          file = JSON.parse(fs.readFileSync(path.join(context.cwd, "components.json"), "utf8")).tailwind?.css
           text = fs.readFileSync(path.join(context.cwd, file), "utf8")
         } catch {
           return
@@ -42,7 +51,7 @@ const layerFirst = {
   },
 }
 
-// Theme colors have light and dark values in :root and .dark. A page that sets its own has no dark value.
+// Theme colors have light and dark values in :root and .dark of the global stylesheet. Colors set anywhere else have no dark value.
 const colorToken = /^--(?:background|foreground|card|popover|primary|secondary|muted|accent|destructive|border|input|ring|brand|success|warning|info|chart-\d|control|sidebar|elevation)(?:-[a-z-]+)?$/
 const rawColor = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i
 const themeSelector = /^(?::root|\.dark)$/
@@ -55,9 +64,11 @@ const themeColors = {
     },
   },
   create(context) {
+    const global = globalStylesheet(context.cwd)
+    const isGlobal = global && path.resolve(context.cwd, global) === path.resolve(context.filename)
     return {
       Rule(node) {
-        if (themeSelector.test(context.sourceCode.getText(node.prelude).trim())) return
+        if (isGlobal && themeSelector.test(context.sourceCode.getText(node.prelude).trim())) return
         for (const child of node.block.children) {
           if (child.type !== "Declaration") continue
           if (colorToken.test(child.property)) {
