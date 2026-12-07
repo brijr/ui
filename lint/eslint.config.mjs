@@ -19,11 +19,47 @@ const add = (name) => `\`npx shadcn@latest add @brijr/${name}\``
 // Native elements the kit already styles, with the part to use instead.
 const elements = [
   ["button", `Use <Button> from @/components/ui/button (${add("button")}). It brings the kit's variants, sizes, focus ring and pending state.`],
-  ["input", `Use <Input>, <Checkbox>, <RadioGroup>, <Switch>, <NumberInput> or <FileInput> from @/components/ui (${add("<name>")}), inside a <Field> for its label and error.`],
-  ["select", `Use <Select> from @/components/ui/select (${add("select")}), or <Combobox> to search the options.`],
+  ["select", `Use <Select> from @/components/ui/select (${add("select")}), <Combobox> to search the options, or <Listbox> for a list that stays open.`],
   ["textarea", `Use <Textarea> from @/components/ui/textarea (${add("textarea")}), inside a <Field>.`],
-  ["dialog", `Use <Dialog>, <AlertDialog> or <Sheet> from @/components/ui (${add("dialog")}).`],
+  ["dialog", `Use <Dialog>, <AlertDialog>, <Sheet> or <Drawer> from @/components/ui (${add("dialog")}).`],
   ["table", `Use <Table> from @/components/ui/table (${add("table")}).`],
+  ["progress", `Use <Progress> from @/components/ui/progress (${add("progress")}).`],
+  ["meter", `Use <Meter> from @/components/ui/meter (${add("meter")}).`],
+]
+
+// Input types with their own part. Any other type is a text field.
+const inputs = [
+  [["checkbox"], `Use <Checkbox> from @/components/ui/checkbox (${add("checkbox")}).`],
+  [["radio"], `Use <RadioGroup> from @/components/ui/radio-group (${add("radio-group")}).`],
+  [["range"], `Use <Slider> from @/components/ui/slider (${add("slider")}).`],
+  [["number"], `Use <NumberInput> from @/components/ui/number-input (${add("number-input")}).`],
+  [["file"], `Use <FileInput> from @/components/ui/file-input (${add("file-input")}).`],
+  [["password"], `Use <PasswordInput> from @/components/ui/password-input (${add("password-input")}).`],
+  [["date", "datetime-local", "month", "week"], `Use <DateInput> to type a date or <DatePicker> to pick one from a calendar, from @/components/ui (${add("date-input")}).`],
+  [["time"], `Use <TimeInput> from @/components/ui/time-input (${add("time-input")}).`],
+  [["color"], `Use <ColorPicker> from @/components/ui/color-picker (${add("color-picker")}).`],
+]
+const typed = ["hidden", ...inputs.flatMap(([types]) => types)]
+const hasType = (types) => `JSXAttribute[name.name="type"][value.value=/^(${types.join("|")})$/]`
+
+// Hand-written ARIA widgets the kit already has.
+const roles = [
+  ["listbox", "Listbox, Select or Combobox", "listbox"],
+  ["combobox", "Combobox or Autocomplete", "combobox"],
+  ["menu", "DropdownMenu or ContextMenu", "dropdown-menu"],
+  ["menubar", "Menubar", "menubar"],
+  ["dialog", "Dialog, Sheet or Drawer", "dialog"],
+  ["alertdialog", "AlertDialog", "alert-dialog"],
+  ["tablist", "Tabs or SegmentedControl", "tabs"],
+  ["switch", "Switch", "switch"],
+  ["slider", "Slider", "slider"],
+  ["radiogroup", "RadioGroup or SegmentedControl", "radio-group"],
+  ["toolbar", "Toolbar", "toolbar"],
+  ["tree", "Tree", "tree"],
+  ["progressbar", "Progress", "progress"],
+  ["meter", "Meter", "meter"],
+  ["tooltip", "Tooltip", "tooltip"],
+  ["separator", "Separator", "separator"],
 ]
 
 export default defineConfig([
@@ -57,20 +93,31 @@ export default defineConfig([
               message: `Use the styled part from @/components/ui (${add("<name>")}); the list is at https://ui.bridger.to/llms.txt. @ui-sdk/* is for building new parts inside components/ui.`,
             },
             {
-              group: ["@radix-ui/*", "radix-ui", "@headlessui/*", "@base-ui-components/*", "react-aria-components", "sonner", "cmdk", "vaul"],
+              group: ["@radix-ui/*", "radix-ui", "@headlessui/*", "@base-ui-components/*", "react-aria-components", "sonner", "react-hot-toast", "cmdk", "vaul", "downshift", "react-select", "react-day-picker", "input-otp", "react-resizable-panels", "react-colorful", "react-easy-crop", "react-image-crop"],
               message: `brijr/ui already has this component; the list is at https://ui.bridger.to/llms.txt (${add("<name>")}).`,
+            },
+            {
+              group: ["recharts"],
+              message: `Use <Chart> from @/components/ui/chart (${add("chart")}). It colors series from the chart tokens and animates only when the data changes.`,
+            },
+            {
+              group: ["embla-carousel", "embla-carousel-*", "swiper", "swiper/*", "react-slick", "keen-slider", "keen-slider/*"],
+              message: `Use <Carousel> from @/components/ui/carousel (${add("carousel")}).`,
             },
           ],
         },
       ],
       "no-restricted-syntax": [
         "error",
-        ...elements.map(([tag, message]) => ({
-          selector:
-            tag === "input"
-              ? 'JSXOpeningElement[name.name="input"]:not(:has(JSXAttribute[name.name="type"][value.value="hidden"]))'
-              : `JSXOpeningElement[name.name="${tag}"]`,
-          message,
+        ...elements.map(([tag, message]) => ({ selector: `JSXOpeningElement[name.name="${tag}"]`, message })),
+        ...inputs.map(([types, message]) => ({ selector: `JSXOpeningElement[name.name="input"]:has(${hasType(types)})`, message })),
+        {
+          selector: `JSXOpeningElement[name.name="input"]:not(:has(${hasType(typed)}))`,
+          message: `Use <Input> from @/components/ui/input (${add("input")}), inside a <Field> for its label and error. <Autocomplete> suggests values and <TokenInput> takes a list.`,
+        },
+        ...roles.map(([role, part, name]) => ({
+          selector: `JSXAttribute[name.name="role"][value.value="${role}"]`,
+          message: `Use ${part} from @/components/ui (${add(name)}) instead of building role="${role}" by hand. It brings the keyboard, focus and ARIA.`,
         })),
       ],
     },

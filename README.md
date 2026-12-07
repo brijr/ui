@@ -12,7 +12,7 @@ Requirements: React 19, `@types/react` 19.2.10 or newer, Tailwind CSS v4, and an
 
 ### 1. Set up the base
 
-The base item writes `components.json` (including the `@brijr` registry namespace), installs the dependencies (`@ui-sdk/react`, `@ui-sdk/core`, `cn`, and friends), and adds the design tokens to your CSS. It also replaces `eslint.config.mjs` with the kit's lint rules (it keeps Next.js's rules when `eslint-config-next` is installed), so `npm run lint` flags restyled kit parts, off-scale values, raw colors, and native elements or `@ui-sdk` imports used in place of kit components. Merge it by hand if you keep a custom ESLint config.
+The base item writes `components.json` (including the `@brijr` registry namespace), installs the dependencies (`@ui-sdk/react`, `@ui-sdk/core`, `cn`, and friends), and adds the design tokens to your CSS. It also replaces `eslint.config.mjs` with the kit's lint rules (it keeps Next.js's rules when `eslint-config-next` is installed), so `npm run lint` flags restyled kit parts, off-scale values, raw colors, and anything used in place of a kit component: a native element, a hand-written ARIA widget such as `role="listbox"`, a direct `@ui-sdk` import, or another library the kit covers, such as recharts or embla. Merge it by hand if you keep a custom ESLint config.
 
 ```bash
 npx shadcn@latest init https://ui.bridger.to
