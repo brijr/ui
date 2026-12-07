@@ -484,6 +484,25 @@
       ]
     },
     {
+      "name": "ledger",
+      "type": "registry:ui",
+      "title": "Ledger",
+      "description": "Rows of a muted label and its value under a section label, for summaries, receipts and settings.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "ledger.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "listbox",
       "type": "registry:ui",
       "title": "Listbox",

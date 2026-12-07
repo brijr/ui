@@ -111,6 +111,7 @@ export const labGroups: LabGroup[] = [
       { name: "carousel", title: "Carousel" },
       { name: "chart", title: "Chart" },
       { name: "kbd", title: "Kbd" },
+      { name: "ledger", title: "Ledger" },
       { name: "table", title: "Table" },
       { name: "timeline", title: "Timeline" },
     ],

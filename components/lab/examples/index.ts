@@ -12,6 +12,7 @@ import Invoices from "./invoices"
 import NotificationSettings from "./notification-settings"
 import OrderSummary from "./order-summary"
 import PlanPicker from "./plan-picker"
+import Receipt from "./receipt"
 import Rewrite from "./rewrite"
 import Schedule from "./schedule"
 import SetupChecklist from "./setup-checklist"
@@ -78,6 +79,7 @@ export const exampleGroups: ExampleGroup[] = [
       [
         { name: "usage", title: "Usage", Component: Usage },
         { name: "invoices", title: "Invoices", Component: Invoices },
+        { name: "receipt", title: "Receipt", Component: Receipt },
       ],
     ],
   },

@@ -42,6 +42,7 @@ const demos: Record<string, ComponentType> = {
   "input-group": dynamic(() => import("./demos/input-group")),
   "input-otp": dynamic(() => import("./demos/input-otp")),
   kbd: dynamic(() => import("./demos/kbd")),
+  ledger: dynamic(() => import("./demos/ledger")),
   label: dynamic(() => import("./demos/label")),
   listbox: dynamic(() => import("./demos/listbox")),
   markdown: dynamic(() => import("./demos/markdown")),
