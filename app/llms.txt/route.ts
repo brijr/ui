@@ -64,6 +64,8 @@ Import components from \`@/components/ui\`, never from \`@ui-sdk/*\`. UI SDK's h
 
 Use semantic tokens only. Never hardcode hex/Tailwind palette colors (like \`bg-neutral-100\` or \`text-gray-500\`), raw durations (\`duration-200\`), raw shadows (\`shadow-md\`), or \`transition-all\`.
 
+Style pages with Tailwind classes and these tokens. Don't write CSS files or CSS modules, and don't redefine tokens on a page: a wrapper that sets its own \`--background\` or \`--card\` has no dark values, so dark mode breaks. To change the theme, edit the token values in \`:root\` and \`.dark\` in the global stylesheet, both together.
+
 - **Surfaces:** \`bg-background\` (page), \`bg-card\` (discrete container), \`bg-popover\` (floating menu/popover/dialog), \`bg-muted\` (recessed area), \`bg-secondary\`, \`bg-accent\`.
 - **Ink:** \`text-foreground\` (primary copy), \`text-muted-foreground\` (secondary/helper copy), \`text-primary\` / \`text-primary-foreground\`, \`text-destructive\`.
 - **Status:** \`success\`, \`warning\`, \`info\`, \`destructive\` (\`text-success\`; tint with \`bg-success/10 text-success dark:bg-success/20\`). Never \`text-emerald-600\`, \`text-amber-500\` and the like. No \`-foreground\` pairs: don't put text on the solid color. Prefer \`Badge\`, \`Alert\` and \`toast\` variants.
