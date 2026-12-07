@@ -26,7 +26,7 @@ function Checkbox({
       )}
       {...props}
     >
-      <CheckboxIndicator className="group/checkbox-indicator grid place-content-center text-current transition-[opacity,scale] ease-(--easing-enter) data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-starting-style:scale-50 [&>svg]:size-3.5">
+      <CheckboxIndicator className="group/checkbox-indicator grid place-content-center text-current transition-[opacity,scale] ease-(--easing-enter) data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-starting-style:scale-90 [&>svg]:size-3.5">
         <CheckIcon className="group-data-[indeterminate]/checkbox-indicator:hidden" />
         <MinusIcon className="hidden group-data-[indeterminate]/checkbox-indicator:block" />
       </CheckboxIndicator>

@@ -50,6 +50,13 @@ export default function MessageDemo() {
             <MessageContent>{replies[0]}</MessageContent>
           </Message>
         </Case>
+        <Case label="right-to-left text · dir=auto" className="w-full max-w-xl">
+          <Message from="user">
+            <MessageContent>
+              هل تم دفع الفاتورة رقم 1042؟ العميل يقول إنه دفعها في 3 أكتوبر.
+            </MessageContent>
+          </Message>
+        </Case>
         <Case label="text with a link" className="w-full max-w-xl">
           <Message from="assistant">
             <MessageContent>

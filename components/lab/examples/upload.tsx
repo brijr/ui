@@ -22,10 +22,12 @@ type Upload = { id: number; name: string; done: number }
 
 let nextId = 2
 
-export default function UploadFiles() {
-  const [uploads, setUploads] = React.useState<Upload[]>([
-    { id: 1, name: "brand-guidelines.pdf", done: 62 },
-  ])
+export default function UploadFiles({
+  uploads: initialUploads = [{ id: 1, name: "brand-guidelines.pdf", done: 62 }],
+}: {
+  uploads?: Upload[]
+}) {
+  const [uploads, setUploads] = React.useState<Upload[]>(initialUploads)
   const [rejected, setRejected] = React.useState<string[]>([])
   const trigger = React.useRef<HTMLButtonElement>(null)
   const busy = uploads.some((upload) => upload.done < 100)
@@ -89,9 +91,11 @@ export default function UploadFiles() {
             <ul className="flex flex-col gap-3">
               {uploads.map((upload) => (
                 <li key={upload.id} className="flex items-center gap-3">
-                  <Progress value={upload.done} className="flex-1">
+                  <Progress value={upload.done} className="min-w-0 flex-1">
                     <ProgressLabel className="min-w-0 flex-1">
-                      <span className="block truncate">{upload.name}</span>
+                      <span className="block truncate" title={upload.name}>
+                        {upload.name}
+                      </span>
                     </ProgressLabel>
                     <span
                       aria-hidden="true"

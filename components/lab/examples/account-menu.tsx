@@ -22,10 +22,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-const workspaces = ["Acme", "Northwind", "Personal"]
+const defaultUser = { name: "Hollis Grant", initials: "HG" }
 
-export default function AccountMenu() {
-  const [workspace, setWorkspace] = React.useState("Acme")
+const defaultWorkspaces = ["Acme", "Northwind", "Personal"]
+
+export default function AccountMenu({
+  user = defaultUser,
+  workspaces = defaultWorkspaces,
+}: {
+  user?: { name: string; initials: string }
+  workspaces?: string[]
+}) {
+  const [workspace, setWorkspace] = React.useState(workspaces[0])
 
   return (
     <DropdownMenu>
@@ -39,10 +47,10 @@ export default function AccountMenu() {
         }
       >
         <Avatar className="size-6">
-          <AvatarFallback aria-hidden="true">HG</AvatarFallback>
+          <AvatarFallback aria-hidden="true">{user.initials}</AvatarFallback>
         </Avatar>
-        <span className="min-w-0 truncate">Hollis Grant</span>
-        <span className="min-w-0 flex-1 truncate text-left font-normal text-muted-foreground">
+        <span className="min-w-0 truncate">{user.name}</span>
+        <span className="me-auto max-w-2/5 min-w-0 shrink-0 truncate text-start font-normal text-muted-foreground">
           {workspace}
         </span>
         <ChevronsUpDownIcon aria-hidden="true" />

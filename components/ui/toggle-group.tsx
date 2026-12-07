@@ -13,16 +13,18 @@ import { cn } from "cn"
 import { toggleVariants } from "@/components/ui/toggle"
 
 const ToggleGroupContext = React.createContext<
-  VariantProps<typeof toggleVariants>
+  VariantProps<typeof toggleVariants> & { spacing: number }
 >({
   size: "default",
   variant: "default",
+  spacing: 0,
 })
 
 function ToggleGroup<T extends string = string>({
   className,
   variant = "default",
   size = "default",
+  spacing = 0,
   children,
   name: ownName,
   form,
@@ -48,6 +50,11 @@ function ToggleGroup<T extends string = string>({
     name?: string
     /** The id of a form to belong to, when the group isn't inside that form. */
     form?: string
+    /**
+     * The gap between items, in spacing units. At 0 the items join into one
+     * bar; above it each is its own button, so the group can wrap.
+     */
+    spacing?: number
   }) {
   // The library's toggles join no Field and submit nothing. With a name, the
   // group is controlled from here so hidden inputs can mirror what is pressed.
@@ -88,8 +95,16 @@ function ToggleGroup<T extends string = string>({
     <ToggleGroupPrimitive<T>
       data-variant={variant}
       data-size={size}
+      data-spacing={spacing}
+      style={
+        {
+          "--toggle-group-gap": `calc(var(--spacing) * ${spacing})`,
+        } as React.CSSProperties
+      }
       className={cn(
-        "group/toggle-group isolate flex w-fit items-center rounded-lg aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[variant=outline]:shadow-(--elevation-control) dark:aria-invalid:ring-destructive/40",
+        // Spaced items that wrap get a wider gap between rows on touch, so
+        // their hit areas never meet.
+        "group/toggle-group isolate flex w-fit max-w-full items-center gap-(--toggle-group-gap) rounded-lg aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[spacing=0]:items-stretch data-[spacing=0]:data-[variant=outline]:shadow-(--elevation-control) dark:aria-invalid:ring-destructive/40 pointer-coarse:not-data-[spacing=0]:data-[orientation=horizontal]:gap-y-3.5",
         className
       )}
       value={submits ? current : value}
@@ -112,7 +127,7 @@ function ToggleGroup<T extends string = string>({
       }
       {...props}
     >
-      <ToggleGroupContext.Provider value={{ variant, size }}>
+      <ToggleGroupContext.Provider value={{ variant, size, spacing }}>
         {children}
       </ToggleGroupContext.Provider>
       {submits ? (
@@ -150,10 +165,13 @@ function ToggleGroupItem({
     <TogglePrimitive
       data-variant={itemVariant}
       data-size={itemSize}
+      data-spacing={context.spacing}
       className={cn(
         toggleVariants({ variant: itemVariant, size: itemSize }),
-        // `last-of-type`, not `last`: a named group ends with hidden inputs.
-        "flex-auto shrink-0 rounded-none shadow-none group-data-[orientation=horizontal]/toggle-group:first:rounded-s-lg group-data-[orientation=vertical]/toggle-group:first:rounded-t-lg group-data-[orientation=horizontal]/toggle-group:last-of-type:rounded-e-lg group-data-[orientation=vertical]/toggle-group:last-of-type:rounded-b-lg focus:z-1 focus-visible:z-1 group-aria-invalid/toggle-group:focus-visible:ring-destructive/60 group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:border-s-0 group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:border-t-0 group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:first:border-s group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:first:border-t dark:group-aria-invalid/toggle-group:focus-visible:ring-destructive/70 group-data-[orientation=horizontal]/toggle-group:pointer-coarse:after:inset-x-0 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:inset-y-0",
+        // Joined at spacing 0, where items shrink and wrap their labels to fit.
+        // `last-of-type`, not `last`: a named group ends
+        // with hidden inputs.
+        "flex-auto shrink-0 not-data-[spacing=0]:flex-none focus:z-1 focus-visible:z-1 group-aria-invalid/toggle-group:focus-visible:ring-destructive/60 data-[spacing=0]:min-w-min data-[spacing=0]:shrink data-[spacing=0]:rounded-none data-[spacing=0]:wrap-anywhere data-[spacing=0]:shadow-none data-[spacing=0]:group-data-[orientation=horizontal]/toggle-group:first:rounded-s-lg data-[spacing=0]:group-data-[orientation=vertical]/toggle-group:first:rounded-t-lg data-[spacing=0]:group-data-[orientation=horizontal]/toggle-group:last-of-type:rounded-e-lg data-[spacing=0]:group-data-[orientation=vertical]/toggle-group:last-of-type:rounded-b-lg data-[spacing=0]:group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:border-s-0 data-[spacing=0]:group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:border-t-0 data-[spacing=0]:group-data-[orientation=horizontal]/toggle-group:data-[variant=outline]:first:border-s data-[spacing=0]:group-data-[orientation=vertical]/toggle-group:data-[variant=outline]:first:border-t dark:group-aria-invalid/toggle-group:focus-visible:ring-destructive/70 group-data-[orientation=horizontal]/toggle-group:pointer-coarse:after:inset-x-0 group-data-[orientation=vertical]/toggle-group:pointer-coarse:after:inset-y-0",
         className
       )}
       {...props}

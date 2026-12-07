@@ -151,9 +151,7 @@ function FileInputItem({
         (({ file }) => (
           <>
             <FileIcon aria-hidden="true" />
-            <span className="min-w-0 flex-1 truncate" title={file.name}>
-              {file.name}
-            </span>
+            <FileName name={file.name} />
             <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
               {formatFileSize(file.size)}
             </span>
@@ -161,6 +159,41 @@ function FileInputItem({
           </>
         ))}
     </FileInputItemPrimitive>
+  )
+}
+
+/**
+ * Truncates a file name in the middle: its end, with the extension, stays, so
+ * `report-v12.pdf` and `report-v13.pdf` don't both read `report-v1…`.
+ */
+function FileName({ name }: { name: string }) {
+  const chars = Array.from(name)
+  const dot = name.lastIndexOf(".")
+  const extension = dot > 0 ? Array.from(name.slice(dot)).length : 0
+  // The extension and a few characters before it, but never most of the name,
+  // starting at a word when one starts nearby.
+  let split =
+    chars.length - Math.min(extension + 8, 20, Math.floor(chars.length / 2))
+  for (let back = 1; back <= 6 && split - back > 0; back++) {
+    if (/[\s_.-]/.test(chars[split - back])) {
+      split -= back - 1
+      break
+    }
+  }
+  const head = chars.slice(0, split).join("")
+  const tail = chars.slice(split).join("")
+
+  return (
+    <span dir="auto" title={name} className="flex min-w-0 flex-1">
+      {/* The halves are flex items, which would read as two words. */}
+      <span className="sr-only">{name}</span>
+      <span aria-hidden="true" className="truncate whitespace-pre">
+        {head}
+      </span>
+      <span aria-hidden="true" className="shrink-0 whitespace-pre">
+        {tail}
+      </span>
+    </span>
   )
 }
 
@@ -178,7 +211,7 @@ function FileInputItemRemove({
   return (
     <FileInputItemRemovePrimitive
       className={cn(
-        "relative inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none not-data-disabled:hover:bg-foreground/10 not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex size-7 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none not-data-disabled:hover:bg-foreground/10 not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:active:bg-foreground/10 not-data-disabled:active:text-foreground pointer-coarse:after:absolute pointer-coarse:after:-inset-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

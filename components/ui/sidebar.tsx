@@ -333,6 +333,7 @@ function SidebarGroup({
  */
 function SidebarGroupLabel({
   className,
+  children,
   render,
   ...props
 }: Omit<PartProps<"div">, "className"> & { className?: string }) {
@@ -340,8 +341,19 @@ function SidebarGroupLabel({
     "div",
     {
       "data-slot": "sidebar-group-label",
+      // Text goes in a span so a long label truncates and leaves the chevron in view.
+      children:
+        typeof children === "function"
+          ? children
+          : React.Children.map(children, (child) =>
+              typeof child === "string" || typeof child === "number" ? (
+                <span className="min-w-0 truncate">{child}</span>
+              ) : (
+                child
+              )
+            ),
       className: cn(
-        "relative flex h-8 w-full shrink-0 items-center gap-2 rounded-md px-2 text-start text-xs font-medium whitespace-nowrap text-sidebar-foreground/70 transition-[opacity,visibility] duration-(--duration-state) ease-(--easing-state) outline-none group-data-[collapsible=icon]/sidebar:invisible group-data-[collapsible=icon]/sidebar:-mt-8 group-data-[collapsible=icon]/sidebar:opacity-0 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-[margin,opacity,visibility] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) [button]:hover:bg-sidebar-accent [button]:hover:text-sidebar-accent-foreground [button]:pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:shrink-0 aria-expanded:[&>svg:last-child]:rotate-90 rtl:aria-[expanded=false]:[&>svg:last-child]:rotate-180 [&[aria-expanded]>svg:last-child]:ms-auto [&[aria-expanded]>svg:last-child]:duration-(--duration-layout) [&[aria-expanded]>svg:last-child]:ease-(--easing-move) motion-safe:[&[aria-expanded]>svg:last-child]:transition-[rotate]",
+        "relative flex h-8 w-full min-w-0 shrink-0 items-center gap-2 rounded-md px-2 text-start text-xs font-medium whitespace-nowrap text-sidebar-foreground/70 transition-[opacity,visibility] duration-(--duration-state) ease-(--easing-state) outline-none group-data-[collapsible=icon]/sidebar:invisible group-data-[collapsible=icon]/sidebar:-mt-8 group-data-[collapsible=icon]/sidebar:opacity-0 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-[margin,opacity,visibility] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) [button]:hover:bg-sidebar-accent [button]:hover:text-sidebar-accent-foreground [button]:pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:shrink-0 aria-expanded:[&>svg:last-child]:rotate-90 rtl:aria-[expanded=false]:[&>svg:last-child]:rotate-180 [&[aria-expanded]>svg:last-child]:ms-auto [&[aria-expanded]>svg:last-child]:duration-(--duration-layout) [&[aria-expanded]>svg:last-child]:ease-(--easing-move) motion-safe:[&[aria-expanded]>svg:last-child]:transition-[rotate]",
         className
       ),
       ...props,

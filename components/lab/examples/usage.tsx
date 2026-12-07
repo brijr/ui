@@ -12,13 +12,15 @@ import {
 } from "@/components/ui/card"
 import { Progress, ProgressLabel } from "@/components/ui/progress"
 
-const limits = [
+type Limit = { label: string; used: number; of: number; unit: string }
+
+const plan: Limit[] = [
   { label: "Projects", used: 4, of: 10, unit: "" },
   { label: "Storage", used: 46, of: 50, unit: " GB" },
   { label: "Emails", used: 1200, of: 5000, unit: "" },
 ]
 
-export default function Usage() {
+export default function Usage({ limits = plan }: { limits?: Limit[] }) {
   return (
     <Card>
       <CardHeader>
@@ -32,28 +34,43 @@ export default function Usage() {
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-4">
-          {limits.map(({ label, used, of, unit }) => (
-            <Progress
-              key={label}
-              value={used}
-              max={of}
-              getValueLabel={() =>
-                `${used.toLocaleString("en-US")} of ${of.toLocaleString("en-US")}${unit}${used / of > 0.9 ? ", almost full" : ""}`
-              }
-            >
-              <ProgressLabel>{label}</ProgressLabel>
-              {used / of > 0.9 ? (
-                <Badge variant="warning">Almost full</Badge>
-              ) : null}
-              <span
-                aria-hidden="true"
-                className="ml-auto text-muted-foreground tabular-nums"
+          {limits.map(({ label, used, of, unit }) => {
+            const amount = `${used.toLocaleString("en-US")} of ${of.toLocaleString("en-US")}${unit}`
+            // Past the limit, at it, or within 10% of it.
+            const state =
+              used > of
+                ? "Over limit"
+                : used === of
+                  ? "Full"
+                  : used / of > 0.9
+                    ? "Almost full"
+                    : null
+            return (
+              <Progress
+                key={label}
+                value={used}
+                max={of}
+                getValueLabel={() =>
+                  state ? `${amount}, ${state.toLowerCase()}` : amount
+                }
               >
-                {used.toLocaleString("en-US")} of {of.toLocaleString("en-US")}
-                {unit}
-              </span>
-            </Progress>
-          ))}
+                <ProgressLabel>{label}</ProgressLabel>
+                {state ? (
+                  <Badge
+                    variant={state === "Over limit" ? "destructive" : "warning"}
+                  >
+                    {state}
+                  </Badge>
+                ) : null}
+                <span
+                  aria-hidden="true"
+                  className="ms-auto text-muted-foreground tabular-nums"
+                >
+                  {amount}
+                </span>
+              </Progress>
+            )
+          })}
         </div>
       </CardContent>
     </Card>

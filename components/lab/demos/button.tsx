@@ -196,6 +196,11 @@ export default function ButtonDemo() {
             Save changes and notify everyone on the team
           </Button>
         </Case>
+        <Case label="long label · narrow parent · wraps" className="w-48">
+          <Button variant="outline">
+            Save changes and notify everyone on the team
+          </Button>
+        </Case>
         <Case label="full width" className="w-full max-w-sm items-stretch">
           <Button>Continue</Button>
         </Case>

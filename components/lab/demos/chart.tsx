@@ -250,6 +250,26 @@ export default function ChartDemo() {
             </ChartContainer>
           </Case>
         ))}
+        <Case label="long series name · wraps" className="w-full max-w-64">
+          <ChartContainer
+            config={{
+              desktop: {
+                label: "Desktop visits, excluding bots and internal traffic",
+              },
+            }}
+            aria-label="Visits, long series name"
+            className="h-44"
+          >
+            <BarChart data={visits}>
+              <XAxis dataKey="month" tickLine={false} axisLine={false} />
+              <ChartTooltip
+                defaultIndex={3}
+                content={<ChartTooltipContent />}
+              />
+              <Bar dataKey="desktop" fill="var(--color-desktop)" radius={2} />
+            </BarChart>
+          </ChartContainer>
+        </Case>
         <Case label="hideLabel · hideIndicator" className="w-full max-w-64">
           <ChartContainer
             config={visitsConfig}

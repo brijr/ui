@@ -187,6 +187,9 @@ export default function CardDemo() {
                 https://hooks.example.com/v1/endpoints/c0ffee1234567890abcdef
               </CardDescription>
             </CardHeader>
+            <CardContent>
+              Signed with whsec_c0ffee1234567890abcdef1234567890abcdef
+            </CardContent>
           </Card>
         </Case>
       </Demo>

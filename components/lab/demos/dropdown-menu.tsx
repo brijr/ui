@@ -259,12 +259,14 @@ export default function DropdownMenuDemo() {
       >
         {aligns.map((align) => (
           <Case key={align} label={align}>
-            <div className="in-data-room:pb-32">
+            <div className="w-full in-data-room:pb-32">
               <Pinned>
                 {(pin) => (
                   <DropdownMenu {...pin}>
                     <DropdownMenuTrigger
-                      render={<Button variant="outline" className="w-96" />}
+                      render={
+                        <Button variant="outline" className="w-96 max-w-full" />
+                      }
                     >
                       A wide trigger
                     </DropdownMenuTrigger>

@@ -64,7 +64,11 @@ export function LabShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <LabNav pages={navPages} groups={navGroups} />
-      <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+      <main
+        id="main"
+        tabIndex={-1}
+        className={cn(s.safeInline, "min-w-0 flex-1 outline-none")}
+      >
         {children}
       </main>
     </div>
@@ -122,7 +126,7 @@ function PagerLink({
       )}
     >
       <span className="font-mono text-xs text-muted-foreground">{label}</span>
-      <span className="font-medium decoration-brand underline-offset-4 group-hover:underline">
+      <span className="font-medium decoration-brand underline-offset-4 group-hover:underline group-active:underline">
         {page.title}
       </span>
     </Link>
@@ -208,7 +212,7 @@ export function LabIndex() {
           prefetch={false}
           className={cn(
             s.span3,
-            "text-sm text-muted-foreground decoration-brand underline-offset-4 hover:text-foreground hover:underline"
+            "text-sm text-muted-foreground decoration-brand underline-offset-4 hover:text-foreground hover:underline active:text-foreground active:underline"
           )}
         >
           {item.title}

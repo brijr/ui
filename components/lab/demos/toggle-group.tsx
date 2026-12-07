@@ -403,10 +403,12 @@ export default function ToggleGroupDemo() {
             <ToggleGroupItem value="month">Month</ToggleGroupItem>
           </ToggleGroup>
         </Case>
-        <Case label="many items · 12">
+        <Case label="many items · 12 · spacing wraps">
           <ToggleGroup
             variant="outline"
             size="sm"
+            spacing={1}
+            className="flex-wrap"
             multiple
             defaultValue={["Mar", "Apr", "Sep"]}
             aria-label="Months"
@@ -422,6 +424,43 @@ export default function ToggleGroupDemo() {
           <ToggleGroup variant="outline" aria-label="Single item">
             <ToggleGroupItem value="only" aria-label="Bold">
               <BoldIcon />
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Spacing"
+        layout="stack"
+        note="At spacing 0 the items join into one bar, which can't wrap. Above it each item is its own button, so a group with flex-wrap breaks onto more rows."
+      >
+        <Case label="spacing 1 · flex-wrap · narrow" className="w-64">
+          <ToggleGroup
+            variant="outline"
+            size="sm"
+            spacing={1}
+            className="flex-wrap"
+            aria-label="Time"
+          >
+            {["9 AM", "10:30 AM", "11:45 AM", "1 PM", "2:30 PM", "4 PM"].map(
+              (time) => (
+                <ToggleGroupItem key={time} value={time}>
+                  {time}
+                </ToggleGroupItem>
+              )
+            )}
+          </ToggleGroup>
+        </Case>
+        <Case label="spacing 2 · default variant">
+          <ToggleGroup spacing={2} defaultValue={["bold"]} aria-label="Style">
+            <ToggleGroupItem value="bold" aria-label="Bold">
+              <BoldIcon />
+            </ToggleGroupItem>
+            <ToggleGroupItem value="italic" aria-label="Italic">
+              <ItalicIcon />
+            </ToggleGroupItem>
+            <ToggleGroupItem value="underline" aria-label="Underline">
+              <UnderlineIcon />
             </ToggleGroupItem>
           </ToggleGroup>
         </Case>

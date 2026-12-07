@@ -22,7 +22,7 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control"
 
-const plans = [
+const defaultPlans = [
   { value: "starter", label: "Starter", seats: "1 person", month: 0 },
   { value: "team", label: "Team", seats: "Up to 10 people", month: 24 },
   { value: "business", label: "Business", seats: "No limit", month: 80 },
@@ -30,14 +30,28 @@ const plans = [
 
 type Period = "month" | "year"
 
-export default function PlanPicker() {
+const dollars = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+})
+
+type Plan = { value: string; label: string; seats: string; month: number }
+
+export default function PlanPicker({
+  plans = defaultPlans,
+}: {
+  plans?: Plan[]
+}) {
   const [plan, setPlan] = React.useState("team")
   const [period, setPeriod] = React.useState<Period>("month")
   const current = "team"
 
   // Two months are free on a yearly plan.
   const price = (month: number) =>
-    month === 0 ? "Free" : `$${period === "month" ? month : month * 10}`
+    month === 0
+      ? "Free"
+      : dollars.format(period === "month" ? month : month * 10)
   const chosen = plans.find((item) => item.value === plan)
 
   return (

@@ -36,7 +36,7 @@ function TooltipContent<Payload = unknown>({
         // opens at once because a neighbour was just open skips its entrance,
         // and the neighbour it replaces drops its fade, so the two never
         // overlap while the pointer sweeps along a toolbar.
-        "w-fit max-w-xs origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1 text-xs text-balance wrap-break-word text-primary-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-instant:not-data-ending-style:transition-none data-starting-style:opacity-0 motion-safe:data-starting-style:scale-97 [:root:has([data-slot=tooltip-content][data-instant][data-open])_&]:data-ending-style:transition-none",
+        "w-fit max-w-[min(20rem,var(--available-width))] origin-(--transform-origin) rounded-md bg-primary px-2.5 py-1 text-xs text-balance wrap-break-word text-primary-foreground shadow-(--elevation-popup) transition-[opacity,scale] duration-(--duration-popup) ease-(--easing-enter) data-ending-style:opacity-0 data-ending-style:duration-(--duration-popup-exit) data-instant:not-data-ending-style:transition-none data-starting-style:opacity-0 motion-safe:data-starting-style:scale-97 [:root:has([data-slot=tooltip-content][data-instant][data-open])_&]:data-ending-style:transition-none",
         className
       )}
       {...props}

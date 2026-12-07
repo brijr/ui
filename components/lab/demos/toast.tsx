@@ -217,6 +217,21 @@ export default function ToastDemo() {
             Not dismissible
           </Button>
         </Case>
+        <Case label="long text · buttons wrap">
+          <Button
+            variant="outline"
+            onClick={() =>
+              toast.error("Couldn’t sync “Q3 board deck (revised).pdf”", {
+                description:
+                  "Hollis Grant no longer has access to Acme, so 1,284 files stayed on this device.",
+                action: { label: "Retry all 1,284 files" },
+                cancel: { label: "Keep local" },
+              })
+            }
+          >
+            Long
+          </Button>
+        </Case>
       </Demo>
 
       <Demo

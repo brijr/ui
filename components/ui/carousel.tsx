@@ -172,7 +172,10 @@ function CarouselIndicatorGroup({
 }) {
   return (
     <CarouselIndicatorGroupPrimitive
-      className={cn("flex items-center gap-2 pointer-coarse:gap-9", className)}
+      className={cn(
+        "flex flex-wrap items-center gap-2 pointer-coarse:gap-9",
+        className
+      )}
       {...props}
     />
   )
@@ -192,7 +195,7 @@ function CarouselIndicator({
       className={cn(
         // The current page's dot stretches, so it reads without color too.
         // Under reduced motion it snaps to length and only the color fades.
-        "relative h-2 w-2 shrink-0 cursor-pointer rounded-full border border-transparent bg-control transition-[background-color] duration-(--duration-state) ease-(--easing-state) outline-none after:absolute after:-inset-1 hover:bg-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:w-5 data-[selected]:bg-primary motion-safe:transition-[width,background-color] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) pointer-coarse:after:-inset-4.5",
+        "relative h-2 w-2 shrink-0 cursor-pointer rounded-full border border-transparent bg-control transition-[background-color] duration-(--duration-state) ease-(--easing-state) outline-none after:absolute after:-inset-1 hover:bg-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted-foreground data-[selected]:w-5 data-[selected]:bg-primary motion-safe:transition-[width,background-color] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) pointer-coarse:after:-inset-4.5",
         className
       )}
       {...props}

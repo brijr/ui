@@ -190,7 +190,11 @@ export default function TabsDemo() {
           </Tabs>
         </Case>
         <Case label="vertical">
-          <Tabs defaultValue="security" orientation="vertical" className="w-96">
+          <Tabs
+            defaultValue="security"
+            orientation="vertical"
+            className="w-full max-w-96"
+          >
             <TabsList aria-label="Preferences">
               {sections.map((section) => (
                 <TabsTrigger key={section.value} value={section.value}>
@@ -202,7 +206,11 @@ export default function TabsDemo() {
           </Tabs>
         </Case>
         <Case label="vertical · icons">
-          <Tabs defaultValue="replies" orientation="vertical" className="w-96">
+          <Tabs
+            defaultValue="replies"
+            orientation="vertical"
+            className="w-full max-w-96"
+          >
             <TabsList aria-label="Mail">
               <TabsTrigger value="inbox">
                 <MailIcon />
@@ -291,7 +299,7 @@ export default function TabsDemo() {
         </Case>
         <Case
           label="many tabs · w-80 parent with overflow-x-auto"
-          className="w-80"
+          className="w-80 max-w-full"
         >
           <div className="w-full overflow-x-auto">
             <Tabs defaultValue="Environment variables">
@@ -331,6 +339,35 @@ export default function TabsDemo() {
             <TabsContent value="privacy">
               <p className="text-sm">We never sell your data.</p>
             </TabsContent>
+          </Tabs>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Long labels"
+        note="A horizontal list scrolls. A vertical tab's label wraps, so a narrow list keeps its panel in view."
+      >
+        <Case label="horizontal · narrow" className="w-64">
+          <Tabs defaultValue="notifications">
+            <TabsList>
+              <TabsTrigger value="overview">Übersicht</TabsTrigger>
+              <TabsTrigger value="notifications">
+                Benachrichtigungen
+              </TabsTrigger>
+              <TabsTrigger value="privacy">Datenschutz</TabsTrigger>
+            </TabsList>
+          </Tabs>
+        </Case>
+        <Case label="vertical · list w-32" className="w-72">
+          <Tabs defaultValue="privacy" orientation="vertical">
+            <TabsList className="w-32">
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="privacy">Privacy and security</TabsTrigger>
+              <TabsTrigger value="billing">Billing</TabsTrigger>
+            </TabsList>
+            <TabsContent value="overview">Overview</TabsContent>
+            <TabsContent value="privacy">Who can see your work.</TabsContent>
+            <TabsContent value="billing">Billing</TabsContent>
           </Tabs>
         </Case>
       </Demo>

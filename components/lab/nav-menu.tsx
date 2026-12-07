@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils"
 
 import { BrandMark } from "./brand-mark"
 import type { LabNavGroup, LabNavItem } from "./nav"
+import s from "./page.module.css"
 
 /** Below 1024px: a bar with search and a drawer that lists every page. */
 export function LabNavBar({
@@ -50,7 +51,12 @@ export function LabNavBar({
   }, [open])
 
   return (
-    <div className="sticky top-0 z-10 flex items-center gap-2 bg-muted px-6 py-2 lg:hidden">
+    <div
+      className={cn(
+        s.mobileHeader,
+        "sticky top-0 z-10 flex items-center gap-2 bg-muted lg:hidden"
+      )}
+    >
       <Link
         href="/"
         prefetch={false}
@@ -68,7 +74,9 @@ export function LabNavBar({
       </DialogTrigger>
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger
-          render={<Button variant="outline" size="sm" className="min-w-0" />}
+          render={
+            <Button variant="outline" size="sm" className="min-w-0 shrink" />
+          }
         >
           <span className="sr-only">Menu, current page: </span>
           <span className="truncate">{current?.title ?? "Go to page"}</span>

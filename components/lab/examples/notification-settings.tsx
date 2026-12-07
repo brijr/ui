@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/field"
 import { Switch } from "@/components/ui/switch"
 
-const settings = [
+const defaultSettings = [
   {
     name: "payments",
     label: "Payments",
@@ -39,14 +39,27 @@ const settings = [
   },
 ]
 
-export default function NotificationSettings() {
+type Setting = {
+  name: string
+  label: string
+  description: string
+  on: boolean
+}
+
+export default function NotificationSettings({
+  settings = defaultSettings,
+  email = "hollis@example.com",
+}: {
+  settings?: Setting[]
+  email?: string
+}) {
   const [paused, setPaused] = React.useState(false)
 
   return (
     <Card>
       <CardHeader>
         <CardTitle render={<h3 />}>Email notifications</CardTitle>
-        <CardDescription>Sent to hollis@example.com.</CardDescription>
+        <CardDescription>Sent to {email}.</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>

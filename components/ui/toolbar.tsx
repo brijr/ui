@@ -17,8 +17,9 @@ import { toggleVariants } from "@/components/ui/toggle"
 
 const toolbarVariants = cva(
   // Touch hit areas stop at the gap, so neighbours never share one. A Toggle
-  // placed in the toolbar gets the same treatment from here.
-  "group/toolbar flex w-fit items-center gap-1 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=horizontal]:pointer-coarse:[&_[data-slot=toggle]]:after:inset-x-0 data-[orientation=vertical]:pointer-coarse:[&_[data-slot=toggle]]:after:inset-y-0",
+  // placed in the toolbar gets the same treatment from here. A row too long
+  // for its container wraps, with room between rows for those hit areas.
+  "group/toolbar flex w-fit max-w-full items-center gap-1 data-[orientation=horizontal]:flex-wrap data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch pointer-coarse:data-[orientation=horizontal]:gap-y-3.5 data-[orientation=horizontal]:pointer-coarse:[&_[data-slot=toggle]]:after:inset-x-0 data-[orientation=vertical]:pointer-coarse:[&_[data-slot=toggle]]:after:inset-y-0",
   {
     variants: {
       variant: {
@@ -112,7 +113,7 @@ function ToolbarLink({
       data-size={itemSize}
       className={cn(
         toggleVariants({ size: itemSize }),
-        "decoration-brand underline-offset-4 not-data-disabled:hover:underline",
+        "decoration-brand underline-offset-4 not-data-disabled:hover:underline not-data-disabled:active:underline",
         toolbarItemClassName,
         className
       )}
@@ -156,7 +157,7 @@ function ToolbarGroup({
   return (
     <ToolbarGroupPrimitive
       className={cn(
-        "flex items-center gap-1 group-data-[orientation=vertical]/toolbar:flex-col group-data-[orientation=vertical]/toolbar:items-stretch",
+        "flex max-w-full items-center gap-1 group-data-[orientation=horizontal]/toolbar:flex-wrap group-data-[orientation=vertical]/toolbar:flex-col group-data-[orientation=vertical]/toolbar:items-stretch group-data-[orientation=horizontal]/toolbar:pointer-coarse:gap-y-3.5",
         className
       )}
       {...props}

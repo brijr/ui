@@ -28,33 +28,41 @@ import { Spinner } from "@/components/ui/spinner"
 
 // --toast-gap is the space between toasts in an expanded stack, and how far
 // the ones behind peek out of a collapsed one. --toast-direction points from
-// the window's edge into the page.
+// the window's edge into the page. The server renders the region without its
+// popover attribute, so it stays hidden until hydration rather than taking
+// its margins in the page flow. Margins clear the notch and home indicator.
 const toastRegionClassName =
-  "group/toast-region m-4 h-(--toast-front-height) w-89 max-w-[calc(100vw-2rem)] overflow-visible border-0 bg-transparent p-0 text-foreground [--toast-direction:-1] [--toast-gap:--spacing(3)] data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*var(--toast-gap))] data-[align=center]:mx-0 data-[side=top]:[--toast-direction:1]"
+  "group/toast-region not-[[popover]]:hidden mt-[calc(1rem+env(safe-area-inset-top))] mr-[calc(1rem+env(safe-area-inset-right))] mb-[calc(1rem+env(safe-area-inset-bottom))] ml-[calc(1rem+env(safe-area-inset-left))] h-(--toast-front-height) w-89 max-w-[calc(100vw-2rem-env(safe-area-inset-left)-env(safe-area-inset-right))] overflow-visible border-0 bg-transparent p-0 text-foreground [--toast-direction:-1] [--toast-gap:--spacing(3)] data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*var(--toast-gap))] data-[align=center]:mx-0 data-[side=top]:[--toast-direction:1]"
 
 /** A styled toast from the data passed to `toast()`. */
 function renderToast(item: ToastData<React.ReactNode>) {
   return (
     <Toast>
       <ToastIcon type={item.type} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <ToastTitle />
-        <ToastDescription />
+      {/* The buttons move under the text when they would leave it less than 8rem. */}
+      <div className="flex min-w-0 flex-1 flex-wrap items-start gap-x-2.5 gap-y-3">
+        <div className="flex min-w-0 flex-[1_1_8rem] flex-col gap-0.5">
+          <ToastTitle />
+          <ToastDescription />
+        </div>
+        {item.action || item.cancel ? (
+          <div className="flex max-w-full flex-wrap gap-x-2 gap-y-3">
+            <ToastAction />
+            {item.cancel ? (
+              <ToastClose
+                action={item.cancel.onCancel}
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "xs" }),
+                  "static -my-1 w-auto opacity-100"
+                )}
+              >
+                {item.cancel.label}
+              </ToastClose>
+            ) : null}
+          </div>
+        ) : null}
       </div>
-      <ToastAction />
-      {item.cancel ? (
-        <ToastClose
-          action={item.cancel.onCancel}
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "xs" }),
-            "static w-auto opacity-100"
-          )}
-        >
-          {item.cancel.label}
-        </ToastClose>
-      ) : item.dismissible === false ? null : (
-        <ToastClose />
-      )}
+      {item.cancel || item.dismissible === false ? null : <ToastClose />}
     </Toast>
   )
 }

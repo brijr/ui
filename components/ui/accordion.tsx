@@ -87,7 +87,9 @@ function AccordionContent({
       className="-mx-1 -mt-1 h-(--accordion-panel-height) overflow-hidden px-1 pt-1 text-sm transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move)"
       {...props}
     >
-      <div className={cn("pt-0 pb-3.5", className)}>{children}</div>
+      <div className={cn("pt-0 pb-3.5 wrap-break-word", className)}>
+        {children}
+      </div>
     </AccordionPanelPrimitive>
   )
 }

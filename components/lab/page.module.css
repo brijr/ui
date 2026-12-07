@@ -127,3 +127,16 @@
     overflow: hidden auto;
   }
 }
+
+/* With viewport-fit=cover, the page runs under the notch in landscape and
+   under the status bar when installed; these pad content back out. */
+.safeInline {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.mobileHeader {
+  padding: calc(0.5rem + env(safe-area-inset-top))
+    calc(1.5rem + env(safe-area-inset-right)) 0.5rem
+    calc(1.5rem + env(safe-area-inset-left));
+}

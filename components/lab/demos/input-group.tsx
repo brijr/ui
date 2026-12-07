@@ -191,6 +191,22 @@ export default function InputGroupDemo() {
           </div>
         </form>
       </Demo>
+
+      <Demo
+        title="Long text"
+        note="Text beside the control takes at most half the box and truncates past that. Hover it for the whole text."
+      >
+        <Case label="long prefix · narrow" className="w-64">
+          <InputGroup>
+            <InputGroupAddon>
+              <InputGroupText>
+                northwind-industries.example.com/workspaces/
+              </InputGroupText>
+            </InputGroupAddon>
+            <InputGroupInput aria-label="Workspace" defaultValue="acme" />
+          </InputGroup>
+        </Case>
+      </Demo>
     </>
   )
 }

@@ -119,6 +119,11 @@ export default function BadgeDemo() {
             Waiting for approval from the finance team
           </Badge>
         </Case>
+        <Case label="long text · max-w-40 · plain text" className="max-w-40">
+          <Badge variant="outline">
+            Waiting for approval from the finance team
+          </Badge>
+        </Case>
         <Case label="long text · max-w-40 · span" className="max-w-40">
           <Badge variant="outline">
             <span>Waiting for approval from the finance team</span>

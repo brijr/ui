@@ -18,7 +18,11 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp"
 
-export default function VerifyCode() {
+export default function VerifyCode({
+  email = "hollis@example.com",
+}: {
+  email?: string
+}) {
   const [code, setCode] = React.useState("")
   const [wait, setWait] = React.useState(0)
   const complete = code.length === 6
@@ -35,8 +39,7 @@ export default function VerifyCode() {
       <CardHeader>
         <CardTitle render={<h3 />}>Check your email</CardTitle>
         <CardDescription>
-          We sent a 6-digit code to hollis@example.com. For this demo, it’s
-          123456.
+          We sent a 6-digit code to {email}. For this demo, it’s 123456.
         </CardDescription>
       </CardHeader>
       <CardContent>

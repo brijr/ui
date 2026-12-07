@@ -96,7 +96,7 @@ function AutocompleteInput({
       data-slot="autocomplete-input-group"
       className={cn(
         inputGroupClassName,
-        "has-[input[data-disabled]]:cursor-not-allowed has-[input[data-disabled]]:bg-input/50 has-[input[data-disabled]]:opacity-50 has-[input[data-readonly]]:bg-muted/50 has-[button]:pe-0.75 dark:has-[input[data-disabled]]:bg-input/80",
+        "has-[button]:pe-0.75 has-[input[data-disabled]]:cursor-not-allowed has-[input[data-disabled]]:bg-input/50 has-[input[data-disabled]]:opacity-50 has-[input[data-readonly]]:bg-muted/50 dark:has-[input[data-disabled]]:bg-input/80",
         // The box dims alone.
         "has-[input[data-disabled]]:**:data-disabled:opacity-100",
         className
@@ -208,16 +208,13 @@ function AutocompleteArrow({
 function AutocompleteList({
   className,
   ...props
-}: Omit<
-  React.ComponentProps<typeof AutocompleteListPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof AutocompleteListPrimitive>, "className"> & {
   className?: string
 }) {
   return (
     <AutocompleteListPrimitive
       className={cn(
-        "max-h-80 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none not-empty:p-1",
+        "max-h-80 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain wrap-anywhere outline-none not-empty:p-1",
         className
       )}
       {...props}
@@ -286,16 +283,13 @@ function AutocompleteLabel({
 function AutocompleteItem({
   className,
   ...props
-}: Omit<
-  React.ComponentProps<typeof AutocompleteItemPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof AutocompleteItemPrimitive>, "className"> & {
   className?: string
 }) {
   return (
     <AutocompleteItemPrimitive
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none in-data-[modality=keyboard]:data-highlighted:inset-ring-2 in-data-[modality=keyboard]:data-highlighted:inset-ring-ring/50 data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground in-data-[modality=keyboard]:data-highlighted:inset-ring-2 in-data-[modality=keyboard]:data-highlighted:inset-ring-ring/50 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
@@ -323,7 +317,10 @@ function AutocompleteItemIcon({
   )
 }
 
-/** The suggestion's label, with what the text matched marked. */
+/**
+ * The suggestion's label, with what the text matched marked. A long label
+ * wraps; a virtualized list with a fixed row height can pass `truncate`.
+ */
 function AutocompleteItemText({
   className,
   ...props
@@ -336,7 +333,7 @@ function AutocompleteItemText({
   return (
     <AutocompleteItemTextPrimitive
       className={cn(
-        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
         className
       )}
       {...props}

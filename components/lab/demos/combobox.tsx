@@ -555,6 +555,33 @@ export default function ComboboxDemo() {
           </div>
         </form>
       </Demo>
+
+      <Demo
+        title="Long labels"
+        note="A long option wraps in the list, so options that differ at the end stay apart."
+      >
+        <Case
+          label="ComboboxItemText · narrow"
+          className="w-56 in-data-room:mb-60"
+        >
+          <Combobox>
+            <ComboboxInput aria-label="Time zone" placeholder="Time zone" />
+            <ComboboxContent>
+              <ComboboxList>
+                {[
+                  "(UTC−05:00) America/Indiana/Indianapolis",
+                  "(UTC−05:00) America/Indiana/Vincennes",
+                  "(UTC+14:00) Pacific/Kiritimati",
+                ].map((zone) => (
+                  <ComboboxItem key={zone} value={zone}>
+                    <ComboboxItemText>{zone}</ComboboxItemText>
+                  </ComboboxItem>
+                ))}
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </Case>
+      </Demo>
     </>
   )
 }

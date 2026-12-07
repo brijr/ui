@@ -72,6 +72,11 @@ export default function AvatarDemo() {
             </AvatarFallback>
           </Avatar>
         </Case>
+        <Case label="fallback · no children · icon">
+          <Avatar>
+            <AvatarFallback />
+          </Avatar>
+        </Case>
         <Case label="fallback · one letter">
           <Avatar>
             <AvatarFallback>A</AvatarFallback>

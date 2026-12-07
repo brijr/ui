@@ -24,15 +24,20 @@ const rewrites = {
     "Hi Marta, hope your week is going well! Our October 1 invoice looks like it slipped by. Could you take a look when you have a minute?",
 }
 
-type Style = keyof typeof rewrites
-
-export default function Rewrite() {
-  const [text, setText] = React.useState(draft)
-  const [style, setStyle] = React.useState<Style | null>(null)
+export default function Rewrite({
+  initialDraft = draft,
+  styles = rewrites,
+}: {
+  initialDraft?: string
+  /** Each button's name, and the reply it streams. */
+  styles?: Record<string, string>
+}) {
+  const [text, setText] = React.useState(initialDraft)
+  const [style, setStyle] = React.useState<string | null>(null)
   const [length, setLength] = React.useState(0)
   const [before, setBefore] = React.useState<string | null>(null)
   const message = React.useRef<HTMLTextAreaElement>(null)
-  const reply = style ? rewrites[style] : ""
+  const reply = style ? (styles[style] ?? "") : ""
   const status: MessageStatus =
     length === 0 ? "pending" : length < reply.length ? "streaming" : "done"
 
@@ -78,7 +83,7 @@ export default function Rewrite() {
                   </MessageContent>
                 )}
               </Message>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button
                   size="sm"
                   disabled={status !== "done"}
@@ -106,8 +111,8 @@ export default function Rewrite() {
               </div>
             </>
           ) : (
-            <div className="flex gap-2">
-              {(Object.keys(rewrites) as Style[]).map((name) => (
+            <div className="flex flex-wrap gap-2">
+              {Object.keys(styles).map((name) => (
                 <Button
                   key={name}
                   size="sm"

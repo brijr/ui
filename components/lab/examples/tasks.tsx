@@ -19,14 +19,20 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 
-const start = [
+export type Task = { id: number; title: string; done: boolean }
+
+const start: Task[] = [
   { id: 1, title: "Send the October invoice", done: true },
   { id: 2, title: "Reply to Ines about the contract", done: false },
   { id: 3, title: "Book the venue", done: false },
 ]
 
-export default function Tasks() {
-  const [tasks, setTasks] = React.useState(start)
+export default function Tasks({
+  initialTasks = start,
+}: {
+  initialTasks?: Task[]
+}) {
+  const [tasks, setTasks] = React.useState(initialTasks)
   const [title, setTitle] = React.useState("")
   const left = tasks.filter((task) => !task.done).length
 
@@ -35,7 +41,11 @@ export default function Tasks() {
       <CardHeader>
         <CardTitle render={<h3 />}>Today</CardTitle>
         <CardDescription aria-live="polite">
-          {left === 0 ? "All done" : `${left} left`}
+          {tasks.length === 0
+            ? "Nothing yet"
+            : left === 0
+              ? "All done"
+              : `${left.toLocaleString("en-US")} left`}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -57,6 +67,7 @@ export default function Tasks() {
                 />
                 <FieldLabel>
                   <span
+                    dir="auto"
                     data-done={task.done || undefined}
                     className="font-normal data-done:text-muted-foreground data-done:line-through"
                   >

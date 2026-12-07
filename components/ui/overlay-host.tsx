@@ -10,6 +10,7 @@ import { cn } from "cn"
 import {
   AlertDialog,
   AlertDialogAction,
+  AlertDialogBody,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -42,10 +43,13 @@ function Question({
     <>
       <AlertDialogHeader>
         <AlertDialogTitle>{title}</AlertDialogTitle>
-        {description ? (
-          <AlertDialogDescription>{description}</AlertDialogDescription>
-        ) : null}
       </AlertDialogHeader>
+      {/* A long description scrolls and the buttons stay in view. The margin keeps the header's 6px gap. */}
+      {description ? (
+        <AlertDialogBody className="-mt-3.5">
+          <AlertDialogDescription>{description}</AlertDialogDescription>
+        </AlertDialogBody>
+      ) : null}
       <AlertDialogFooter>
         <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
         <AlertDialogAction variant={variant}>{confirmLabel}</AlertDialogAction>

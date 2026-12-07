@@ -16,17 +16,27 @@ import {
 } from "@/components/ui/table"
 import { toast } from "@/components/ui/toast"
 
-const start = [
+type FileRow = { name: string; size: string }
+
+const defaultFiles: FileRow[] = [
   { name: "logo.svg", size: "4 KB" },
   { name: "contract.pdf", size: "182 KB" },
   { name: "team-photo.jpg", size: "2.4 MB" },
   { name: "notes.md", size: "6 KB" },
 ]
 
+const number = new Intl.NumberFormat("en-US")
+
 // The toast needs an OverlayHost on the page.
-export default function BulkActions() {
+export default function BulkActions({
+  files: start = defaultFiles,
+}: {
+  files?: FileRow[]
+}) {
   const [files, setFiles] = React.useState(start)
-  const [selected, setSelected] = React.useState<string[]>(["contract.pdf"])
+  const [selected, setSelected] = React.useState<string[]>(
+    start.length > 1 ? [start[1].name] : []
+  )
   const all = selected.length === files.length
 
   function remove() {
@@ -34,7 +44,7 @@ export default function BulkActions() {
     const count = gone.length
     setFiles((list) => list.filter((file) => !gone.includes(file.name)))
     setSelected([])
-    toast(count === 1 ? "1 file deleted" : `${count} files deleted`, {
+    toast(`${number.format(count)} ${count === 1 ? "file" : "files"} deleted`, {
       action: {
         label: "Undo",
         onAction: () => {
@@ -58,8 +68,8 @@ export default function BulkActions() {
           <div className="flex items-center justify-between gap-2">
             <span aria-live="polite" className="text-muted-foreground">
               {selected.length > 0
-                ? `${selected.length} selected`
-                : `${files.length} ${files.length === 1 ? "file" : "files"}`}
+                ? `${number.format(selected.length)} selected`
+                : `${number.format(files.length)} ${files.length === 1 ? "file" : "files"}`}
             </span>
             <Button
               size="sm"
@@ -97,7 +107,7 @@ export default function BulkActions() {
                     />
                   </TableHead>
                   <TableHead className="w-full">Name</TableHead>
-                  <TableHead className="text-right">Size</TableHead>
+                  <TableHead className="text-end">Size</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -121,8 +131,10 @@ export default function BulkActions() {
                           }
                         />
                       </TableCell>
-                      <TableCell>{name}</TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="wrap-anywhere whitespace-normal">
+                        {name}
+                      </TableCell>
+                      <TableCell className="text-end">
                         <span className="text-muted-foreground tabular-nums">
                           {size}
                         </span>

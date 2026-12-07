@@ -16,6 +16,7 @@ function ThemeProvider({
       {...props}
     >
       <ThemeHotkey />
+      <ThemeColor />
       {children}
     </NextThemesProvider>
   )
@@ -64,6 +65,33 @@ function ThemeHotkey() {
       window.removeEventListener("keydown", onKeyDown)
     }
   }, [resolvedTheme, setTheme])
+
+  return null
+}
+
+/**
+ * The theme-color tags follow the system scheme. When someone picks a theme
+ * in the page, point every tag's scheme query at that choice instead, so the
+ * status bar doesn't stay white over a dark page.
+ */
+function ThemeColor() {
+  const { theme, resolvedTheme } = useTheme()
+
+  React.useEffect(() => {
+    const scheme = /\(prefers-color-scheme: (light|dark)\)/
+    for (const meta of document.querySelectorAll<HTMLMetaElement>(
+      'meta[name="theme-color"]'
+    )) {
+      meta.dataset.media ??= meta.media
+      const media = meta.dataset.media
+      meta.media =
+        theme === "system" || !resolvedTheme
+          ? media
+          : media.replace(scheme, (_, value) =>
+              value === resolvedTheme ? "all" : "not all"
+            )
+    }
+  }, [theme, resolvedTheme])
 
   return null
 }

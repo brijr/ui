@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   InputGroup,
@@ -11,7 +11,16 @@ import {
   InputGroupTextarea,
 } from "@/components/ui/input-group"
 
-const start = [
+export type Comment = {
+  id: number
+  name: string
+  initials: string
+  avatar?: string
+  time: string
+  text: string
+}
+
+const start: Comment[] = [
   {
     id: 1,
     name: "Ines Duarte",
@@ -28,8 +37,12 @@ const start = [
   },
 ]
 
-export default function Comments() {
-  const [comments, setComments] = React.useState(start)
+export default function Comments({
+  initialComments = start,
+}: {
+  initialComments?: Comment[]
+}) {
+  const [comments, setComments] = React.useState(initialComments)
   const [text, setText] = React.useState("")
 
   return (
@@ -39,28 +52,44 @@ export default function Comments() {
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-4">
-          <ul className="flex flex-col gap-4">
-            {comments.map((comment) => (
-              <li key={comment.id} className="flex gap-3">
-                <Avatar className="size-8">
-                  <AvatarFallback aria-hidden="true">
-                    {comment.initials}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="font-medium">{comment.name}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {comment.time}
-                    </span>
-                  </p>
-                  <p className="text-pretty wrap-break-word">{comment.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          {comments.length === 0 ? (
+            <p className="text-muted-foreground">No comments yet.</p>
+          ) : (
+            <ul className="flex flex-col gap-4">
+              {comments.map((comment) => (
+                <li key={comment.id} className="flex gap-3">
+                  <Avatar className="size-8">
+                    {comment.avatar ? (
+                      <AvatarImage src={comment.avatar} alt="" />
+                    ) : null}
+                    <AvatarFallback aria-hidden="true">
+                      {comment.initials}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0 flex-1">
+                    <p className="flex flex-wrap items-baseline gap-x-2">
+                      <span dir="auto" className="font-medium wrap-anywhere">
+                        {comment.name}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {comment.time}
+                      </span>
+                    </p>
+                    <p
+                      dir="auto"
+                      className="text-pretty wrap-break-word whitespace-pre-line"
+                    >
+                      {comment.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
           <p aria-live="polite" className="sr-only">
-            {comments.length} comments
+            {comments.length === 1
+              ? "1 comment"
+              : `${comments.length.toLocaleString("en-US")} comments`}
           </p>
           <form
             onSubmit={(event) => {

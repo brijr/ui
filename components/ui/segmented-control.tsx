@@ -27,7 +27,9 @@ function SegmentedControl<T extends string = string>({
     <SegmentedControlPrimitive<T>
       data-size={size}
       className={cn(
-        "group/segmented-control relative isolate inline-flex h-9 w-fit items-center rounded-lg bg-muted p-0.5 text-muted-foreground aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=horizontal]:data-[size=sm]:h-8 dark:aria-invalid:ring-destructive/40",
+        // A row too long for its container scrolls, and clips at its edges. On
+        // touch it grows, since a hit area can't reach past them.
+        "group/segmented-control relative isolate inline-flex h-9 w-fit max-w-full items-center rounded-lg bg-muted p-0.5 text-muted-foreground aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=horizontal]:[scrollbar-width:none] data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=horizontal]:data-[size=sm]:h-8 dark:aria-invalid:ring-destructive/40 pointer-coarse:data-[orientation=horizontal]:h-11 pointer-coarse:data-[orientation=horizontal]:data-[size=sm]:h-11",
         className
       )}
       {...props}
@@ -72,7 +74,7 @@ function SegmentedControlItem({
   return (
     <SegmentedControlItemPrimitive
       className={cn(
-        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-has-focus-visible/segmented-control:duration-0 group-data-[orientation=vertical]/segmented-control:h-8 group-data-[orientation=vertical]/segmented-control:flex-none group-data-[orientation=vertical]/segmented-control:justify-start not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 group-aria-invalid/segmented-control:focus-visible:ring-destructive/60 not-data-disabled:active:text-foreground dark:group-aria-invalid/segmented-control:focus-visible:ring-destructive/70 pointer-coarse:group-data-[orientation=vertical]/segmented-control:h-11 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5 pointer-coarse:group-data-[orientation=vertical]/segmented-control:after:inset-y-0 pointer-coarse:group-data-[orientation=horizontal]/segmented-control:group-data-[size=sm]/segmented-control:after:-inset-y-2 data-checked:text-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-has-focus-visible/segmented-control:duration-0 group-data-[orientation=vertical]/segmented-control:h-8 group-data-[orientation=vertical]/segmented-control:flex-none group-data-[orientation=vertical]/segmented-control:justify-start not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset group-aria-invalid/segmented-control:focus-visible:ring-destructive/60 not-data-disabled:active:text-foreground dark:group-aria-invalid/segmented-control:focus-visible:ring-destructive/70 pointer-coarse:group-data-[orientation=vertical]/segmented-control:h-11 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5 pointer-coarse:group-data-[orientation=vertical]/segmented-control:after:inset-y-0 data-checked:text-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

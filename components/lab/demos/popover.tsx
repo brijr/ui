@@ -70,12 +70,14 @@ export default function PopoverDemo() {
       <Demo title="Align" layout="stack" note="side bottom, on a wide trigger.">
         {aligns.map((align) => (
           <Case key={align} label={align}>
-            <div className="in-data-room:pb-24">
+            <div className="w-full in-data-room:pb-24">
               <Pinned>
                 {(pin) => (
                   <Popover {...pin}>
                     <PopoverTrigger
-                      render={<Button variant="outline" className="w-96" />}
+                      render={
+                        <Button variant="outline" className="w-96 max-w-full" />
+                      }
                     >
                       A wide trigger
                     </PopoverTrigger>

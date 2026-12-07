@@ -110,6 +110,16 @@ export default function AccordionDemo() {
       </Demo>
 
       <Demo title="Content">
+        <Case label="unbreakable string in panel" className="w-64">
+          <Accordion defaultValue={["url"]}>
+            <AccordionItem value="url">
+              <AccordionTrigger>Where do webhooks go?</AccordionTrigger>
+              <AccordionContent>
+                https://hooks.example.com/v1/endpoints/c0ffee1234567890abcdef
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </Case>
         <Case label="one item" className="w-80">
           <Accordion>
             <AccordionItem value="only">

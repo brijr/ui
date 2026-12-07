@@ -30,7 +30,9 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 
-const start = [
+type Key = { name: string; prefix: string; used: string }
+
+const issued: Key[] = [
   { name: "Production", prefix: "acme_live_4f9a", used: "Used today" },
   { name: "Staging", prefix: "acme_test_81c2", used: "Used Oct 13" },
 ]
@@ -38,10 +40,13 @@ const start = [
 // A server makes the rest of the key, and stores only its hash.
 const secret = (prefix: string) => `${prefix}7c1e9b52d0a84f6`
 
-export default function ApiKeys() {
+export default function ApiKeys({ start = issued }: { start?: Key[] }) {
   const [keys, setKeys] = React.useState(start)
   const [count, setCount] = React.useState(0)
-  const fresh = keys.find((key) => key.name === `Key ${count}`)
+  // Names can repeat, so keys are told apart by their prefix.
+  const fresh = keys.find((key) => key.prefix === `acme_test_new${count}`)
+  const nameOf = (prefix: unknown) =>
+    keys.find((key) => key.prefix === prefix)?.name
 
   return (
     <Card>
@@ -96,24 +101,28 @@ export default function ApiKeys() {
                     className="flex items-center gap-2 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="flex items-center gap-2 font-medium">
-                        <span className="truncate">{key.name}</span>
+                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                        <span className="min-w-0 wrap-break-word">
+                          {key.name}
+                        </span>
                         {key.used === "Never used" ? (
                           <Badge variant="info">New</Badge>
                         ) : null}
                       </p>
-                      <p className="truncate text-muted-foreground">
-                        <code className="font-mono text-xs">{key.prefix}…</code>{" "}
-                        · {key.used}
+                      <p className="flex flex-wrap items-baseline gap-x-1 text-muted-foreground">
+                        <code className="min-w-0 truncate font-mono text-xs">
+                          {key.prefix}…
+                        </code>
+                        <span>· {key.used}</span>
                       </p>
                     </div>
                     <AlertDialogTrigger
-                      payload={key.name}
+                      payload={key.prefix}
                       render={
                         <Button
                           size="sm"
                           variant="ghost"
-                          aria-label={`Revoke ${key.name}`}
+                          aria-label={`Revoke ${key.name}, ${key.prefix}`}
                         />
                       }
                     >
@@ -126,11 +135,11 @@ export default function ApiKeys() {
               <p className="text-muted-foreground">No API keys.</p>
             )}
             <AlertDialogContent>
-              {({ payload: name }) => (
+              {({ payload: prefix }) => (
                 <>
                   <AlertDialogHeader>
                     <AlertDialogTitle>
-                      Revoke “{String(name)}”?
+                      Revoke “{nameOf(prefix)}”?
                     </AlertDialogTitle>
                     <AlertDialogDescription>
                       Anything using this key stops working at once.
@@ -141,7 +150,7 @@ export default function ApiKeys() {
                     <AlertDialogAction
                       variant="destructive"
                       onClick={() =>
-                        setKeys(keys.filter((key) => key.name !== name))
+                        setKeys(keys.filter((key) => key.prefix !== prefix))
                       }
                     >
                       Revoke key

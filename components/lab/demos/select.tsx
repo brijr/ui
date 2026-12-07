@@ -11,6 +11,7 @@ import {
   TabletIcon,
 } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import {
   Select,
   SelectContent,
@@ -583,6 +584,28 @@ export default function SelectDemo() {
               <SelectItem value="mar">March</SelectItem>
             </SelectContent>
           </Select>
+        </Case>
+      </Demo>
+
+      <Demo
+        title="Long value"
+        note="The trigger shrinks beside a button in a row, and its value truncates."
+      >
+        <Case label="beside a button · narrow" className="w-64">
+          <div className="flex gap-2">
+            <Select defaultValue="billing">
+              <SelectTrigger aria-label="Role" size="sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="member">Member</SelectItem>
+                <SelectItem value="billing">
+                  Billing administrator (read-only)
+                </SelectItem>
+              </SelectContent>
+            </Select>
+            <Button size="sm">Send invite</Button>
+          </div>
         </Case>
       </Demo>
     </>

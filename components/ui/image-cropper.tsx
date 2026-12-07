@@ -21,16 +21,29 @@ import {
 } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 
+/**
+ * Pass `imageAspectRatio` (width over height) when you know the image's shape
+ * before it loads, so a box viewport is the right size from the first paint
+ * instead of 4:3 until the image arrives.
+ */
 function ImageCropper({
   className,
+  imageAspectRatio,
   ...props
 }: Omit<React.ComponentProps<typeof ImageCropperPrimitive>, "className"> & {
   className?: string
+  imageAspectRatio?: number
 }) {
   return (
     <ImageCropperPrimitive
+      // A `style` you pass replaces this variable.
+      style={
+        {
+          "--image-cropper-initial-aspect-ratio": imageAspectRatio,
+        } as React.CSSProperties
+      }
       className={cn(
-        "group/image-cropper flex w-full flex-col gap-3 data-disabled:opacity-50",
+        "group/image-cropper flex w-full min-w-0 flex-col gap-3 data-disabled:opacity-50",
         className
       )}
       {...props}
@@ -50,7 +63,7 @@ function ImageCropperViewport({
   return (
     <ImageCropperViewportPrimitive
       className={cn(
-        "relative aspect-[var(--image-cropper-aspect-ratio,4/3)] w-full touch-none overflow-hidden rounded-lg bg-muted select-none data-[mode=box]:p-3 data-[mode=frame]:cursor-grab data-[mode=frame]:data-dragging:cursor-grabbing",
+        "relative aspect-[var(--image-cropper-aspect-ratio,var(--image-cropper-initial-aspect-ratio,4/3))] max-h-[min(70svh,40rem)] min-h-32 w-full touch-none overflow-hidden rounded-lg bg-muted select-none data-[mode=box]:p-3 data-[mode=frame]:cursor-grab data-[mode=frame]:data-dragging:cursor-grabbing",
         className
       )}
       {...props}

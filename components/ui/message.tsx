@@ -133,6 +133,9 @@ function MessageContent({
       { ref: setContent },
       {
         "data-slot": "message-content",
+        // Its own direction, from its first letters, so a reply in Arabic
+        // reads right to left on a page that doesn't.
+        dir: "auto",
         className: cn(
           "w-full min-w-0 text-sm leading-relaxed wrap-break-word group-data-[from=user]/message:w-fit group-data-[from=user]/message:max-w-[min(100%,36em)] group-data-[from=user]/message:rounded-xl group-data-[from=user]/message:bg-muted group-data-[from=user]/message:px-4 group-data-[from=user]/message:py-2.5 group-data-[from=user]/message:whitespace-pre-wrap [&>*+:is(div,figure,p,pre,ol,ul,table,details,section)]:mt-3",
           className
@@ -196,7 +199,7 @@ function MessageError({
       "data-slot": "message-error",
       role: "alert",
       className: cn(
-        "flex w-full min-w-0 items-center gap-3 rounded-xl bg-destructive/10 py-1.5 ps-3 pe-1.5 text-sm wrap-anywhere text-destructive dark:bg-destructive/20 [&>svg]:size-4 [&>svg]:shrink-0",
+        "flex w-full min-w-0 items-center gap-3 rounded-xl bg-destructive/10 py-1.5 ps-3 pe-1.5 text-sm wrap-anywhere text-destructive dark:bg-destructive/20 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:self-start has-[>:is(button,a)]:[&>svg]:mt-1",
         className
       ),
       ...props,
@@ -349,13 +352,22 @@ function MessageAttachment({
   /** Replaces the link's `a`, like with a router's link. */
   link?: React.ReactElement
 }) {
+  // A long name loses its middle, not its extension.
+  const dot = name.lastIndexOf(".")
+  const extension =
+    dot > 0 && name.length - dot <= 6 ? name.slice(dot) : undefined
   const content = (
     <>
       <FileIcon
         aria-hidden="true"
         className="size-4 shrink-0 text-muted-foreground"
       />
-      <span className="truncate">{name}</span>
+      <span dir="auto" className="flex min-w-0">
+        <span className="truncate">
+          {extension ? name.slice(0, dot) : name}
+        </span>
+        {extension ? <span className="shrink-0">{extension}</span> : null}
+      </span>
     </>
   )
   const box =

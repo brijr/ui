@@ -301,7 +301,7 @@ export default function RadioGroupDemo() {
           <RadioGroup
             defaultValue="Europe/London"
             aria-label="Time zone"
-            className="grid-cols-3"
+            className="sm:grid-cols-2 lg:grid-cols-3"
           >
             {timezones.map((zone, index) => (
               <div key={zone} className="flex items-center gap-2">

@@ -26,6 +26,15 @@ const photo = `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a4a"/><stop offset=".55" stop-color="#f08a4b"/><stop offset="1" stop-color="#fcd9a8"/></linearGradient></defs><rect width="960" height="640" fill="url(#s)"/><circle cx="640" cy="330" r="70" fill="#fff4e0"/><path d="M0 400 150 260l120 110 150-170 160 150 110-80 120 70 150-90v390H0z" fill="#8a4b3c"/><path d="M0 470l190-90 150 80 190-100 230 100 200-60v240H0z" fill="#5a2f2c"/><path d="M0 560q240-50 480-15t480-10v105H0z" fill="#2b1a1d"/></svg>`
 )}`
 
+function strip(width: number, height: number) {
+  return `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><linearGradient id="s" x2="1" y2="1"><stop offset="0" stop-color="#3b2a4a"/><stop offset="1" stop-color="#f08a4b"/></linearGradient></defs><rect width="${width}" height="${height}" fill="url(#s)"/></svg>`
+  )}`
+}
+
+const panorama = strip(4000, 200)
+const tall = strip(200, 4000)
+
 const handles = ["nw", "n", "ne", "e", "se", "s", "sw", "w"] as const
 
 const ratios = [
@@ -41,16 +50,19 @@ function BoxCropper({
   aspectRatio,
   disabled,
   src = photo,
+  imageAspectRatio = src === photo ? 3 / 2 : undefined,
 }: {
   label: string
   aspectRatio?: number
   disabled?: boolean
   src?: string
+  imageAspectRatio?: number
 }) {
   return (
     <ImageCropper
       aria-label={label}
       src={src}
+      imageAspectRatio={imageAspectRatio}
       aspectRatio={aspectRatio}
       minWidth={64}
       minHeight={64}
@@ -122,6 +134,7 @@ export default function ImageCropperDemo() {
           <ImageCropper
             aria-label="Profile photo"
             src={photo}
+            imageAspectRatio={3 / 2}
             mode="frame"
             aspectRatio={1}
             shape="circle"
@@ -151,6 +164,7 @@ export default function ImageCropperDemo() {
           <ImageCropper
             aria-label="Banner"
             src={photo}
+            imageAspectRatio={3 / 2}
             mode="frame"
             aspectRatio={3}
             maxZoom={3}
@@ -173,6 +187,12 @@ export default function ImageCropperDemo() {
       <Demo title="States">
         <Case label="disabled" className="w-full max-w-xs">
           <BoxCropper label="Disabled photo" aspectRatio={1} disabled />
+        </Case>
+        <Case label="panorama · box keeps a floor" className="w-full max-w-xs">
+          <BoxCropper label="Panorama" src={panorama} imageAspectRatio={20} />
+        </Case>
+        <Case label="tall · box keeps a ceiling" className="w-full max-w-xs">
+          <BoxCropper label="Tall photo" src={tall} imageAspectRatio={1 / 20} />
         </Case>
         <Case label="error · image failed" className="w-full max-w-xs">
           <BoxCropper label="Broken photo" src="data:image/png;base64,AAAA" />

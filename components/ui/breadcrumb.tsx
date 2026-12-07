@@ -59,7 +59,7 @@ function BreadcrumbLink({
     {
       "data-slot": "breadcrumb-link",
       className: cn(
-        "relative rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-0.5 pointer-coarse:after:-inset-y-3",
+        "relative rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:text-foreground pointer-coarse:after:absolute pointer-coarse:after:-inset-x-0.5 pointer-coarse:after:-inset-y-3",
         className
       ),
       ...props,

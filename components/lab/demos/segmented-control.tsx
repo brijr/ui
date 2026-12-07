@@ -199,6 +199,20 @@ export default function SegmentedControlDemo() {
           </div>
         </form>
       </Demo>
+
+      <Demo
+        title="Overflow"
+        note="A row too long for its container scrolls, and clips at its edges."
+      >
+        <Case label="long labels · narrow" className="w-64">
+          <SegmentedControl aria-label="Billing period" defaultValue="year">
+            <SegmentedControlItem value="month">Monatlich</SegmentedControlItem>
+            <SegmentedControlItem value="year">
+              Jährlich, 2 Monate kostenlos
+            </SegmentedControlItem>
+          </SegmentedControl>
+        </Case>
+      </Demo>
     </>
   )
 }

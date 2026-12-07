@@ -166,7 +166,7 @@ function ComboboxTrigger({
       aria-labelledby={named ? `${named} ${triggerId}` : undefined}
       data-size={size}
       className={cn(
-        "relative flex w-fit max-w-full items-center justify-between gap-2 rounded-lg border border-input bg-transparent py-1 ps-3 pe-2.5 text-base whitespace-nowrap transition-colors outline-none select-none not-data-disabled:not-data-readonly:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:not-data-readonly:active:bg-muted aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-readonly:bg-muted/50 data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:ps-2.5 data-[size=sm]:pe-2 *:data-[slot=combobox-value]:min-w-0 *:data-[slot=combobox-value]:flex-1 *:data-[slot=combobox-value]:truncate *:data-[slot=combobox-value]:text-start dark:bg-input/30 dark:not-data-disabled:not-data-readonly:hover:bg-input/50 dark:not-data-disabled:not-data-readonly:active:bg-input/50 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.25 pointer-coarse:data-[size=sm]:after:-inset-y-1.75 pointer-fine:text-sm data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex w-fit max-w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-transparent py-1 ps-3 pe-2.5 text-base whitespace-nowrap transition-colors outline-none select-none not-data-disabled:not-data-readonly:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:not-data-readonly:active:bg-muted aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-readonly:bg-muted/50 data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:ps-2.5 data-[size=sm]:pe-2 *:data-[slot=combobox-value]:min-w-0 *:data-[slot=combobox-value]:flex-1 *:data-[slot=combobox-value]:truncate *:data-[slot=combobox-value]:text-start dark:bg-input/30 dark:not-data-disabled:not-data-readonly:hover:bg-input/50 dark:not-data-disabled:not-data-readonly:active:bg-input/50 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.25 pointer-coarse:data-[size=sm]:after:-inset-y-1.75 pointer-fine:text-sm data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
@@ -419,7 +419,7 @@ function ComboboxList({
   return (
     <ComboboxListPrimitive
       className={cn(
-        "max-h-80 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none not-empty:p-1",
+        "max-h-80 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain wrap-anywhere outline-none not-empty:p-1",
         className
       )}
       {...props}
@@ -505,7 +505,11 @@ function ComboboxItem<T = string>({
   )
 }
 
-/** The item's label, with what the text matched marked. */
+/**
+ * The item's label, with what the text matched marked. A long label wraps, so
+ * options that differ at the end stay apart; a virtualized list with a fixed
+ * row height can pass `truncate`.
+ */
 function ComboboxItemText({
   className,
   ...props
@@ -515,7 +519,7 @@ function ComboboxItemText({
   return (
     <ComboboxItemTextPrimitive
       className={cn(
-        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
         className
       )}
       {...props}

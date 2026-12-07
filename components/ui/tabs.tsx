@@ -18,7 +18,7 @@ function Tabs<T extends string = string>({
   return (
     <TabsPrimitive<T>
       className={cn(
-        "flex flex-col gap-2 data-[orientation=vertical]:flex-row data-[orientation=vertical]:items-start",
+        "flex max-w-full min-w-0 flex-col gap-2 data-[orientation=vertical]:flex-row data-[orientation=vertical]:items-start",
         className
       )}
       {...props}
@@ -75,6 +75,7 @@ function TabsIndicator({
   )
 }
 
+/** A vertical tab's label wraps, so a narrow list can't push its panel out. */
 function TabsTrigger({
   className,
   ...props
@@ -84,7 +85,7 @@ function TabsTrigger({
   return (
     <TabsTabPrimitive
       className={cn(
-        "relative z-1 inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-has-focus-visible/tabs-list:duration-0 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:text-foreground data-[orientation=vertical]:h-8 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start data-[selected]:text-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5 pointer-coarse:data-[orientation=vertical]:h-11 pointer-coarse:data-[orientation=vertical]:after:inset-y-0 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "relative z-1 inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none select-none group-has-focus-visible/tabs-list:duration-0 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset active:text-foreground data-[orientation=vertical]:h-auto data-[orientation=vertical]:min-h-8 data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start data-[orientation=vertical]:py-1.5 data-[orientation=vertical]:text-start data-[orientation=vertical]:wrap-anywhere data-[orientation=vertical]:whitespace-normal data-[selected]:text-foreground pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5 pointer-coarse:data-[orientation=vertical]:min-h-11 pointer-coarse:data-[orientation=vertical]:after:inset-y-0 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

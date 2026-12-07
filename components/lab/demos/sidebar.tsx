@@ -98,7 +98,7 @@ function AppSidebar({
         </nav>
         <Collapsible defaultOpen render={<SidebarGroup />}>
           <SidebarGroupLabel render={<CollapsibleTrigger />}>
-            Projects
+            Projects shared with the design team
             <ChevronRightIcon aria-hidden="true" />
           </SidebarGroupLabel>
           <CollapsibleContent>

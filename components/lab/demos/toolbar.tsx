@@ -272,6 +272,35 @@ export default function ToolbarDemo() {
       >
         <ControllerExample />
       </Demo>
+
+      <Demo
+        title="Wrapping"
+        note="A row too long for its container wraps onto another, groups included."
+      >
+        <Case label="narrow" className="w-56">
+          <Toolbar variant="outline" aria-label="Formatting, narrow">
+            <ToolbarGroup aria-label="Text">
+              <ToolbarButton aria-label="Bold">
+                <BoldIcon />
+              </ToolbarButton>
+              <ToolbarButton aria-label="Italic">
+                <ItalicIcon />
+              </ToolbarButton>
+              <ToolbarButton aria-label="Underline">
+                <UnderlineIcon />
+              </ToolbarButton>
+              <ToolbarButton aria-label="Link">
+                <LinkIcon />
+              </ToolbarButton>
+              <ToolbarButton aria-label="Undo">
+                <UndoIcon />
+              </ToolbarButton>
+            </ToolbarGroup>
+            <ToolbarSeparator />
+            <ToolbarButton>Änderungen speichern</ToolbarButton>
+          </Toolbar>
+        </Case>
+      </Demo>
     </>
   )
 }

@@ -20,16 +20,22 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
-const roles = [
+const defaultRoles = [
   { value: "member", label: "Member" },
   { value: "admin", label: "Admin" },
 ]
 
-export default function InvitePeople() {
+type Invite = { email: string; role: string }
+
+export default function InvitePeople({
+  roles = defaultRoles,
+  invites: initialInvites = [{ email: "lena@example.com", role: "member" }],
+}: {
+  roles?: { value: string; label: string }[]
+  invites?: Invite[]
+}) {
   const [taken, setTaken] = React.useState(false)
-  const [invites, setInvites] = React.useState([
-    { email: "lena@example.com", role: "member" },
-  ])
+  const [invites, setInvites] = React.useState(initialInvites)
   const input = React.useRef<HTMLInputElement>(null)
   const pending = React.useId()
 
@@ -108,10 +114,13 @@ export default function InvitePeople() {
               <ul aria-labelledby={pending} className="flex flex-col gap-1">
                 {invites.map((invite) => (
                   <li key={invite.email} className="flex items-center gap-2">
-                    <span className="min-w-0 flex-1 truncate">
+                    <span
+                      className="min-w-0 flex-1 truncate"
+                      title={invite.email}
+                    >
                       {invite.email}
                     </span>
-                    <span className="text-muted-foreground">
+                    <span className="max-w-2/5 shrink-0 truncate text-muted-foreground">
                       {roles.find(({ value }) => value === invite.role)?.label}
                     </span>
                     <Button

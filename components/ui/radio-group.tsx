@@ -41,7 +41,7 @@ function RadioGroupItem({
       )}
       {...props}
     >
-      <RadioIndicator className="relative flex size-full items-center justify-center transition-[opacity,scale] ease-(--easing-enter) after:size-2 after:rounded-full after:bg-primary after:content-[''] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-starting-style:scale-50" />
+      <RadioIndicator className="relative flex size-full items-center justify-center transition-[opacity,scale] ease-(--easing-enter) after:size-2 after:rounded-full after:bg-primary after:content-[''] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-safe:data-starting-style:scale-90" />
     </RadioPrimitive>
   )
 }

@@ -23,9 +23,11 @@ import {
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 
-const name = "billing-portal"
-
-export default function DeleteProject() {
+export default function DeleteProject({
+  name = "billing-portal",
+}: {
+  name?: string
+}) {
   const [open, setOpen] = React.useState(false)
   const [typed, setTyped] = React.useState("")
   const [deleted, setDeleted] = React.useState(false)

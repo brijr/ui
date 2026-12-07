@@ -309,6 +309,19 @@ export default function TimelineDemo() {
             </TimelineItem>
           </Timeline>
         </Case>
+        <Case label="unbreakable title and description" className="w-56">
+          <Timeline aria-label="Uploads">
+            <TimelineItem>
+              <TimelineMarker />
+              <TimelineTitle>
+                Uploaded IMG_20250914_183022_HDR_portrait_edited.HEIC
+              </TimelineTitle>
+              <TimelineDescription>
+                https://files.example.com/uploads/9f8e7d6c5b4a/original
+              </TimelineDescription>
+            </TimelineItem>
+          </Timeline>
+        </Case>
       </Demo>
 
       <Demo

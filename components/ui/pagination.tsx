@@ -100,7 +100,8 @@ function PaginationLink({
       className={cn(
         buttonVariants({ variant: "ghost", size }),
         currentClassName,
-        "max-sm:pointer-coarse:after:-inset-x-0.5",
+        // A long page number, like 128400, widens the link instead of spilling out.
+        "min-w-fit px-2 tabular-nums max-sm:pointer-coarse:after:-inset-x-0.5",
         className
       )}
       {...props}

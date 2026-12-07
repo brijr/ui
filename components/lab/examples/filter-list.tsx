@@ -25,7 +25,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 
-const projects = [
+const defaultProjects = [
   { name: "Billing portal", status: "Active" },
   { name: "Brand refresh", status: "Paused" },
   { name: "Mobile app", status: "Active" },
@@ -39,7 +39,11 @@ const variants = {
   Archived: "outline",
 } as const
 
-export default function FilterList() {
+export default function FilterList({
+  projects = defaultProjects,
+}: {
+  projects?: { name: string; status: string }[]
+}) {
   const [query, setQuery] = React.useState("")
   const [shown, setShown] = React.useState<string[]>([])
   const search = React.useRef<HTMLInputElement>(null)

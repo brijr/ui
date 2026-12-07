@@ -72,7 +72,8 @@ function InputGroupTextarea({
 
 /**
  * Text, an icon or buttons beside the control. Pressing it focuses the control,
- * except on something pressable.
+ * except on something pressable. Text beside the control takes at most half
+ * the box, and truncates past that.
  */
 function InputGroupAddon({
   className,
@@ -91,7 +92,7 @@ function InputGroupAddon({
       "data-slot": "input-group-addon",
       "data-align": align,
       className: cn(
-        "flex shrink-0 cursor-text items-center gap-2 text-base text-muted-foreground select-none data-[align=block-end]:order-last data-[align=block-end]:ps-3 data-[align=block-end]:pe-1.5 data-[align=block-end]:pb-1.5 data-[align=block-end]:has-[>button:first-child]:ps-1.5 data-[align=block-start]:order-first data-[align=block-start]:px-3 data-[align=block-start]:pt-2 data-[align=inline-end]:order-last data-[align=inline-end]:pe-3 data-[align=inline-end]:has-[>button]:pe-0.75 data-[align=inline-start]:order-first data-[align=inline-start]:ps-3 data-[align=inline-start]:has-[>button]:ps-0.75 pointer-fine:text-sm [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+        "flex shrink-0 cursor-text items-center gap-2 text-base text-muted-foreground select-none data-[align=block-end]:order-last data-[align=block-end]:ps-3 data-[align=block-end]:pe-1.5 data-[align=block-end]:pb-1.5 data-[align=block-end]:has-[>button:first-child]:ps-1.5 data-[align=block-start]:order-first data-[align=block-start]:px-3 data-[align=block-start]:pt-2 data-[align=inline-end]:order-last data-[align=inline-end]:pe-3 data-[align=inline-end]:has-[>button]:pe-0.75 data-[align=inline-start]:order-first data-[align=inline-start]:ps-3 data-[align=inline-start]:has-[>button]:ps-0.75 pointer-fine:text-sm [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4 [&[data-align^=inline]]:has-[>[data-slot=input-group-text]]:max-w-1/2 [&[data-align^=inline]]:has-[>[data-slot=input-group-text]]:min-w-0 [&[data-align^=inline]]:has-[>[data-slot=input-group-text]]:shrink",
         className
       ),
       onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
@@ -125,8 +126,9 @@ function InputGroupText({
     "span",
     {
       "data-slot": "input-group-text",
+      title: typeof props.children === "string" ? props.children : undefined,
       className: cn(
-        "text-base text-muted-foreground pointer-fine:text-sm",
+        "min-w-0 text-base text-muted-foreground in-[[data-align^=inline]]:truncate pointer-fine:text-sm",
         className
       ),
       ...props,

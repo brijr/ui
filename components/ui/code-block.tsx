@@ -111,15 +111,33 @@ function CodeBlockTitle({
 }) {
   const { filename, language } = useCodeBlock()
   const title = children ?? filename ?? language
+  // A long path gives up its folders first, so the file's own name shows.
+  const path = children == null ? filename : undefined
+  const slash = path ? path.lastIndexOf("/") + 1 : 0
 
   return renderElement(
     "span",
     {
       "data-slot": "code-block-title",
       title: typeof title === "string" ? title : undefined,
-      className: cn("min-w-0 flex-1 truncate font-mono", className),
+      dir: path ? "auto" : undefined,
+      className: cn(
+        "min-w-0 flex-1 truncate font-mono",
+        slash > 0 && "flex",
+        className
+      ),
       ...props,
-      children: title,
+      children:
+        path && slash > 0 ? (
+          <>
+            <span className="truncate">{path.slice(0, slash)}</span>
+            <span className="max-w-full shrink-0 truncate">
+              {path.slice(slash)}
+            </span>
+          </>
+        ) : (
+          title
+        ),
     },
     render
   )
@@ -161,6 +179,8 @@ function CodeBlockContent({
   return (
     <ScrollArea
       role="group"
+      // Code reads left to right, so it starts scrolled to the left on any page.
+      dir="ltr"
       aria-label={label ?? filename ?? language ?? "Code"}
       scrollbar={
         <>

@@ -9,8 +9,9 @@ import { cn } from "cn"
 // once, so nothing fades in on page load.
 // A press scales the button to 97%, and its after: grows to match so an edge
 // press still lands on it. Menu triggers don't scale: their popup measures them.
+// A label wider than its container wraps, and the button grows taller.
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[color,background-color,opacity,scale] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none has-[>span[data-show=idle]:first-child+span[data-show=pending]]:inline-grid has-[>span[data-show=idle]:first-child+span[data-show=pending]]:grid-flow-col aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-pending:cursor-progress data-pending:opacity-70 **:data-show:transition-[opacity,visibility] data-pending:**:data-[show=idle]:opacity-0 not-data-pending:**:data-[show=pending]:opacity-0 motion-safe:not-data-disabled:not-data-pending:not-aria-[haspopup]:active:scale-97 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 data-pending:**:data-[show=pending]:starting:opacity-0 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-fine:active:after:absolute pointer-fine:active:after:-inset-[1.6%] data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:not-[button]:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative inline-flex max-w-full shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-center text-sm font-medium text-balance transition-[color,background-color,opacity,scale] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none has-[>span[data-show=idle]:first-child+span[data-show=pending]]:inline-grid has-[>span[data-show=idle]:first-child+span[data-show=pending]]:grid-flow-col aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-pending:cursor-progress data-pending:opacity-70 **:data-show:transition-[opacity,visibility] data-pending:**:data-[show=idle]:opacity-0 not-data-pending:**:data-[show=pending]:opacity-0 motion-safe:not-data-disabled:not-data-pending:not-aria-[haspopup]:active:scale-97 dark:aria-invalid:border-destructive dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 data-pending:**:data-[show=pending]:starting:opacity-0 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-fine:active:after:absolute pointer-fine:active:after:-inset-[1.6%] data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:not-[button]:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -28,10 +29,10 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 pointer-coarse:after:-inset-y-1.25",
-        xs: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8125rem]/5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:after:-inset-y-2.25 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:after:-inset-y-1.75",
-        lg: "h-10 gap-2 px-4 has-data-[icon=inline-end]:pe-3.5 has-data-[icon=inline-start]:ps-3.5 pointer-coarse:after:-inset-y-0.75",
+          "min-h-9 gap-1.5 px-3 py-1.5 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 pointer-coarse:after:-inset-y-1.25",
+        xs: "min-h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 py-1 text-[0.8125rem]/5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:after:-inset-y-2.25 [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "min-h-8 gap-1.5 px-2.5 py-1.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:after:-inset-y-1.75",
+        lg: "min-h-10 gap-2 px-4 py-2 has-data-[icon=inline-end]:pe-3.5 has-data-[icon=inline-start]:ps-3.5 pointer-coarse:after:-inset-y-0.75",
         icon: "size-9 pointer-coarse:after:-inset-1.25",
         "icon-xs":
           "size-7 rounded-[min(var(--radius-md),12px)] pointer-coarse:after:-inset-2.25",

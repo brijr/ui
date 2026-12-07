@@ -44,7 +44,7 @@ export function LabPageFrame({
                 <CopyButton value={command} label="Copy install command" />
               </div>
             ) : null}
-            <div className="ms-auto flex items-center gap-1">
+            <div className="ms-auto flex flex-wrap items-center gap-1">
               {actions}
               <ThemeToggle />
             </div>

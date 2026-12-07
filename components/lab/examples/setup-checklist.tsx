@@ -19,7 +19,9 @@ import {
 } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 
-const steps = [
+type Step = { value: string; title: string; text: string; action: string }
+
+const onboarding: Step[] = [
   {
     value: "profile",
     title: "Add your company",
@@ -40,9 +42,20 @@ const steps = [
   },
 ]
 
-export default function SetupChecklist() {
-  const [done, setDone] = React.useState(["profile"])
-  const [open, setOpen] = React.useState(["bank"])
+export default function SetupChecklist({
+  steps = onboarding,
+  defaultDone = ["profile"],
+}: {
+  steps?: Step[]
+  defaultDone?: string[]
+}) {
+  const [done, setDone] = React.useState(defaultDone)
+  const [open, setOpen] = React.useState(() =>
+    steps
+      .filter(({ value }) => !defaultDone.includes(value))
+      .slice(0, 1)
+      .map(({ value }) => value)
+  )
   const triggers = React.useRef(new Map<string, HTMLElement>())
   const count = `${done.length} of ${steps.length} done`
 
@@ -73,17 +86,17 @@ export default function SetupChecklist() {
                       if (element) triggers.current.set(step.value, element)
                     }}
                   >
-                    <span className="flex items-center gap-2">
+                    <span className="flex items-start gap-2">
                       {finished ? (
                         <CircleCheckIcon
                           role="img"
                           aria-label="Done:"
-                          className="size-4 text-success"
+                          className="mt-0.5 size-4 shrink-0 text-success"
                         />
                       ) : (
                         <CircleIcon
                           aria-hidden="true"
-                          className="size-4 text-muted-foreground"
+                          className="mt-0.5 size-4 shrink-0 text-muted-foreground"
                         />
                       )}
                       {step.title}
@@ -91,7 +104,9 @@ export default function SetupChecklist() {
                   </AccordionTrigger>
                   <AccordionContent>
                     <div className="flex flex-col items-start gap-3">
-                      <p className="text-muted-foreground">{step.text}</p>
+                      {step.text ? (
+                        <p className="text-muted-foreground">{step.text}</p>
+                      ) : null}
                       {finished ? null : (
                         <Button
                           size="sm"

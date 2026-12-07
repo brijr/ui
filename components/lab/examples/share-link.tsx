@@ -16,24 +16,31 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control"
 
-const link = "https://acme.example.com/q3-report"
+type Access = "team" | "anyone"
 
-const notes = {
-  team: "Only people in Acme can open it.",
-  anyone: "Anyone with the link can open it.",
-}
-
-export default function ShareLink() {
-  const [access, setAccess] = React.useState<keyof typeof notes>("team")
+export default function ShareLink({
+  title = "Q3 report",
+  workspace = "Acme",
+  link = "https://acme.example.com/q3-report",
+}: {
+  title?: string
+  workspace?: string
+  link?: string
+}) {
+  const [access, setAccess] = React.useState<Access>("team")
+  const notes = {
+    team: `Only people in ${workspace} can open it.`,
+    anyone: "Anyone with the link can open it.",
+  }
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle render={<h3 />}>Share “Q3 report”</CardTitle>
+        <CardTitle render={<h3 />}>Share “{title}”</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex flex-col gap-4">
-          <SegmentedControl<keyof typeof notes>
+          <SegmentedControl<Access>
             aria-label="Who can open it"
             className="w-full"
             value={access}

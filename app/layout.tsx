@@ -20,8 +20,24 @@ export const metadata: Metadata = {
   },
 }
 
+// cover paints under the notch and home indicator; the header, the main
+// column, toasts and sheets pad themselves back out with env(safe-area-inset-*).
+// resizes-content lets the Android keyboard shrink the layout like iOS does.
 export const viewport: Viewport = {
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  // The status bar matches the top of the page: the muted header below lg,
+  // the background above it. The first matching tag wins. ThemeColor in
+  // theme-provider.tsx keeps these in step with the in-page theme toggle.
   themeColor: [
+    {
+      media: "(prefers-color-scheme: light) and (max-width: 1023.98px)",
+      color: "#f5f5f5",
+    },
+    {
+      media: "(prefers-color-scheme: dark) and (max-width: 1023.98px)",
+      color: "#262626",
+    },
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],

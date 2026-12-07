@@ -86,6 +86,25 @@ export default function OverlayHostDemo() {
             Discard
           </Button>
         </Case>
+        <Case label="long description">
+          <Button
+            variant="outline"
+            onClick={async () => {
+              const agreed = await confirm({
+                title: "Transfer ownership of Acme?",
+                description: Array.from(
+                  { length: 8 },
+                  () =>
+                    "The new owner can remove anyone, including you. Billing moves to their card on the next invoice, and API keys you created stop working within 24 hours."
+                ).join(" "),
+                confirmLabel: "Transfer",
+              })
+              setAnswer(agreed ? "Transferred." : "Canceled.")
+            }}
+          >
+            Transfer
+          </Button>
+        </Case>
         <output className="text-sm text-muted-foreground">{answer}</output>
       </Demo>
 

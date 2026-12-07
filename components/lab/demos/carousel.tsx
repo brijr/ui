@@ -121,6 +121,34 @@ export default function CarouselDemo() {
             <Footer />
           </Carousel>
         </Case>
+        <Case label="24 slides · indicators wrap" className="w-full max-w-xs">
+          <Carousel aria-label="Many photos">
+            <CarouselViewport>
+              <CarouselContent>
+                {Array.from({ length: 24 }, (_, index) => (
+                  <CarouselItem key={index}>
+                    <Tile name={photos[index % photos.length]} index={index} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </CarouselViewport>
+            <div className="flex items-center justify-between gap-4">
+              <CarouselIndicatorGroup aria-label="Choose a photo">
+                {Array.from({ length: 24 }, (_, index) => (
+                  <CarouselIndicator
+                    key={index}
+                    page={index + 1}
+                    aria-label={`Photo ${index + 1}`}
+                  />
+                ))}
+              </CarouselIndicatorGroup>
+              <div className="flex gap-2">
+                <CarouselPrevious />
+                <CarouselNext />
+              </div>
+            </div>
+          </Carousel>
+        </Case>
         <Case label="controls beside the slides" className="w-full max-w-md">
           <Carousel aria-label="Photos, flanked">
             <div className="flex items-center gap-2">

@@ -105,9 +105,10 @@ function FieldLabel({
   return (
     <FieldLabelPrimitive
       className={cn(
-        // Text around a link stays one line of text. A control or an icon gets a gap.
+        // Text around a link stays one line of text, and so does text alone, so a
+        // wrapped label keeps its * after the last word. A control or an icon gets a gap.
         // Dims with a disabled Field, and when only its own control is disabled.
-        "group/field-label flex w-fit max-w-full items-center gap-2 text-sm font-medium wrap-break-word select-none group-has-[[aria-labelledby][data-disabled]]/field:opacity-50 group-data-[orientation=horizontal]/field:grow group-data-[orientation=horizontal]/field:in-data-[slot=field-content]:w-full has-[>:is(a,b,strong,em,code)]:not-has-[>[data-slot]]:block data-invalid:text-destructive data-required:after:-ms-1.5 data-required:after:self-start data-required:after:text-destructive data-required:after:content-['*'/''] data-required:has-[>:is(a,b,strong,em,code)]:not-has-[>[data-slot]]:after:ms-0.5 data-disabled:opacity-50",
+        "group/field-label flex w-fit max-w-full items-center gap-2 text-sm font-medium wrap-break-word select-none not-has-[>:not(a,b,strong,em,code)]:block group-has-[[aria-labelledby][data-disabled]]/field:opacity-50 group-data-[orientation=horizontal]/field:grow group-data-[orientation=horizontal]/field:in-data-[slot=field-content]:w-full has-[>:is(a,b,strong,em,code)]:not-has-[>[data-slot]]:block data-invalid:text-destructive data-required:after:-ms-1.5 data-required:after:self-start data-required:after:text-destructive data-required:after:content-['*'/''] data-required:not-has-[>:not(a,b,strong,em,code)]:after:ms-0.5 data-required:has-[>:is(a,b,strong,em,code)]:not-has-[>[data-slot]]:after:ms-0.5 data-disabled:opacity-50",
         // Wrapping a whole Field makes a choice card, which draws the focus ring for the control inside.
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-input has-[>[data-slot=field]]:p-3 has-[>[data-slot=field]]:font-normal has-[>[data-slot=field]]:transition-colors has-[>[data-slot=field]]:after:hidden has-[>[data-slot=field]]:has-data-checked:border-brand has-[>[data-slot=field]]:has-data-checked:bg-brand/5 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring/50",
         className

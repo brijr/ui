@@ -15,7 +15,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 const today = "2026-10-16"
-const times = ["9 AM", "10:30 AM", "1 PM", "2:30 PM", "4 PM"]
+const defaultTimes = ["9 AM", "10:30 AM", "1 PM", "2:30 PM", "4 PM"]
 
 const longDate = (date: string) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -25,7 +25,11 @@ const longDate = (date: string) =>
     timeZone: "UTC",
   })
 
-export default function Schedule() {
+export default function Schedule({
+  times = defaultTimes,
+}: {
+  times?: string[]
+}) {
   const [date, setDate] = React.useState<string | null>("2026-10-20")
   const [time, setTime] = React.useState<string | null>(null)
   const [booked, setBooked] = React.useState(false)
@@ -67,6 +71,7 @@ export default function Schedule() {
                 aria-label={date ? `Time on ${longDate(date)}` : "Time"}
                 variant="outline"
                 size="sm"
+                spacing={1}
                 disabled={date === null}
                 value={time ? [time] : []}
                 onValueChange={(next) => setTime(next[0] ?? null)}

@@ -50,7 +50,8 @@ function TokenInput({
 function defaultRenderToken(token: Token) {
   return (
     <TokenInputToken>
-      {token.label}
+      {/* A span, so a long label truncates and the × stays in the chip. */}
+      <span title={token.label}>{token.label}</span>
       <TokenInputTokenRemove />
     </TokenInputToken>
   )
@@ -59,20 +60,21 @@ function defaultRenderToken(token: Token) {
 /**
  * The box people type in. It grows with its text, up to a height that then
  * scrolls. A `Field` names it; without one, pass `aria-label`.
+ *
+ * The server renders each token as its plain label, and the chip replaces it
+ * on hydration. Until then the label takes the default chip's size, so the box
+ * doesn't grow or rewrap when the chips arrive.
  */
 function TokenInputEditor({
   className,
   ...props
-}: Omit<
-  React.ComponentProps<typeof TokenInputEditorPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof TokenInputEditorPrimitive>, "className"> & {
   className?: string
 }) {
   return (
     <TokenInputEditorPrimitive
       className={cn(
-        "relative block min-h-9 w-full min-w-0 overflow-y-auto rounded-lg border border-input bg-transparent px-3 py-1.5 text-base/6 break-words whitespace-pre-wrap transition-colors outline-none max-h-40 data-empty:before:pointer-events-none data-empty:before:absolute data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/60 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 data-readonly:bg-muted/50 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-disabled:bg-input/80 dark:data-readonly:bg-muted/50 pointer-fine:text-sm/6",
+        "relative block max-h-40 min-h-9 w-full min-w-0 overflow-y-auto rounded-lg border border-input bg-transparent px-3 py-1.5 text-base/6 break-words whitespace-pre-wrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/60 data-empty:before:pointer-events-none data-empty:before:absolute data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] data-readonly:bg-muted/50 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-fine:text-sm/6 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_[data-token-index]>span:first-child]:mx-px [&_[data-token-index]>span:first-child]:inline-flex [&_[data-token-index]>span:first-child]:h-5.5 [&_[data-token-index]>span:first-child]:max-w-60 [&_[data-token-index]>span:first-child]:items-center [&_[data-token-index]>span:first-child]:truncate [&_[data-token-index]>span:first-child]:rounded-4xl [&_[data-token-index]>span:first-child]:border [&_[data-token-index]>span:first-child]:border-transparent [&_[data-token-index]>span:first-child]:bg-secondary [&_[data-token-index]>span:first-child]:ps-2 [&_[data-token-index]>span:first-child]:pe-5.5 [&_[data-token-index]>span:first-child]:align-middle [&_[data-token-index]>span:first-child]:text-xs [&_[data-token-index]>span:first-child]:font-medium [&_[data-token-index]>span:first-child]:text-secondary-foreground data-readonly:[&_[data-token-index]>span:first-child]:pe-2 data-disabled:[&_[data-token-index]>span:first-child]:pe-2",
         className
       )}
       {...props}
@@ -89,17 +91,14 @@ function TokenInputToken({
   className,
   variant = "secondary",
   ...props
-}: Omit<
-  React.ComponentProps<typeof TokenInputTokenPrimitive>,
-  "className"
-> &
+}: Omit<React.ComponentProps<typeof TokenInputTokenPrimitive>, "className"> &
   VariantProps<typeof badgeVariants> & { className?: string }) {
   return (
     <TokenInputTokenPrimitive
       data-variant={variant}
       className={cn(
         badgeVariants({ variant }),
-        "mx-px inline-flex h-5.5 max-w-60 cursor-default align-middle select-none data-pending:cursor-progress data-pending:bg-muted data-pending:text-muted-foreground data-[selected]:ring-2 data-[selected]:ring-ring/50 data-unresolved:bg-warning/10 data-unresolved:text-warning has-data-[slot=token-input-token-remove]:pe-0.5 dark:data-unresolved:bg-warning/20 forced-colors:data-[selected]:outline-2 forced-colors:data-[selected]:outline-[Highlight] forced-colors:data-[selected]:outline-solid",
+        "mx-px inline-flex h-5.5 max-w-60 cursor-default align-middle select-none has-[[data-slot=token-input-token-remove]:not([data-readonly],[data-disabled])]:pe-0.5 data-pending:cursor-progress data-pending:bg-muted data-pending:text-muted-foreground data-unresolved:bg-warning/10 data-unresolved:text-warning data-[selected]:ring-2 data-[selected]:ring-ring/50 dark:data-unresolved:bg-warning/20 forced-colors:data-[selected]:outline-2 forced-colors:data-[selected]:outline-[Highlight] forced-colors:data-[selected]:outline-solid",
         className
       )}
       {...props}
@@ -124,7 +123,7 @@ function TokenInputTokenRemove({
   return (
     <TokenInputTokenRemovePrimitive
       className={cn(
-        "relative inline-flex size-4 shrink-0 cursor-default items-center justify-center rounded-full opacity-70 transition-[opacity,background-color] not-data-disabled:not-data-readonly:hover:bg-foreground/10 not-data-disabled:not-data-readonly:hover:opacity-100 pointer-coarse:size-6 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:-start-5 pointer-coarse:after:end-0 data-disabled:hidden data-readonly:hidden [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
+        "relative inline-flex size-4 shrink-0 cursor-default items-center justify-center rounded-full opacity-70 transition-[opacity,background-color] not-data-disabled:not-data-readonly:hover:bg-foreground/10 not-data-disabled:not-data-readonly:hover:opacity-100 data-readonly:hidden pointer-coarse:size-6 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:-start-5 pointer-coarse:after:end-0 data-disabled:hidden [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
         className
       )}
       {...props}
@@ -215,16 +214,13 @@ function TokenInputMenuList({
   className,
   children,
   ...props
-}: Omit<
-  React.ComponentProps<typeof TriggerMenuListPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof TriggerMenuListPrimitive>, "className"> & {
   className?: string
 }) {
   return (
     <TriggerMenuListPrimitive
       className={cn(
-        "max-h-72 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain outline-none not-empty:p-1",
+        "max-h-72 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain wrap-anywhere outline-none not-empty:p-1",
         className
       )}
       {...props}
@@ -278,10 +274,7 @@ function TokenInputMenuItemIcon({
 function TokenInputMenuEmpty({
   className,
   ...props
-}: Omit<
-  React.ComponentProps<typeof TriggerMenuEmptyPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof TriggerMenuEmptyPrimitive>, "className"> & {
   className?: string
 }) {
   return (
@@ -298,10 +291,7 @@ function TokenInputMenuEmpty({
 function TokenInputMenuGroup({
   className,
   ...props
-}: Omit<
-  React.ComponentProps<typeof TriggerMenuGroupPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof TriggerMenuGroupPrimitive>, "className"> & {
   className?: string
 }) {
   return <TriggerMenuGroupPrimitive className={className} {...props} />

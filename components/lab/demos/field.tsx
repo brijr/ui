@@ -605,6 +605,25 @@ export default function FieldDemo() {
       >
         <CompleteForm />
       </Demo>
+
+      <Demo
+        title="Long text"
+        layout="stack"
+        note="A wrapped label keeps its * after the last word, and a long error wraps."
+      >
+        <Case label="required · narrow" className="w-64">
+          <Field invalid>
+            <FieldLabel>
+              E-Mail-Adresse für Rechnungsbenachrichtigungen
+            </FieldLabel>
+            <Input required defaultValue="bartholomew@example.com" />
+            <FieldError>
+              Diese Adresse ist bereits mit einem anderen Arbeitsbereich
+              verknüpft.
+            </FieldError>
+          </Field>
+        </Case>
+      </Demo>
     </>
   )
 }

@@ -16,20 +16,34 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { toast } from "@/components/ui/toast"
 
-const people = [
+type Member = { name: string; email: string; role: string }
+
+const team: Member[] = [
   { name: "Hollis Grant", email: "hollis@example.com", role: "Owner" },
   { name: "Ines Duarte", email: "ines@example.com", role: "Admin" },
   { name: "Theo Park", email: "theo@example.com", role: "Member" },
 ]
 
-const initials = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0])
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" })
+
+// The first letter of the first and last words, skipping emoji and suffixes,
+// so "Christopher Alexander Montgomery III" is "CM". Letters are whole
+// graphemes, so accents stay on. With no letters it's empty, and the
+// fallback shows an icon.
+function initials(name: string) {
+  const words = name
+    .split(/\s+/)
+    .filter(
+      (word) => /^\p{L}/u.test(word) && !/^(jr|sr|ii|iii|iv)\.?$/i.test(word)
+    )
+  return [words[0], words.length > 1 ? words.at(-1) : undefined]
+    .map((word) => (word ? Array.from(graphemes.segment(word))[0].segment : ""))
     .join("")
+    .toLocaleUpperCase()
+}
 
 // The toast needs an OverlayHost on the page.
-export default function TeamMembers() {
+export default function TeamMembers({ people = team }: { people?: Member[] }) {
   const [members, setMembers] = React.useState(people)
 
   function setRole(email: string, role: string) {
@@ -62,53 +76,67 @@ export default function TeamMembers() {
         <CardTitle render={<h3 />}>Team</CardTitle>
       </CardHeader>
       <CardContent>
+        {members.length === 0 ? (
+          <p className="text-muted-foreground">No one is on the team yet.</p>
+        ) : null}
         <ul className="flex flex-col gap-3">
-          {members.map(({ name, email, role }) => (
-            <li key={email} className="flex items-center gap-3">
-              <Avatar>
-                <AvatarFallback aria-hidden="true">
-                  {initials(name)}
-                </AvatarFallback>
-              </Avatar>
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium">{name}</p>
-                <p className="truncate text-muted-foreground">{email}</p>
-              </div>
-              <Badge variant={role === "Owner" ? "secondary" : "outline"}>
-                {role}
-              </Badge>
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  disabled={role === "Owner"}
-                  render={
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Options for ${name}`}
-                    />
-                  }
-                >
-                  <MoreHorizontalIcon />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem
-                    onSelect={() =>
-                      setRole(email, role === "Admin" ? "Member" : "Admin")
+          {members.map(({ name: given, email, role }) => {
+            const name = given.trim() || email
+            return (
+              <li key={email} className="flex items-center gap-3">
+                <Avatar>
+                  <AvatarFallback aria-hidden="true">
+                    {initials(given) || undefined}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="min-w-0 font-medium wrap-break-word">
+                      {name}
+                    </span>
+                    <Badge variant={role === "Owner" ? "secondary" : "outline"}>
+                      {role}
+                    </Badge>
+                  </p>
+                  {name === email ? null : (
+                    <p className="truncate text-muted-foreground" title={email}>
+                      {email}
+                    </p>
+                  )}
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger
+                    disabled={role === "Owner"}
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Options for ${name}`}
+                      />
                     }
                   >
-                    {role === "Admin" ? "Make member" : "Make admin"}
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    variant="destructive"
-                    onSelect={() => remove(email, name)}
-                  >
-                    Remove
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </li>
-          ))}
+                    <MoreHorizontalIcon />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                      onSelect={() =>
+                        setRole(email, role === "Admin" ? "Member" : "Admin")
+                      }
+                    >
+                      {role === "Admin" ? "Make member" : "Make admin"}
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem
+                      variant="destructive"
+                      onSelect={() => remove(email, name)}
+                    >
+                      Remove
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </li>
+            )
+          })}
         </ul>
       </CardContent>
     </Card>

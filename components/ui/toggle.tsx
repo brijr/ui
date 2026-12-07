@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const toggleVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium whitespace-nowrap transition-[color,background-color] outline-none select-none not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:active:bg-muted disabled:pointer-events-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-pressed:bg-foreground/10 data-pressed:text-foreground dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-pressed:bg-foreground/15 pointer-coarse:after:absolute data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative inline-flex max-w-full shrink-0 items-center justify-center gap-2 rounded-lg text-center text-sm font-medium text-balance transition-[color,background-color] outline-none select-none not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:active:bg-muted disabled:pointer-events-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-pressed:bg-foreground/10 data-pressed:text-foreground dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-pressed:bg-foreground/15 pointer-coarse:after:absolute data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -13,9 +13,10 @@ const toggleVariants = cva(
           "border border-input bg-transparent shadow-(--elevation-control) dark:bg-input/30 dark:not-data-disabled:hover:bg-input/50 dark:not-data-disabled:active:bg-input/50",
       },
       size: {
-        default: "h-9 min-w-9 px-2.5 pointer-coarse:after:-inset-1.25",
-        sm: "h-8 min-w-8 px-2 pointer-coarse:after:-inset-1.75",
-        lg: "h-10 min-w-10 px-3 pointer-coarse:after:-inset-0.75",
+        default:
+          "min-h-9 min-w-9 px-2.5 py-1.5 pointer-coarse:after:-inset-1.25",
+        sm: "min-h-8 min-w-8 px-2 py-1.5 pointer-coarse:after:-inset-1.75",
+        lg: "min-h-10 min-w-10 px-3 py-2 pointer-coarse:after:-inset-0.75",
       },
     },
     defaultVariants: {

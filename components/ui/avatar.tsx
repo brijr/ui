@@ -6,6 +6,7 @@ import {
   AvatarFallback as AvatarFallbackPrimitive,
   AvatarImage as AvatarImagePrimitive,
 } from "@ui-sdk/react/avatar"
+import { UserIcon } from "lucide-react"
 import { cn } from "cn"
 
 /**
@@ -60,8 +61,10 @@ function AvatarImage({
   )
 }
 
+/** Initials, or a person icon when it has no children, like for a user with no name. */
 function AvatarFallback({
   className,
+  children,
   ...props
 }: Omit<React.ComponentProps<typeof AvatarFallbackPrimitive>, "className"> & {
   className?: string
@@ -69,11 +72,13 @@ function AvatarFallback({
   return (
     <AvatarFallbackPrimitive
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted text-[40cqi] text-muted-foreground",
+        "flex size-full items-center justify-center rounded-full bg-muted text-[40cqi] whitespace-nowrap text-muted-foreground [&>svg]:size-1/2 [&>svg]:shrink-0",
         className
       )}
       {...props}
-    />
+    >
+      {children ?? <UserIcon aria-hidden="true" />}
+    </AvatarFallbackPrimitive>
   )
 }
 

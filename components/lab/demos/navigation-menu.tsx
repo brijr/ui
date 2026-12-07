@@ -82,7 +82,7 @@ function LinkHost({
 
 function ProductsPanel() {
   return (
-    <ul className="grid w-md grid-cols-2 gap-1">
+    <ul className="grid w-md max-w-full grid-cols-2 gap-1">
       {products.map(({ title, description, Icon }) => (
         <li key={title}>
           <NavigationMenuLink

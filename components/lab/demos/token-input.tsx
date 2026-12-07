@@ -96,10 +96,7 @@ export default function TokenInputDemo() {
             <FieldDescription>Mentioned people get an email.</FieldDescription>
           </Field>
         </Case>
-        <Case
-          label="two triggers · icons · empty"
-          className="w-full max-w-md"
-        >
+        <Case label="two triggers · icons · empty" className="w-full max-w-md">
           <Field className="w-full">
             <FieldLabel>Prompt</FieldLabel>
             <TokenInput defaultValue={draft} renderToken={renderTyped}>
@@ -114,24 +111,24 @@ export default function TokenInputDemo() {
                   <TokenInputMenuEmpty>No matches.</TokenInputMenuEmpty>
                   <TokenInputMenuList>
                     {(state) =>
-                      (
-                        state.items as { value: string; label: string }[]
-                      ).map((item) => (
-                        <TokenInputMenuItem
-                          key={item.value}
-                          value={item.value}
-                          label={item.label}
-                        >
-                          <TokenInputMenuItemIcon>
-                            {state.trigger === "#" ? (
-                              <FileIcon aria-hidden="true" />
-                            ) : (
-                              <UserIcon aria-hidden="true" />
-                            )}
-                          </TokenInputMenuItemIcon>
-                          {item.label}
-                        </TokenInputMenuItem>
-                      ))
+                      (state.items as { value: string; label: string }[]).map(
+                        (item) => (
+                          <TokenInputMenuItem
+                            key={item.value}
+                            value={item.value}
+                            label={item.label}
+                          >
+                            <TokenInputMenuItemIcon>
+                              {state.trigger === "#" ? (
+                                <FileIcon aria-hidden="true" />
+                              ) : (
+                                <UserIcon aria-hidden="true" />
+                              )}
+                            </TokenInputMenuItemIcon>
+                            {item.label}
+                          </TokenInputMenuItem>
+                        )
+                      )
                     }
                   </TokenInputMenuList>
                 </TokenInputMenuContent>
@@ -146,7 +143,10 @@ export default function TokenInputDemo() {
         title="Tokens"
         note="Chips take a Badge's variant. A pending token loads; an unresolved one needs someone to choose."
       >
-        <Case label="variants · pending · unresolved" className="w-full max-w-md">
+        <Case
+          label="variants · pending · unresolved"
+          className="w-full max-w-md"
+        >
           <Field className="w-full">
             <FieldLabel>Chips</FieldLabel>
             <TokenInput
@@ -159,9 +159,19 @@ export default function TokenInputDemo() {
                 " ",
                 { type: "info", value: "d", label: "info" },
                 " ",
-                { type: "file", value: "e", label: "uploading.png", status: "pending" },
+                {
+                  type: "file",
+                  value: "e",
+                  label: "uploading.png",
+                  status: "pending",
+                },
                 " ",
-                { type: "mention", value: "f", label: "@sam", status: "unresolved" },
+                {
+                  type: "mention",
+                  value: "f",
+                  label: "@sam",
+                  status: "unresolved",
+                },
               ]}
               renderToken={(token) => (
                 <TokenInputToken
@@ -266,10 +276,18 @@ export default function TokenInputDemo() {
             >
               Attach file
             </Button>
-            <Button size="xs" variant="outline" onClick={() => controller.undo()}>
+            <Button
+              size="xs"
+              variant="outline"
+              onClick={() => controller.undo()}
+            >
               Undo
             </Button>
-            <Button size="xs" variant="ghost" onClick={() => controller.clear()}>
+            <Button
+              size="xs"
+              variant="ghost"
+              onClick={() => controller.clear()}
+            >
               Clear
             </Button>
           </div>
@@ -309,6 +327,33 @@ export default function TokenInputDemo() {
             {sent}
           </output>
         </form>
+      </Demo>
+
+      <Demo
+        title="Long tokens"
+        note="A long token truncates, and keeps its × in view."
+      >
+        <Case label="long labels · narrow" className="w-72">
+          <TokenInput
+            defaultValue={[
+              "Send ",
+              {
+                type: "file",
+                value: "deck",
+                label: "Q3 Board Deck — FINAL (revised) v12 [approved].pdf",
+              },
+              " to ",
+              {
+                type: "mention",
+                value: "bart",
+                label:
+                  "bartholomew.fitzgerald@northwind-industries.example.com",
+              },
+            ]}
+          >
+            <TokenInputEditor aria-label="Long tokens" />
+          </TokenInput>
+        </Case>
       </Demo>
     </>
   )

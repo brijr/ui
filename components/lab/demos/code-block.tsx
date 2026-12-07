@@ -60,7 +60,7 @@ export default function CodeBlockDemo() {
             <CodeBlockContent wrap lineNumbers />
           </CodeBlock>
         </Case>
-        <Case label="long filename" className="w-full max-w-60">
+        <Case label="long path · folders give way" className="w-full max-w-60">
           <CodeBlock
             code={short}
             filename="components/invoices/invoice-total-summary.ts"
