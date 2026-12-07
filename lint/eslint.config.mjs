@@ -44,24 +44,36 @@ const layerFirst = {
 
 // Theme colors have light and dark values in :root and .dark. A page that sets its own has no dark value.
 const colorToken = /^--(?:background|foreground|card|popover|primary|secondary|muted|accent|destructive|border|input|ring|brand|success|warning|info|chart-\d|control|sidebar|elevation)(?:-[a-z-]+)?$/
+const rawColor = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i
 const themeSelector = /^(?::root|\.dark)$/
-const noTokenOverride = {
-  meta: { type: "problem", messages: { override: "Don't redefine {{name}} here: it has no dark value, so dark mode breaks. Change theme colors in :root and .dark in the global stylesheet, both together, or use the tokens as they are." } },
+const themeColors = {
+  meta: {
+    type: "problem",
+    messages: {
+      override: "Don't redefine {{name}} here: it has no dark value, so dark mode breaks. Change theme colors in :root and .dark in the global stylesheet, both together, or use the tokens as they are.",
+      raw: "{{value}} is a raw color with no dark value. Use a theme token such as var(--foreground), var(--muted-foreground), var(--card) or var(--border), or better, a Tailwind class in the component.",
+    },
+  },
   create(context) {
     return {
       Rule(node) {
         if (themeSelector.test(context.sourceCode.getText(node.prelude).trim())) return
         for (const child of node.block.children) {
-          if (child.type === "Declaration" && colorToken.test(child.property)) {
+          if (child.type !== "Declaration") continue
+          if (colorToken.test(child.property)) {
             context.report({ node: child, messageId: "override", data: { name: child.property } })
+            continue
           }
+          const value = context.sourceCode.getText(child.value)
+          const match = value.match(rawColor)
+          if (match) context.report({ node: child, messageId: "raw", data: { value: match[0].endsWith("(") ? value : match[0] } })
         }
       },
     }
   },
 }
 
-const brijr = { rules: { "layer-first": layerFirst, "no-token-override": noTokenOverride } }
+const brijr = { rules: { "layer-first": layerFirst, "theme-colors": themeColors } }
 
 const add = (name) => `\`npx shadcn@latest add @brijr/${name}\``
 
@@ -179,7 +191,7 @@ export default defineConfig([
           language: "css/css",
           languageOptions: { tolerant: true },
           plugins: { css, brijr },
-          rules: { "brijr/no-token-override": "error" },
+          rules: { "brijr/theme-colors": "error" },
         },
       ]
     : []),
