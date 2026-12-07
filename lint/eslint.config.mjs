@@ -2,6 +2,8 @@
 // use the kit's components, variants and tokens instead of restyling,
 // rebuilding or replacing them. `shadcn init` adds this file. It keeps
 // Next.js's own rules when the project has them.
+import fs from "node:fs"
+import path from "node:path"
 import { defineConfig, globalIgnores } from "eslint/config"
 import tsParser from "@typescript-eslint/parser"
 import { plugin as shadcn } from "@shadcn/lint"
@@ -17,17 +19,24 @@ async function optional(name) {
 const css = await optional("@eslint/css")
 
 // UI SDK's cascade layer must be declared before Tailwind's, so app styles win over it.
+// Agents lint only the files they touched, so any linted file checks the stylesheet, once per run.
+let layerChecked = false
 const layerFirst = {
-  meta: { type: "problem", messages: { layerFirst: 'Put `@import "@ui-sdk/core/layer.css";` on line 1, above `@import "tailwindcss"`. It declares UI SDK\'s cascade layer first, so your styles win over its behavior rules, and hides closed content before the page hydrates.' } },
+  meta: { type: "problem", messages: { layerFirst: '{{file}} must start with `@import "@ui-sdk/core/layer.css";`, above `@import "tailwindcss"`. It declares UI SDK\'s cascade layer first, so your styles win over its behavior rules, and hides closed content before the page hydrates.' } },
   create(context) {
     return {
-      StyleSheet(node) {
-        const imports = node.children.filter((child) => child.type === "Atrule" && child.name === "import")
-        const text = (child) => context.sourceCode.getText(child)
-        if (!imports.some((child) => /["']tailwindcss["']/.test(text(child)))) return
-        const first = node.children[0]
-        if (first && /@ui-sdk\/core\/layer\.css/.test(text(first))) return
-        context.report({ node: first ?? node, messageId: "layerFirst" })
+      Program(node) {
+        if (layerChecked) return
+        layerChecked = true
+        let file, text
+        try {
+          file = JSON.parse(fs.readFileSync(path.join(context.cwd, "components.json"), "utf8")).tailwind?.css
+          text = fs.readFileSync(path.join(context.cwd, file), "utf8")
+        } catch {
+          return
+        }
+        if (/^@import\s+["']@ui-sdk\/core\/layer\.css["']/.test(text.replace(/\/\*[\s\S]*?\*\//g, "").trimStart())) return
+        context.report({ node, loc: { line: 1, column: 0 }, messageId: "layerFirst", data: { file } })
       },
     }
   },
@@ -51,6 +60,8 @@ const noTokenOverride = {
     }
   },
 }
+
+const brijr = { rules: { "layer-first": layerFirst, "no-token-override": noTokenOverride } }
 
 const add = (name) => `\`npx shadcn@latest add @brijr/${name}\``
 
@@ -110,8 +121,9 @@ export default defineConfig([
     files: ["**/*.{js,jsx,mjs,ts,tsx}"],
     ignores: ["components/ui/**"],
     languageOptions: { parser: tsParser },
-    plugins: { shadcn },
+    plugins: { shadcn, brijr },
     rules: {
+      "brijr/layer-first": "error",
       // Parts own their color, spacing and type; pages place them.
       "shadcn/no-restyle": [
         "error",
@@ -166,8 +178,8 @@ export default defineConfig([
           files: ["**/*.css"],
           language: "css/css",
           languageOptions: { tolerant: true },
-          plugins: { css, brijr: { rules: { "layer-first": layerFirst, "no-token-override": noTokenOverride } } },
-          rules: { "brijr/layer-first": "error", "brijr/no-token-override": "error" },
+          plugins: { css, brijr },
+          rules: { "brijr/no-token-override": "error" },
         },
       ]
     : []),

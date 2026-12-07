@@ -33,7 +33,7 @@ npx shadcn@latest init ${SITE_URL}
 npx shadcn@latest add @brijr/button @brijr/field @brijr/input @brijr/dialog
 \`\`\`
 
-\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run \`npm run lint\` after UI changes and fix what it reports: each message names the kit component, variant or token to use instead. It lints CSS too: it reports a missing UI SDK layer import and theme colors redefined outside \`:root\` and \`.dark\`.
+\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run \`npm run lint\` after UI changes and fix what it reports: each message names the kit component, variant or token to use instead. It also reports a global stylesheet that doesn't start with the UI SDK layer import, and theme colors redefined outside \`:root\` and \`.dark\`.
 
 **Required CSS step (manual):** Add \`@import "@ui-sdk/core/layer.css";\` as line 1 of your global stylesheet, above \`@import "tailwindcss";\`. It declares UI SDK's cascade layer first, so app utilities always override its behavior rules, and keeps closed content hidden before hydration:
 
@@ -158,6 +158,7 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 | \`<TooltipProvider>\`, \`<DialogPortal>\`, \`<PopoverAnchor>\` | Remove them: popups render in the browser top layer |
 | \`<Button>Save</Button>\` inside \`<form>\` | \`<Button type="submit">Save</Button>\` |
 | \`<Tabs>\` without \`defaultValue\` in SSR | \`<Tabs defaultValue="general">\` (prevents hydration mismatch) |
+| \`<Calendar>\` or \`<DatePicker>\` in a Next.js app with \`cacheComponents\` | Wrap it in \`<Suspense>\`: it reads today's date while rendering, which fails the prerender. Pass \`today\` only to pin a fixed date |
 | \`<Accordion type="single">\` or \`type="multiple"\` | Single by default; add \`multiple\`. Values are always arrays |
 | \`<DropdownMenuItem destructive>\` | \`<DropdownMenuItem variant="destructive">\` |
 | sonner \`<Toaster />\` | \`<OverlayHost />\` once near the root; \`toast()\` from \`@/components/ui/toast\`, \`confirm()\` from \`@/components/ui/overlay-host\` |
