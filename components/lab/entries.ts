@@ -132,6 +132,7 @@ export const labGroups: LabGroup[] = [
     title: "Website",
     entries: [
       { name: "lightbox", title: "Lightbox" },
+      { name: "link", title: "Link" },
       { name: "marquee", title: "Marquee" },
       { name: "mobile-nav", title: "Mobile Nav" },
       { name: "prose", title: "Prose" },

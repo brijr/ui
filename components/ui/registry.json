@@ -1372,6 +1372,25 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A text link with an optional ↗. External links open in a new tab.",
+      "author": "brijr",
+      "dependencies": [
+        "@ui-sdk/react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "link.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
