@@ -50,10 +50,7 @@ function TimeInput({
 function TimeInputSegment({
   className,
   ...props
-}: Omit<
-  React.ComponentProps<typeof TimeInputSegmentPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof TimeInputSegmentPrimitive>, "className"> & {
   className?: string
 }) {
   return (

@@ -71,10 +71,7 @@ function DateInput({
 function DateInputSegment({
   className,
   ...props
-}: Omit<
-  React.ComponentProps<typeof DateInputSegmentPrimitive>,
-  "className"
-> & {
+}: Omit<React.ComponentProps<typeof DateInputSegmentPrimitive>, "className"> & {
   className?: string
 }) {
   return (

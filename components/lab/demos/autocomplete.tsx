@@ -56,7 +56,9 @@ const cities = ["Amsterdam", "Berlin", "Copenhagen", "Kyoto", "Lisbon", "Oslo"]
 function FruitContent() {
   return (
     <AutocompleteContent>
-      <AutocompleteEmpty>No fruits found. Keep what you typed.</AutocompleteEmpty>
+      <AutocompleteEmpty>
+        No fruits found. Keep what you typed.
+      </AutocompleteEmpty>
       <AutocompleteList>
         {fruits.map((fruit) => (
           <AutocompleteItem key={fruit} value={fruit}>
@@ -78,7 +80,10 @@ export default function AutocompleteDemo() {
         title="Parts"
         note="Use Pin open in the header to hold the suggestions open. Type to filter; any text is a valid value."
       >
-        <Case label="clear · trigger · open" className="w-64 in-data-room:mb-80">
+        <Case
+          label="clear · trigger · open"
+          className="w-64 in-data-room:mb-80"
+        >
           <Pinned>
             {(pin) => (
               <Autocomplete defaultValue="Pe" {...pin}>
