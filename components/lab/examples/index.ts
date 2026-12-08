@@ -2,13 +2,18 @@ import type { ComponentType } from "react"
 
 import AccountMenu from "./account-menu"
 import ApiKeys from "./api-keys"
+import Article from "./article"
+import Assistant from "./assistant"
 import BulkActions from "./bulk-actions"
+import Changelog from "./changelog"
+import CodeAnswer from "./code-answer"
 import Comments from "./comments"
 import DeleteProject from "./delete-project"
 import Feedback from "./feedback"
 import FilterList from "./filter-list"
 import InvitePeople from "./invite-people"
 import Invoices from "./invoices"
+import LandingHero from "./landing-hero"
 import NotificationSettings from "./notification-settings"
 import OrderSummary from "./order-summary"
 import PlanPicker from "./plan-picker"
@@ -18,6 +23,7 @@ import Schedule from "./schedule"
 import SetupChecklist from "./setup-checklist"
 import ShareLink from "./share-link"
 import SignIn from "./sign-in"
+import SiteNav from "./site-nav"
 import Tasks from "./tasks"
 import TeamMembers from "./team-members"
 import UploadFiles from "./upload"
@@ -121,6 +127,26 @@ export const exampleGroups: ExampleGroup[] = [
           Component: SetupChecklist,
         },
       ],
+    ],
+  },
+  {
+    title: "Website",
+    columns: [
+      [
+        { name: "site-nav", title: "Site header", Component: SiteNav },
+        { name: "article", title: "Article", Component: Article },
+      ],
+      [
+        { name: "landing-hero", title: "Landing hero", Component: LandingHero },
+        { name: "changelog", title: "Changelog", Component: Changelog },
+      ],
+    ],
+  },
+  {
+    title: "Chat",
+    columns: [
+      [{ name: "assistant", title: "Assistant", Component: Assistant }],
+      [{ name: "code-answer", title: "Code answer", Component: CodeAnswer }],
     ],
   },
 ]
