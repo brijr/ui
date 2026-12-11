@@ -1,0 +1,325 @@
+import { expect, test, type Page } from "@playwright/test"
+import { labEntries } from "../components/lab/entries"
+import { screens } from "../components/lab/screens/catalog"
+
+async function visit(page: Page, path: string) {
+  const response = await page.goto(path)
+  expect(response?.status(), path).toBe(200)
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
+}
+
+const phone = {
+  viewport: { width: 320, height: 680 },
+  isMobile: true,
+  hasTouch: true,
+  reducedMotion: "reduce",
+} as const
+
+for (const theme of ["light", "dark"] as const) {
+  test.describe(theme, () => {
+    test.use({ colorScheme: theme, ...(theme === "dark" ? phone : {}) })
+
+    test("every lab and reference page fits the viewport", async ({ page }) => {
+      test.setTimeout(180_000)
+      const errors: string[] = []
+      page.on("pageerror", (error) =>
+        errors.push(page.url() + " " + error.message)
+      )
+      const paths = [
+        ...labEntries.map((entry) => "/lab/" + entry.name),
+        ...screens.map((screen) => "/screens/" + screen.name),
+      ]
+      for (const path of paths) {
+        await test.step(path, async () => {
+          await visit(page, path)
+          const content = path.startsWith("/lab/") ? "main section[id]" : "main"
+          await expect(page.locator(content).first()).toBeVisible()
+          const { width, dark, inter } = await page.evaluate(() => ({
+            width: document.documentElement.scrollWidth,
+            dark: document.documentElement.classList.contains("dark"),
+            inter: [...document.fonts].some(
+              (font) => font.status === "loaded" && font.family === "Inter"
+            ),
+          }))
+          expect
+            .soft(width, path)
+            .toBeLessThanOrEqual(page.viewportSize()!.width)
+          expect.soft(dark, path).toBe(theme === "dark")
+          expect.soft(inter, path).toBe(true)
+        })
+      }
+      expect(errors).toEqual([])
+    })
+  })
+
+  test.describe("desktop " + theme, () => {
+    test.use({ colorScheme: theme })
+    test("button and toggle specimens", async ({ page }) => {
+      test.skip(
+        process.platform !== "darwin",
+        "Reference pixels use macOS Chromium."
+      )
+      for (const [name, section] of [
+        ["button", "sizes"],
+        ["toggle", "variants"],
+      ]) {
+        await visit(page, "/lab/" + name)
+        await expect(page.locator("#" + section)).toHaveScreenshot(
+          name + "-" + theme + ".png",
+          { animations: "disabled" }
+        )
+      }
+    })
+
+    test("selected toggles distinguish hover and press", async ({ page }) => {
+      await visit(page, "/lab/toggle")
+      const toggles = page.locator("#variants [aria-pressed=true]")
+      await expect(toggles).toHaveCount(2)
+      for (const toggle of await page
+        .locator("#variants [data-slot=toggle]")
+        .all()) {
+        if ((await toggle.getAttribute("aria-pressed")) !== "true") continue
+        const color = () =>
+          toggle.evaluate(async (el) => {
+            void getComputedStyle(el).backgroundColor
+            await Promise.all(
+              el.getAnimations().map((animation) => animation.finished)
+            )
+            return getComputedStyle(el).backgroundColor
+          })
+        const rest = await color()
+        await toggle.hover()
+        const hover = await color()
+        await page.mouse.down()
+        const pressed = await color()
+        await page.mouse.up()
+        await expect(toggle).toHaveAttribute("aria-pressed", "false")
+        expect(new Set([rest, hover, pressed]).size).toBe(3)
+      }
+    })
+  })
+}
+
+test("icons and controls align to the first line of text", async ({ page }) => {
+  for (const [name, selector] of [
+    ["accordion", "#content [data-slot=accordion-trigger]"],
+    ["alert", "[data-slot=alert]"],
+    ["message", "[data-slot=message-error]"],
+    ["field", "#layout [data-slot=field][data-orientation=horizontal]"],
+  ]) {
+    await visit(page, "/lab/" + name)
+    const offsets = await page.locator(selector).evaluateAll(
+      (rows, isField) =>
+        rows.flatMap((row) => {
+          const icon = row.querySelector(
+            isField
+              ? ":scope > :is([data-slot=checkbox],[data-slot=radio],[data-slot=switch])"
+              : "svg"
+          )
+          const label =
+            row.querySelector(
+              "[data-slot=alert-title],[data-slot=field-label],span:not([aria-hidden])"
+            ) ?? row
+          const text = [...label.childNodes].find(
+            (n) => n.nodeType === Node.TEXT_NODE && n.textContent?.trim()
+          )
+          if (!text || !icon) return []
+          const range = new Range()
+          range.selectNodeContents(text)
+          const line = range.getClientRects()[0]
+          const box = icon.getBoundingClientRect()
+          return [Math.abs(box.y + box.height / 2 - line.y - line.height / 2)]
+        }),
+      name === "field"
+    )
+    expect(offsets.length, name).toBeGreaterThan(0)
+    expect(Math.max(...offsets), name).toBeLessThanOrEqual(0.5)
+  }
+})
+
+test("keyboard link cues mirror in RTL and respect reduced motion", async ({
+  page,
+}) => {
+  await visit(page, "/lab/link")
+  await page.keyboard.press("Tab")
+  for (const [selector, translation] of [
+    ["#arrows a", "1px -1px"],
+    ["#arrows [dir=rtl] a", "-1px -1px"],
+  ]) {
+    const link = page.locator(selector).first()
+    await link.focus()
+    await expect(link.locator("svg")).toHaveCSS("translate", translation)
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await expect(link.locator("svg")).toHaveCSS("translate", "none")
+    await page.emulateMedia({ reducedMotion: "no-preference" })
+  }
+})
+
+test("clipboard failure and retry keep a stable width and a quiet fade", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.addInitScript(() => {
+    let denied = true
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        async writeText() {
+          if (denied) {
+            denied = false
+            throw new DOMException("Not allowed", "NotAllowedError")
+          }
+        },
+      },
+    })
+  })
+  await visit(page, "/lab/copy-button")
+  const button = page.locator("#status-labels [data-status]").first()
+  const icon = button.locator("svg:not([data-shown])").first()
+  await expect(icon).toHaveCSS("transition-property", "opacity")
+  await expect(icon).toHaveCSS("filter", "none")
+  await expect(icon).toHaveCSS("scale", "none")
+  const width = () => button.evaluate((el) => el.getBoundingClientRect().width)
+  const initial = await width()
+  for (const status of ["failed", "copied"]) {
+    await button.click()
+    await expect(button).toHaveAttribute("data-status", status)
+    expect(await width()).toBe(initial)
+  }
+})
+
+test.describe("touch", () => {
+  test.use(phone)
+  const menus = [
+    ["dropdown-menu", "#parts button", "menu-item"],
+    ["context-menu", "#parts [data-slot=menu-context-trigger]", "menu-item"],
+    ["menubar", "#orientation [data-slot=menu-trigger]", "menu-item"],
+    ["select", "#long-value [data-slot=select-trigger]", "select-item"],
+    ["autocomplete", "#parts input", "autocomplete-item"],
+    ["combobox", "#parts input", "combobox-item"],
+    ["command", null, "command-item"],
+    ["listbox", null, "listbox-item"],
+    ["tree", null, "tree-label"],
+    [
+      "navigation-menu",
+      "[aria-label=Vertical] [data-slot=navigation-menu-trigger]",
+      "navigation-menu-link",
+    ],
+    ["token-input", "[data-slot=token-input-editor]", "trigger-menu-item"],
+  ] as const
+  for (const [name, selector, slot] of menus) {
+    test(name + " offers 44px rows", async ({ page }) => {
+      await visit(page, "/lab/" + name)
+      expect(
+        await page.evaluate(() => matchMedia("(pointer:coarse)").matches)
+      ).toBe(true)
+      if (selector) {
+        const trigger = page.locator(selector + ":visible").first()
+        if (name === "context-menu") await trigger.click({ button: "right" })
+        else await trigger.tap()
+        if (name === "token-input") await page.keyboard.type("@")
+        if (name === "autocomplete" || name === "combobox")
+          await page.keyboard.press("ArrowDown")
+      }
+      const rows = page.locator("[data-slot=" + slot + "]:visible")
+      await expect(rows.first()).toBeVisible()
+      const heights = await rows.evaluateAll((els) =>
+        els.map((el) => el.getBoundingClientRect().height)
+      )
+      expect(Math.min(...heights)).toBeGreaterThanOrEqual(44)
+    })
+  }
+
+  test("localized vertical labels wrap without clipping", async ({ page }) => {
+    for (const name of ["tabs", "segmented-control"]) {
+      await visit(page, "/lab/" + name)
+      const text = page
+        .getByText("Benachrichtigungseinstellungen", { exact: true })
+        .first()
+      await expect(text).toBeVisible()
+      const fit = await text.evaluate((el) => {
+        const range = new Range()
+        range.selectNodeContents(el)
+        return {
+          lines: range.getClientRects().length,
+          overflow: el.scrollWidth - el.clientWidth,
+        }
+      })
+      expect(fit.lines).toBeGreaterThan(1)
+      expect(fit.overflow).toBeLessThanOrEqual(0)
+    }
+  })
+
+  test("carousel dots keep their hit areas in RTL", async ({ page }) => {
+    await visit(page, "/lab/carousel")
+    await page.locator("html").evaluate((el) => el.setAttribute("dir", "rtl"))
+    const dots = page.locator("#horizontal [data-slot=carousel-indicator]")
+    await expect(dots.first()).toBeVisible()
+    const sizes = await dots.evaluateAll((els) =>
+      els.map((el) => {
+        const style = getComputedStyle(el, "::after")
+        return Math.min(parseFloat(style.width), parseFloat(style.height))
+      })
+    )
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(320)
+  })
+})
+
+for (const [name, trigger] of [
+  ["dialog", "Terms"],
+  ["alert-dialog", "Long list"],
+  ["drawer", "Scrolling body"],
+  ["sheet", "Scrolling body"],
+]) {
+  test(
+    name + " scrolls inside the frame and returns focus on Escape",
+    async ({ page }) => {
+      await page.setViewportSize({ width: 820, height: 520 })
+      await visit(page, "/lab/" + name)
+      const opener = page
+        .locator("main section")
+        .getByText(trigger, { exact: true })
+        .first()
+      await opener.press("Enter")
+      const body = page.locator("[data-slot=" + name + "-body]:visible").first()
+      await expect(body).toBeVisible()
+      await expect(body).toHaveCSS("overflow-y", "auto")
+      expect(
+        await body.evaluate((el) => el.scrollHeight > el.clientHeight)
+      ).toBe(true)
+      await page.keyboard.press("Escape")
+      await expect(body).toBeHidden()
+      await expect(opener).toBeFocused()
+    }
+  )
+}
+
+test("type specimens preserve Inter metrics and natural code spacing", async ({
+  page,
+}) => {
+  await visit(page, "/screens")
+  const type = await page.locator("#typography dd p").evaluateAll((nodes) =>
+    nodes.map((el) => {
+      const css = getComputedStyle(el)
+      return [
+        css.fontFamily.split(",")[0].replaceAll('"', ""),
+        css.fontSize,
+        css.lineHeight,
+        css.letterSpacing,
+      ]
+    })
+  )
+  expect(type).toEqual([
+    ["Inter", "36px", "38px", "-1.8px"],
+    ["Inter", "18px", "21px", "-0.63px"],
+    ["Inter", "16px", "19px", "-0.32px"],
+    ["Inter", "14px", "17px", "-0.224px"],
+    ["Inter", "13px", "16px", "-0.182px"],
+    ["Inter", "12px", "15px", "-0.12px"],
+    ["Geist Mono", "12px", "15px", "normal"],
+  ])
+})

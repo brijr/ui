@@ -266,6 +266,12 @@ bun run registry:build      # write static JSON to public/r
 bun run registry:validate   # validate registry.json against the schema
 ```
 
+## Check the lab
+
+Run `bunx playwright install chromium` once, then `bun run test:ui`. The suite builds the production app and starts it on port 3220. Set `TEST_BASE_URL` to test an already running build.
+
+The suite follows the lab and screen catalogs. It checks desktop light and narrow dark layouts, Inter, first-line alignment, touch targets, keyboard focus, copy failure and recovery, and reduced motion. The macOS Chromium run also compares button and toggle pixels. Inspect the actual and diff images in `test-results/` before accepting an intentional change with `bun run test:ui --grep specimens --update-snapshots`. Review the changed PNGs with the component diff.
+
 ## Add a component
 
 1. Add the source file under `components/ui` (or `lib`, `hooks`). Build it on a `@ui-sdk/react` part where one exists; read `node_modules/@ui-sdk/react/docs/llms.txt` first.
