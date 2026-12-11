@@ -18,7 +18,7 @@ export default function ToggleDemo() {
     <>
       <Demo
         title="Variants"
-        note="Hover each toggle, and tab through the row to see the focus ring."
+        note="Hover a selected toggle, hold the press, then release. Tab through the row and use Space to toggle."
       >
         {variants.map((variant) => (
           <Case key={variant} label={variant}>

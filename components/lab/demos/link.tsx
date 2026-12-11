@@ -23,7 +23,7 @@ export default function LinkDemo() {
 
       <Demo
         title="Arrows"
-        note="external opens a new tab, shows ↗ and tells screen readers about the new tab. arrow shows the same ↗ on a link that stays. Hover to nudge it; with reduced motion it stays put."
+        note="external opens a new tab, shows ↗ and tells screen readers about the new tab. arrow shows the same ↗ on a link that stays. Hover or tab to the link to nudge its arrow. With reduced motion it stays put."
       >
         <Case label="external">
           <Link href="https://github.com/brijr/ui" external>
@@ -44,6 +44,13 @@ export default function LinkDemo() {
           <Link href="#link" variant="muted" arrow>
             Writing
           </Link>
+        </Case>
+        <Case label="arrow · RTL">
+          <span dir="rtl" lang="ar">
+            <Link href="#link" arrow>
+              أعمال مختارة
+            </Link>
+          </span>
         </Case>
         <Case label="external · arrow={false}">
           <Link href="https://github.com/brijr/ui" external arrow={false}>

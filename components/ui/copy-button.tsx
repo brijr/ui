@@ -146,7 +146,7 @@ function CopyStatusIcon({
         <Icon
           key={name}
           data-shown={name === status || undefined}
-          className="col-start-1 row-start-1 opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 data-shown:blur-none motion-safe:not-data-shown:scale-30"
+          className="col-start-1 row-start-1 opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 motion-safe:blur-[3px] motion-safe:transition-[opacity,scale,filter] motion-safe:not-data-shown:scale-30 motion-safe:data-shown:blur-none"
         />
       ))}
     </span>

@@ -4,13 +4,13 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 const toggleVariants = cva(
-  "relative inline-flex max-w-full shrink-0 items-center justify-center gap-2 rounded-lg text-center text-sm text-balance transition-[color,background-color] outline-none select-none not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:active:bg-muted disabled:pointer-events-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-pressed:bg-foreground/10 data-pressed:text-foreground dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-pressed:bg-foreground/15 pointer-coarse:after:absolute data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative inline-flex max-w-full shrink-0 items-center justify-center gap-2 rounded-lg text-center text-sm text-balance transition-[color,background-color] outline-none select-none not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:active:bg-foreground/[0.08] disabled:pointer-events-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-pressed:bg-foreground/10 data-pressed:text-foreground not-data-disabled:data-pressed:hover:bg-foreground/15 not-data-disabled:data-pressed:active:bg-foreground/20 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-pressed:bg-foreground/15 dark:not-data-disabled:data-pressed:hover:bg-foreground/20 dark:not-data-disabled:data-pressed:active:bg-foreground/25 pointer-coarse:after:absolute data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default: "bg-transparent",
         outline:
-          "border border-input bg-transparent shadow-(--elevation-control) dark:bg-input/30 dark:not-data-disabled:hover:bg-input/50 dark:not-data-disabled:active:bg-input/50",
+          "border border-input bg-transparent shadow-(--elevation-control) dark:bg-input/30 dark:not-data-disabled:hover:bg-input/50 dark:not-data-disabled:active:bg-foreground/10",
       },
       size: {
         default:
