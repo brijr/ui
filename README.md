@@ -216,6 +216,7 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 | `--easing-move` | Anything moving or resizing in place |
 | `--elevation-control` | Bordered controls resting on the page |
 | `--elevation-primary` | The solid button: a lit top edge over a soft, layered shadow |
+| `--gradient-primary` | The solid button's face: a fine dithering grain over a light-to-dark sweep. Set it to `none` for a flat fill. |
 | `--elevation-thumb` | The knob of a switch |
 | `--elevation-card` | Cards |
 | `--elevation-popup` | Menus, popovers, tooltips |

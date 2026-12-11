@@ -16,7 +16,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary bg-clip-border text-primary-foreground shadow-(--elevation-primary) not-data-disabled:hover:bg-primary/80",
+          "bg-primary bg-(image:--gradient-primary) bg-clip-border text-primary-foreground [background-blend-mode:overlay,normal] shadow-(--elevation-primary) not-data-disabled:hover:bg-[color-mix(in_oklch,var(--primary),var(--background)_12%)]",
         outline:
           "border-border bg-card shadow-(--elevation-control) not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:not-data-disabled:hover:bg-input/50 dark:focus-visible:border-ring dark:aria-expanded:bg-input/50",
         secondary:
