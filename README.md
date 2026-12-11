@@ -215,7 +215,7 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 | `--easing-enter` | Anything entering or leaving. Exits use it too, made quieter by their shorter duration. |
 | `--easing-move` | Anything moving or resizing in place |
 | `--elevation-control` | Bordered controls resting on the page |
-| `--elevation-primary` | The solid button: a lit top edge over a tight shadow |
+| `--elevation-primary` | The solid button: a lit top edge over a soft, layered shadow |
 | `--elevation-thumb` | The knob of a switch |
 | `--elevation-card` | Cards |
 | `--elevation-popup` | Menus, popovers, tooltips |
