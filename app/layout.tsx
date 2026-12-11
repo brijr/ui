@@ -44,7 +44,7 @@ export const viewport: Viewport = {
       media: "(prefers-color-scheme: dark) and (max-width: 1023.98px)",
       color: "#262626",
     },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: light)", color: "#f9f9f9" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
 }

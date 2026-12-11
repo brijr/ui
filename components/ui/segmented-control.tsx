@@ -54,7 +54,7 @@ function SegmentedControlIndicator({
       className={cn(
         // It slides by transform and resizes to the item. It doesn't slide into
         // its first place, or after an arrow key: the marker lands with focus.
-        "absolute top-0 left-0 -z-1 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) translate-x-(--segmented-control-indicator-left) translate-y-(--segmented-control-indicator-top) rounded-md bg-background shadow-(--elevation-control) duration-(--duration-layout) ease-(--easing-move) not-data-visible:hidden group-has-focus-visible/segmented-control:duration-0 data-[activation-direction=none]:duration-0 motion-safe:transition-[translate,width,height] dark:bg-foreground/15",
+        "absolute top-0 left-0 -z-1 h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) translate-x-(--segmented-control-indicator-left) translate-y-(--segmented-control-indicator-top) rounded-md bg-card shadow-(--elevation-control) duration-(--duration-layout) ease-(--easing-move) not-data-visible:hidden group-has-focus-visible/segmented-control:duration-0 data-[activation-direction=none]:duration-0 motion-safe:transition-[translate,width,height] dark:bg-foreground/15",
         className
       )}
       {...props}

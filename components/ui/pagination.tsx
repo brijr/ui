@@ -26,7 +26,7 @@ import { buttonVariants } from "@/components/ui/button"
 
 // The current page's link takes the outline look; the rest stay ghost.
 const currentClassName =
-  "data-current:border-border data-current:bg-background data-current:focus-visible:border-ring data-current:hover:bg-muted data-current:hover:text-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50 dark:data-current:focus-visible:border-ring"
+  "data-current:border-border data-current:bg-card data-current:focus-visible:border-ring data-current:hover:bg-muted data-current:hover:text-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50 dark:data-current:focus-visible:border-ring"
 
 function Pagination({
   className,

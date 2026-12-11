@@ -50,7 +50,7 @@ function TimelineItem({
 }
 
 const timelineMarkerVariants = cva(
-  "absolute start-2 top-2 z-1 flex size-4 items-center justify-center rounded-full empty:after:size-2 empty:after:rounded-full empty:after:bg-current data-[complete]:bg-current data-[complete]:after:hidden data-[current]:border-2 data-[current]:border-current data-[current]:bg-background data-[current]:empty:after:size-1.5 data-[upcoming]:border-2 data-[upcoming]:border-control data-[upcoming]:bg-background data-[upcoming]:after:hidden [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0 data-[complete]:[&>svg]:size-3 data-[complete]:[&>svg]:text-background",
+  "absolute start-2 top-2 z-1 flex size-4 items-center justify-center rounded-full empty:after:size-2 empty:after:rounded-full empty:after:bg-current data-[complete]:bg-current data-[complete]:after:hidden data-[current]:border-2 data-[current]:border-current data-[current]:bg-card data-[current]:empty:after:size-1.5 data-[upcoming]:border-2 data-[upcoming]:border-control data-[upcoming]:bg-card data-[upcoming]:after:hidden [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0 data-[complete]:[&>svg]:size-3 data-[complete]:[&>svg]:text-background",
   {
     variants: {
       variant: {

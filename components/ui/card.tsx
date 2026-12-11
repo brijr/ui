@@ -16,7 +16,7 @@ function Card({
       "data-slot": "card",
       "data-size": size,
       className: cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm wrap-break-word text-card-foreground ring-2 ring-muted [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:first-child]:outline-1 *:[img:first-child]:-outline-offset-1 *:[img:first-child]:outline-black/10 dark:*:[img:first-child]:outline-white/10 *:[img:last-child]:rounded-b-xl *:[img:last-child]:outline-1 *:[img:last-child]:-outline-offset-1 *:[img:last-child]:outline-black/10 dark:*:[img:last-child]:outline-white/10",
+        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm wrap-break-word text-card-foreground shadow-(--elevation-card) [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:first-child]:outline-1 *:[img:first-child]:-outline-offset-1 *:[img:first-child]:outline-black/10 dark:*:[img:first-child]:outline-white/10 *:[img:last-child]:rounded-b-xl *:[img:last-child]:outline-1 *:[img:last-child]:-outline-offset-1 *:[img:last-child]:outline-black/10 dark:*:[img:last-child]:outline-white/10",
         className
       ),
       ...props,

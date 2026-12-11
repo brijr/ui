@@ -33,7 +33,7 @@ function Menubar({
     <MenubarPrimitive
       className={cn(
         // It scrolls, so it clips the triggers' touch areas: on touch it is tall enough to hold them.
-        "group/menubar flex h-10 max-w-full [scrollbar-width:none] items-center gap-1 overflow-x-auto overscroll-x-contain rounded-lg border bg-background p-1 shadow-(--elevation-control) data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch pointer-coarse:data-[orientation=horizontal]:h-11.5",
+        "group/menubar flex h-10 max-w-full [scrollbar-width:none] items-center gap-1 overflow-x-auto overscroll-x-contain rounded-lg border bg-card p-1 shadow-(--elevation-control) data-[orientation=vertical]:h-auto data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch pointer-coarse:data-[orientation=horizontal]:h-11.5",
         className
       )}
       {...props}

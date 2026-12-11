@@ -53,7 +53,7 @@ function AlertDialogContent<Payload = unknown>({
       <AlertDialogContentPrimitive<Payload>
         className={cn(
           // Quieter than Dialog: it interrupts for one decision, so it settles from 0.98 and leaves with only a fade.
-          "fixed top-[calc(50%-var(--keyboard-inset,0px)/2)] left-1/2 grid max-h-[calc(100dvh-2rem-var(--keyboard-inset,0px))] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 grid-cols-1 gap-4 overflow-y-auto overscroll-contain rounded-xl bg-popover p-6 wrap-break-word text-popover-foreground shadow-(--elevation-overlay) transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none has-[>[data-slot=alert-dialog-body]]:flex has-[>[data-slot=alert-dialog-body]]:flex-col data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:opacity-0 motion-safe:data-starting-style:scale-[0.98] sm:max-w-lg",
+          "fixed top-[calc(50%-var(--keyboard-inset,0px)/2)] left-1/2 grid max-h-[calc(100dvh-2rem-var(--keyboard-inset,0px))] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 grid-cols-1 gap-4 overflow-y-auto overscroll-contain rounded-xl bg-overlay p-6 wrap-break-word text-overlay-foreground shadow-(--elevation-overlay) transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none has-[>[data-slot=alert-dialog-body]]:flex has-[>[data-slot=alert-dialog-body]]:flex-col data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:opacity-0 motion-safe:data-starting-style:scale-[0.98] sm:max-w-lg",
           className
         )}
         {...props}

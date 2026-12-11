@@ -215,14 +215,19 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 | `--easing-enter` | Anything entering or leaving. Exits use it too, made quieter by their shorter duration. |
 | `--easing-move` | Anything moving or resizing in place |
 | `--elevation-control` | Bordered controls resting on the page |
+| `--elevation-primary` | The solid button: a lit top edge over a tight shadow |
+| `--elevation-thumb` | The knob of a switch |
+| `--elevation-card` | Cards |
 | `--elevation-popup` | Menus, popovers, tooltips |
-| `--elevation-overlay` | Dialogs and sheets |
+| `--elevation-overlay` | Dialogs, alert dialogs, sheets and drawers |
 
 In a component, reference them with Tailwind's variable shorthand: `shadow-(--elevation-popup)`, `duration-(--duration-popup)`, `ease-(--easing-enter)`. Callers can still override them with ordinary utilities such as `shadow-none`.
 
 Drawers and sheets take no motion token: UI SDK moves them on a spring, so a drag hands its speed to the release.
 
-Popups and overlays draw their edge as a 1px ring inside the elevation token, so they take no `border`. In dark mode each level becomes a ring, because drop shadows disappear on dark surfaces. Under `prefers-reduced-motion`, movement stops but feedback stays: components put `scale`, `translate` and `rotate` behind `motion-safe:`, so popups and overlays still fade and colors still change, and `--duration-layout` drops to `0ms`.
+Surfaces rise in four steps: the page (`background`), then cards and the faces of raised controls such as the tabs indicator, a switch thumb or an outline button (`card`), then popups (`popover`), then dialogs, sheets and drawers (`overlay`). In light mode the page sits just below white so cards lift off it, and every raised surface is white. In dark mode each step is a little lighter than the one below. Put a raised face on `bg-card`, not `bg-background`, or it sinks into the page.
+
+Cards, popups and overlays draw their edge as a 1px ring inside the elevation token, so they take no `border`. In dark mode, where drop shadows barely show, each level adds a white ring and a faint lit top edge. Under `prefers-reduced-motion`, movement stops but feedback stays: components put `scale`, `translate` and `rotate` behind `motion-safe:`, so popups and overlays still fade and colors still change, and `--duration-layout` drops to `0ms`.
 
 ```bash
 npm run dev

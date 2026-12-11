@@ -26,7 +26,7 @@ function SkipLink({
       "data-slot": "skip-link",
       href,
       className: cn(
-        "fixed start-2 top-2 z-50 rounded-full bg-background px-3 py-1.5 text-sm text-foreground shadow-(--elevation-popup) outline-none not-focus:sr-only focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
+        "fixed start-2 top-2 z-50 rounded-full bg-popover px-3 py-1.5 text-sm text-foreground shadow-(--elevation-popup) outline-none not-focus:sr-only focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
         className
       ),
       // The browser follows the hash; focus goes along too, so the next Tab

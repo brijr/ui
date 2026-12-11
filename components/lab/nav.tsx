@@ -24,8 +24,8 @@ function RailLink({ item, current }: { item: LabNavItem; current: boolean }) {
       className={cn(
         "block scroll-mt-9 scroll-mb-16 rounded-sm px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         current
-          ? "bg-background text-foreground"
-          : "text-muted-foreground hover:bg-background/60 hover:text-foreground active:bg-background/60 active:text-foreground"
+          ? "bg-card text-foreground"
+          : "text-muted-foreground hover:bg-card/60 hover:text-foreground active:bg-card/60 active:text-foreground"
       )}
     >
       {item.title}

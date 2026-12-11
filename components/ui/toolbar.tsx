@@ -25,7 +25,7 @@ const toolbarVariants = cva(
       variant: {
         default: "",
         outline:
-          "rounded-lg border border-input bg-background p-1 shadow-(--elevation-control) dark:bg-input/30",
+          "rounded-lg border border-input bg-card p-1 shadow-(--elevation-control) dark:bg-input/30",
       },
     },
     defaultVariants: {

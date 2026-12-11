@@ -27,7 +27,7 @@ const checkered =
 
 // A light ring inside a dark one, so the thumb stands out from any color at 3:1.
 const thumbClassName =
-  "absolute z-10 size-4 -translate-1/2 rounded-full border-2 border-background bg-(--color-picker-color) shadow-(--elevation-control) ring-1 ring-foreground/60 transition-[box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-disabled:pointer-events-none data-out-of-gamut:border-dashed pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5"
+  "absolute z-10 size-4 -translate-1/2 rounded-full border-2 border-card bg-(--color-picker-color) shadow-(--elevation-control) ring-1 ring-foreground/60 transition-[box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-disabled:pointer-events-none data-out-of-gamut:border-dashed pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5"
 
 function ColorPicker({
   className,

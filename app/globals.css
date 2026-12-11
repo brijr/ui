@@ -42,6 +42,8 @@
     --color-primary-foreground: var(--primary-foreground);
     --color-primary: var(--primary);
     --color-popover-foreground: var(--popover-foreground);
+    --color-overlay-foreground: var(--overlay-foreground);
+    --color-overlay: var(--overlay);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
@@ -65,12 +67,20 @@
 :root {
     /* Native controls, scrollbars and autofill follow the theme. */
     color-scheme: light;
-    --background: oklch(1 0 0);
+    /*
+     * Surfaces rise in steps: the page, then cards and the faces of raised
+     * controls, then popups, then overlays. In light mode the page sits just
+     * below white so a white card lifts off it; in dark mode each step is a
+     * little lighter, because shadows barely show on a dark page.
+     */
+    --background: oklch(0.982 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
+    --overlay: oklch(1 0 0);
+    --overlay-foreground: oklch(0.145 0 0);
     --primary: oklch(0.205 0 0);
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);
@@ -142,10 +152,19 @@
     --easing-move: cubic-bezier(0.645, 0.045, 0.355, 1);
 
     /*
-     * Elevation. Popups and overlays draw their own edge as a 1px ring in the
-     * shadow, so they take no border. Controls keep a real border.
+     * Elevation. Cards, popups and overlays draw their own edge as a 1px ring
+     * in the shadow, so they take no border. Controls keep a real border.
+     * primary is the solid button: a lit top edge over a tight shadow. thumb
+     * is the knob of a switch, which has no border to find it by.
      */
     --elevation-control: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --elevation-primary:
+        inset 0 1px 0 rgb(255 255 255 / 0.16), 0 0 0 1px rgb(0 0 0 / 0.08),
+        0 1px 2px rgb(0 0 0 / 0.12);
+    --elevation-thumb: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.2);
+    --elevation-card:
+        0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.04),
+        0 2px 8px -2px rgb(0 0 0 / 0.05);
     --elevation-popup:
         0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.06),
         0 8px 20px -6px rgb(0 0 0 / 0.12);
@@ -158,17 +177,20 @@
     color-scheme: dark;
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
+    --card: oklch(0.185 0 0);
     --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
+    --popover: oklch(0.225 0 0);
     --popover-foreground: oklch(0.985 0 0);
+    --overlay: oklch(0.245 0 0);
+    --overlay-foreground: oklch(0.985 0 0);
     --primary: oklch(0.922 0 0);
     --primary-foreground: oklch(0.205 0 0);
     --secondary: oklch(0.269 0 0);
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
     --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
+    /* A step above the popover, so a highlighted menu row stays easy to find. */
+    --accent: oklch(0.285 0 0);
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.74 0.155 22.216);
     --success: oklch(0.75 0.16 155);
@@ -194,10 +216,23 @@
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
 
-    /* Drop shadows vanish on dark surfaces, so each level becomes a ring. */
+    /*
+     * Drop shadows barely show on a dark page, so each level draws a white
+     * ring and a lit top edge, and keeps a deep shadow to part it from what
+     * is behind it.
+     */
     --elevation-control: 0 0 #0000;
-    --elevation-popup: 0 0 0 1px rgb(255 255 255 / 0.1);
-    --elevation-overlay: 0 0 0 1px rgb(255 255 255 / 0.1);
+    --elevation-primary:
+        inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px rgb(0 0 0 / 0.4);
+    --elevation-thumb: 0 1px 2px rgb(0 0 0 / 0.4);
+    --elevation-card:
+        inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.07);
+    --elevation-popup:
+        inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(255 255 255 / 0.1),
+        0 8px 24px -6px rgb(0 0 0 / 0.6);
+    --elevation-overlay:
+        inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.1),
+        0 24px 48px -12px rgb(0 0 0 / 0.7);
 }
 
 /*
@@ -243,6 +278,7 @@
         outline-offset: -2px !important;
     }
     [popover],
+    [data-slot="card"],
     [role="dialog"],
     [role="alertdialog"],
     [data-slot="toast"] {
