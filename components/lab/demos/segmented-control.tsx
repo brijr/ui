@@ -88,6 +88,21 @@ export default function SegmentedControlDemo() {
             <ViewItems />
           </SegmentedControl>
         </Case>
+        <Case label="vertical · wrapped" className="w-40">
+          <SegmentedControl
+            aria-label="Einstellungen"
+            lang="de"
+            orientation="vertical"
+            defaultValue="notifications"
+          >
+            <SegmentedControlItem value="overview">
+              Übersicht
+            </SegmentedControlItem>
+            <SegmentedControlItem value="notifications">
+              Benachrichtigungseinstellungen
+            </SegmentedControlItem>
+          </SegmentedControl>
+        </Case>
         <Case label="vertical">
           <SegmentedControl
             aria-label="View vertical"

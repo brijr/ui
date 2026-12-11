@@ -597,7 +597,7 @@ function CarouselFixture({ data }: { data: Dataset }) {
               />
             ))}
           </CarouselIndicatorGroup>
-          <div className="flex gap-2">
+          <div className="flex gap-2 pointer-coarse:gap-3">
             <CarouselPrevious />
             <CarouselNext />
           </div>

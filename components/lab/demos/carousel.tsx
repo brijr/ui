@@ -58,7 +58,7 @@ function Footer({ dots = true }: { dots?: boolean }) {
   return (
     <div className="flex items-center justify-between gap-4">
       {dots ? <Dots /> : <span />}
-      <div className="flex gap-2">
+      <div className="flex gap-2 pointer-coarse:gap-3">
         <CarouselPrevious />
         <CarouselNext />
       </div>
@@ -95,7 +95,7 @@ function PageStatus() {
         <p className="text-sm text-muted-foreground tabular-nums">
           {page} of {pageCount ?? photos.length}
         </p>
-        <div className="flex gap-2">
+        <div className="flex gap-2 pointer-coarse:gap-3">
           <CarouselPrevious />
           <CarouselNext />
         </div>
@@ -142,7 +142,7 @@ export default function CarouselDemo() {
                   />
                 ))}
               </CarouselIndicatorGroup>
-              <div className="flex gap-2">
+              <div className="flex gap-2 pointer-coarse:gap-3">
                 <CarouselPrevious />
                 <CarouselNext />
               </div>
@@ -239,7 +239,7 @@ export default function CarouselDemo() {
                   ))}
                 </CarouselContent>
               </CarouselViewport>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2 pointer-coarse:gap-3">
                 <CarouselPrevious />
                 <CarouselNext />
               </div>
@@ -266,7 +266,7 @@ export default function CarouselDemo() {
             <Slides />
             <div className="flex items-center justify-between gap-4">
               <Dots />
-              <div className="flex gap-2">
+              <div className="flex gap-2 pointer-coarse:gap-3">
                 <CarouselPlayToggle />
                 <CarouselPrevious />
                 <CarouselNext />

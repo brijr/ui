@@ -366,7 +366,9 @@ export default function TabsDemo() {
               <TabsTrigger value="billing">Billing</TabsTrigger>
             </TabsList>
             <TabsContent value="overview">Overview</TabsContent>
-            <TabsContent value="privacy">Who can see your work.</TabsContent>
+            <TabsContent value="privacy">
+              Benachrichtigungseinstellungen
+            </TabsContent>
             <TabsContent value="billing">Billing</TabsContent>
           </Tabs>
         </Case>
