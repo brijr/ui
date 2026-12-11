@@ -323,3 +323,45 @@ test("type specimens preserve Inter metrics and natural code spacing", async ({
     ["Geist Mono", "12px", "15px", "normal"],
   ])
 })
+
+test.describe("narrow layouts", () => {
+  test.use(phone)
+
+  test("charts fit before hydration", async ({ page }) => {
+    await page.route("**/*", (route) =>
+      route.request().resourceType() === "script"
+        ? route.abort()
+        : route.continue()
+    )
+    await visit(page, "/lab/chart")
+    await expect(page.locator(".recharts-wrapper").first()).toBeVisible()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(320)
+  })
+
+  test("RTL page numbers and calendar grids fit their parents", async ({
+    page,
+  }) => {
+    for (const [name, selector] of [
+      [
+        "pagination",
+        '[aria-label="Very many pages"] [data-slot=pagination-link]',
+      ],
+      ["calendar", "#modes table"],
+    ]) {
+      await visit(page, "/lab/" + name)
+      await page.locator("html").evaluate((el) => el.setAttribute("dir", "rtl"))
+      const parts = page.locator(selector)
+      await expect(parts.first()).toBeVisible()
+      const overflow = await parts.evaluateAll((els) =>
+        els.map((el) => {
+          const part = el.getBoundingClientRect()
+          const parent = el.parentElement!.getBoundingClientRect()
+          return Math.max(parent.left - part.left, part.right - parent.right)
+        })
+      )
+      expect(Math.max(...overflow), name).toBeLessThanOrEqual(0.5)
+    }
+  })
+})

@@ -160,7 +160,7 @@ export default function PaginationDemo() {
         <Case label="pageCount={250} · three-digit pages">
           <Pages label="Many pages" pageCount={250} defaultPage={124} />
         </Case>
-        <Case label="pageCount={128400} · six-digit pages widen">
+        <Case label="pageCount={128400} · six-digit links wrap as whole items">
           <Pages
             label="Very many pages"
             pageCount={128400}

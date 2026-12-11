@@ -261,7 +261,7 @@ function CalendarGrid({
       className={cn(
         // Blank cells keep their size, so `fixedWeeks` holds its height.
         // On touch it is 44px a day, less in a box too narrow for that.
-        "h-fit border-separate border-spacing-x-0 border-spacing-y-0.5 tabular-nums pointer-coarse:w-77 pointer-coarse:max-w-full pointer-coarse:table-fixed [&_td:empty]:size-9 [&_td:empty]:p-0 pointer-coarse:[&_td:empty]:h-11 pointer-coarse:[&_td:empty]:w-auto",
+        "h-fit border-separate border-spacing-x-0 border-spacing-y-0.5 tabular-nums pointer-coarse:w-full pointer-coarse:max-w-77 pointer-coarse:table-fixed [&_td:empty]:size-9 [&_td:empty]:p-0 pointer-coarse:[&_td:empty]:h-11 pointer-coarse:[&_td:empty]:w-auto",
         className
       )}
       {...props}

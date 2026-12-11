@@ -32,7 +32,7 @@ export default function CalendarDemo() {
     <>
       <Demo
         title="Modes"
-        note="Empty, it renders the header and a grid. Dates are ISO strings, and the value’s type follows the mode."
+        note="The default header and grid fit the same column. On touch screens, seven days share up to 308px. Dates are ISO strings, and the value’s type follows the mode."
       >
         <Case label="single">
           <Calendar today={today} defaultValue="2026-10-20" />

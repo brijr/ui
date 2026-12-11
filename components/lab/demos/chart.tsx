@@ -93,7 +93,7 @@ export default function ChartDemo() {
       <Demo
         title="Bar"
         layout="stack"
-        note="Each series in the config gets a --color-<key> variable, from --chart-1 on unless it names a color. Tab to a chart and use the arrow keys to step through its points."
+        note="The first render fits its column even before the chart measures it. Each series gets a --color-<key> variable, starting at --chart-1 unless it names a color. Tab to a chart and use the arrow keys to step through its points."
       >
         <Case label="one series · color" className="w-full max-w-xl">
           <ChartContainer
