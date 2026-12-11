@@ -72,7 +72,7 @@ function Field({
     <FieldPrimitive
       data-orientation={orientation}
       className={cn(
-        "group/field flex min-w-0 flex-col gap-1.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:items-start data-[orientation=horizontal]:gap-2 data-[orientation=horizontal]:[&>:is([data-slot=checkbox],[data-slot=radio],[data-slot=switch][data-size=sm])]:mt-0.5",
+        "group/field flex min-w-0 flex-col gap-1.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:items-start data-[orientation=horizontal]:gap-2 data-[orientation=horizontal]:[&>:is([data-slot=checkbox],[data-slot=radio],[data-slot=switch][data-size=sm])]:mt-px data-[orientation=horizontal]:has-[>[data-slot=switch][data-size=default]]:[&>:is([data-slot=field-label],[data-slot=field-content])]:pt-0.5",
         className
       )}
       {...props}

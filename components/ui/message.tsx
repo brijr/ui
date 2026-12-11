@@ -199,13 +199,15 @@ function MessageError({
       "data-slot": "message-error",
       role: "alert",
       className: cn(
-        "flex w-full min-w-0 items-center gap-3 rounded-xl bg-destructive/10 py-1.5 ps-3 pe-1.5 text-sm wrap-anywhere text-destructive dark:bg-destructive/20 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:self-start has-[>:is(button,a)]:[&>svg]:mt-1",
+        "flex w-full min-w-0 items-baseline gap-3 rounded-xl bg-destructive/10 py-1.5 ps-3 pe-1.5 text-sm wrap-anywhere text-destructive dark:bg-destructive/20",
         className
       ),
       ...props,
       children: (
         <>
-          <CircleAlertIcon aria-hidden="true" />
+          <span aria-hidden="true" className="shrink-0">
+            <CircleAlertIcon className="inline size-4 align-[-0.2em]" />
+          </span>
           {children}
         </>
       ),

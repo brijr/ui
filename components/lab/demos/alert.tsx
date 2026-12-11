@@ -37,7 +37,7 @@ export default function AlertDemo() {
 
       <Demo
         title="With icon"
-        note="An svg as the first child gets its own grid column."
+        note="The icon sits beside the first line, even when the title wraps."
         layout="stack"
       >
         <Case label="default · icon" className="w-full max-w-lg">

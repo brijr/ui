@@ -127,6 +127,11 @@ export default function MessageDemo() {
             </MessageError>
           </Message>
         </Case>
+        <Case label="error without an action" className="w-full max-w-sm">
+          <Message from="assistant" status="error">
+            <MessageError>This conversation is read-only.</MessageError>
+          </Message>
+        </Case>
         <Case label="long error" className="w-full max-w-sm">
           <Message from="assistant" status="error">
             <MessageError>

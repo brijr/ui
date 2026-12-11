@@ -61,7 +61,7 @@ function AccordionTrigger({
         {children}
         <ChevronDownIcon
           aria-hidden="true"
-          className="pointer-events-none size-4 shrink-0 text-muted-foreground duration-(--duration-layout) ease-(--easing-move) group-data-[open]/accordion-trigger:rotate-180 motion-safe:transition-[rotate]"
+          className="pointer-events-none mt-[calc((1lh-1rem)/2)] size-4 shrink-0 self-start text-muted-foreground duration-(--duration-layout) ease-(--easing-move) group-data-[open]/accordion-trigger:rotate-180 motion-safe:transition-[rotate]"
         />
       </AccordionTriggerPrimitive>
     </AccordionHeaderPrimitive>

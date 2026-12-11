@@ -499,6 +499,12 @@ export default function FieldDemo() {
       </Demo>
 
       <Demo title="Layout" layout="stack">
+        <Case label="wrapped label · small switch" className="w-52">
+          <Field orientation="horizontal">
+            <Switch size="sm" />
+            <FieldLabel>Keep a copy of every revision for 30 days</FieldLabel>
+          </Field>
+        </Case>
         <Case label="orientation horizontal · label after">
           <Field orientation="horizontal">
             <Checkbox defaultChecked />

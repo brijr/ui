@@ -130,7 +130,7 @@ export default function AccordionDemo() {
             </AccordionItem>
           </Accordion>
         </Case>
-        <Case label="long title" className="w-80">
+        <Case label="wrapped title · first-line chevron" className="w-80">
           <Accordion defaultValue={["long"]}>
             <AccordionItem value="long">
               <AccordionTrigger>
