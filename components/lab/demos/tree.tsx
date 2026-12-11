@@ -301,7 +301,7 @@ export default function TreeDemo() {
     <>
       <Demo
         title="Expanded and collapsed"
-        note="With no children, Tree renders its items as rows. Leaves line up with the text of their sibling branches."
+        note="Without children, Tree renders rows. Leaves align with sibling branches, including in the taller touch layout."
       >
         <Case label="all collapsed" className="w-64">
           <Tree aria-label="Project, collapsed" items={files} />

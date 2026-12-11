@@ -48,7 +48,10 @@ export default function ToggleDemo() {
         )}
       </Demo>
 
-      <Demo title="With text">
+      <Demo
+        title="With text"
+        note="The icon and label share the same 6px gap as a standard button."
+      >
         {sizes.map((size) => (
           <Case key={size} label={`${size} · icon + text`}>
             <Toggle variant="outline" size={size}>

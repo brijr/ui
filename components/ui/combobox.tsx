@@ -476,7 +476,7 @@ function ComboboxLabel({
 }
 
 const itemClassName =
-  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-none select-none in-data-[modality=keyboard]:data-[highlighted]:inset-ring-2 in-data-[modality=keyboard]:data-[highlighted]:inset-ring-ring/50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
+  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-none select-none in-data-[modality=keyboard]:data-[highlighted]:inset-ring-2 in-data-[modality=keyboard]:data-[highlighted]:inset-ring-ring/50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
 
 function ComboboxItem<T = string>({
   className,

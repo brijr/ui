@@ -63,7 +63,7 @@ export default function DropdownMenuDemo() {
     <>
       <Demo
         title="Parts"
-        note="Use Pin open in the header to hold the menus in Parts, Sides, Align and Long menu open, with the Share submenu."
+        note="Pin open holds the menus and Share submenu open. On touch, each action gets at least 44px of height."
       >
         <Case
           label="icons · shortcuts · disabled · destructive"

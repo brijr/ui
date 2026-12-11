@@ -84,7 +84,7 @@ export default function TokenInputDemo() {
     <>
       <Demo
         title="In a Field"
-        note="Type @ and choose a person with the arrow keys and Enter. Backspace removes a whole token, and so does its × button."
+        note="Type @ and choose a person with Enter or tap a 44px suggestion. Remove a whole token with Backspace or its × button."
       >
         <Case label="mentions · placeholder" className="w-full max-w-md">
           <Field className="w-full">

@@ -175,7 +175,7 @@ export default function NavigationMenuDemo() {
       <Demo
         title="With viewport"
         layout="stack"
-        note="The default. One popup holds the open panel and resizes as you move between triggers. Use Pin open in the header to hold the pinned panels on this page open."
+        note="One popup resizes as you move between triggers. Pin open holds the panels open. Check short and descriptive links at touch size."
       >
         <Case label="viewport · Products open">
           <div className="in-data-room:pb-60">

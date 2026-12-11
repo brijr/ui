@@ -210,7 +210,7 @@ export default function ComboboxDemo() {
     <>
       <Demo
         title="Parts"
-        note="Use Pin open in the header to hold this list open. Type “an” to see matches marked."
+        note="Use Pin open in the header to hold this list open. Type “an” to see matches marked. Filtered options keep their 44px minimum on touch."
       >
         <Case label="all parts · open" className="w-64 in-data-room:mb-80">
           <Pinned>

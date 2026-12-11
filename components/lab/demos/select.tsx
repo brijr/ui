@@ -133,7 +133,7 @@ export default function SelectDemo() {
     <>
       <Demo
         title="Parts"
-        note="Use Pin open in the header to hold this list open. SelectFieldLabel names the field and SelectLabel names a group (SelectGroupLabel is the same part). Also shows SelectValueIcon, SelectGroup, SelectSeparator, SelectItemIcon and a disabled item."
+        note="Pin open holds the list open. Touch options are at least 44px tall. SelectFieldLabel names the field and SelectLabel names a group (SelectGroupLabel is the same part). Also shows SelectValueIcon, SelectGroup, SelectSeparator, SelectItemIcon and a disabled item."
       >
         <Case label="all parts · open" className="in-data-room:mb-80">
           <Pinned>

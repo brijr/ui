@@ -39,7 +39,7 @@ export default function ContextMenuDemo() {
     <>
       <Demo
         title="Parts"
-        note="Right-click an area, long-press it, or focus it and press Shift+F10."
+        note="Right-click an area or focus it and press Shift+F10. Long-press on touch to see the taller menu rows."
       >
         <Case label="icons · shortcuts · disabled · destructive">
           <ContextMenu>

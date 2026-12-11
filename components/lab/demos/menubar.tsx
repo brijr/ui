@@ -70,7 +70,7 @@ export default function MenubarDemo() {
       <Demo
         title="Parts"
         layout="stack"
-        note="Use Pin open in the header to hold one menu of each bar open, with the Share submenu."
+        note="Pin open holds one menu on each bar open, including Share. Touch gives both menus and submenus taller rows."
       >
         <Case label="icons · shortcuts · submenu · disabled · destructive">
           <div className="in-data-room:pb-104">

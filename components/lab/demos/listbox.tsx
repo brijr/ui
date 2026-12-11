@@ -205,7 +205,7 @@ export default function ListboxDemo() {
     <>
       <Demo
         title="States"
-        note="Tab in, then use the arrow keys. In a single list the selection follows focus."
+        note="Tab in and use the arrow keys. In a single list selection follows focus. Touch options have a 44px minimum height."
       >
         <Case label="defaultValue" className="w-56">
           <Listbox defaultValue="astro" aria-label="Framework">

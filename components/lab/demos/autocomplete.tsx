@@ -78,7 +78,7 @@ export default function AutocompleteDemo() {
     <>
       <Demo
         title="Parts"
-        note="Use Pin open in the header to hold the suggestions open. Type to filter; any text is a valid value."
+        note="Pin open holds the suggestions open. Type any value or tap a suggestion in the taller touch list."
       >
         <Case
           label="clear · trigger · open"

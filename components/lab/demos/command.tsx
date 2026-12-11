@@ -217,7 +217,7 @@ export default function CommandDemo() {
       <Demo
         title="Inline"
         layout="stack"
-        note="In a dialog it has no edge of its own. On the page, use variant outline."
+        note="The dialog supplies its own edge. Use outline on the page. Try the same commands on touch to compare row heights."
       >
         <Case label="all parts" className="w-full max-w-md">
           <Command variant="outline">
