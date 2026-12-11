@@ -37,7 +37,7 @@ function ensurePlaywrightModule() {
     return requireFromTools("playwright")
   } catch {
     console.error("Installing playwright into", toolsDir)
-    const r = spawnSync("npm", ["install", "playwright@1.63.0", "--no-save"], {
+    const r = spawnSync("bun", ["add", "playwright@1.63.0", "--no-save"], {
       cwd: toolsDir,
       stdio: "inherit",
     })

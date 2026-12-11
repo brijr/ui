@@ -5,7 +5,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 ## Baseline preconditions
 
 - Launch with `.cursor/skills/verify-brijr-ui/scripts/verify-brijr-ui launch` so `VERIFY_ROOT` points at a disposable run directory.
-- Prefer production (`npm run start` after build). Do not drive a `next dev` instance unless `doctor` confirms theme toggle flips `dark`.
+- Prefer production (`bun run start` after build). Do not drive a `next dev` instance unless `doctor` confirms theme toggle flips `dark`.
 - Put the dispatcher on your mental PATH as `BIN=.cursor/skills/verify-brijr-ui/scripts/verify-brijr-ui`.
 - Run `$BIN doctor` and require the expected URL, live PID, registry name `brijr`, and a passing theme interactivity check.
 - Never drive an instance that was not started by this verification run.

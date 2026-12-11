@@ -21,8 +21,8 @@ export VERIFY_ROOT="${VERIFY_ROOT:-/tmp/brijr-ui-verify/$VERIFY_RUN_ID}"
 
 What it does:
 
-- Uses `npm run build` when `.next` is missing or `VERIFY_REBUILD=1`.
-- Starts `PORT=<port> npm run start` on a free port (or `VERIFY_PORT` if set).
+- Uses `bun run build` when `.next` is missing or `VERIFY_REBUILD=1`.
+- Starts `PORT=<port> bun run start` on a free port (or `VERIFY_PORT` if set).
 - Writes state to `$VERIFY_ROOT/state.env` (`VERIFY_URL`, `VERIFY_PORT`, `VERIFY_PID`, `VERIFY_ARTIFACTS`).
 - Ready when `GET $VERIFY_URL/` returns HTTP 200 and the HTML title/heading identify `brijr/ui`.
 

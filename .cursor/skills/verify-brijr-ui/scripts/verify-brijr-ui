@@ -23,7 +23,7 @@ Environment:
   VERIFY_RUN_ID    Run id (default: timestamp)
   VERIFY_ROOT      State directory (default: /tmp/brijr-ui-verify/$VERIFY_RUN_ID)
   VERIFY_PORT      Optional fixed port
-  VERIFY_REBUILD=1 Force npm run build
+  VERIFY_REBUILD=1 Force bun run build
   VERIFY_ARTIFACTS Evidence directory (default: $VERIFY_ROOT/artifacts)
 EOF
 }

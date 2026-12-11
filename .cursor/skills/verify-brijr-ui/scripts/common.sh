@@ -53,13 +53,13 @@ verify_launch() {
   cd "$ROOT_DIR"
 
   if [[ ! -d node_modules ]]; then
-    echo "Installing npm dependencies…"
-    npm install
+    echo "Installing dependencies with bun…"
+    bun install
   fi
 
   if [[ "${VERIFY_REBUILD:-0}" == "1" || ! -d .next ]]; then
     echo "Building production app…"
-    npm run build
+    bun run build
   fi
 
   local port
@@ -67,7 +67,7 @@ verify_launch() {
   export PORT="$port"
 
   echo "Starting next start on port $port…"
-  nohup npm run start >"$VERIFY_LOG_FILE" 2>&1 &
+  nohup bun run start >"$VERIFY_LOG_FILE" 2>&1 &
   local pid=$!
 
   local url="http://127.0.0.1:${port}"

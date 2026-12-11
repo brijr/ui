@@ -231,7 +231,7 @@ Surfaces rise in four steps: the page (`background`), then cards and the faces o
 Cards, popups and overlays draw their edge as a 1px ring inside the elevation token, so they take no `border`. In dark mode, where drop shadows barely show, each level adds a white ring and a faint lit top edge. Under `prefers-reduced-motion`, movement stops but feedback stays: components put `scale`, `translate` and `rotate` behind `motion-safe:`, so popups and overlays still fade and colors still change, and `--duration-layout` drops to `0ms`.
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 - Style lab: [http://localhost:3000](http://localhost:3000)
@@ -239,13 +239,13 @@ npm run dev
 - Item: [http://localhost:3000/r/button.json](http://localhost:3000/r/button.json)
 
 ```bash
-npx shadcn@latest list http://localhost:3000/r/registry.json
-npx shadcn@latest view http://localhost:3000/r/button.json
+bunx shadcn@latest list http://localhost:3000/r/registry.json
+bunx shadcn@latest view http://localhost:3000/r/button.json
 ```
 
 ```bash
-npm run registry:build      # write static JSON to public/r
-npm run registry:validate   # validate registry.json against the schema
+bun run registry:build      # write static JSON to public/r
+bun run registry:validate   # validate registry.json against the schema
 ```
 
 ## Add a component
