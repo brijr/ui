@@ -1,0 +1,4 @@
+interface:
+  display_name: "brijr/ui"
+  short_description: "Compose polished interfaces with brijr/ui"
+  default_prompt: "Use $brijr-ui to build a responsive screen that fits this project."

@@ -26,7 +26,7 @@
         "@typescript-eslint/parser",
         "@eslint/css"
       ],
-      "registryDependencies": ["brijr/ui/utils", "brijr/ui/font-manrope"],
+      "registryDependencies": ["brijr/ui/utils", "brijr/ui/font-inter"],
       "files": [
         {
           "path": "lint/eslint.config.mjs",
@@ -58,8 +58,30 @@
           "radius-xs": "calc(var(--radius) * 0.4)",
           "default-transition-duration": "var(--duration-state)",
           "default-transition-timing-function": "var(--easing-state)",
-          "text-sm--line-height": "calc(1.125 / 0.875)",
-          "text-base--line-height": "calc(1.25 / 1)",
+          "tracking-compact": "-0.014em",
+          "tracking-ui": "-0.02em",
+          "tracking-tight": "-0.035em",
+          "tracking-tighter": "-0.05em",
+          "leading-tight": "1.1",
+          "leading-relaxed": "1.5",
+          "text-xs--line-height": "calc(15 / 12)",
+          "text-xs--letter-spacing": "-0.01em",
+          "text-sm--line-height": "calc(17 / 14)",
+          "text-sm--letter-spacing": "-0.016em",
+          "text-base--line-height": "calc(19 / 16)",
+          "text-base--letter-spacing": "-0.02em",
+          "text-lg--line-height": "calc(21 / 18)",
+          "text-lg--letter-spacing": "-0.028em",
+          "text-xl--line-height": "calc(23 / 20)",
+          "text-xl--letter-spacing": "-0.032em",
+          "text-2xl--line-height": "calc(27 / 24)",
+          "text-2xl--letter-spacing": "-0.035em",
+          "text-3xl--line-height": "calc(32 / 30)",
+          "text-3xl--letter-spacing": "-0.04em",
+          "text-4xl--line-height": "calc(38 / 36)",
+          "text-4xl--letter-spacing": "-0.045em",
+          "text-5xl--line-height": "calc(48 / 48)",
+          "text-5xl--letter-spacing": "-0.05em",
           "font-heading": "var(--font-sans)"
         },
         "light": {
@@ -183,7 +205,10 @@
             "@apply border-border outline-ring/50": {}
           },
           "body": {
-            "@apply bg-background text-foreground": {}
+            "@apply bg-background text-base tracking-ui text-foreground": {}
+          },
+          "code, kbd, pre, samp, .font-mono": {
+            "@apply tracking-normal": {}
           },
           "html": {
             "@apply font-sans antialiased": {},
@@ -258,10 +283,25 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "font-inter",
+      "type": "registry:font",
+      "title": "Inter",
+      "description": "The kit's typeface, loaded as the app's sans font.",
+      "author": "brijr",
+      "font": {
+        "family": "Inter",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-sans",
+        "subsets": ["latin"]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "font-manrope",
       "type": "registry:font",
       "title": "Manrope",
-      "description": "The kit's typeface, loaded as the app's sans font.",
+      "description": "Optional sans font for projects using the earlier kit.",
       "author": "brijr",
       "font": {
         "family": "Manrope",

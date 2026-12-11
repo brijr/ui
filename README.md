@@ -43,6 +43,18 @@ UI SDK keeps its behavior rules in a cascade layer named `ui-sdk`. Put this on t
 
 ### For agents
 
+Read [DESIGN.md](./DESIGN.md) for typography, spacing, alignment, density and interaction standards. The lab and new installs use Inter Regular. UI text is 14/17, section headings are 16/19 and titles are 18/21. The [type specimen](http://localhost:3000/screens#typography) includes copyable classes. Existing Manrope installs can keep using `font-manrope`.
+
+The [six reference screens](./components/lab/screens) run at [/screens](http://localhost:3000/screens) during development. Open **Details** to see why the layout works and which interaction to test. Use **Code** for the source and component install command. Choose a painting with the arrow keys. Copy its file directly from the gallery or fetch plain TSX at `/screens/<name>/source`. The [layout study](http://localhost:3000/screens#layout) shows how reading, media and canvas widths change across breakpoints. Preview edits, generated briefs and downloads run locally. Replace the sample data and any `/lab/art/` paths when copying. Use same-origin images for the print editor so the canvas can export a JPEG.
+
+Install the [brijr-ui skill](./skills/brijr-ui/SKILL.md) from this checkout with the skills CLI. Choose the agents and scope in the installer.
+
+```bash
+bunx skills add . --skill brijr-ui
+```
+
+From another project, use `bunx skills add brijr/ui --skill brijr-ui` once the skill is on the default branch. The skill guides an agent through local conventions, component selection, composition, extension and visual checks. It does not install UI dependencies.
+
 Point an agent at [https://ui.bridger.to/llms.txt](https://ui.bridger.to/llms.txt) (also served at `https://ui.bridger.to` when requested with `Accept: text/markdown` or `Accept: text/plain`). It covers install commands, tokens, closed variant sets, Radix-to-UI-SDK differences, and the live component catalog.
 
 ### Namespace (manual setup)

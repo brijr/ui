@@ -225,7 +225,7 @@ export default function MenubarDemo() {
         title="Orientation"
         note="Vertical bars move with Up and Down and open their menus to the side."
       >
-        <Case label="vertical" className="mr-56">
+        <Case label="vertical" className="sm:me-56">
           <Pinned>
             {(pin) => (
               <Menubar aria-label="Mailboxes" orientation="vertical">

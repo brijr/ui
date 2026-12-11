@@ -1,5 +1,7 @@
 import { loadRegistry } from "shadcn/registry"
 
+import { screens } from "@/components/lab/screens/catalog"
+
 export const dynamic = "force-static"
 
 const SITE_URL = "https://ui.bridger.to"
@@ -20,6 +22,14 @@ export async function GET() {
   const markdown = `# brijr/ui
 
 > A shadcn component registry built on UI SDK (\`@ui-sdk/react\`) and Tailwind CSS v4. Components copy into \`components/ui\` as framework-agnostic React 19 source.
+
+## Design and composition
+
+Read [the design guide](${SITE_URL}/DESIGN.md) for type, density, spacing and optical alignment. Install the agent skill with \`bunx skills add brijr/ui --skill brijr-ui\`. Inspect local components and the host theme before adding parts. Compose existing controls first. Build new kit parts in components/ui using the docs in node_modules/@ui-sdk/react/docs/.
+
+[Full-width references](${SITE_URL}/screens) include working interactions, source and a Details view with design decisions. Source links serve plain TSX. Replace sample data and /lab/art/ paths in your project. Keep interface controls outside Prose. For mixed-width pages see the [layout study](${SITE_URL}/screens#layout). Reading, wide media and full canvas span 6/8/12 columns from 1280px, 8/10/12 from 768px and the full width below.
+
+${screens.map(({ name, title, profile, note, details }) => `- [${title}](${SITE_URL}/screens/${name}) (${profile}). ${note} [Source](${SITE_URL}/screens/${name}/source)\n${details.map(([label, text]) => `  - **${label}** — ${text}`).join("\n")}`).join("\n")}
 
 ## Quick start
 
@@ -66,15 +76,15 @@ Use semantic tokens only. Never hardcode hex/Tailwind palette colors (like \`bg-
 
 Style pages with Tailwind classes and these tokens. Don't write CSS files or CSS modules, and don't redefine tokens on a page: a wrapper that sets its own \`--background\` or \`--card\` has no dark values, so dark mode breaks. To change the theme, edit the token values in \`:root\` and \`.dark\` in the global stylesheet, both together.
 
-- **Surfaces:** \`bg-background\` (page), \`bg-card\` (discrete container), \`bg-popover\` (floating menu/popover/dialog), \`bg-muted\` (recessed area), \`bg-secondary\`, \`bg-accent\`.
+- **Surfaces:** \`bg-background\` (page), \`bg-card\` (discrete container), \`bg-popover\` (floating menus and popovers), \`bg-overlay\` (dialogs, sheets and drawers), \`bg-muted\` (recessed area), \`bg-secondary\`, \`bg-accent\`.
 - **Ink:** \`text-foreground\` (primary copy), \`text-muted-foreground\` (secondary/helper copy), \`text-primary\` / \`text-primary-foreground\`, \`text-destructive\`.
 - **Status:** \`success\`, \`warning\`, \`info\`, \`destructive\` (\`text-success\`; tint with \`bg-success/10 text-success dark:bg-success/20\`). Never \`text-emerald-600\`, \`text-amber-500\` and the like. No \`-foreground\` pairs: don't put text on the solid color. Prefer \`Badge\`, \`Alert\` and \`toast\` variants.
 - **Brand:** \`brand\` is the kit's accent, which checked controls, link underlines, selection and charts already use. It matches \`primary\` by default, and an app can set it to a color. Use it for a fill, a border or \`decoration-brand\`, not for text. \`brand-foreground\` is for an icon on a brand fill.
 - **Chrome:** \`border-border\`, \`border-input\`, \`ring-ring\`; \`border-control\` / \`bg-control\` (3:1) for the edge of an unchecked checkbox, radio or switch. Focus uses \`focus-visible:ring-3 focus-visible:ring-ring/50\`.
 - **Elevation:** \`shadow-(--elevation-control)\` (bordered controls), \`shadow-(--elevation-popup)\` (menus, popovers, tooltips, selects), \`shadow-(--elevation-overlay)\` (dialogs, sheets, drawers). Popups and overlays take **no** \`border\`: their elevation token draws the 1px edge and becomes a ring in dark mode.
 - **Motion:** \`duration-(--duration-state)\`, \`duration-(--duration-popup)\`, \`duration-(--duration-popup-exit)\`, \`duration-(--duration-overlay)\`, \`duration-(--duration-overlay-exit)\`, \`duration-(--duration-layout)\`, paired with \`ease-(--easing-state)\`, \`ease-(--easing-enter)\`, \`ease-(--easing-move)\`. Name transitioned properties explicitly (e.g. \`transition-[opacity,transform]\`), never \`transition-all\`.
-- **Typography & layout:** Sans-only (\`font-sans\`; \`font-mono text-xs\` only for code, IDs, commands). Use \`text-lg tracking-tight\` for the page title only; \`text-sm\` does body and muted copy. Everything is regular weight: build hierarchy from space, then color (\`text-foreground\` against \`text-muted-foreground\`). Size comes last, and bold is only for \`<strong>\` in prose.
-- **Alignment & cards:** Left-align UI copy (empty states, cards, dialogs, alerts, buttons). Never use \`text-center\` on UI copy. Use \`Card\` only for discrete, repeatable surfaces; otherwise let spacing group content.
+- **Typography & layout:** Inter Regular with \`tracking-ui\` on the body (−0.02em). Let each size set its own tracking for labels and metadata. Use 12/15 for details, 13/16 for extra-small buttons, 14/17 for UI text, 16/19 for sections, 18/21 for page titles and 16/24 for prose. Use \`tracking-tight\` (−0.035em) for titles and \`tracking-tighter\` (−0.05em) for large display type. Keep \`font-mono text-xs\` at normal spacing for code, IDs and commands. For application screens use \`text-lg tracking-tight\` for the page title and \`text-base\` for section titles; \`text-sm\` does body and muted copy. Everything is regular weight: build hierarchy from space, then color (\`text-foreground\` against \`text-muted-foreground\`). Size comes last, and bold is only for \`<strong>\` in prose.
+- **Alignment & cards:** Use logical start alignment for empty states, cards, dialogs and alerts. Keep the built-in label alignment on buttons. Use \`Card\` only for discrete, repeatable surfaces; otherwise let spacing group content.
 
 ## Variants (closed sets: nothing else exists)
 
@@ -96,6 +106,9 @@ Is the action destructive or hard to undo?
 - Plain \`<Button>\` renders \`type="button"\`. Always pass \`type="submit"\` to submit a form.
 - Async pending state: if \`onClick\` returns a Promise, the button enters \`data-pending\` automatically. For stable width, pass two leading spans: \`<span data-show="idle">Save</span><span data-show="pending">Saving…</span>\`.
 - For navigation styled as a button, compose with \`render\`: \`<Button render={<a href="/settings" />}>Settings</Button>\`.
+
+- [Density guides](${SITE_URL}/screens#density) measure button heights. Use \`<CopyButton showStatus value={source}>Copy code</CopyButton>\` for confirmation without a width change.
+- [Slider rulers](${SITE_URL}/lab/slider#ruler) use \`divisions\` for equal visual intervals and \`step\` for keyboard increments. Pass units through \`format\` for both the value label and screen readers.
 
 ### Badge
 
@@ -191,7 +204,7 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 
 ## Examples
 
-Working pieces to copy, with source, at ${SITE_URL}/examples: sign in, verify code, account menu, feedback, team members, invite people, share link, comments, plan picker, usage, invoices, order, tasks, filtered list, upload, schedule, AI rewrite, notifications, delete confirmation, bulk actions, API keys, setup checklist.
+Working pieces to copy, with source, at ${SITE_URL}/examples: sign in, verify code, account menu, feedback, team members, invite people, share link, comments, plan picker, usage, invoices, order, tasks, filtered list, upload, schedule, AI rewrite, notifications, delete confirmation, bulk actions, API keys, setup checklist, receipt, site header, article, landing hero, changelog, assistant and code answer.
 
 ## AI chat
 

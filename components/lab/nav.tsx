@@ -57,6 +57,9 @@ export function LabNav({
       ?.scrollIntoView({ block: "nearest" })
   }, [pathname])
 
+  // Full-width references provide their own navigation.
+  if (pathname === "/screens" || pathname.startsWith("/screens/")) return null
+
   return (
     <>
       <LabNavBar pages={pages} groups={groups} palette={palette} />

@@ -30,6 +30,51 @@ export default function SliderDemo() {
         ))}
       </Demo>
 
+      <Demo
+        title="Ruler"
+        note="Divisions draw equal intervals. Step controls where the thumb can stop."
+        layout="stack"
+      >
+        <Case label="20 divisions · 1% steps" className="w-full max-w-sm">
+          <Slider
+            defaultValue={65}
+            divisions={20}
+            format={(value) => `${value}%`}
+            aria-label="Shift"
+          >
+            <div className="flex justify-between text-sm">
+              <span>Shift</span>
+              <SliderValue />
+            </div>
+          </Slider>
+        </Case>
+        <Case label="range · edge alignment" className="w-full max-w-sm">
+          <Slider
+            defaultValue={[0, 100]}
+            divisions={10}
+            thumbAlignment="edge"
+            aria-label="Trim"
+            thumbLabels={["In", "Out"]}
+          />
+        </Case>
+        <Case label="vertical · 8 divisions" className="h-44">
+          <Slider
+            orientation="vertical"
+            defaultValue={50}
+            divisions={8}
+            aria-label="Level"
+          />
+        </Case>
+        <Case label="disabled · 4 divisions" className="w-full max-w-sm">
+          <Slider
+            disabled
+            defaultValue={75}
+            divisions={4}
+            aria-label="Locked value"
+          />
+        </Case>
+      </Demo>
+
       <Demo title="States" layout="stack">
         <Case label="disabled" className="w-full max-w-sm">
           <Slider defaultValue={40} aria-label="Disabled" disabled />
@@ -119,7 +164,7 @@ export default function SliderDemo() {
           />
         </Case>
         <Case label="vertical · equalizer">
-          <div className="flex h-40 gap-4">
+          <div className="flex h-40 gap-4 pointer-coarse:max-sm:gap-0">
             {[30, 55, 80, 65, 45, 20].map((value, index) => (
               <Slider
                 key={index}

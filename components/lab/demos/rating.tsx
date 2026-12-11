@@ -171,6 +171,7 @@ export default function RatingDemo() {
         <Case label="max={10} · loop">
           <Rating
             aria-label="Score out of ten"
+            className="pointer-coarse:max-sm:w-52"
             max={10}
             loop
             defaultValue={7}

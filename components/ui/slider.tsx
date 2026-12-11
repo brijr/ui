@@ -21,7 +21,12 @@ const thumbSelector = '[data-slot="slider-thumb"]'
  */
 function glideOnTrackPress(event: React.PointerEvent<HTMLDivElement>) {
   const control = event.currentTarget
-  if (event.button !== 0 || (event.target as Element).closest(thumbSelector)) {
+  if (
+    control.hasAttribute("data-disabled") ||
+    control.hasAttribute("data-readonly") ||
+    event.button !== 0 ||
+    (event.target as Element).closest(thumbSelector)
+  ) {
     return
   }
   const { clientX, clientY } = event
@@ -54,6 +59,7 @@ function Slider<Value extends number | number[] = number | number[]>({
   className,
   value,
   defaultValue,
+  divisions = 0,
   thumbLabels,
   children,
   "aria-label": ariaLabel,
@@ -67,9 +73,15 @@ function Slider<Value extends number | number[] = number | number[]>({
   className?: string
   /** Rendered above the track, like a Label or a SliderValue. */
   children?: React.ReactNode
+  /** Draw 1–100 equal intervals, independent of step. Omit for a plain track. */
+  divisions?: number
   /** Accessible names for the thumbs, by index, like ["Minimum", "Maximum"]. */
   thumbLabels?: string[]
 }) {
+  const intervals =
+    Number.isInteger(divisions) && divisions > 0 && divisions <= 100
+      ? divisions
+      : 0
   const initial = value ?? defaultValue
   const thumbCount = Array.isArray(initial) ? initial.length : 1
   // A single thumb is the control, so it takes the slider's own name and
@@ -78,6 +90,7 @@ function Slider<Value extends number | number[] = number | number[]>({
 
   return (
     <SliderPrimitive<Value>
+      data-divisions={intervals || undefined}
       value={value}
       defaultValue={defaultValue}
       aria-label={single ? undefined : ariaLabel}
@@ -93,10 +106,34 @@ function Slider<Value extends number | number[] = number | number[]>({
       {children}
       <SliderControl
         onPointerDown={glideOnTrackPress}
-        className="flex w-full items-center px-2 py-2 pointer-coarse:py-3.5 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col pointer-coarse:data-vertical:px-3.5 pointer-coarse:data-vertical:py-2"
+        className="flex w-full items-center px-2 py-2 group-data-[divisions]/slider:not-data-vertical:pb-4 pointer-coarse:not-data-vertical:min-h-11 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col group-data-[divisions]/slider:data-vertical:pe-4 pointer-coarse:data-vertical:min-w-11"
       >
         <SliderTrack className="h-1.5 w-full grow rounded-full bg-foreground/10 group-has-aria-invalid/slider:bg-destructive/20 group-aria-invalid/slider:bg-destructive/20 data-vertical:h-full data-vertical:w-1.5">
-          <SliderIndicator className="rounded-full bg-primary group-has-aria-invalid/slider:bg-destructive group-aria-invalid/slider:bg-destructive in-data-gliding:transition-[left,right,bottom,width,height] in-data-gliding:duration-(--duration-layout) in-data-gliding:ease-(--easing-move)" />
+          {intervals > 0 && (
+            <span
+              aria-hidden
+              data-slot="slider-ruler"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 top-full mt-1.5 flex justify-between group-data-vertical/slider:inset-y-0 group-data-vertical/slider:start-full group-data-vertical/slider:end-auto group-data-vertical/slider:ms-1.5 group-data-vertical/slider:mt-0 group-data-vertical/slider:flex-col-reverse",
+                // Edge-aligned thumbs stop half a thumb before the ends.
+                props.thumbAlignment === "edge" &&
+                  "inset-x-2 group-data-vertical/slider:inset-y-2"
+              )}
+            >
+              {Array.from({ length: intervals + 1 }, (_, i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    "w-px bg-control group-data-vertical/slider:h-px forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
+                    i === 0 || i === intervals || 2 * i === intervals
+                      ? "h-2 group-data-vertical/slider:w-2"
+                      : "h-1 group-data-vertical/slider:w-1"
+                  )}
+                />
+              ))}
+            </span>
+          )}
+          <SliderIndicator className="rounded-full bg-primary group-has-aria-invalid/slider:bg-destructive group-aria-invalid/slider:bg-destructive in-data-gliding:duration-(--duration-layout) in-data-gliding:ease-(--easing-move) motion-safe:in-data-gliding:transition-[left,right,bottom,width,height]" />
           {Array.from({ length: thumbCount }, (_, index) => (
             <SliderThumb
               key={index}
@@ -106,7 +143,7 @@ function Slider<Value extends number | number[] = number | number[]>({
               }
               aria-labelledby={single ? ariaLabelledBy : undefined}
               aria-describedby={single ? ariaDescribedBy : undefined}
-              className="block size-4 shrink-0 rounded-full border border-primary bg-card shadow-(--elevation-control) transition-[color,box-shadow] outline-none group-has-aria-invalid/slider:border-destructive group-aria-invalid/slider:border-destructive hover:ring-4 hover:ring-ring/20 in-data-gliding:transition-[left,right,bottom,translate,color,box-shadow] in-data-gliding:duration-(--duration-layout) in-data-gliding:ease-(--easing-move) has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:transition-none group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 dark:group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 dark:group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 data-disabled:pointer-events-none"
+              className="block size-4 shrink-0 rounded-full border border-primary bg-card shadow-(--elevation-control) transition-[color,box-shadow] outline-none group-has-aria-invalid/slider:border-destructive group-aria-invalid/slider:border-destructive not-data-disabled:hover:ring-3 not-data-disabled:hover:ring-ring/20 in-data-gliding:duration-(--duration-layout) in-data-gliding:ease-(--easing-move) has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 has-[:focus-visible]:transition-none group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/60 data-dragging:ring-3 data-dragging:ring-ring/30 motion-safe:in-data-gliding:transition-[left,right,bottom,translate,color,box-shadow] dark:group-has-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 dark:group-aria-invalid/slider:has-[:focus-visible]:ring-destructive/70 data-disabled:pointer-events-none"
             />
           ))}
         </SliderTrack>

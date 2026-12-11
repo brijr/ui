@@ -21,6 +21,7 @@ const toLink = (entry: LabEntry): PageLink => ({
 const navPages = [
   { href: "/", title: "Overview" },
   { href: "/examples", title: "Examples" },
+  { href: "/screens", title: "Screens" },
   ...labExamples.map(toLink),
 ]
 
@@ -35,6 +36,7 @@ const indexSections = [
     title: "Examples",
     items: [
       { href: "/examples", title: "All examples" },
+      { href: "/screens", title: "Screens" },
       ...labExamples.map(toLink),
     ],
   },

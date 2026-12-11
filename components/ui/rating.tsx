@@ -27,7 +27,7 @@ function Rating({
     <RatingPrimitive
       className={cn(
         // On touch the gap grows so each star's 44px hit area reaches its neighbour's without covering it.
-        "group/rating flex w-fit items-center gap-1 pointer-coarse:gap-6 data-disabled:opacity-50",
+        "group/rating flex w-fit max-w-full items-center gap-1 pointer-coarse:flex-wrap pointer-coarse:gap-6 data-disabled:opacity-50",
         className
       )}
       {...props}

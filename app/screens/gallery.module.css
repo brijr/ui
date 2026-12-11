@@ -1,0 +1,8 @@
+/* Only the selected leaf opens. Arrow keys move through the same radio group. */
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    transition-property: flex-grow;
+    transition-duration: var(--duration-layout);
+    transition-timing-function: var(--easing-enter);
+  }
+}

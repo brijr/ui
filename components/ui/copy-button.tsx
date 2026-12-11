@@ -16,6 +16,7 @@ function CopyButton({
   label = "Copy",
   copiedLabel = "Copied",
   failedLabel = "Couldn’t copy",
+  showStatus = false,
   onCopied,
   onCopyError,
   onClick,
@@ -35,6 +36,8 @@ function CopyButton({
   copiedLabel?: string
   /** What screen readers hear when the browser refuses. */
   failedLabel?: string
+  /** Swap the visible text too, reserving room for the longest label. */
+  showStatus?: boolean
   onCopied?: (value: string) => void
   onCopyError?: (error: unknown) => void
   children?: React.ReactNode
@@ -42,8 +45,9 @@ function CopyButton({
   const [status, finish] = useCopyStatus()
 
   async function copy() {
-    const text = typeof value === "function" ? value() : value
+    let text: string
     try {
+      text = typeof value === "function" ? value() : value
       await navigator.clipboard.writeText(text)
     } catch (error) {
       finish("failed", failedLabel)
@@ -59,6 +63,7 @@ function CopyButton({
       variant={variant}
       size={size ?? (children == null ? "icon-sm" : "sm")}
       data-status={status}
+      data-show-status={showStatus || undefined}
       aria-label={children == null ? label : undefined}
       onClick={(event, details) => {
         onClick?.(event, details)
@@ -70,7 +75,26 @@ function CopyButton({
         status={status}
         data-icon={children == null ? undefined : "inline-start"}
       />
-      {children}
+      {showStatus && children != null ? (
+        <span className="grid min-w-0 place-items-center">
+          {(["idle", "copied", "failed"] as const).map((state) => (
+            <span
+              key={state}
+              aria-hidden={state !== "idle"}
+              data-current={state === status || undefined}
+              className="col-start-1 row-start-1 opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-state) data-current:opacity-100"
+            >
+              {state === "idle"
+                ? children
+                : state === "copied"
+                  ? copiedLabel
+                  : failedLabel}
+            </span>
+          ))}
+        </span>
+      ) : (
+        children
+      )}
     </Button>
   )
 }

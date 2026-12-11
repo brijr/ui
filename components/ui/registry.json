@@ -548,7 +548,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "A control for selecting a value from a range, built on UI SDK.",
+      "description": "Pick a value or range. Set divisions for a ruler and format for the displayed and spoken units.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [
@@ -974,7 +974,7 @@
       "name": "copy-button",
       "type": "registry:ui",
       "title": "Copy Button",
-      "description": "Copies text and shows and announces the result, built on UI SDK.",
+      "description": "Copies text and announces the result. Use showStatus on a text button to swap labels without resizing.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/core", "lucide-react"],
       "registryDependencies": ["brijr/ui/button"],

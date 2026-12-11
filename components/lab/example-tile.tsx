@@ -48,8 +48,6 @@ export function ExampleTile({
   code: string
   children: React.ReactNode
 }) {
-  const command = addCommand(code)
-
   return (
     <div id={name} className="flex min-w-0 scroll-mt-16 flex-col gap-2">
       {children}
@@ -57,52 +55,76 @@ export function ExampleTile({
         <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
           {name}
         </code>
-        <Dialog>
-          <DialogTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="xs"
-                aria-label={`Show the code for ${title}`}
-              />
-            }
-          >
-            Code
-          </DialogTrigger>
-          <DialogContent className="sm:max-w-3xl">
-            <DialogHeader>
-              <DialogTitle>{title}</DialogTitle>
-              <DialogDescription>
-                Add the components it uses, then copy the file.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="flex min-w-0 flex-col gap-3">
-              <CodeBlock code={command} language="bash">
-                <CodeBlockHeader />
-                <CodeBlockContent wrap>
-                  <Highlighted code={command} lang="bash" />
-                </CodeBlockContent>
-              </CodeBlock>
-              <CodeBlock
-                code={code}
-                filename={`${name}.tsx`}
-                language="tsx"
-                className="max-h-96"
-              >
-                <CodeBlockHeader />
-                <CodeBlockContent>
-                  <Highlighted code={code} lang="tsx" />
-                </CodeBlockContent>
-              </CodeBlock>
-            </div>
-          </DialogContent>
-        </Dialog>
+        <ExampleActions name={name} title={title} code={code} />
+      </div>
+    </div>
+  )
+}
+
+export function ExampleActions({
+  inToolbar = false,
+  name,
+  title,
+  code,
+}: {
+  name: string
+  title: string
+  code: string
+  inToolbar?: boolean
+}) {
+  const command = addCommand(code)
+  return (
+    <>
+      <Dialog>
+        <DialogTrigger
+          render={
+            <Button
+              variant="ghost"
+              size={inToolbar ? "sm" : "xs"}
+              aria-label={`Show the code for ${title}`}
+            />
+          }
+        >
+          Code
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>{title}</DialogTitle>
+            <DialogDescription>
+              Add the components it uses, then copy the file.{" "}
+              {code.includes("/lab/art/")
+                ? "Replace /lab/art/ paths with your own images."
+                : null}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex min-w-0 flex-col gap-3">
+            <CodeBlock code={command} language="bash">
+              <CodeBlockHeader />
+              <CodeBlockContent wrap>
+                <Highlighted code={command} lang="bash" />
+              </CodeBlockContent>
+            </CodeBlock>
+            <CodeBlock
+              code={code}
+              filename={`${name}.tsx`}
+              language="tsx"
+              className="max-h-96"
+            >
+              <CodeBlockHeader />
+              <CodeBlockContent>
+                <Highlighted code={code} lang="tsx" />
+              </CodeBlockContent>
+            </CodeBlock>
+          </div>
+        </DialogContent>
+      </Dialog>
+      <div className={inToolbar ? "hidden sm:flex" : "flex"}>
         <CopyButton
           value={code}
-          size="icon-xs"
+          size={inToolbar ? "icon-sm" : "icon-xs"}
           label={`Copy the code for ${title}`}
         />
       </div>
-    </div>
+    </>
   )
 }

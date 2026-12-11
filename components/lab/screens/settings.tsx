@@ -1,0 +1,150 @@
+"use client"
+
+import * as React from "react"
+import { Button } from "@/components/ui/button"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Switch } from "@/components/ui/switch"
+import { ThemedImage } from "@/components/ui/themed-image"
+
+const preferences = [
+  {
+    name: "comments",
+    label: "Comments",
+    description: "When someone replies to a proof you shared.",
+    enabled: true,
+  },
+  {
+    name: "requests",
+    label: "Access requests",
+    description: "When a reader asks to join this workspace.",
+    enabled: true,
+  },
+  {
+    name: "digest",
+    label: "Friday digest",
+    description: "New plates and proofs added to the archive.",
+    enabled: false,
+  },
+]
+
+export default function Settings() {
+  const nameInput = React.useRef<HTMLInputElement>(null)
+  const [saved, setSaved] = React.useState({
+    name: "Horizon Press",
+    email: "proofs@example.com",
+  })
+  const [draft, setDraft] = React.useState(saved)
+  const [notice, setNotice] = React.useState("")
+  const dirty = saved.name !== draft.name || saved.email !== draft.email
+
+  function change(key: keyof typeof draft, value: string) {
+    setDraft({ ...draft, [key]: value })
+    setNotice("")
+  }
+
+  return (
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-4 py-8 text-sm sm:px-6 sm:py-12">
+      <header className="flex items-center gap-3">
+        <ThemedImage
+          light="/lab/art/sky-light.jpg"
+          dark="/lab/art/sky-light.jpg"
+          className="size-11 shrink-0 object-cover"
+          width={44}
+          height={44}
+          alt=""
+        />
+        <div className="min-w-0">
+          <h1 className="text-lg tracking-tight">Workspace settings</h1>
+          <p className="mt-1 wrap-anywhere text-muted-foreground">
+            {saved.name}
+          </p>
+        </div>
+      </header>
+      <form
+        className="flex flex-col gap-4 border-t pt-6"
+        onSubmit={(event) => {
+          event.preventDefault()
+          const next = { ...draft, name: draft.name.trim() }
+          setSaved(next)
+          setDraft(next)
+          setNotice("Saved in this preview.")
+        }}
+      >
+        <h2 className="text-base">Studio imprint</h2>
+        <Field name="workspace">
+          <FieldLabel>Workspace name</FieldLabel>
+          <Input
+            ref={nameInput}
+            required
+            maxLength={64}
+            pattern=".*\S.*"
+            value={draft.name}
+            onValueChange={(value) => change("name", value)}
+          />
+          <FieldError>Enter a workspace name.</FieldError>
+        </Field>
+        <Field name="contact">
+          <FieldLabel>Contact email</FieldLabel>
+          <Input
+            required
+            type="email"
+            value={draft.email}
+            onValueChange={(value) => change("email", value)}
+          />
+          <FieldDescription>
+            Printed beneath the studio name on shared proofs.
+          </FieldDescription>
+          <FieldError>Enter a valid email address.</FieldError>
+        </Field>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="submit" disabled={!dirty} focusableWhenDisabled>
+            Save changes
+          </Button>
+          {dirty && (
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setDraft(saved)
+                setNotice("Changes discarded.")
+                nameInput.current?.focus()
+              }}
+            >
+              Discard
+            </Button>
+          )}
+          <span role="status" className="text-muted-foreground">
+            {notice}
+          </span>
+        </div>
+      </form>
+      <section className="flex flex-col gap-4 border-t pt-6">
+        <div className="flex flex-col gap-1.5">
+          <h2 className="text-base">Email notifications</h2>
+          <p className="wrap-anywhere text-muted-foreground">
+            Changes apply immediately.
+          </p>
+        </div>
+        {preferences.map((item) => (
+          <Field key={item.name} name={item.name} orientation="horizontal">
+            <FieldContent>
+              <FieldLabel>{item.label}</FieldLabel>
+              <FieldDescription>{item.description}</FieldDescription>
+            </FieldContent>
+            <Switch defaultChecked={item.enabled} />
+          </Field>
+        ))}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t pt-4">
+          <span className="text-muted-foreground">Delivery address</span>
+          <span className="min-w-0 wrap-anywhere">{saved.email}</span>
+        </div>
+      </section>
+    </div>
+  )
+}

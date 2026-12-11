@@ -103,7 +103,7 @@ function ProductsPanel() {
 
 function ResourcesPanel() {
   return (
-    <ul className="grid w-56 gap-1">
+    <ul className="grid w-56 max-w-full gap-1">
       <li>
         <NavigationMenuLink href={href("docs")}>
           Documentation
@@ -358,7 +358,7 @@ export default function NavigationMenuDemo() {
               <NavigationMenuItem value="guides">
                 <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-56 gap-1">
+                  <ul className="grid w-56 max-w-full gap-1">
                     {guides.map((guide) => (
                       <li key={guide}>
                         <NavigationMenuLink
@@ -441,7 +441,7 @@ export default function NavigationMenuDemo() {
             </NavigationMenuList>
           </NavigationMenu>
         </Case>
-        <Case label="vertical · flex-col list" className="mr-64">
+        <Case label="vertical · flex-col list" className="sm:me-64">
           <NavigationMenu aria-label="Vertical" orientation="vertical">
             <NavigationMenuList className="flex-col items-stretch">
               <NavigationMenuItem value="products">

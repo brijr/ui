@@ -591,8 +591,8 @@ export default function SelectDemo() {
         title="Long value"
         note="The trigger shrinks beside a button in a row, and its value truncates."
       >
-        <Case label="beside a button · narrow" className="w-64">
-          <div className="flex gap-2">
+        <Case label="beside a button · narrow" className="w-64 max-w-full">
+          <div className="flex w-full gap-2">
             <Select defaultValue="billing">
               <SelectTrigger aria-label="Role" size="sm">
                 <SelectValue />

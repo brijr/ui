@@ -4,6 +4,10 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## Design and composition
+
+For UI work, read [DESIGN.md](./DESIGN.md) and [the brijr-ui skill](./skills/brijr-ui/SKILL.md). Full-width references live in `components/lab/screens`. Keep each screen self-contained with the same import limits as small examples. Register it in `screens/catalog.ts` and the view map in `app/screens/[name]/page.tsx`. Refresh the light and dark previews in `public/lab/screens` from the production page at 1080 × 769, excluding the reference bar. Save the 1080 × 720 area below it as an 810 × 540 WebP.
+
 <!-- BEGIN:ui-sdk-agent-rules -->
 # Components are built on UI SDK
 

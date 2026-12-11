@@ -63,6 +63,32 @@ export default function CopyButtonDemo() {
         </Case>
       </Demo>
 
+      <Demo
+        title="Status labels"
+        note="The longest label sets the width. Press twice to restart the confirmation."
+      >
+        <Case label="showStatus">
+          <CopyButton
+            showStatus
+            value={key}
+            variant="outline"
+            failedLabel="Copy failed"
+          >
+            Copy code
+          </CopyButton>
+        </Case>
+        <Case label="failed · permission denied">
+          <CopyButton
+            showStatus
+            value={key}
+            variant="outline"
+            onClick={refuseOnce}
+            failedLabel="Copy failed"
+          >
+            Copy key
+          </CopyButton>
+        </Case>
+      </Demo>
       <Demo title="Behavior">
         <Case label="value as a function · onCopied">
           <CopyButton

@@ -42,7 +42,10 @@ export default function ButtonDemo() {
         ))}
       </Demo>
 
-      <Demo title="Sizes">
+      <Demo
+        title="Sizes"
+        note="The 28px face uses 13/16 type. The 32, 36 and 40px faces use 14/17. Wrapped labels can grow taller."
+      >
         {sizes.map((size) => (
           <Case key={size} label={size}>
             <Button size={size}>Continue</Button>
@@ -66,6 +69,17 @@ export default function ButtonDemo() {
             </Button>
           </Case>
         ))}
+        <Case label="compact pair">
+          <div className="flex items-center gap-2 pointer-coarse:gap-4">
+            <Button variant="outline" size="xs">
+              <PlusIcon data-icon="inline-start" />
+              New file
+            </Button>
+            <Button variant="outline" size="icon-xs" aria-label="Download file">
+              <ArrowDownToLineIcon />
+            </Button>
+          </div>
+        </Case>
         <Case label="default · end">
           <Button variant="outline">
             Next

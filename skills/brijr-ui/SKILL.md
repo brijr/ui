@@ -1,0 +1,48 @@
+---
+name: brijr-ui
+description: Build, compose, extend and visually check brijr/ui components and screens in React projects using the @brijr registry, or apply Bridger’s design language when requested. Use for UI decisions, new patterns, and kit work. Preserve an existing project's behavior library and visual conventions.
+---
+
+# brijr/ui
+
+## Read the host first
+
+Check local agent instructions, components.json, package versions, global tokens and the nearest working screen. Inspect the actual local component props. Copied files can differ from the registry. Prefer the host's aliases, icon meanings, layout helpers and density. Keep changes scoped to the requested surface.
+
+For a style request in another stack, transfer the spacing, hierarchy and interaction principles. Keep native controls or the host's existing wrappers there. A request for a screen does not imply a framework migration.
+
+## Choose and compose
+
+1. Read the project's DESIGN.md if present. In this kit the full guide is also at https://ui.bridger.to/DESIGN.md. Start with the closest reference under components/lab/screens or https://ui.bridger.to/screens. Read Details for the layout decisions and a specific interaction to test. Code includes imports and source. The same notes are in the design section of /llms.txt. Read /screens/<name>/source for the plain TSX. Replace sample data and /lab/art/ paths.
+2. Look for a local composition first. Read [Choosing parts](references/choices.md) when several controls fit. For exact kit props, use local source, https://ui.bridger.to/llms.txt and /r/<name>.json on that host. The matching /lab/<name> shows variants.
+3. In an initialized React 19 and Tailwind v4 app with the @brijr namespace, inspect with `bunx shadcn@latest view @brijr/button` and add only missing parts with the project's package runner. Check diffs for local modifications. For an explicit new setup, `bunx shadcn@latest init https://ui.bridger.to` writes tokens and an ESLint config. Preserve custom configs. Check the alias and put `@import "@ui-sdk/core/layer.css";` before Tailwind.
+4. Compose with imports from `@/components/ui/<name>`. Use `render={<Button />}` on a trigger. Keep placement on popup content, set `type="submit"` for form actions, set a default value on server-rendered tabs and mount OverlayHost once for toasts. Keep className overrides to layout. Put project-specific data and orchestration outside kit parts.
+
+## When a part is missing
+
+First compose installed parts in a feature component. If a new reusable behavior is needed in a UI SDK project, read the installed @ui-sdk/react/docs/llms.txt, the matching components page, and the closest local wrapper. For new behaviors consult core.md by heading and rendering.md. Put the wrapper under components/ui and follow local API conventions. Keep framework imports out. Preserve keyboard behavior, focus, Field integration and form submission/reset. Provide an overridable default slot. Use data attributes for state.
+
+In the brijr/ui source repository, register the item and its dependencies in the colocated registry, add its lab demo and exercise its variants. Use namespaced dependencies. Update both globals.css and the base registry item for new tokens. In a consuming app keep a new part local unless publishing it is in scope.
+
+## Compose the screen
+
+- Desktop files and tools use compact 28–32px actions. Application forms, records and agent conversations start at 36px. Editorial pages start with a 33rem reading column, 24px desktop gutters, a 36–48px balanced headline and wider imagery. Keep touch targets at least 44px apart by their centers with enough room for the full hit areas.
+- The kit uses Inter Regular. Keep tracking-ui on the body (−0.02em). Let the size utility space the letters in labels and metadata. Reserve tracking-tight for titles (−0.035em) and tracking-tighter for display text (−0.05em). Use 14/17 for UI copy, 16/19 for sections, 18/21 for titles and 16/24 for prose. Use 12/15 mono at normal spacing for IDs. The type specimen at /screens#typography includes the classes. Align numeric columns on the end with tabular digits.
+- Use 6px between icon and label, 8px for pairs, 12px between controls, 16px inside a group, 24px between groups, 32–48px between sections and 64–96px at editorial breaks. Align text edges. Give the leading icon the first line of a wrapped label.
+- Group with space. Use card for a raised face, popover for menus, overlay for dialogs. Keep brand for fills and decoration. Use semantic status colors with words. Keep movement motion-safe, retain short fades and use the host's motion and elevation tokens.
+
+## Study the details
+
+Find one interaction that could only belong to the product in front of you. In Horizon Press, the cut in the print shapes the mark, gallery and editor. For another project find a detail in its own content. Let ordinary controls stay familiar.
+
+Use the narrow writing column and 3:2 inset image from bridger.to for an essay. For an index, use WIP’s aligned name and value pairs. For a product page, follow Gui’s compact introduction with the working product. Preserve the host’s visual identity. Use a single directional cue on a link, paired with keyboard focus and a still reduced-motion state.
+
+Follow [Craft](https://craft.bridger.to) for text roles. Keep navigation, bylines and actions outside Prose. Use [DS](https://ds.bridger.to) for mixed-width pages. Treat reading, media and canvas as siblings spanning 6, 8 and 12 columns on desktop, 8, 10 and 12 on tablet, then full width on phones. See /screens#layout for the responsive JSX. Follow [Components Work](https://components.work) for demos. Keep code and copy actions beside the preview and outside its link.
+
+Check the first letter below an icon, the last digit in a column, and the bottom edge of a preview as content changes. Align by the visible text. Place sort glyphs before end-aligned amounts. Keep a file extension visible when the stem truncates. Preserve drafts when switching objects unless the action explicitly clears them.
+
+Inspect one action through rest, focus, press, completion, failure and retry. Measure the face in /screens#density. Verify the hit area separately. Keep the pointer over the same target through a result label change. In this kit, CopyButton showStatus reserves all three labels. Slider divisions add a ruler independently of step. Use format to give the visible and spoken values the same unit. Check the installed version for these props.
+
+## Verify the result
+
+Run the relevant project checks. In the kit use Bun lint, typecheck and registry validation. Inspect the rendered result and accessible names at narrow and wide widths, in both themes. Exercise keyboard paths, errors, empty results and long labels. Check focus return, touch spacing and reduced motion. Use the kit's dev-only /stress?data=worst&dir=rtl for matching fixtures. Report checks actually performed and any remaining limits.

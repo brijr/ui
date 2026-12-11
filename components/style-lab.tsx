@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils"
 
 import { LabGallery } from "./lab-gallery"
 import s from "./lab/page.module.css"
+import { TypeSpecimen } from "./lab/type-specimen"
 import { LabSection } from "./lab/section"
 
 const surfaces = [
@@ -182,22 +183,9 @@ export function StyleLab() {
       </LabSection>
 
       <LabSection title="Type">
-        <p className={cn(s.spanAll, "text-lg tracking-tight")}>
-          Statement size for the page title only.
-        </p>
-        <p className={cn(s.spanAll, "text-sm text-pretty")}>
-          Body does the rest. Hierarchy comes from space, then color, then
-          weight. Size comes last.
-        </p>
-        <p
-          className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
-        >
-          Muted is for helper text, metadata, and secondary copy. Same size as
-          body.
-        </p>
-        <p className={cn(s.spanAll, "font-mono text-xs text-muted-foreground")}>
-          Geist Mono for code, ids, and commands.
-        </p>
+        <div className={s.spanAll}>
+          <TypeSpecimen />
+        </div>
       </LabSection>
 
       <LabSection title="Radius">
