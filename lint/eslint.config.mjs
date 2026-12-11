@@ -142,7 +142,7 @@ export default defineConfig([
   ...(await optional("eslint-config-next/typescript")),
   {
     files: ["**/*.{js,jsx,mjs,ts,tsx}"],
-    ignores: ["components/ui/**"],
+    ignores: ["**/components/ui/**"],
     languageOptions: { parser: tsParser },
     plugins: { shadcn, brijr },
     rules: {

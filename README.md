@@ -12,7 +12,7 @@ Requirements: React 19, `@types/react` 19.2.10 or newer, Tailwind CSS v4, and an
 
 ### 1. Set up the base
 
-The base item writes `components.json` (including the `@brijr` registry namespace), installs the dependencies (`@ui-sdk/react`, `@ui-sdk/core`, `cn`, and friends), and adds the design tokens to your CSS. It also replaces `eslint.config.mjs` with the kit's lint rules (it keeps Next.js's rules when `eslint-config-next` is installed), so `npm run lint` flags restyled kit parts, off-scale values, raw colors, and anything used in place of a kit component: a native element, a hand-written ARIA widget such as `role="listbox"`, a direct `@ui-sdk` import, or another library the kit covers, such as embla or react-day-picker. It also checks the global stylesheet: the UI SDK layer import comes first, and no other CSS redefines a theme color or uses a raw color, either of which breaks dark mode. Merge it by hand if you keep a custom ESLint config.
+The base item writes `components.json` (including the `@brijr` registry namespace), installs the dependencies (`@ui-sdk/react`, `@ui-sdk/core`, `cn`, and friends), and adds the design tokens to your CSS. It also replaces `eslint.config.mjs` with the kit's lint rules (it keeps Next.js's rules when `eslint-config-next` is installed), so ESLint flags restyled kit parts, off-scale values, raw colors, and anything used in place of a kit component: a native element, a hand-written ARIA widget such as `role="listbox"`, a direct `@ui-sdk` import, or another library the kit covers, such as embla or react-day-picker. It also checks the global stylesheet: the UI SDK layer import comes first, and no other CSS redefines a theme color or uses a raw color, either of which breaks dark mode. Merge it by hand if you keep a custom ESLint config.
 
 ```bash
 npx shadcn@latest init https://ui.bridger.to
@@ -40,6 +40,12 @@ UI SDK keeps its behavior rules in a cascade layer named `ui-sdk`. Put this on t
 ```css
 @import "@ui-sdk/core/layer.css";
 ```
+
+### Check a composition
+
+Run ESLint on the page and the global stylesheet. For a Vite app where the installer placed the config under `src`, run `npx eslint --config src/eslint.config.mjs src/App.tsx src/index.css` from the project root. A starter's lint script may run another tool.
+
+Check the TypeScript versions supported by the installed `@typescript-eslint/parser`. In a TypeScript 7 app with parser 8.75, run ESLint and its config in a separate tooling workspace with TypeScript 6. Keep the app's own compiler for its build.
 
 ### For agents
 

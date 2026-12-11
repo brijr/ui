@@ -44,7 +44,7 @@ export default function TableDemo() {
     <>
       <Demo
         title="All parts"
-        note="Header, body, footer and caption. Hover a row; INV-002 has data-state=selected."
+        note="Headers use the same weight as values, with quieter ink. Hover a row. INV-002 is selected."
         layout="stack"
       >
         <Case label="TableCaption · TableFooter" className="w-full">

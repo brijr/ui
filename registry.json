@@ -289,7 +289,7 @@
       "description": "The kit's typeface, loaded as the app's sans font.",
       "author": "brijr",
       "font": {
-        "family": "Inter",
+        "family": "Inter Variable",
         "provider": "google",
         "import": "Inter",
         "variable": "--font-sans",

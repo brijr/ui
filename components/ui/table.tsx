@@ -105,7 +105,7 @@ function TableHead({
     {
       "data-slot": "table-head",
       className: cn(
-        "h-10 px-2.5 text-start align-middle whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pe-0",
+        "h-10 px-2.5 text-start align-middle font-normal whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pe-0",
         className
       ),
       ...props,

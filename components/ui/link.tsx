@@ -1,4 +1,3 @@
-import * as React from "react"
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { cva, type VariantProps } from "class-variance-authority"
 import { ArrowUpRightIcon } from "lucide-react"

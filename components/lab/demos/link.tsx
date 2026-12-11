@@ -109,7 +109,7 @@ export default function LinkDemo() {
 
       <Demo
         title="Composition"
-        note="render swaps the element, so a router's link gets the same look and arrow."
+        note="Pass a router link to render. The arrow and focus treatment stay on the destination."
       >
         <Case label="render={<NextLink />}">
           <Link render={<NextLink href="/lab/button" />} arrow>
