@@ -192,8 +192,8 @@ export default function Records() {
               <TableHead className="hidden sm:table-cell">Due</TableHead>
               <TableHead className="hidden @sm:table-cell">Status</TableHead>
               <TableHead aria-sort={sort}>
-                {/* Let the trigger's padding and transparent edge hang past the digits. */}
-                <div className="-me-2.75 flex justify-end">
+                {/* Offset the padding only. Moving the border too would make the table scroll. */}
+                <div className="-me-2.5 flex justify-end">
                   <Button
                     variant="ghost"
                     size="xs"

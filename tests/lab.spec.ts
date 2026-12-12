@@ -327,6 +327,91 @@ test("type specimens preserve Inter metrics and natural code spacing", async ({
 test.describe("narrow layouts", () => {
   test.use(phone)
 
+  test("table headings stay regular in data and prose", async ({ page }) => {
+    for (const [name, selector] of [
+      ["table", 'th[scope="row"]'],
+      ["prose", "th"],
+    ]) {
+      await visit(page, "/lab/" + name)
+      const headers = page.locator("main section[id] " + selector + ":visible")
+      await expect(headers.first()).toBeVisible()
+      const weights = await headers.evaluateAll((els) =>
+        els.map((el) => getComputedStyle(el).fontWeight)
+      )
+      expect([...new Set(weights)], name).toEqual(["400"])
+    }
+  })
+
+  test("pagination leaves each tap a separate 44px target", async ({
+    page,
+  }) => {
+    await visit(page, "/lab/pagination")
+    const controls = page.locator(
+      "main section[id] [data-slot^=pagination-]:is(button,a):visible"
+    )
+    await expect(controls.first()).toBeVisible()
+    for (const dir of ["ltr", "rtl"]) {
+      await page
+        .locator("html")
+        .evaluate((el, value) => el.setAttribute("dir", value), dir)
+      const problems = await controls.evaluateAll((els) => {
+        const boxes = els.map((el) => el.getBoundingClientRect())
+        return boxes.flatMap((box, index) => {
+          const other = boxes.findIndex(
+            (b, i) =>
+              i !== index &&
+              b.left < box.right &&
+              b.right > box.left &&
+              b.top < box.bottom &&
+              b.bottom > box.top
+          )
+          if (box.width >= 44 && box.height >= 44 && other === -1) return []
+          return [{ index, width: box.width, height: box.height, other }]
+        })
+      })
+      expect(problems, dir).toEqual([])
+    }
+    const pages = page.getByRole("navigation", {
+      name: "Default content",
+      exact: true,
+    })
+    const second = pages.getByText("2", { exact: true })
+    await second.tap()
+    await expect(second).toHaveAttribute("aria-current", "page")
+    const first = pages.getByText("1", { exact: true })
+    await first.press("Enter")
+    await expect(first).toHaveAttribute("aria-current", "page")
+  })
+
+  test("invoice amounts fit inside the table and align with the total", async ({
+    page,
+  }) => {
+    await visit(page, "/screens/records")
+    const table = page.getByRole("table", { name: "December invoices" })
+    const amounts = table.locator("tbody td:last-child > div")
+    await expect(amounts.first()).toBeVisible()
+    const overflow = await table.evaluate((el) => {
+      const frame = el.parentElement!
+      return frame.scrollWidth - frame.clientWidth
+    })
+    expect(overflow).toBe(0)
+    const total = page.locator('[role="status"] > span:last-child').last()
+    const edge = await total.evaluate((el) => el.getBoundingClientRect().right)
+    const ends = await amounts.evaluateAll((els) =>
+      els.map((el) => el.getBoundingClientRect().right)
+    )
+    for (const end of ends) expect(Math.abs(end - edge)).toBeLessThanOrEqual(1)
+    await table
+      .getByRole("checkbox", { name: "Select all visible invoices" })
+      .tap()
+    await expect(page.getByText(/^[0-9]+ selected$/)).toBeVisible()
+    const search = page.getByLabel("Search invoices")
+    await search.fill("no such client")
+    await page.getByRole("button", { name: "Clear filters" }).tap()
+    await expect(search).toBeFocused()
+    await expect(amounts.first()).toBeVisible()
+  })
+
   test("charts fit before hydration", async ({ page }) => {
     await page.route("**/*", (route) =>
       route.request().resourceType() === "script"

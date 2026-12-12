@@ -43,7 +43,7 @@ npx shadcn@latest init ${SITE_URL}
 npx shadcn@latest add @brijr/button @brijr/field @brijr/input @brijr/dialog
 \`\`\`
 
-\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run ESLint with the installed config after UI changes. Check that your lint script uses this config. Fix what it reports, since each message names the kit component, variant or token to use instead. It also reports a global stylesheet that doesn't start with the UI SDK layer import, and theme colors redefined, or raw colors used, outside \`:root\` and \`.dark\`.
+\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run ESLint with the installed config after UI changes. Check that your lint script uses this config. For Vite with the config under src, point ESLint at src/eslint.config.mjs. If the app uses TypeScript 7 and parser 8.75, run ESLint and its config in a separate TypeScript 6 workspace. Keep the app compiler for builds. The kit rules also flag a missing UI SDK layer import at the top of the stylesheet and color overrides outside the theme.
 
 **Required CSS step (manual):** Add \`@import "@ui-sdk/core/layer.css";\` as line 1 of your global stylesheet, above \`@import "tailwindcss";\`. It declares UI SDK's cascade layer first, so app utilities always override its behavior rules, and keeps closed content hidden before hydration:
 
