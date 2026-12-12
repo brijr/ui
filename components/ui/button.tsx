@@ -29,10 +29,10 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "min-h-9 gap-1.5 px-3 py-1.5 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 pointer-coarse:after:-inset-y-1.25",
-        xs: "min-h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 py-1 text-[0.8125rem]/4 tracking-compact has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:after:-inset-y-2.25 [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "min-h-8 gap-1.5 px-2.5 py-1.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:after:-inset-y-1.75",
-        lg: "min-h-10 gap-2 px-4 py-2 has-data-[icon=inline-end]:pe-3.5 has-data-[icon=inline-start]:ps-3.5 pointer-coarse:after:-inset-y-0.75",
+          "min-h-9 gap-1.5 px-3 py-1.5 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5 pointer-coarse:min-w-11 pointer-coarse:after:-inset-y-1.25",
+        xs: "min-h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 py-1 text-[0.8125rem]/4 tracking-compact has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:min-w-11 pointer-coarse:after:-inset-y-2.25 [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "min-h-8 gap-1.5 px-2.5 py-1.5 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 pointer-coarse:min-w-11 pointer-coarse:after:-inset-y-1.75",
+        lg: "min-h-10 gap-2 px-4 py-2 has-data-[icon=inline-end]:pe-3.5 has-data-[icon=inline-start]:ps-3.5 pointer-coarse:min-w-11 pointer-coarse:after:-inset-y-0.75",
         icon: "size-9 pointer-coarse:after:-inset-1.25",
         "icon-xs":
           "size-7 rounded-[min(var(--radius-md),12px)] pointer-coarse:after:-inset-2.25",

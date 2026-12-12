@@ -24,6 +24,10 @@ import {
 import { cn } from "cn"
 import { buttonVariants } from "@/components/ui/button"
 
+// Keep adjacent hit boxes disjoint. A six-digit page can still grow past 44px.
+const touchTarget =
+  "pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:after:hidden"
+
 // The current page's link takes the outline look; the rest stay ghost.
 const currentClassName =
   "data-current:border-border data-current:bg-card data-current:focus-visible:border-ring data-current:hover:bg-muted data-current:hover:text-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50 dark:data-current:focus-visible:border-ring"
@@ -58,7 +62,7 @@ function PaginationContent({
   return (
     <PaginationListPrimitive
       className={cn(
-        "flex flex-row flex-wrap items-center justify-center gap-x-1 gap-y-2 max-sm:gap-x-0.5",
+        "flex flex-row flex-wrap items-center justify-center gap-x-1 gap-y-2 max-sm:gap-x-0.5 pointer-coarse:gap-y-1",
         className
       )}
       {...props}
@@ -101,7 +105,8 @@ function PaginationLink({
         buttonVariants({ variant: "ghost", size }),
         currentClassName,
         // A long page number, like 128400, widens the link instead of spilling out.
-        "min-w-max px-2 tabular-nums max-sm:pointer-coarse:after:-inset-x-0.5",
+        "min-w-max px-2 tabular-nums pointer-coarse:w-max",
+        touchTarget,
         className
       )}
       {...props}
@@ -126,6 +131,7 @@ function PaginationPrevious({
         buttonVariants({ variant: "ghost", size: "default" }),
         "gap-1 ps-2.5 pe-3",
         children == null && "max-sm:w-9 max-sm:px-0",
+        touchTarget,
         className
       )}
       {...props}
@@ -154,6 +160,7 @@ function PaginationNext({
         buttonVariants({ variant: "ghost", size: "default" }),
         "gap-1 ps-3 pe-2.5",
         children == null && "max-sm:w-9 max-sm:px-0",
+        touchTarget,
         className
       )}
       {...props}
@@ -180,6 +187,7 @@ function PaginationFirst({
       aria-label={children == null ? "Go to first page" : undefined}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon" }),
+        touchTarget,
         className
       )}
       {...props}
@@ -201,6 +209,7 @@ function PaginationLast({
       aria-label={children == null ? "Go to last page" : undefined}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon" }),
+        touchTarget,
         className
       )}
       {...props}

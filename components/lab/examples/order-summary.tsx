@@ -82,7 +82,7 @@ export default function OrderSummary({ start = cart }: { start?: Item[] }) {
                   </div>
                   <div className="flex items-center gap-3">
                     <NumberInput
-                      className="w-28"
+                      className="w-28 pointer-coarse:w-36"
                       min={1}
                       max={9}
                       value={item.quantity}

@@ -257,7 +257,10 @@ export default function ComboboxDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Input">
+      <Demo
+        title="Input"
+        note="On touch screens the clear and open buttons each reserve 44px beside the value."
+      >
         <Case label="placeholder" className="w-56">
           <Combobox>
             <ComboboxInput aria-label="Placeholder" placeholder="Search" />

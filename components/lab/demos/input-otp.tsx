@@ -36,7 +36,7 @@ export default function InputOtpDemo() {
       <Demo
         title="States"
         layout="stack"
-        note="The first field has focus on load to show the active slot and caret. Click any field to see it."
+        note="The first field has focus on load to show the active slot and caret. Tap any digit to focus the same 44px-tall input on touch screens."
       >
         <Case label="focused · active slot · fake caret">
           <InputOTP maxLength={6} aria-label="Focused" autoFocus>

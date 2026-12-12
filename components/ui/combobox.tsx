@@ -79,7 +79,11 @@ function ComboboxInput({
         className={cn(
           inputClassName,
           "data-readonly:bg-muted/50",
-          clear && trigger ? "pe-17" : clear || trigger ? "pe-9" : null
+          clear && trigger
+            ? "pe-17 pointer-coarse:pe-25"
+            : clear || trigger
+              ? "pe-9 pointer-coarse:pe-14"
+              : null
         )}
         {...props}
       />
@@ -190,7 +194,7 @@ function ComboboxSearch({
     <div
       data-slot="combobox-search"
       className={cn(
-        "flex h-9 shrink-0 items-center gap-2 border-b px-3 text-muted-foreground [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
+        "flex h-9 shrink-0 items-center gap-2 border-b px-3 text-muted-foreground pointer-coarse:min-h-11 [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4",
         className
       )}
     >

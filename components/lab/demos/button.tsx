@@ -96,7 +96,7 @@ export default function ButtonDemo() {
 
       <Demo
         title="Disabled"
-        note="Every variant, disabled. A disabled button leaves the tab order."
+        note="Every variant, disabled. A disabled button leaves the tab order. Even short text labels keep 44px of touch width."
       >
         {variants.map((variant) => (
           <Case key={variant} label={variant}>

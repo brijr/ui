@@ -43,7 +43,7 @@ export default function SegmentedControlDemo() {
     <>
       <Demo
         title="Sizes"
-        note="One value and one tab stop. Arrow keys move and check."
+        note="One value and one tab stop. Arrow keys move and check. Short labels keep at least 44px of touch width."
       >
         {sizes.map((size) => (
           <Case key={size} label={size}>

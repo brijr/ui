@@ -16,10 +16,8 @@ import { inputClassName } from "@/components/ui/input"
 import { toggleVariants } from "@/components/ui/toggle"
 
 const toolbarVariants = cva(
-  // Touch hit areas stop at the gap, so neighbours never share one. A Toggle
-  // placed in the toolbar gets the same treatment from here. A row too long
-  // for its container wraps, with room between rows for those hit areas.
-  "group/toolbar flex w-fit max-w-full items-center gap-1 data-[orientation=horizontal]:flex-wrap data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch pointer-coarse:data-[orientation=horizontal]:gap-y-3.5 data-[orientation=horizontal]:pointer-coarse:[&_[data-slot=toggle]]:after:inset-x-0 data-[orientation=vertical]:pointer-coarse:[&_[data-slot=toggle]]:after:inset-y-0",
+  // The face is the touch target, including a standalone Toggle in this bar.
+  "group/toolbar flex w-fit max-w-full items-center gap-1 data-[orientation=horizontal]:flex-wrap data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch pointer-coarse:[&_[data-slot=toggle]]:min-h-11 pointer-coarse:[&_[data-slot=toggle]]:min-w-11 pointer-coarse:[&_[data-slot=toggle]]:after:hidden",
   {
     variants: {
       variant: {
@@ -41,7 +39,7 @@ const ToolbarContext = React.createContext<{ size: ToolbarSize }>({
 })
 
 const toolbarItemClassName =
-  "group-data-[orientation=horizontal]/toolbar:pointer-coarse:after:inset-x-0 group-data-[orientation=vertical]/toolbar:pointer-coarse:after:inset-y-0"
+  "pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:after:hidden"
 
 function Toolbar({
   className,
@@ -157,7 +155,7 @@ function ToolbarGroup({
   return (
     <ToolbarGroupPrimitive
       className={cn(
-        "flex max-w-full items-center gap-1 group-data-[orientation=horizontal]/toolbar:flex-wrap group-data-[orientation=vertical]/toolbar:flex-col group-data-[orientation=vertical]/toolbar:items-stretch group-data-[orientation=horizontal]/toolbar:pointer-coarse:gap-y-3.5",
+        "flex max-w-full items-center gap-1 group-data-[orientation=horizontal]/toolbar:flex-wrap group-data-[orientation=vertical]/toolbar:flex-col group-data-[orientation=vertical]/toolbar:items-stretch",
         className
       )}
       {...props}

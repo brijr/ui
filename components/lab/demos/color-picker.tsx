@@ -130,7 +130,7 @@ export default function ColorPickerDemo() {
 
       <Demo
         title="Presets"
-        note="The presets are one tab stop. Arrow keys move between them and Enter picks one."
+        note="The 24px swatches have separate 44px touch targets. The presets are one tab stop. Arrow keys move between them and Enter picks one."
       >
         <Case label="swatches · channel inputs">
           <ColorPicker

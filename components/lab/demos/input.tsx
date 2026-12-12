@@ -11,7 +11,11 @@ const types = ["text", "email", "password", "number", "search", "date"] as const
 export default function InputDemo() {
   return (
     <>
-      <Demo title="States" layout="stack">
+      <Demo
+        title="States"
+        layout="stack"
+        note="On touch screens the field grows to 44px and uses 16px type."
+      >
         <Case label="empty · placeholder" className="w-full max-w-sm">
           <Input aria-label="Empty" placeholder="you@example.com" />
         </Case>

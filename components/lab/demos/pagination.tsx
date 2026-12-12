@@ -111,7 +111,7 @@ export default function PaginationDemo() {
       <Demo
         title="Page count"
         layout="stack"
-        note="Click the pages: the current link takes the outline look and the range slides."
+        note="Choose a page to shift the range. On touch screens each step and page has its own 44px target."
       >
         <Case label="pageCount={5}">
           <Pages label="Five pages" pageCount={5} defaultPage={2} />

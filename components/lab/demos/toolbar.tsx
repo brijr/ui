@@ -144,7 +144,7 @@ export default function ToolbarDemo() {
 
       <Demo
         title="Sizes"
-        note="size sets the toolbar’s buttons, links and fields. Toggles and toggle groups take their own size."
+        note="size sets the toolbar’s buttons, links and fields. Toggles take their own size. Touch targets start at 44px, even in a wrapped row."
         layout="stack"
       >
         {sizes.map((size) => (

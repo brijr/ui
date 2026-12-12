@@ -297,7 +297,7 @@ function ColorPickerSwatchItem({
   return (
     <ColorPickerSwatchItemPrimitive
       className={cn(
-        "relative size-6 shrink-0 rounded-md inset-ring inset-ring-control outline-offset-2 outline-foreground transition-[box-shadow] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-[selected]:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-2 data-disabled:pointer-events-none",
+        "relative size-6 shrink-0 rounded-md inset-ring inset-ring-control outline-offset-2 outline-foreground transition-[box-shadow] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-[selected]:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 data-disabled:pointer-events-none",
         checkered,
         className
       )}

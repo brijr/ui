@@ -167,7 +167,10 @@ export default function ToggleGroupDemo() {
         ))}
       </Demo>
 
-      <Demo title="Sizes">
+      <Demo
+        title="Sizes"
+        note="Joined toggles grow to at least 44px on touch screens so the full face can be tapped."
+      >
         {variants.map((variant) =>
           sizes.map((size) => (
             <Case key={`${variant}-${size}`} label={`${variant} · ${size}`}>
