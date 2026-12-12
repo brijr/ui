@@ -1,7 +1,17 @@
 "use client"
 
 import dynamic from "next/dynamic"
-import { useEffect } from "react"
+import { useEffect, type ComponentType } from "react"
+import { usePressReady } from "@/components/lab/use-press-ready"
+
+// Signal readiness from the lazy chunk itself. The outer page can hydrate
+// while the visible Chapters or Library trigger is still static HTML.
+function withDrawer({ default: View }: { default: ComponentType }) {
+  return function ScreenWithDrawer() {
+    usePressReady("drawer")
+    return <View />
+  }
+}
 
 // Split client views at the client boundary. Next still renders the selected
 // screen into the static page, without shipping the other editors with it.
@@ -12,10 +22,14 @@ export const Files = dynamic(() => import("@/components/lab/screens/files"))
 export const Agent = dynamic(() => import("@/components/lab/screens/agent"))
 export const Records = dynamic(() => import("@/components/lab/screens/records"))
 export const Product = dynamic(() => import("@/components/lab/screens/product"))
-export const Photos = dynamic(() => import("@/components/lab/screens/photos"))
+export const Photos = dynamic(() =>
+  import("@/components/lab/screens/photos").then(withDrawer)
+)
 export const Issues = dynamic(() => import("@/components/lab/screens/issues"))
 export const Kit = dynamic(() => import("@/components/lab/screens/kit"))
-export const Docs = dynamic(() => import("@/components/lab/screens/docs"))
+export const Docs = dynamic(() =>
+  import("@/components/lab/screens/docs").then(withDrawer)
+)
 
 // Mobile Safari can report a negative visual height after rotating with
 // the keyboard open. Only dismiss it if there is no usable page left.

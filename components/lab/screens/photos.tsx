@@ -766,7 +766,10 @@ export default function Photos() {
                 )
             }}
           >
-            <DrawerTrigger render={<Button size="sm" variant="outline" />}>
+            <DrawerTrigger
+              data-lab-press="drawer"
+              render={<Button size="sm" variant="outline" />}
+            >
               <ApertureIcon data-icon="inline-start" />
               Library
             </DrawerTrigger>

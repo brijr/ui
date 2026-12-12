@@ -24,9 +24,10 @@ const capture = `(() => {
     document.documentElement.dataset.apple = ""
   const script = document.currentScript
   const path = location.pathname
-  if (path.startsWith("/screens/")) return
+  const drawer = path === "/screens/docs" || path === "/screens/photos"
+  if (path.startsWith("/screens/") && !drawer) return
   const demo = JSON.parse(script.dataset.targets)[path]
-  const waiting = new Set(["nav", "header"])
+  const waiting = new Set(drawer ? ["drawer"] : ["nav", "header"])
   if (demo) waiting.add("demo")
   const controller = new AbortController()
   const options = { capture: true, signal: controller.signal }

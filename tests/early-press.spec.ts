@@ -218,3 +218,33 @@ for (const [platform, chord] of [
     }
   )
 }
+
+test.describe("screen drawers", () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } })
+  for (const [screen, button, field] of [
+    ["docs", "Chapters", "Search docs"],
+    ["photos", "Library", "Search photos"],
+  ]) {
+    test(
+      button + " accepts the first tap before its script arrives",
+      async ({ page }) => {
+        const scripts = Promise.withResolvers<void>()
+        await page.route("**/*", async (route) => {
+          if (route.request().resourceType() === "script") await scripts.promise
+          await route.continue()
+        })
+        const trigger = page.getByRole("button", { name: button, exact: true })
+        try {
+          await page.goto("/screens/" + screen, { waitUntil: "commit" })
+          await trigger.tap()
+          await expect(page.getByRole("dialog")).toHaveCount(0)
+        } finally {
+          scripts.resolve()
+        }
+        await expect(page.getByRole("dialog").getByLabel(field)).toBeVisible()
+        await page.keyboard.press("Escape")
+        await expect(trigger).toBeFocused()
+      }
+    )
+  }
+})

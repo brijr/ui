@@ -536,7 +536,10 @@ export default function Docs() {
                 )
             }}
           >
-            <DrawerTrigger render={<Button size="sm" variant="outline" />}>
+            <DrawerTrigger
+              data-lab-press="drawer"
+              render={<Button size="sm" variant="outline" />}
+            >
               <BookOpenIcon data-icon="inline-start" />
               Chapters
             </DrawerTrigger>
