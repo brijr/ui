@@ -24,7 +24,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "A text input primitive built on UI SDK.",
+      "description": "Enter a single line of text. Use InputGroup for attached actions and NumberInput for quantities.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [
@@ -52,7 +52,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Connects a control to its label, description and error, built on UI SDK.",
+      "description": "Give a form control a visible label, optional help and an associated error message.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [
@@ -368,7 +368,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Controls for navigating between pages of content.",
+      "description": "Move through numbered result pages. Use links for shareable URLs and buttons for local page changes.",
       "author": "brijr",
       "dependencies": [
         "@ui-sdk/react",
@@ -431,7 +431,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "A set of mutually exclusive options, built on UI SDK.",
+      "description": "Choose one record or form value from visible alternatives. Use a label for each option and keep row actions separate.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [
@@ -562,7 +562,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "A set of styled table primitives.",
+      "description": "Compare records across columns. Use row headers for identity and align numeric headings, values and totals on one end edge.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [
@@ -594,7 +594,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "A two-state button, built on UI SDK.",
+      "description": "Turn an action such as Favorite on or off. Keep its accessible name stable as the pressed state changes.",
       "author": "brijr",
       "dependencies": [
         "@ui-sdk/react",
@@ -613,7 +613,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "A group of toggles that share state, built on UI SDK.",
+      "description": "Group related pressed actions such as text formatting. Use RadioGroup for a required form choice.",
       "author": "brijr",
       "dependencies": [
         "@ui-sdk/react",
@@ -815,7 +815,7 @@
       "name": "number-input",
       "type": "registry:ui",
       "title": "Number Input",
-      "description": "A number field with step buttons and formatting, built on UI SDK.",
+      "description": "Edit a quantity by typing or stepping. Name each action for its row and reserve room for the longest formatted value.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
       "registryDependencies": ["brijr/ui/input"],
@@ -874,7 +874,7 @@
       "name": "segmented-control",
       "type": "registry:ui",
       "title": "Segmented Control",
-      "description": "One of a few options in a row, with a sliding indicator, built on UI SDK.",
+      "description": "Switch between a few short, mutually exclusive modes in place. Use Tabs for separate panels.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
       "files": [

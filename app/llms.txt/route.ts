@@ -25,7 +25,7 @@ export async function GET() {
 
 ## Design and composition
 
-Read [the design guide](${SITE_URL}/DESIGN.md) for type, density, spacing and optical alignment. Install the agent skill with \`bunx skills add brijr/ui --skill brijr-ui\`. Inspect local components and the host theme before adding parts. Compose existing controls first. Build new kit parts in components/ui using the docs in node_modules/@ui-sdk/react/docs/.
+Read [the design guide](${SITE_URL}/DESIGN.md) for type, density, spacing and optical alignment. Install the agent skill with \`bunx skills add brijr/ui --skill brijr-ui\`. Inspect local components and the host theme before adding parts. Start with the object being edited or the values being compared. Give an edit a generous preview. Align comparisons on a common edge and move secondary details under their owner on small screens. Compose existing controls first. Build new kit parts in components/ui using the docs in node_modules/@ui-sdk/react/docs/.
 
 [Full-width references](${SITE_URL}/screens) include working interactions, source and a Details view with design decisions. Source links serve plain TSX. Replace sample data and /lab/art/ paths in your project. Keep interface controls outside Prose. For mixed-width pages see the [layout study](${SITE_URL}/screens#layout). Reading, wide media and full canvas span 6/8/12 columns from 1280px, 8/10/12 from 768px and the full width below.
 
@@ -43,7 +43,7 @@ npx shadcn@latest init ${SITE_URL}
 npx shadcn@latest add @brijr/button @brijr/field @brijr/input @brijr/dialog
 \`\`\`
 
-\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run \`npm run lint\` after UI changes and fix what it reports: each message names the kit component, variant or token to use instead. It also reports a global stylesheet that doesn't start with the UI SDK layer import, and theme colors redefined, or raw colors used, outside \`:root\` and \`.dark\`.
+\`init\` also installs the kit's lint rules in \`eslint.config.mjs\`. Run ESLint with the installed config after UI changes. Check that your lint script uses this config. Fix what it reports, since each message names the kit component, variant or token to use instead. It also reports a global stylesheet that doesn't start with the UI SDK layer import, and theme colors redefined, or raw colors used, outside \`:root\` and \`.dark\`.
 
 **Required CSS step (manual):** Add \`@import "@ui-sdk/core/layer.css";\` as line 1 of your global stylesheet, above \`@import "tailwindcss";\`. It declares UI SDK's cascade layer first, so app utilities always override its behavior rules, and keeps closed content hidden before hydration:
 

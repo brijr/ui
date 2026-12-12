@@ -74,7 +74,7 @@ export default function OrderSummary({ start = cart }: { start?: Item[] }) {
                 >
                   <div className="min-w-40 flex-1 wrap-break-word">
                     <p>{item.name}</p>
-                    <p className="text-muted-foreground">
+                    <p className="text-muted-foreground tabular-nums">
                       {[item.detail, dollars(item.price)]
                         .filter(Boolean)
                         .join(" · ")}
