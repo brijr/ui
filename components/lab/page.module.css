@@ -134,6 +134,68 @@
     calc(1rem + env(safe-area-inset-left));
 }
 
+/* Keep the last row and keyboard focus clear of the floating controls. */
+html:has(.screen) {
+  --reference-clearance: calc(4.75rem + env(safe-area-inset-bottom));
+  scroll-padding-bottom: var(--reference-clearance);
+}
+
+.screen {
+  padding-block: env(safe-area-inset-top) var(--reference-clearance);
+}
+
 .referenceBar {
-  padding-top: calc(0.5rem + env(safe-area-inset-top));
+  --inset: 1rem;
+  bottom: calc(var(--inset) + env(safe-area-inset-bottom));
+  left: calc(var(--inset) + env(safe-area-inset-left));
+  right: calc(var(--inset) + env(safe-area-inset-right));
+}
+
+@media (width < 40rem) {
+  .referenceBar {
+    --inset: 0.75rem;
+  }
+}
+
+/* Let the page scroll between the two pills. */
+.referenceBar::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: auto 0 0;
+  height: calc(var(--reference-clearance) + 1rem);
+  background: linear-gradient(transparent, var(--background) 92%);
+}
+
+.referencePill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--elevation-popup);
+}
+
+.referencePill :global(.ui-action) {
+  border-radius: 9999px;
+  corner-shape: round;
+}
+
+@media (pointer: coarse) {
+  .referencePill :global(.ui-action) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .referencePill :global(.ui-action)::after {
+    inset: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .referencePill {
+    outline: 1px solid CanvasText;
+  }
 }

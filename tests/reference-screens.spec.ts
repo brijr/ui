@@ -368,3 +368,34 @@ test("late photo decodes cannot paint over a newer selection", async ({
     release()
   }
 })
+
+test("the pills stay in place as the document scrolls and keep the middle clear", async ({
+  page,
+}) => {
+  await visit(page, "article")
+  const nav = page.getByRole("navigation", { name: "Screen references" })
+  const start = (await nav.boundingBox())!
+  const { height } = page.viewportSize()!
+  expect(start.y).toBeGreaterThan(height - 80)
+  expect(
+    await nav.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return el.contains(
+        document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      )
+    })
+  ).toBe(false)
+  await page.keyboard.press("PageDown")
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(100)
+  expect(await nav.boundingBox()).toEqual(start)
+  const details = nav.getByRole("button", { name: "Details" })
+  await details.press("Enter")
+  await expect(page.getByRole("dialog")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(details).toBeFocused()
+  await nav.getByRole("link", { name: /Next screen/ }).click()
+  await expect(page).toHaveURL(/screens\/photos$/)
+  await expect(page.locator("main h1")).toBeInViewport()
+})

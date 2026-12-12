@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
+import { cn } from "@/lib/utils"
 import s from "@/components/lab/page.module.css"
 import { ExampleActions } from "@/components/lab/example-tile"
 import { screens } from "@/components/lab/screens/catalog"
@@ -76,35 +77,40 @@ export default async function Screen(props: Props) {
 
   return (
     <div
-      className={
-        name === "agent"
-          ? "flex h-dvh min-h-96 flex-col"
-          : "flex min-h-dvh flex-col"
-      }
+      className={cn(
+        s.screen,
+        "flex flex-col",
+        name === "agent" ? "h-dvh min-h-96" : "min-h-dvh"
+      )}
     >
       <nav
         aria-label="Screen references"
-        className={
-          s.referenceBar +
-          " flex shrink-0 flex-wrap items-center gap-2 border-b px-2 pb-2 text-sm sm:px-6"
-        }
+        className={cn(
+          s.referenceBar,
+          "pointer-events-none fixed z-20 flex items-center justify-between gap-2 text-sm"
+        )}
       >
-        <Button
-          size="sm"
-          variant="ghost"
-          aria-label="Screens"
-          render={<Link href={`/screens?screen=${name}`} prefetch={false} />}
-        >
-          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
-          <span className="inline">Screens</span>
-        </Button>
-        <span className="hidden items-baseline gap-2 sm:flex">
-          <span className="text-muted-foreground tabular-nums">
-            {String(index + 1).padStart(2, "0")}
+        <div className={s.referencePill}>
+          <Button
+            size="sm"
+            variant="ghost"
+            aria-label="Screens"
+            render={<Link href={`/screens?screen=${name}`} prefetch={false} />}
+          >
+            <ArrowLeftIcon
+              data-icon="inline-start"
+              className="rtl:rotate-180"
+            />
+            <span className="hidden min-[20rem]:inline">Screens</span>
+          </Button>
+          <span className="ms-1 me-3 hidden items-baseline gap-2 border-s ps-3 md:flex">
+            <span className="text-muted-foreground tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            {title}
           </span>
-          {title}
-        </span>
-        <div className="ms-auto flex items-center gap-1 pointer-coarse:gap-3">
+        </div>
+        <div className={s.referencePill}>
           <Dialog>
             <DialogTrigger render={<Button size="sm" variant="ghost" />}>
               Details
@@ -156,9 +162,7 @@ export default async function Screen(props: Props) {
             >
               <ArrowRightIcon className="rtl:rotate-180" />
             </TooltipTrigger>
-            <TooltipContent side="bottom" align="end">
-              Next · {next.title}
-            </TooltipContent>
+            <TooltipContent align="end">Next · {next.title}</TooltipContent>
           </Tooltip>
         </div>
       </nav>

@@ -131,12 +131,44 @@ test.describe("phone controls", () => {
     await expect(sheet).toBeHidden()
     await expect(install).toBeFocused()
   })
-  test("the reference bar keeps screen controls reachable on a small phone", async ({
+  test("both corner pills fit a small phone with full touch targets", async ({
     page,
   }) => {
     await page.goto("/screens/photos")
     const bar = page.getByRole("navigation", { name: "Screen references" })
-    expect((await bar.boundingBox())!.height).toBeLessThan(54)
+    const [back, actions] = await bar
+      .locator(":scope > div")
+      .evaluateAll((pills) =>
+        pills.map((pill) => {
+          const { left, right, bottom, height } = pill.getBoundingClientRect()
+          return {
+            left,
+            right,
+            bottom,
+            height,
+            radius: parseFloat(getComputedStyle(pill).borderRadius),
+          }
+        })
+      )
+    expect(back.bottom).toBe(actions.bottom)
+    expect(back.bottom).toBe(680 - back.left)
+    expect(back.left).toBe(320 - actions.right)
+    expect(back.left).toBeGreaterThanOrEqual(8)
+    expect(actions.left - back.right).toBeGreaterThanOrEqual(8)
+    for (const pill of [back, actions]) {
+      expect(pill.height).toBeLessThan(54)
+      expect(pill.radius).toBeGreaterThanOrEqual(pill.height / 2)
+    }
+    const targets = await bar
+      .locator("button:visible, a:visible")
+      .evaluateAll((els) =>
+        els.map((el) => {
+          const { width, height } = el.getBoundingClientRect()
+          return Math.min(width, height)
+        })
+      )
+    expect(targets).toHaveLength(4)
+    expect(Math.min(...targets)).toBeGreaterThanOrEqual(44)
     await bar.getByRole("button", { name: "Details" }).tap()
     const dialog = page.getByRole("dialog")
     await dialog.getByRole("button", { name: "Toggle dark mode" }).tap()

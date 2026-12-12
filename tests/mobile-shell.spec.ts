@@ -84,7 +84,7 @@ test("docs jump to a chapter and its playground without horizontal hunting", asy
   await expect(page.getByRole("button", { name: "Run agent" })).toBeInViewport()
 })
 
-test("the narrow reference bar stays on one line and kit links reach the index", async ({
+test("the floating controls leave the kit links reachable", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 640 })
