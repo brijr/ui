@@ -121,6 +121,7 @@ export const labGroups: LabGroup[] = [
     entries: [
       { name: "accordion", title: "Accordion" },
       { name: "aspect-ratio", title: "Aspect Ratio" },
+      { name: "auto-height", title: "Auto Height" },
       { name: "card", title: "Card" },
       { name: "collapsible", title: "Collapsible" },
       { name: "resizable", title: "Resizable" },

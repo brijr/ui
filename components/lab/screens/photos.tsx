@@ -1,0 +1,893 @@
+"use client"
+
+import * as React from "react"
+import {
+  ApertureIcon,
+  InfoIcon,
+  ArrowDownToLineIcon,
+  ArrowUpFromLineIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  RotateCwIcon,
+  StarIcon,
+  Undo2Icon,
+  Redo2Icon,
+  SlidersHorizontalIcon,
+  ScanLineIcon,
+} from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select"
+import { Input } from "@/components/ui/input"
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
+import { Slider } from "@/components/ui/slider"
+import { ThemedImage } from "@/components/ui/themed-image"
+import { AutoHeight } from "@/components/ui/auto-height"
+
+const initial = {
+  Exposure: 0,
+  Contrast: 0,
+  Saturation: 0,
+  Warmth: 0,
+  turns: 0,
+  crop: "Full",
+}
+type Edit = typeof initial
+const adjustments = ["Exposure", "Contrast", "Saturation", "Warmth"] as const
+type Photo = {
+  src: string
+  name: string
+  album: string
+  star: boolean
+  history: Edit[]
+  index: number
+}
+
+function photo(name: string, src: string, star = false): Photo {
+  const album = src.startsWith("blob:")
+    ? "Imports"
+    : src.endsWith(".webp")
+      ? "Field notes"
+      : "Print archive"
+  return { src, name, album, star, history: [initial], index: 0 }
+}
+
+// Originals by Bridger Tower, alongside plates from the print archive.
+const library = [
+  photo("Salt Flats", "/lab/art/salt.webp", true),
+  photo("Dolomites", "/lab/art/dolomite.webp"),
+  photo("Oceanside", "/lab/art/beach.webp", true),
+  ...[
+    "lake",
+    "dusk",
+    "hudson",
+    "ice",
+    "thistle",
+    "valley-dark",
+    "sky-light",
+  ].map((file) =>
+    photo(
+      file[0].toUpperCase() + file.slice(1).split("-")[0],
+      "/lab/art/" + file + ".jpg"
+    )
+  ),
+]
+
+function dimensions(image: ImageBitmap, edit: Edit) {
+  const portrait = edit.turns % 2
+  const w = portrait ? image.height : image.width
+  const h = portrait ? image.width : image.height
+  const ratio =
+    edit.crop === "1:1"
+      ? 1
+      : edit.crop === "4:5"
+        ? 4 / 5
+        : edit.crop === "16:9"
+          ? 16 / 9
+          : w / h
+  return [
+    Math.max(1, Math.round(Math.min(w, h * ratio))),
+    Math.max(1, Math.round(Math.min(h, w / ratio))),
+  ]
+}
+
+// Use the same pixel pipeline for preview and export, including in browsers
+// without canvas filters. Only the preview limits the number of pixels.
+function develop(
+  canvas: HTMLCanvasElement,
+  image: ImageBitmap,
+  edit: Edit,
+  limit = Infinity
+) {
+  const [w, h] = dimensions(image, edit)
+  const scale = Math.min(1, limit / Math.max(w, h))
+  canvas.width = Math.max(1, Math.round(w * scale))
+  canvas.height = Math.max(1, Math.round(h * scale))
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })
+  if (!ctx) throw new Error("Canvas unavailable")
+  ctx.translate(canvas.width / 2, canvas.height / 2)
+  ctx.rotate((edit.turns * Math.PI) / 2)
+  ctx.scale(scale, scale)
+  ctx.drawImage(image, -image.width / 2, -image.height / 2)
+  const bins = new Uint32Array(96)
+  // Rotation and crop alone need no pixel edits. Sample a small copy for
+  // the histogram instead of reading the full canvas back to the CPU.
+  if (!edit.Exposure && !edit.Contrast && !edit.Saturation && !edit.Warmth) {
+    if (limit === Infinity) return bins
+    const sample = document.createElement("canvas")
+    sample.width = 192
+    sample.height = 128
+    const context = sample.getContext("2d")
+    if (!context) return bins
+    context.drawImage(canvas, 0, 0, sample.width, sample.height)
+    const data = context.getImageData(0, 0, sample.width, sample.height).data
+    for (let i = 0; i < data.length; i += 4) bins[brightness(data, i)]++
+    return bins
+  }
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  const data = pixels.data
+  const gain = 2 ** (edit.Exposure / 50)
+  const contrast = 1 + edit.Contrast / 100
+  const saturation = 1 + edit.Saturation / 100
+  const warmth = edit.Warmth * 0.55
+  const k = saturation * gain * contrast
+  for (let i = 0; i < data.length; i += 4) {
+    const luma = data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722
+    const base = ((1 - saturation) * luma * gain - 128) * contrast + 128
+    data[i] = data[i] * k + base + warmth
+    data[i + 1] = data[i + 1] * k + base
+    data[i + 2] = data[i + 2] * k + base - warmth
+    if (limit !== Infinity && i % 16 === 0) bins[brightness(data, i)]++
+  }
+  ctx.putImageData(pixels, 0, 0)
+  return bins
+}
+
+function brightness(data: Uint8ClampedArray, i: number) {
+  return Math.floor(
+    ((data[i] * 0.2126 + data[i + 1] * 0.7152 + data[i + 2] * 0.0722) * 96) /
+      256
+  )
+}
+
+function useProof({
+  adjusting,
+  source,
+  edit,
+  compare,
+  name,
+}: {
+  adjusting: boolean
+  source: string
+  edit: Edit
+  compare: boolean
+  name: string
+}) {
+  const canvas = React.useRef<HTMLCanvasElement>(null)
+  const previous = React.useRef<HTMLCanvasElement>(null)
+  const histogram = React.useRef<SVGPathElement>(null)
+  const last = React.useRef("")
+  const cache = React.useRef(new Map<string, ImageBitmap>())
+  const [image, setImage] = React.useState<{
+    src: string
+    bitmap: ImageBitmap
+  }>()
+  const [failed, setFailed] = React.useState("")
+  const [retry, setRetry] = React.useState(0)
+  const ready = image?.src === source ? image.bitmap : undefined
+  React.useEffect(() => {
+    const recent = cache.current
+    return () => {
+      recent.forEach((bitmap) => bitmap.close())
+      recent.clear()
+    }
+  }, [])
+  React.useEffect(() => {
+    // Decode before painting. Reading a newly drawn HTML image for the
+    // histogram can force a full synchronous decode on the drawing thread.
+    const controller = new AbortController()
+    const { signal } = controller
+    const recent = cache.current
+    async function load() {
+      let bitmap = recent.get(source)
+      if (!bitmap) {
+        const response = await fetch(source, { signal })
+        if (!response.ok) throw new Error("Image unavailable")
+        bitmap = await createImageBitmap(await response.blob())
+        if (signal.aborted) {
+          bitmap.close()
+          return
+        }
+      }
+      // Keep a comparison pair within a ten-megapixel budget. A larger
+      // original has the cache to itself until the next selection.
+      recent.delete(source)
+      let pixels = bitmap.width * bitmap.height
+      let retained = false
+      for (const [key, other] of [...recent].reverse()) {
+        pixels += other.width * other.height
+        if (pixels > 10_000_000 || retained) {
+          other.close()
+          recent.delete(key)
+        } else retained = true
+      }
+      recent.set(source, bitmap)
+      setImage({ src: source, bitmap })
+      setFailed("")
+    }
+    load().catch(() => {
+      if (!signal.aborted) setFailed(source)
+    })
+    return () => controller.abort()
+  }, [source, retry])
+  const display = compare ? initial : edit
+  React.useLayoutEffect(() => {
+    const sheet = canvas.current
+    if (!ready || !sheet) return
+    const next =
+      source + "|" + display.turns + "|" + display.crop + "|" + compare
+    const changed = last.current !== next
+    const frame = requestAnimationFrame(() => {
+      // Preserve the last painted proof while the next source decodes. Only
+      // crossfade discrete edits. Sliders follow the pointer directly.
+      const overlay = previous.current
+      if (changed && overlay && last.current) {
+        overlay.width = sheet.width
+        overlay.height = sheet.height
+        overlay.getContext("2d")?.drawImage(sheet, 0, 0)
+        overlay.getAnimations().forEach((animation) => animation.cancel())
+        const style = getComputedStyle(sheet)
+        const time = style.getPropertyValue("--duration-state").trim()
+        overlay.animate(
+          { opacity: [1, 0] },
+          {
+            duration: parseFloat(time) * (time.endsWith("ms") ? 1 : 1000) || 0,
+            easing: style.getPropertyValue("--easing-state").trim() || "linear",
+          }
+        )
+      }
+      // Limit work while dragging, then refine once after commit.
+      const size =
+        Math.max(sheet.clientWidth, sheet.clientHeight) *
+        window.devicePixelRatio
+      const bins = develop(
+        sheet,
+        ready,
+        display,
+        adjusting ? 560 : Math.min(1200, Math.max(size, 640))
+      )
+      const peak = Math.max(...bins, 1)
+      histogram.current?.setAttribute(
+        "d",
+        "M0 48 " +
+          Array.from(
+            bins,
+            (n, x) => "L" + x + " " + (48 - 46 * Math.sqrt(n / peak))
+          ).join(" ") +
+          " L96 48Z"
+      )
+      last.current = next
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [ready, display, compare, source, adjusting])
+  async function download() {
+    if (!ready) return
+    try {
+      const result = document.createElement("canvas")
+      develop(result, ready, edit)
+      const blob = await new Promise<Blob | null>((done) =>
+        result.toBlob(done, "image/jpeg", 0.95)
+      )
+      if (!blob) throw new Error()
+      const a = document.createElement("a")
+      a.href = URL.createObjectURL(blob)
+      a.download = name.replace(/\.[^.]+$/, "") + "-edit.jpg"
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000)
+    } catch {
+      setFailed(source)
+    }
+  }
+  return {
+    preview: (
+      <div className="relative flex aspect-3/2 max-h-72 min-h-48 min-w-0 items-center justify-center overflow-hidden bg-muted md:aspect-auto md:max-h-none md:flex-1">
+        <canvas
+          ref={canvas}
+          className="absolute inset-0 size-full object-contain p-4 sm:p-6"
+          role="img"
+          aria-label={name + (compare ? ", original" : ", edited")}
+        />
+        <canvas
+          ref={previous}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full bg-muted object-contain p-4 opacity-0 sm:p-6"
+        />
+        {!ready && failed !== source && (
+          <span
+            role="status"
+            className="relative rounded-md bg-background px-3 py-2 text-xs"
+          >
+            Loading image…
+          </span>
+        )}
+        {failed === source && (
+          <div
+            role="alert"
+            className="relative flex flex-col items-center gap-3 bg-background p-4"
+          >
+            Couldn’t process this image.
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setFailed("")
+                setRetry((n) => n + 1)
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        )}
+      </div>
+    ),
+    histogram: (
+      <svg
+        viewBox="0 0 96 48"
+        preserveAspectRatio="none"
+        className="h-18 w-full border-b"
+        role="img"
+        aria-label="Distribution of image brightness"
+      >
+        {[24, 48, 72].map((x) => (
+          <path
+            key={x}
+            d={"M" + x + " 0v48"}
+            className="stroke-border"
+            strokeWidth=".4"
+            strokeDasharray="1 2"
+          />
+        ))}
+        <path ref={histogram} className="fill-muted-foreground" />
+      </svg>
+    ),
+    pixels: ready ? dimensions(ready, display).join(" × ") + " px" : "…",
+    save: (
+      <Button size="sm" disabled={!ready} onClick={download}>
+        <ArrowDownToLineIcon data-icon="inline-start" />
+        Export JPEG
+      </Button>
+    ),
+  }
+}
+
+function Details({
+  photo,
+  save,
+}: {
+  photo: Photo
+  save: (name: string, album: string) => void
+}) {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
+        render={
+          <Button size="icon-sm" variant="ghost" aria-label="Photo details" />
+        }
+      >
+        <InfoIcon />
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Photo details</DialogTitle>
+        </DialogHeader>
+        <DialogBody>
+          <form
+            id="photo-info"
+            className="grid gap-4"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const data = new FormData(e.currentTarget)
+              save(
+                String(data.get("name")).trim(),
+                String(data.get("album")).trim()
+              )
+              setOpen(false)
+            }}
+          >
+            <label className="grid gap-2 text-sm">
+              Photo name
+              <Input
+                name="name"
+                defaultValue={photo.name}
+                required
+                pattern=".*\S.*"
+                maxLength={120}
+              />
+            </label>
+            <label className="grid gap-2 text-sm">
+              Album
+              <Input
+                name="album"
+                defaultValue={photo.album}
+                required
+                pattern=".*\S.*"
+                maxLength={50}
+              />
+            </label>
+            <p className="text-sm text-muted-foreground">
+              Enter a new album name to create it. Your original file stays
+              untouched.
+            </p>
+          </form>
+        </DialogBody>
+        <DialogFooter>
+          <DialogClose render={<Button variant="outline" />}>
+            Cancel
+          </DialogClose>
+          <Button type="submit" form="photo-info">
+            Save changes
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+export default function Photos() {
+  const [photos, setPhotos] = React.useState(library)
+  const [selected, setSelected] = React.useState(library[0].src)
+  const [filter, setFilter] = React.useState("All")
+  const [album, setAlbum] = React.useState("")
+  const albums = [...new Set(photos.map((p) => p.album))].sort()
+  const [query, setQuery] = React.useState("")
+  const [compare, setCompare] = React.useState(false)
+  const [draft, setDraft] = React.useState<Edit | null>(null)
+  const [problem, setProblem] = React.useState("")
+  const picker = React.useRef<HTMLInputElement>(null)
+  const urls = React.useRef(new Set<string>())
+  React.useEffect(() => {
+    const owned = urls.current
+    return () => owned.forEach((url) => URL.revokeObjectURL(url))
+  }, [])
+  const visible = photos.filter(
+    (p) =>
+      (!album || p.album === album) &&
+      (filter === "All" || p.star) &&
+      p.name.toLowerCase().includes(query.toLowerCase().trim())
+  )
+  const current =
+    visible.find((p) => p.src === selected) ??
+    visible[0] ??
+    photos.find((p) => p.src === selected)!
+  const edit = draft ?? current.history[current.index]
+  const index = visible.indexOf(current)
+  const proof = useProof({
+    source: current.src,
+    adjusting: draft !== null,
+    edit,
+    compare,
+    name: current.name,
+  })
+  function update(patch: Partial<Photo>) {
+    setPhotos((rows) =>
+      rows.map((row) => (row === current ? { ...row, ...patch } : row))
+    )
+  }
+  function change(next: Edit) {
+    setDraft(null)
+    setCompare(false)
+    const history = [
+      ...current.history.slice(0, current.index + 1),
+      next,
+    ].slice(-50)
+    update({ history, index: history.length - 1 })
+  }
+  function choose(p: Photo) {
+    setSelected(p.src)
+    setCompare(false)
+    setDraft(null)
+  }
+  function step(n: number) {
+    if (visible.length)
+      choose(
+        visible[index < 0 ? 0 : (index + n + visible.length) % visible.length]
+      )
+  }
+  async function add(files: File[]) {
+    const added: Photo[] = []
+    for (const file of files) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) continue
+      const url = URL.createObjectURL(file)
+      urls.current.add(url)
+      const img = new Image()
+      img.src = url
+      try {
+        await img.decode()
+        if (img.naturalHeight * img.naturalWidth > 32000000) throw new Error()
+        added.push(photo(file.name, url))
+      } catch {
+        URL.revokeObjectURL(url)
+        urls.current.delete(url)
+      }
+    }
+    setProblem(
+      added.length === files.length
+        ? ""
+        : "Some files were skipped. Choose JPEG, PNG or WebP up to 32 megapixels."
+    )
+    if (added.length) {
+      setPhotos((rows) => [...added, ...rows])
+      choose(added[0])
+      setQuery("")
+      setAlbum("")
+      setFilter("All")
+    }
+  }
+  return (
+    <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col text-sm">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
+        <h1 className="flex items-center gap-2 text-lg tracking-tight">
+          <ApertureIcon className="size-5" />
+          Stillroom
+          <span className="hidden text-sm text-muted-foreground sm:inline">
+            / &nbsp; Photo library
+          </span>
+        </h1>
+        <div className="flex items-center gap-3">
+          <input
+            ref={picker}
+            hidden
+            type="file"
+            multiple
+            accept="image/jpeg,image/webp,image/png"
+            aria-label="Import images"
+            onChange={(e) => {
+              void add(Array.from(e.currentTarget.files ?? []))
+              e.currentTarget.value = ""
+            }}
+          />
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => picker.current?.click()}
+          >
+            <ArrowUpFromLineIcon data-icon="inline-start" />
+            Import
+          </Button>
+          {proof.save}
+        </div>
+      </header>
+      <AutoHeight>
+        {problem && (
+          <p role="alert" className="border-b p-3 text-destructive">
+            {problem}
+          </p>
+        )}
+      </AutoHeight>
+      <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
+        <aside
+          aria-label="Library"
+          className="flex min-w-0 flex-col gap-3 border-b p-4 lg:w-56 lg:shrink-0 lg:border-e lg:border-b-0"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <SegmentedControl
+              aria-label="Collection"
+              size="sm"
+              value={filter}
+              onValueChange={(v) => v && setFilter(v)}
+            >
+              <SegmentedControlItem value="All">All</SegmentedControlItem>
+              <SegmentedControlItem value="Starred">
+                Starred
+              </SegmentedControlItem>
+            </SegmentedControl>
+            <span className="text-xs text-muted-foreground tabular-nums">
+              {visible.length} / {photos.length}
+            </span>
+          </div>
+          <Select
+            value={album || "all"}
+            items={[
+              { value: "all", label: "All albums" },
+              ...albums.map((a) => ({ value: "@" + a, label: a })),
+            ]}
+            onValueChange={(v) => {
+              if (v) setAlbum(v === "all" ? "" : v.slice(1))
+            }}
+          >
+            <SelectTrigger className="w-full" aria-label="Album" size="sm">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All albums</SelectItem>
+              {albums.map((a) => (
+                <SelectItem key={a} value={"@" + a}>
+                  {a}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Input
+            type="search"
+            aria-label="Search photos"
+            placeholder="Search photos"
+            value={query}
+            onValueChange={setQuery}
+          />
+          <div className="relative min-h-18 lg:min-h-96 lg:flex-1">
+            <div
+              className="flex h-18 gap-2 overflow-x-auto p-1 lg:absolute lg:inset-0 lg:h-auto lg:flex-col lg:overflow-y-auto"
+              onKeyDown={(e) => {
+                const delta = ["ArrowRight", "ArrowDown"].includes(e.key)
+                  ? 1
+                  : ["ArrowLeft", "ArrowUp"].includes(e.key)
+                    ? -1
+                    : 0
+                if (!delta) return
+                e.preventDefault()
+                const buttons = e.currentTarget.querySelectorAll("button")
+                const next =
+                  buttons[
+                    (Array.from(buttons).indexOf(
+                      e.target as HTMLButtonElement
+                    ) +
+                      delta +
+                      buttons.length) %
+                      buttons.length
+                  ]
+                next?.focus()
+                next?.click()
+              }}
+            >
+              {visible.map((p) => (
+                <button
+                  type="button"
+                  key={p.src}
+                  aria-label={p.name}
+                  aria-pressed={p === current}
+                  className="flex shrink-0 items-center gap-2 rounded-md p-1 text-start transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-accent aria-pressed:ring-1 aria-pressed:ring-control"
+                  onClick={() => choose(p)}
+                >
+                  <ThemedImage
+                    light={p.src}
+                    dark={p.src}
+                    width={72}
+                    height={48}
+                    alt=""
+                    outline={false}
+                    className="h-12 w-18 shrink-0 object-cover"
+                  />
+                  <span className="hidden min-w-0 flex-1 lg:block">
+                    <span className="block truncate">{p.name}</span>
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      {p.index
+                        ? "Edited"
+                        : p.src.startsWith("blob:")
+                          ? "Import"
+                          : "Original"}
+                    </span>
+                  </span>
+                  {p.star && (
+                    <StarIcon
+                      className="hidden size-3 shrink-0 fill-current lg:block"
+                      aria-label="Starred"
+                    />
+                  )}
+                </button>
+              ))}
+              {!visible.length && (
+                <div className="flex items-center gap-3 lg:flex-col lg:py-4">
+                  No matches
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      setQuery("")
+                      setAlbum("")
+                      setFilter("All")
+                    }}
+                  >
+                    Clear filters
+                  </Button>
+                </div>
+              )}
+            </div>
+          </div>
+        </aside>
+        <div className="flex min-w-0 flex-1 flex-col md:flex-row">
+          <div className="top-0 z-10 flex min-w-0 flex-col bg-background md:z-auto md:flex-1 max-md:portrait:sticky">
+            <div className="flex items-center gap-2 p-3 pointer-coarse:gap-3">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Star photo"
+                aria-pressed={current.star}
+                onClick={() => {
+                  setSelected(current.src)
+                  update({ star: !current.star })
+                }}
+              >
+                <StarIcon className={current.star ? "fill-current" : ""} />
+              </Button>
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate">{current.name}</h2>
+                <p className="text-xs text-muted-foreground tabular-nums">
+                  {proof.pixels}
+                </p>
+              </div>
+              <Details
+                key={current.src}
+                photo={current}
+                save={(name, nextAlbum) => {
+                  update({ name, album: nextAlbum })
+                  setSelected(current.src)
+                  setQuery("")
+                  if (album) setAlbum(nextAlbum)
+                }}
+              />
+              <Button
+                size="icon-sm"
+                variant="ghost"
+                aria-label="Previous photo"
+                disabled={visible.length < 2}
+                onClick={() => step(-1)}
+              >
+                <ChevronLeftIcon className="rtl:rotate-180" />
+              </Button>
+              <Button
+                size="icon-sm"
+                variant="ghost"
+                aria-label="Next photo"
+                disabled={visible.length < 2}
+                onClick={() => step(1)}
+              >
+                <ChevronRightIcon className="rtl:rotate-180" />
+              </Button>
+            </div>
+            {proof.preview}
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3">
+              <SegmentedControl
+                size="sm"
+                aria-label="Compare"
+                value={compare ? "Original" : "Edit"}
+                onValueChange={(v) => setCompare(v === "Original")}
+              >
+                <SegmentedControlItem value="Original">
+                  Original
+                </SegmentedControlItem>
+                <SegmentedControlItem value="Edit">Edit</SegmentedControlItem>
+              </SegmentedControl>
+              <div className="flex gap-1 pointer-coarse:gap-3">
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label="Rotate clockwise"
+                  onClick={() =>
+                    change({ ...edit, turns: (edit.turns + 1) % 4 })
+                  }
+                >
+                  <RotateCwIcon />
+                </Button>
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label="Undo adjustment"
+                  disabled={!current.index}
+                  onClick={() => {
+                    setCompare(false)
+                    update({ index: current.index - 1 })
+                  }}
+                >
+                  <Undo2Icon />
+                </Button>
+                <Button
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label="Redo adjustment"
+                  disabled={current.index === current.history.length - 1}
+                  onClick={() => {
+                    setCompare(false)
+                    update({ index: current.index + 1 })
+                  }}
+                >
+                  <Redo2Icon />
+                </Button>
+              </div>
+            </div>
+          </div>
+          <aside
+            aria-label="Adjustments"
+            className="flex w-full shrink-0 flex-col gap-4 border-t p-4 md:w-64 md:border-s md:border-t-0"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-1.5">
+                <SlidersHorizontalIcon className="size-4" />
+                Adjustments
+              </h2>
+              <Button
+                size="xs"
+                variant="ghost"
+                disabled={edit === initial}
+                onClick={() => change(initial)}
+              >
+                Reset
+              </Button>
+            </div>
+            <div>
+              {proof.histogram}
+              <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
+                <span>Shadows</span>
+                <span>Highlights</span>
+              </div>
+            </div>
+            {adjustments.map((label) => (
+              <Slider
+                key={label}
+                aria-label={label}
+                min={-100}
+                max={100}
+                value={edit[label]}
+                divisions={10}
+                onValueChange={(n) => {
+                  setCompare(false)
+                  setDraft({ ...edit, [label]: n })
+                }}
+                onValueCommit={(n) => change({ ...edit, [label]: n })}
+              >
+                <span className="flex justify-between">
+                  {label}
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {edit[label] > 0 ? "+" : ""}
+                    {edit[label]}
+                  </span>
+                </span>
+              </Slider>
+            ))}
+            <div className="flex flex-col gap-3 border-t pt-4">
+              <span className="flex items-center gap-1.5">
+                <ScanLineIcon className="size-4" />
+                Center crop
+              </span>
+              <SegmentedControl
+                size="sm"
+                aria-label="Center crop"
+                value={edit.crop}
+                onValueChange={(v) => {
+                  if (v) change({ ...edit, crop: v })
+                }}
+              >
+                {["Full", "1:1", "4:5", "16:9"].map((v) => (
+                  <SegmentedControlItem key={v} value={v}>
+                    {v}
+                  </SegmentedControlItem>
+                ))}
+              </SegmentedControl>
+            </div>
+            <p className="mt-auto text-xs text-pretty text-muted-foreground">
+              Edits stay in this tab. Export a copy to keep your changes.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  )
+}

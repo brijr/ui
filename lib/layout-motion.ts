@@ -193,7 +193,7 @@ function layoutMotion(
     const changes = new MutationObserver((records) => {
       if (area) return edit()
       if (
-        output ||
+        slot === null ||
         records.some((record) => {
           if (record.type === "attributes") return changed(record.target)
           if (
@@ -209,7 +209,7 @@ function layoutMotion(
     changes.observe(node, {
       childList: true,
       subtree: true,
-      characterData: !!area || output || field,
+      characterData: slot === null || field,
       attributeFilter: area ? ["style"] : ["hidden"],
     })
     return () => {

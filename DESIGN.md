@@ -8,9 +8,9 @@ Choose density for the work in this part of the product. A desktop reader still 
 
 | Surface | Type and controls | Composition | Reference |
 | --- | --- | --- | --- |
-| Desktop | 14px rows, 12px metadata, 28px or 32px actions on fine pointers | Align names, attributes and actions in columns. Keep an inspector beside the list while both fit. | [File browser](/screens/files) |
-| Application | 14px controls, 16px section titles, 18px page title, 36px actions | One primary action per decision. Use a narrow column for forms and conversation. Give tables the width they need. | [Settings](/screens/settings), [Records](/screens/records), [Conversation](/screens/agent) |
-| Editorial | 16/24 prose, 18–24px subheads, responsive 36–48px titles | Give the image more width than the reading column. Let one headline carry the page. | [Product](/screens/product), [Article](/screens/article) |
+| Desktop | 14px rows, 12px metadata, 28px or 32px actions on fine pointers | Align names, attributes and actions in columns. Keep an inspector beside the list while both fit. | [File browser](/screens/files), [Photo library](/screens/photos) |
+| Application | 14px controls, 16px section titles, 18px page title, 36px actions | One primary action per decision. Use a narrow column for forms and conversation. Give tables the width they need. | [Settings](/screens/settings), [Records](/screens/records), [Conversation](/screens/agent), [Agent issues](/screens/issues), [Framework docs](/screens/docs) |
+| Editorial | 16/24 prose, 18–24px subheads, responsive 36–48px titles | Give the image more width than the reading column. Let one headline carry the page. | [Product](/screens/product), [Article](/screens/article), [Kit landing page](/screens/kit) |
 
 In the lab these links are relative to https://ui.bridger.to. Each screen has a Details view with decisions to test and a Code view with the working source. Its data and interactions are local examples.
 
@@ -19,6 +19,8 @@ In the lab these links are relative to https://ui.bridger.to. Each screen has a 
 Start with an object native to this product and a verb someone uses with it. In Horizon Press that object is a print. The gallery opens like a set of plates, the editor cuts a painting into strips and the same cut shapes the mark. The invoice table stays quiet so a person can compare figures. Keep the artwork specific to this example.
 
 When working on a different product, look for its own equivalent. For a file browser, show the selected file at its real proportions. For an editor, put the first edit in reach and export the actual result. Remove the product name for a moment. Can you still tell what the person makes here?
+
+Keep the part someone is watching still. In the photo library, reserve the proof area before decoding the image. Let the thumbnails scroll independently and keep the last proof visible until the next one is ready. A search result count can change without moving the search field. When a change must move the next section, put the changing content and its trailing gap inside a mounted AutoHeight.
 
 ## What to borrow from the sites
 

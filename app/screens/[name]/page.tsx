@@ -29,7 +29,17 @@ import {
 
 import { readScreenSource } from "../source"
 
+import Photos from "@/components/lab/screens/photos"
+import Issues from "@/components/lab/screens/issues"
+import Kit from "@/components/lab/screens/kit"
+import Docs from "@/components/lab/screens/docs"
+
 const views = {
+  photos: Photos,
+  issues: Issues,
+  kit: Kit,
+  docs: Docs,
+
   settings: Settings,
   files: Files,
   agent: Agent,

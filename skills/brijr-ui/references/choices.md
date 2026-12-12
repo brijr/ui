@@ -58,3 +58,7 @@ Prevent a duplicate submit in the form handler. Keep the form mounted on failure
 - /screens/records — filtering, selection and export
 - /screens/product — live print editor with sliders and JPEG export
 - /screens/article — long-form type, media and captions
+- /screens/photos — albums, nondestructive adjustments, comparison and export
+- /screens/issues — a filterable queue, acceptance criteria and a copyable brief
+- /screens/kit — live examples paired with install commands
+- /screens/docs — deep links, searchable chapters and a cancellable local run

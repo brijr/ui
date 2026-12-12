@@ -60,9 +60,11 @@ export default async function Screens() {
         </div>
       </nav>
       <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-6 sm:pt-16 sm:pb-8">
-        <h1 className="text-4xl tracking-tighter sm:text-5xl">Horizon Press</h1>
+        <h1 className="text-4xl tracking-tighter sm:text-5xl">
+          Screen studies
+        </h1>
         <p className="text-base text-muted-foreground sm:text-lg">
-          Six screens for a small print shop.
+          Ten working examples, from photo editing to agent tools.
         </p>
       </header>
       <Gallery

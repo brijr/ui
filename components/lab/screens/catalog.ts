@@ -131,4 +131,92 @@ export const screens = [
       ],
     ],
   },
+  {
+    name: "photos",
+    art: "thistle",
+    label: "Photos",
+    title: "Photo library",
+    profile: "Desktop",
+    note: "Develop a photograph, compare the original and export a full-resolution JPEG.",
+    details: [
+      [
+        "Library",
+        "Start with Bridger’s photographs and the print archive. Imported images stay in this tab.",
+      ],
+      [
+        "Proof",
+        "The histogram samples the edited pixels. The preview and export use the same rotation, center crop and color adjustments.",
+      ],
+      [
+        "Try it",
+        "Use Photo details to put Salt Flats in a new album and filter by it. Crop to a square, compare the original, then export.",
+      ],
+    ],
+  },
+  {
+    name: "issues",
+    art: "haze-light",
+    label: "Issues",
+    title: "Agent issues",
+    profile: "Application",
+    note: "Assign a task, set its acceptance criteria and follow the handoff through review.",
+    details: [
+      [
+        "Queue",
+        "Keep status and agent assignment visible while scanning the work.",
+      ],
+      [
+        "Handoff",
+        "Each issue owns a short brief and a local activity record. Copy the brief for an agent or download the filtered queue.",
+      ],
+      [
+        "Try it",
+        "Create an issue, assign an agent, then move it into review. Find it by ID.",
+      ],
+    ],
+  },
+  {
+    name: "kit",
+    art: "forest-dark",
+    label: "Kit",
+    title: "Kit landing page",
+    profile: "Editorial",
+    note: "Explore brijr/ui through a live component example and copy the installation command.",
+    details: [
+      [
+        "Proof",
+        "Use the real controls and source as the product illustration.",
+      ],
+      [
+        "Density",
+        "Keep the header compact and the working example within reach of the first headline.",
+      ],
+      [
+        "Try it",
+        "Switch examples and copy the matching command. Open the related lab for the rest of its states.",
+      ],
+    ],
+  },
+  {
+    name: "docs",
+    art: "marsh-strip",
+    label: "Docs",
+    title: "Framework docs",
+    profile: "Application",
+    note: "Build a small agent with Relay, a sample TypeScript framework. Inspect a local run step by step.",
+    details: [
+      [
+        "Navigation",
+        "Link each chapter directly and let search filter the chapter index.",
+      ],
+      [
+        "Examples",
+        "The examples use a small local implementation. No package installation, remote model or credentials are required.",
+      ],
+      [
+        "Try it",
+        "Run the example with an urgent message, inspect the result and copy the implementation.",
+      ],
+    ],
+  },
 ] as const

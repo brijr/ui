@@ -10,6 +10,7 @@ const demos: Record<string, ComponentType> = {
   alert: dynamic(() => import("./demos/alert")),
   "alert-dialog": dynamic(() => import("./demos/alert-dialog")),
   "aspect-ratio": dynamic(() => import("./demos/aspect-ratio")),
+  "auto-height": dynamic(() => import("./demos/auto-height")),
   autocomplete: dynamic(() => import("./demos/autocomplete")),
   avatar: dynamic(() => import("./demos/avatar")),
   badge: dynamic(() => import("./demos/badge")),

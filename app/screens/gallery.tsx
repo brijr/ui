@@ -46,7 +46,7 @@ function Plates({
 
   return (
     <section id="references" aria-label="Screen studies">
-      <fieldset className="flex min-w-0 gap-0.5 sm:gap-1">
+      <fieldset className="grid min-w-0 grid-cols-5 gap-x-1 gap-y-4 lg:flex">
         <legend className="sr-only">Choose a screen to preview</legend>
         {screens.map((item, index) => (
           <label
@@ -62,7 +62,7 @@ function Plates({
               className="sr-only"
               aria-label={item.title}
             />
-            <span className="relative h-44 overflow-hidden bg-muted sm:h-64 lg:h-76">
+            <span className="relative h-24 overflow-hidden bg-muted sm:h-36 lg:h-76">
               <ThemedImage
                 light={`/lab/art/${item.art}.jpg`}
                 dark={`/lab/art/${item.art}.jpg`}
@@ -75,14 +75,14 @@ function Plates({
               />
             </span>
             <span className="flex items-center gap-1.5 text-xs group-has-checked:underline group-has-checked:underline-offset-4 sm:text-sm sm:group-has-checked:no-underline">
-              <span className="hidden tabular-nums md:inline">
-                0{index + 1}
+              <span className="hidden tabular-nums md:inline lg:hidden xl:inline">
+                {String(index + 1).padStart(2, "0")}
               </span>
               <span>{item.label}</span>
               <svg
                 viewBox="0 0 12 10"
                 aria-hidden
-                className="hidden w-3 fill-current opacity-0 transition-opacity duration-(--duration-state) group-has-checked:opacity-100 sm:block"
+                className="hidden w-3 fill-current opacity-0 transition-opacity duration-(--duration-state) group-has-checked:opacity-100 sm:block lg:hidden"
               >
                 <path d="M0 2h2v6H0zm3-2h2v6H3zm3 2h2v6H6zm3 2h2v6H9z" />
               </svg>

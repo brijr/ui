@@ -44,7 +44,7 @@ export default async function Page() {
         prefetch={false}
         className="group mt-8 flex flex-col gap-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <span className="grid grid-cols-6 gap-0.5">
+        <span className="grid grid-cols-10 gap-0.5">
           {screens.map(({ name, art }) => (
             <span key={name} className="aspect-square overflow-hidden">
               <ThemedImage
@@ -65,8 +65,10 @@ export default async function Page() {
             aria-hidden
             className="size-4 motion-safe:transition-transform motion-safe:group-hover:-rotate-45 motion-safe:group-focus-visible:-rotate-45 rtl:-scale-x-100 rtl:motion-safe:group-hover:rotate-45 rtl:motion-safe:group-focus-visible:rotate-45"
           />
-          Horizon Press{" "}
-          <span className="text-muted-foreground">Six working screens</span>
+          Screen studies{" "}
+          <span className="text-muted-foreground">
+            {screens.length} working screens
+          </span>
         </span>
       </Link>
       <LabIndex />

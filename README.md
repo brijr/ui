@@ -51,7 +51,9 @@ Check the TypeScript versions supported by the installed `@typescript-eslint/par
 
 Read [DESIGN.md](./DESIGN.md) for typography, spacing, alignment, density and interaction standards. The lab and new installs use Inter Regular. UI text is 14/17, section headings are 16/19 and titles are 18/21. The [type specimen](http://localhost:3000/screens#typography) includes copyable classes. Existing Manrope installs can keep using `font-manrope`.
 
-The [six reference screens](./components/lab/screens) run at [/screens](http://localhost:3000/screens) during development. Open **Details** to see why the layout works and which interaction to test. Use **Code** for the source and component install command. Choose a painting with the arrow keys. Copy its file directly from the gallery or fetch plain TSX at `/screens/<name>/source`. The [layout study](http://localhost:3000/screens#layout) shows how reading, media and canvas widths change across breakpoints. Preview edits, generated briefs and downloads run locally. Replace the sample data and any `/lab/art/` paths when copying. Use same-origin images for the print editor so the canvas can export a JPEG.
+The [ten reference screens](./components/lab/screens) run at [/screens](http://localhost:3000/screens) during development. Open **Details** to see why the layout works and which interaction to test. Use **Code** for the source and component install command. Choose a painting with the arrow keys. Copy its file directly from the gallery or fetch plain TSX at `/screens/<name>/source`. The [layout study](http://localhost:3000/screens#layout) shows how reading, media and canvas widths change across breakpoints. Preview edits, generated briefs and downloads run locally. Replace the sample data and any `/lab/art/` paths when copying. Use same-origin images for both editors so the canvas can export a JPEG.
+
+The [photo library](http://localhost:3000/screens/photos) keeps imports and edits in memory. Export before reloading. The [issue tracker](http://localhost:3000/screens/issues) produces a brief or JSON for handoff. Assignment stays local. The [kit landing page](http://localhost:3000/screens/kit) pairs each control with its install command. The [Relay docs](http://localhost:3000/screens/docs) include a downloadable TypeScript example and a deterministic playground that runs without a model.
 
 Install the [brijr-ui skill](./skills/brijr-ui/SKILL.md) from this checkout with the skills CLI. Choose the agents and scope in the installer.
 
@@ -96,6 +98,7 @@ Parts follow UI SDK's API, so [its docs](https://ui-sdk.dev/docs) apply. The one
 - **Calendar** and **DatePicker** values are ISO date strings (`"2026-10-16"`), typed by `mode`: a string, an array, or a pair for a range. Empty, they render their default parts. In a Next.js app with `cacheComponents` (the default in new apps), wrap them in `<Suspense>`: they read today's date while rendering, and the prerender fails without it.
 - **Drawer** is the bottom sheet you swipe away; **Sheet** is the side panel with a close button. Drawer takes `side` and `snapPoints` on the root.
 - **Spinner** is an image named "Loading", not a live region. Beside text that already says so, pass `aria-hidden`.
+- **AutoHeight** keeps the next section moving smoothly when rows or lines change. Keep the wrapper mounted around the changing content, including its last gap. Use the built-in motion for file lists and field errors.
 - **Resizable** fills its parent, so give the parent a height. Name each `ResizableHandle` with `aria-label`.
 - **ScrollArea** passes `role`, `aria-label` and `aria-labelledby` to the scrolling viewport, which is the keyboard stop.
 - **Long lists.** Over about 200 options, pass `items` and render only the visible rows from the list's `state.items`, as UI SDK's Virtualized examples do. Inside a `ScrollArea`, `viewportRef` is the scroller.
@@ -275,6 +278,8 @@ The suite follows the lab and screen catalogs. It checks desktop light and narro
 Run `bun run test:ui tests/stability.spec.ts` to isolate layout shifts. It holds back media and scripts on every catalog route, delays fonts in Chromium, and compares the first frame to the loaded page at 390 and 1280px. It also checks pending buttons, theme changes and modal scroll lock. Inspect the first changed box and its parent before adjusting the code.
 
 Run `bun run test:ui tests/early-press.spec.ts` to press the server-rendered controls while external scripts are held back. The lab retains only the latest eligible press for up to two seconds. Navigation, header and demo each take over when they mount. Escape or a newer action cancels the pending press. The opt-in list lives in `components/lab/early-press.tsx`. The kit ships without this lab script.
+
+Run `bun run test:ui tests/reference-screens.spec.ts --browser all` to exercise photo editing and export, delayed images, agent handoffs, live kit examples, docs navigation and AutoHeight.
 
 Run `bun run test:ui tests/layout-motion.spec.ts --browser all` for changes in height after an action. The tests stretch the timing token and seek to intermediate frames to check moving rows, the last gap, nested errors, interruptions, scroll position and reduced motion.
 
