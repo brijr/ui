@@ -36,7 +36,10 @@ export default function ToggleDemo() {
         ))}
       </Demo>
 
-      <Demo title="Sizes">
+      <Demo
+        title="Sizes"
+        note="An outline and a selected fill follow the same curve as a button."
+      >
         {variants.map((variant) =>
           sizes.map((size) => (
             <Case key={`${variant}-${size}`} label={`${variant} · ${size}`}>

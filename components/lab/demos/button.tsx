@@ -44,7 +44,7 @@ export default function ButtonDemo() {
 
       <Demo
         title="Sizes"
-        note="The 28px face uses 13/16 type. The 32, 36 and 40px faces use 14/17. Wrapped labels can grow taller."
+        note="The 28px face uses 13/16 type. The 32, 36 and 40px faces use 14/17. Text and icon buttons share a smoothed corner at each size. Wrapped labels can grow taller."
       >
         {sizes.map((size) => (
           <Case key={size} label={size}>

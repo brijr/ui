@@ -102,6 +102,48 @@ for (const theme of ["light", "dark"] as const) {
   })
 }
 
+test("button corners follow the theme and leave circular controls round", async ({
+  page,
+}) => {
+  for (const [name, selector] of [
+    ["button", "#sizes button"],
+    ["toggle", "#variants button"],
+  ]) {
+    await visit(page, "/lab/" + name)
+    const actions = page.locator(selector)
+    await expect(actions.first()).toBeVisible()
+    const cases = await actions.evaluateAll((els) => {
+      const smooth = CSS.supports("corner-shape", "superellipse(1.25)")
+      return els.map((el) => {
+        const style = getComputedStyle(el)
+        const compact = el.getBoundingClientRect().height === 28
+        const expected = 7 * (compact ? 0.8 : 1) * (smooth ? 1.15 : 1)
+        return {
+          expected,
+          radius: parseFloat(style.borderTopLeftRadius),
+          curve: style.getPropertyValue("corner-shape"),
+          smooth,
+        }
+      })
+    })
+    for (const { radius, expected, curve, smooth } of cases) {
+      expect(radius).toBeCloseTo(expected, 2)
+      if (smooth) expect(curve).toBe("superellipse(1.25)")
+    }
+    const first = actions.first()
+    await first.evaluate((el) => el.classList.add("rounded-full"))
+    expect(
+      await first.evaluate((el) =>
+        getComputedStyle(el).getPropertyValue("corner-shape")
+      )
+    ).not.toBe("superellipse(1.25)")
+    await page
+      .locator("html")
+      .evaluate((el) => el.style.setProperty("--radius", "0px"))
+    await expect(actions.nth(1)).toHaveCSS("border-top-left-radius", "0px")
+  }
+})
+
 test("icons and controls align to the first line of text", async ({ page }) => {
   for (const [name, selector] of [
     ["accordion", "#content [data-slot=accordion-trigger]"],
