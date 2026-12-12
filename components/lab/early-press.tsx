@@ -3,7 +3,7 @@
 const targets = {
   "/lab/accordion": "[data-slot=accordion-trigger]",
   "/lab/button": "#example button, #pending button",
-  "/lab/checkbox": "[role=checkbox]",
+  "/lab/checkbox": "[role=checkbox], [data-specimen-action]",
   "/lab/copy-button": "[data-status]",
   "/lab/dialog": "[aria-haspopup=dialog]",
   "/lab/overlay-host": "#confirm button",
@@ -22,6 +22,11 @@ const capture = `(() => {
   // Match UI SDK before the parser reaches the shortcut in the sidebar.
   if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent))
     document.documentElement.dataset.apple = ""
+  // Set the saved density before any specimen is painted, including on reload.
+  try {
+    if (localStorage.getItem("lab-view") === "compact")
+      document.documentElement.dataset.compactSpecimens = ""
+  } catch {}
   const script = document.currentScript
   const path = location.pathname
   const drawer = path === "/screens/docs" || path === "/screens/photos"

@@ -7,14 +7,23 @@ export function sectionId(title: string) {
 
 export function LabSection({
   title,
+  actions,
   children,
 }: {
   title: string
+  actions?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
     <section id={sectionId(title)} className={s.section}>
-      <h2 className="text-base font-medium">{title}</h2>
+      {actions ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-medium">{title}</h2>
+          <div data-lab-press="demo">{actions}</div>
+        </div>
+      ) : (
+        <h2 className="text-base font-medium">{title}</h2>
+      )}
       <div className={s.body}>{children}</div>
     </section>
   )

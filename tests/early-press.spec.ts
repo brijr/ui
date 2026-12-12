@@ -199,7 +199,7 @@ for (const [platform, chord] of [
       })
       const hydrated = await read()
       expect(hydrated.shortcut).toBe(chord)
-      expect(hydrated.headings).toContain("aria-invalid")
+      expect(hydrated.headings).toEqual(["Example", "States", "Patterns"])
       expect(hydrated.current).toBe("Example")
       const scripts = Promise.withResolvers<void>()
       await page.route("**/*", async (route) => {

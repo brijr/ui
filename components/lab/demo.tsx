@@ -17,11 +17,13 @@ function watchOutputs(node: HTMLDivElement | null) {
  */
 export function Demo({
   title,
+  actions,
   note,
   layout = "row",
   children,
 }: {
   title: string
+  actions?: React.ReactNode
   note?: React.ReactNode
   layout?: "row" | "stack" | "sizes" | "variants"
   children: React.ReactNode
@@ -29,7 +31,7 @@ export function Demo({
   usePressReady("demo")
 
   return (
-    <LabSection title={title}>
+    <LabSection title={title} actions={actions}>
       {note ? (
         <p
           className={cn(
