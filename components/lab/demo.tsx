@@ -12,8 +12,8 @@ function watchOutputs(node: HTMLDivElement | null) {
 }
 
 /**
- * One section of a component page: a title over its specimens. `row` wraps specimens side by side; `stack` gives each one the
- * full width.
+ * Stack wide specimens or let compact ones wrap. Sizes and variants keep
+ * related controls in the same columns across rows.
  */
 export function Demo({
   title,
@@ -23,7 +23,7 @@ export function Demo({
 }: {
   title: string
   note?: React.ReactNode
-  layout?: "row" | "stack"
+  layout?: "row" | "stack" | "sizes" | "variants"
   children: React.ReactNode
 }) {
   usePressReady("demo")
@@ -32,7 +32,10 @@ export function Demo({
     <LabSection title={title}>
       {note ? (
         <p
-          className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
+          className={cn(
+            s.spanAll,
+            "max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground"
+          )}
         >
           {note}
         </p>
@@ -42,9 +45,11 @@ export function Demo({
         data-lab-press="demo"
         className={cn(
           s.spanAll,
-          layout === "row"
-            ? "flex flex-wrap items-start gap-x-6 gap-y-6"
-            : "flex flex-col gap-6"
+          layout === "row" && "flex flex-wrap items-start gap-6",
+          layout === "stack" && "flex flex-col gap-6",
+          layout === "sizes" && "grid grid-cols-2 gap-5 sm:grid-cols-4",
+          layout === "variants" &&
+            "grid grid-cols-2 gap-x-2 gap-y-5 min-[380px]:grid-cols-3 md:grid-cols-6"
         )}
       >
         {children}

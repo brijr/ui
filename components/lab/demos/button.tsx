@@ -1,7 +1,9 @@
 "use client"
 
+import * as React from "react"
 import {
   ArrowDownToLineIcon,
+  CheckIcon,
   ArrowRightIcon,
   LoaderCircleIcon,
   PlusIcon,
@@ -32,9 +34,38 @@ const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export default function ButtonDemo() {
+  const [saved, setSaved] = React.useState(false)
   return (
     <>
-      <Demo title="Variants">
+      <Demo title="Example">
+        <Button
+          pendingAnnouncement="Saving changes"
+          onClick={async () => {
+            setSaved(false)
+            await wait(900)
+            setSaved(true)
+          }}
+        >
+          <span data-show="idle" className="grid place-items-center">
+            <span
+              className="col-start-1 row-start-1"
+              aria-hidden={saved}
+              hidden={saved}
+            >
+              Save changes
+            </span>
+            {saved && (
+              <span className="col-start-1 row-start-1 flex items-center gap-1.5">
+                <CheckIcon />
+                Saved
+              </span>
+            )}
+          </span>
+          <span data-show="pending">Saving changes…</span>
+        </Button>
+      </Demo>
+
+      <Demo title="Variants" layout="variants">
         {variants.map((variant) => (
           <Case key={variant} label={variant}>
             <Button variant={variant}>Continue</Button>
@@ -44,15 +75,16 @@ export default function ButtonDemo() {
 
       <Demo
         title="Sizes"
-        note="The 28px face uses 13/16 type. The 32, 36 and 40px faces use 14/17. Text and icon buttons share a smoothed corner at each size. Wrapped labels can grow taller."
+        layout="sizes"
+        note="Text and icon buttons share four heights, from 28 to 40px. Longer labels can wrap."
       >
         {sizes.map((size) => (
-          <Case key={size} label={size}>
+          <Case key={size} label={size} className="justify-end">
             <Button size={size}>Continue</Button>
           </Case>
         ))}
         {iconSizes.map((size) => (
-          <Case key={size} label={size}>
+          <Case key={size} label={size} className="justify-end">
             <Button size={size} variant="outline" aria-label="Add">
               <PlusIcon />
             </Button>
@@ -60,9 +92,9 @@ export default function ButtonDemo() {
         ))}
       </Demo>
 
-      <Demo title="With icon">
+      <Demo title="With icon" layout="sizes">
         {sizes.map((size) => (
-          <Case key={size} label={`${size} · start`}>
+          <Case key={size} label={`${size} · start`} className="justify-end">
             <Button size={size}>
               <PlusIcon data-icon="inline-start" />
               New file
@@ -96,6 +128,7 @@ export default function ButtonDemo() {
 
       <Demo
         title="Disabled"
+        layout="variants"
         note="Every variant, disabled. A disabled button leaves the tab order. Even short text labels keep 44px of touch width."
       >
         {variants.map((variant) => (
@@ -135,6 +168,7 @@ export default function ButtonDemo() {
 
       <Demo
         title="Focusable when disabled"
+        layout="variants"
         note="Stays in the tab order and can be hovered, so a tooltip can say why it is unavailable. Presses do nothing."
       >
         {variants.map((variant) => (

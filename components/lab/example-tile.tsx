@@ -53,10 +53,10 @@ export function ExampleTile({
   return (
     <div id={name} className="flex min-w-0 scroll-mt-16 flex-col gap-2">
       {children}
-      <div className="flex items-center gap-1">
-        <code className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
-          {name}
-        </code>
+      <div className="flex items-center gap-1 pointer-coarse:gap-3">
+        <span className="min-w-0 flex-1 text-xs text-muted-foreground">
+          {title}
+        </span>
         <ExampleActions name={name} title={title} code={code} />
       </div>
     </div>

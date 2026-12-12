@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ChevronLeftIcon, ChevronRightIcon, FileCodeIcon } from "lucide-react"
+import { ChevronRightIcon, FileCodeIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -10,7 +10,7 @@ import { LabNav } from "./nav"
 import { LabPageFrame } from "./page-frame"
 import s from "./page.module.css"
 import { PinToggle } from "./pin"
-import { LabSection } from "./section"
+import { ReferenceShelf } from "./reference-shelf"
 
 type PageLink = { href: string; title: string }
 
@@ -31,23 +31,20 @@ const navGroups = labGroups.map((group) => ({
   items: group.entries.map(toLink),
 }))
 
-/** The overview lists the components by name, as an index. */
-const indexSections = [
-  {
-    title: "Examples",
-    items: [
-      { href: "/examples", title: "All examples" },
-      { href: "/screens", title: "Screens" },
-      ...labExamples.map(toLink),
-    ],
-  },
-  {
-    title: "Components",
-    items: navGroups
-      .flatMap((group) => group.items)
-      .sort((a, b) => a.title.localeCompare(b.title)),
-  },
+const featured = [
+  "button",
+  "input",
+  "select",
+  "dialog",
+  "file-input",
+  "table",
+  "auto-height",
+  "prompt-input",
 ]
+const directory = navGroups.flatMap((group) => group.items)
+const highlights = featured.map((name) =>
+  directory.find((item) => item.href === "/lab/" + name)!
+)
 
 /** The pages before and after one, in the order the navigation lists them. */
 function getNeighbours(href: string): { previous?: PageLink; next?: PageLink } {
@@ -84,38 +81,6 @@ const repo = "https://github.com/brijr/ui/blob/main"
 export function installCommand(entry: LabEntry) {
   const names = entry.parts ?? [entry.name]
   return `npx shadcn@latest add ${names.map((name) => `@brijr/${name}`).join(" ")}`
-}
-
-function Step({
-  label,
-  page,
-  children,
-}: {
-  label: string
-  page?: PageLink
-  children: React.ReactNode
-}) {
-  return page ? (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      className="hidden sm:inline-flex"
-      aria-label={`${label}: ${page.title}`}
-      render={<Link href={page.href} prefetch={false} />}
-    >
-      {children}
-    </Button>
-  ) : (
-    <Button
-      variant="ghost"
-      size="icon-sm"
-      className="hidden sm:inline-flex"
-      aria-label={label}
-      disabled
-    >
-      {children}
-    </Button>
-  )
 }
 
 function PagerLink({
@@ -168,75 +133,79 @@ export function LabPage({
 
   return (
     <LabPageFrame
+      overview={href === "/"}
       title={title}
       command={command}
       lead={lead}
-      actions={
-        <>
-          {source ? (
-            <Button
-              variant="outline"
-              size="sm"
-              render={
-                <a href={`${repo}/${source}`} title={`${source} on GitHub`} />
-              }
-            >
-              <FileCodeIcon data-icon="inline-start" />
-              Source
-            </Button>
-          ) : null}
-          {pin ? <PinToggle /> : null}
-          <Step label="Previous" page={previous}>
-            <ChevronLeftIcon className="rtl:rotate-180" />
-          </Step>
-          <Step label="Next" page={next}>
-            <ChevronRightIcon className="rtl:rotate-180" />
-          </Step>
-        </>
+      source={
+        source ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            render={
+              <a href={`${repo}/${source}`} title={`${source} on GitHub`} />
+            }
+          >
+            <FileCodeIcon data-icon="inline-start" />
+            Source
+          </Button>
+        ) : null
       }
+      actions={pin ? <PinToggle /> : null}
     >
       {children}
-      <nav aria-label="Previous and next page" className={s.pager}>
-        <div className="flex justify-between gap-4">
-          {previous ? <PagerLink label="Previous" page={previous} /> : null}
-          {next ? (
-            <PagerLink
-              label="Next"
-              page={next}
-              className="ms-auto items-end text-end"
-            />
-          ) : null}
-        </div>
-      </nav>
+      {href !== "/" && (
+        <nav aria-label="Previous and next page" className={s.pager}>
+          <div className="flex justify-between gap-4">
+            {previous ? <PagerLink label="Previous" page={previous} /> : null}
+            {next ? (
+              <PagerLink
+                label="Next"
+                page={next}
+                className="ms-auto items-end text-end"
+              />
+            ) : null}
+          </div>
+        </nav>
+      )}
     </LabPageFrame>
   )
 }
 
-/** Links to every page, for the overview. */
+function Directory({ items }: { items: PageLink[] }) {
+  return (
+    <div className="-mx-2 grid grid-cols-2 gap-x-2 sm:grid-cols-4">
+      {items.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          prefetch={false}
+          className="group flex min-h-9 min-w-0 items-center justify-between gap-1 rounded-md px-2 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted pointer-coarse:min-h-11"
+        >
+          {item.title}
+          <ChevronRightIcon
+            aria-hidden
+            className="size-3.5 shrink-0 text-muted-foreground rtl:rotate-180 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100"
+          />
+        </Link>
+      ))}
+    </div>
+  )
+}
+
 export function LabIndex() {
-  return indexSections.map((group) => (
-    <LabSection key={group.title} title={group.title}>
-      <div
-        className={cn(
-          s.spanAll,
-          "-mx-2 grid grid-cols-2 gap-x-2 sm:grid-cols-3 xl:grid-cols-4"
-        )}
-      >
-        {group.items.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            prefetch={false}
-            className="group flex min-h-9 min-w-0 items-center justify-between gap-1 rounded-md px-2 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted pointer-coarse:min-h-11"
-          >
-            {item.title}
-            <ChevronRightIcon
-              aria-hidden
-              className="size-3.5 shrink-0 text-muted-foreground rtl:rotate-180 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100"
-            />
-          </Link>
-        ))}
-      </div>
-    </LabSection>
-  ))
+  return (
+    <ReferenceShelf
+      id="components"
+      title="Components"
+      action={`All ${directory.length} components`}
+      preview={<Directory items={highlights} />}
+    >
+      <Directory
+        items={directory
+          .filter((item) => !highlights.includes(item))
+          .toSorted((a, b) => a.title.localeCompare(b.title))}
+      />
+    </ReferenceShelf>
+  )
 }

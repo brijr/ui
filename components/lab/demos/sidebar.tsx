@@ -242,7 +242,7 @@ export default function SidebarDemo() {
       <Demo
         title="Collapsible"
         layout="stack"
-        note="Each box is its own app shell. Press the trigger in the header: offcanvas slides the sidebar away, icon narrows it to its icons. Below 768px every sidebar here becomes a sheet."
+        note="Use each header button to hide the sidebar or collapse it to icons. Below 768px, both open in a sheet."
       >
         <Case label="offcanvas · expanded" className="w-full">
           <Shell label="Offcanvas sidebar" collapsible="offcanvas" />

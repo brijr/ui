@@ -126,7 +126,7 @@ export default function MarqueeDemo() {
       <Demo
         title="Logos"
         layout="stack"
-        note="It pauses on hover, while anything in it has focus, and from its button. With reduced motion on, it stands still: the items show once, wrapped, with no copy and no button."
+        note="Hover, focus an item or press Pause to stop the row. Reduced motion shows each item once in a wrapping list."
       >
         <Case label="default · 40px/s" className="w-full">
           <Marquee className="w-full">

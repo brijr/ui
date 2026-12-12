@@ -11,6 +11,13 @@ const types = ["text", "email", "password", "number", "search", "date"] as const
 export default function InputDemo() {
   return (
     <>
+      <Demo title="Example" layout="stack">
+        <div className="flex w-full max-w-sm flex-col gap-1.5">
+          <Label htmlFor="input-demo-name">Display name</Label>
+          <Input id="input-demo-name" defaultValue="Ada Lovelace" />
+        </div>
+      </Demo>
+
       <Demo
         title="States"
         layout="stack"
@@ -81,10 +88,6 @@ export default function InputDemo() {
       </Demo>
 
       <Demo title="With label" layout="stack">
-        <div className="flex w-full max-w-sm flex-col gap-1.5">
-          <Label htmlFor="input-demo-name">Display name</Label>
-          <Input id="input-demo-name" defaultValue="Ada Lovelace" />
-        </div>
         <div className="flex w-full max-w-sm flex-col gap-1.5">
           <Label htmlFor="input-demo-email">Email</Label>
           <Input

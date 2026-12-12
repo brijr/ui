@@ -89,7 +89,7 @@ export default function PaginationDemo() {
       <Demo
         title="Default content"
         layout="stack"
-        note="PaginationContent with no children renders Previous, a link for each page with an ellipsis for each gap, and Next. Pass children to arrange the parts yourself, as the sections below do."
+        note="PaginationContent adds Previous, numbered links, gaps and Next. Pass children to choose the order."
       >
         <Case label="<PaginationContent />">
           <Pagination aria-label="Default content" pageCount={10}>

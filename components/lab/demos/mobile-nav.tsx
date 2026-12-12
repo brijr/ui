@@ -41,7 +41,7 @@ export default function MobileNavDemo() {
       <Demo
         title="In a header"
         layout="stack"
-        note="The links fold into the menu below 768px, the default breakpoint, so on a wide window you see the desktop links and no button. Narrow the window to get the button, open the menu, then widen the window: it closes."
+        note="Narrow the window below 768px to open the menu. Widen it again to return to the desktop links."
       >
         <Case
           label="SiteHeader · desktop links · MobileNav"
@@ -105,7 +105,7 @@ export default function MobileNavDemo() {
 
       <Demo
         title="Parts"
-        note="Choosing any link inside the sheet closes it, footer buttons rendered as links included, and focus returns to the button. Escape and a press on the backdrop close it too. A modified click (open in new tab) leaves it open."
+        note="Follow a link or press Escape to close the sheet and return focus to the trigger. Opening a link in a new tab keeps the sheet open."
       >
         <Case label="groups · aria-current · icons · long labels · footer">
           <MobileNav>
@@ -261,7 +261,7 @@ export default function MobileNavDemo() {
 
       <Demo
         title="Breakpoint and side"
-        note="breakpoint is a media query; while it matches, the menu closes. Open each one, then resize the window across the width it names. null turns it off. side defaults to end. Hiding the button at that width is the header’s job: give the trigger a matching class such as md:hidden."
+        note="The menu closes when its breakpoint matches. Hide the trigger at the same width with a class like md:hidden. Set breakpoint to null to keep the menu open."
       >
         <Case label="default · (min-width: 768px)">
           <MobileNav>

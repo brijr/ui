@@ -2,7 +2,20 @@
 
 import * as React from "react"
 
-import { ThemeToggle } from "@/components/theme-toggle"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+import { Button } from "@/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+  DrawerBody,
+} from "@/components/ui/drawer"
 import { CopyButton } from "@/components/ui/copy-button"
 import { cn } from "@/lib/utils"
 
@@ -15,16 +28,20 @@ import { usePressReady } from "./use-press-ready"
  * links to each section beside them.
  */
 export function LabPageFrame({
+  overview = false,
   title,
   command,
   lead,
+  source,
   actions,
   children,
 }: {
+  overview?: boolean
   title: string
   /** The command that installs what the page shows. */
   command?: string
   lead?: React.ReactNode
+  source?: React.ReactNode
   actions?: React.ReactNode
   children?: React.ReactNode
 }) {
@@ -33,46 +50,79 @@ export function LabPageFrame({
   const pageRef = React.useRef<HTMLDivElement>(null)
 
   return (
-    <div data-room={pinned || undefined}>
-      <header data-lab-press="header" className={s.header}>
-        <div className={s.headerInner}>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <h1 className="min-w-0 text-xl tracking-tight sm:text-lg">
-              {title}
-            </h1>
-            {command ? (
-              <div className="order-last flex w-full min-w-0 items-center justify-between gap-2 sm:order-none sm:w-auto sm:flex-1 sm:justify-start">
-                <code className="font-mono text-xs leading-relaxed wrap-anywhere text-muted-foreground sm:truncate">
-                  {command}
-                </code>
-                <CopyButton value={command} label="Copy install command" />
-              </div>
-            ) : null}
-            <div className="ms-auto flex flex-wrap items-center gap-1 pointer-coarse:gap-3">
-              {actions}
-              <div className="hidden lg:flex">
-                <ThemeToggle />
-              </div>
-            </div>
+    <div
+      data-room={pinned || undefined}
+      className={cn(s.columns, overview && s.overview)}
+    >
+      <div ref={pageRef} className={s.page}>
+        <header data-lab-press="header" className={s.header}>
+          <h1 className="min-w-0 text-xl font-medium tracking-tight sm:text-2xl">
+            {title}
+          </h1>
+          <div className="ms-auto flex items-center gap-1 pointer-coarse:gap-2">
+            {actions}
+            {command && (
+              <>
+                <div className="hidden items-center gap-2 sm:flex">
+                  {source}
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <CopyButton value={command} variant="outline" size="sm">
+                          Copy install command
+                        </CopyButton>
+                      }
+                    />
+                    <TooltipContent className="max-w-80">
+                      <code className="font-mono text-xs wrap-anywhere">
+                        {command}
+                      </code>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <div className="sm:hidden">
+                  <Drawer>
+                    <DrawerTrigger
+                      render={<Button size="sm" variant="outline" />}
+                    >
+                      Install
+                    </DrawerTrigger>
+                    <DrawerContent showCloseButton initialFocus="content">
+                      <DrawerHeader>
+                        <DrawerTitle>
+                          Install {overview ? "brijr/ui" : title}
+                        </DrawerTitle>
+                      </DrawerHeader>
+                      <DrawerBody>
+                        <code className="block font-mono text-xs leading-relaxed wrap-anywhere">
+                          {command}
+                        </code>
+                        <div className="mt-5 mb-2 flex items-center justify-between gap-3">
+                          <CopyButton
+                            value={command}
+                            variant="default"
+                            showStatus
+                          >
+                            Copy command
+                          </CopyButton>
+                          {source}
+                        </div>
+                      </DrawerBody>
+                    </DrawerContent>
+                  </Drawer>
+                </div>
+              </>
+            )}
           </div>
-        </div>
-      </header>
-      <div className={s.columns}>
-        <div ref={pageRef} className={s.page}>
-          {lead ? (
-            <p
-              className={cn(
-                s.lead,
-                "text-sm text-pretty text-muted-foreground"
-              )}
-            >
-              {lead}
-            </p>
-          ) : null}
-          {children}
-        </div>
-        <Contents pageRef={pageRef} />
+        </header>
+        {lead ? (
+          <p className="max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground">
+            {lead}
+          </p>
+        ) : null}
+        {children}
       </div>
+      {!overview && <Contents pageRef={pageRef} />}
     </div>
   )
 }
@@ -109,11 +159,12 @@ function Contents({
   React.useEffect(() => {
     const root = pageRef.current
     if (!root) return
-    const find = () => [...root.querySelectorAll<HTMLElement>("section[id]")]
+    let all: HTMLElement[] = []
 
-    function read() {
+    const read = () => {
+      all = [...root.querySelectorAll<HTMLElement>("section[id]")]
       setSections(
-        find().map((section) => ({
+        all.map((section) => ({
           id: section.id,
           title: section.querySelector("h2")?.textContent ?? "",
         }))
@@ -122,7 +173,6 @@ function Contents({
     }
 
     function mark() {
-      const all = find()
       const end =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 2
@@ -148,8 +198,8 @@ function Contents({
 
   return (
     <nav aria-label="On this page" className={s.contents}>
-      <p className="px-2 pb-2 text-xs text-muted-foreground">On this page</p>
-      <ul className="flex flex-col">
+      <p className="pb-3 text-xs text-muted-foreground">On this page</p>
+      <ul className="flex flex-col border-s">
         {sections.map((section) => (
           <li key={section.id}>
             <a
@@ -163,10 +213,10 @@ function Contents({
               }}
               aria-current={current === section.id ? "location" : undefined}
               className={cn(
-                "flex min-h-8 items-center rounded-md px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11",
+                "-ms-px flex min-h-8 items-center border-s-2 py-1 ps-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11",
                 current === section.id
-                  ? "bg-muted text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+                  ? "border-foreground text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               {section.title}

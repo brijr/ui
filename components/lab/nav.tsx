@@ -12,12 +12,13 @@ import {
 import { screens } from "./screens/catalog"
 import { usePathname } from "next/navigation"
 
+import { ThemeToggle } from "@/components/theme-toggle"
 import { createDialogController, Dialog } from "@/components/ui/dialog"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
 
 import { BrandMark } from "./brand-mark"
-import { LabNavBar } from "./nav-menu"
+import { LabNavBar, ComponentGroups } from "./nav-menu"
 import { LabNavPalette, LabNavSearch } from "./nav-palette"
 import { usePressReady } from "./use-press-ready"
 
@@ -51,7 +52,7 @@ function RailLink({ item, current }: { item: LabNavItem; current: boolean }) {
       prefetch={false}
       aria-current={current ? "page" : undefined}
       className={cn(
-        "flex min-h-8 scroll-mt-10 scroll-mb-16 items-center gap-2.5 rounded-md px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset pointer-coarse:min-h-11",
+        "flex min-h-8 scroll-mt-10 scroll-mb-4 items-center gap-2.5 rounded-md px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset pointer-coarse:min-h-11",
         current
           ? "bg-accent text-foreground"
           : "text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground"
@@ -76,7 +77,7 @@ export function LabNav({
   const viewportRef = React.useRef<HTMLDivElement>(null)
 
   // Keep the open page's link in view when the list is taller than the window.
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const viewport = viewportRef.current
     const current = viewport?.querySelector('[aria-current="page"]')
     if (!viewport || !current || !viewport.clientHeight) return
@@ -117,57 +118,39 @@ export function LabNav({
             <div className="px-3">
               <LabNavSearch />
             </div>
-            <ul className="mx-3 flex flex-col border-b py-3">
+          </div>
+          <ScrollArea
+            viewportRef={viewportRef}
+            className="min-h-0 flex-1"
+            scrollbar={<ScrollBar className="data-vertical:w-2" />}
+          >
+            <ul className="mx-3 flex flex-col pt-4 pb-5">
               {pages.map((item) => (
                 <li key={item.href}>
                   <RailLink item={item} current={pathname === item.href} />
                 </li>
               ))}
             </ul>
-          </div>
-          <ScrollArea
-            viewportRef={viewportRef}
-            role="group"
-            aria-label="Components"
-            className="min-h-0 flex-1"
-            scrollbar={<ScrollBar className="data-vertical:w-2" />}
-          >
-            <div className="flex flex-col gap-3 px-3 pb-2">
-              {groups.map((group, index) => (
-                <div key={group.title}>
-                  <p
-                    id={`lab-nav-${index}`}
-                    className="sticky top-0 bg-background px-2 py-3 text-xs text-muted-foreground"
-                  >
-                    {group.title}
-                  </p>
-                  <ul
-                    aria-labelledby={`lab-nav-${index}`}
-                    className="flex flex-col"
-                  >
-                    {group.items.map((item) => (
-                      <li key={item.href}>
-                        <RailLink
-                          item={item}
-                          current={pathname === item.href}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="px-3 pb-2">
+              <p className="px-2 pb-2 text-xs text-muted-foreground">
+                Components
+              </p>
+              <ComponentGroups groups={groups} pathname={pathname} />
             </div>
           </ScrollArea>
-          <a
-            href="https://bridger.to"
-            className="mx-3 mt-2 flex items-center justify-between border-t px-2 pt-3 pb-2 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:text-foreground"
-          >
-            By Bridger Tower{" "}
-            <ArrowUpRightIcon
-              className="size-3.5 rtl:-scale-x-100"
-              aria-hidden
-            />
-          </a>
+          <div className="mx-3 flex items-center justify-between gap-2 pt-2">
+            <a
+              href="https://bridger.to"
+              className="flex min-h-11 items-center gap-1.5 rounded-sm px-2 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              By Bridger Tower
+              <ArrowUpRightIcon
+                className="size-3.5 rtl:-scale-x-100"
+                aria-hidden
+              />
+            </a>
+            <ThemeToggle />
+          </div>
         </div>
       </nav>
       <LabNavPalette

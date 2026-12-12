@@ -23,7 +23,7 @@ export default function LinkDemo() {
 
       <Demo
         title="Arrows"
-        note="external opens a new tab, shows ↗ and tells screen readers about the new tab. arrow shows the same ↗ on a link that stays. Hover or tab to the link to nudge its arrow. With reduced motion it stays put."
+        note="External links open a new tab and announce it. Use arrow for a same-tab link with ↗. Reduced motion keeps the arrow still."
       >
         <Case label="external">
           <Link href="https://github.com/brijr/ui" external>

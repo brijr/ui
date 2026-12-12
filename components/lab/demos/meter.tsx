@@ -166,7 +166,7 @@ export default function MeterDemo() {
       <Demo
         title="Parts"
         layout="stack"
-        note="Meter adds a MeterTrack after its children unless one of its direct children is a MeterTrack, or track is passed. track takes the element to render, or null for none. MeterTrack fills itself with a MeterIndicator unless it has children."
+        note="Supply MeterTrack as a direct child or through track. Pass null to omit it. An empty track renders MeterIndicator."
       >
         <Case
           label='<MeterTrack className="h-1" /> as a child'

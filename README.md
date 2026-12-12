@@ -281,7 +281,7 @@ Run `bun run test:ui tests/stability.spec.ts` to isolate layout shifts. It holds
 
 Run `bun run test:ui tests/early-press.spec.ts` to press the server-rendered controls while external scripts are held back. The lab retains only the latest eligible press for up to two seconds. Navigation, header and demo each take over when they mount. Escape or a newer action cancels the pending press. The opt-in list lives in `components/lab/early-press.tsx`. The kit ships without this lab script.
 
-Run `bun run test:ui tests/reference-screens.spec.ts tests/mobile-shell.spec.ts --browser all` to exercise photo editing and export, delayed images, agent handoffs, live kit examples, docs navigation and AutoHeight.
+Run `bun run test:ui tests/reference-screens.spec.ts tests/catalog.spec.ts tests/mobile-shell.spec.ts --browser all` to exercise photo editing and export, delayed images, agent handoffs, live kit examples, docs navigation and AutoHeight.
 
 Run `bun run test:ui tests/layout-motion.spec.ts --browser all` for changes in height after an action. The tests stretch the timing token and seek to intermediate frames to check moving rows, the last gap, nested errors, interruptions, scroll position and reduced motion.
 

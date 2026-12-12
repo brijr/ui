@@ -3,9 +3,19 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MenuIcon, SearchIcon, ArrowUpRightIcon } from "lucide-react"
+import {
+  ChevronRightIcon,
+  MenuIcon,
+  SearchIcon,
+  ArrowUpRightIcon,
+} from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { DialogTrigger } from "@/components/ui/dialog"
 import {
   Drawer,
@@ -38,16 +48,16 @@ export function LabNavBar({
   const [headings, setHeadings] = React.useState<LabNavItem[]>([])
   const body = React.useRef<HTMLDivElement>(null)
   const target = React.useRef("")
-  const sections = [{ title: "Library", items: pages }, ...groups]
+  const library = { title: "Library", items: pages }
   const category = groups.find((g) =>
     g.items.some((item) => item.href === pathname)
   )
-  const current = sections
+  const current = [library, ...groups]
     .flatMap((g) => g.items)
     .find((item) => item.href === pathname)
   const listing =
     tab === "Pages"
-      ? sections
+      ? [library]
       : tab === "Screens"
         ? [{ title: "Screen studies", items: studies }]
         : [{ title: current?.title, items: headings }]
@@ -99,7 +109,9 @@ export function LabNavBar({
             setTab("Pages")
             setHeadings(
               Array.from(
-                document.querySelectorAll<HTMLElement>("main section[id]"),
+                document.querySelectorAll<HTMLElement>(
+                  "main section[id]:not(section section)"
+                ),
                 (node) => ({
                   title: node.querySelector("h2")?.textContent || node.id,
                   href: "#" + node.id,
@@ -113,8 +125,10 @@ export function LabNavBar({
           if (visible || !target.current) return
           const section = document.getElementById(target.current.slice(1))
           if (!section) return
-          if (location.hash !== "#pin")
+          if (location.hash !== "#pin" && location.hash !== target.current) {
             history.pushState(null, "", target.current)
+            window.dispatchEvent(new HashChangeEvent("hashchange"))
+          }
           section.tabIndex = -1
           section.focus({ preventScroll: true })
           section.scrollIntoView({
@@ -158,7 +172,7 @@ export function LabNavBar({
                 <div key={group.title}>
                   <p
                     id={"lab-menu-" + index}
-                    className="sticky top-0 z-1 border-b bg-overlay py-2 text-xs text-muted-foreground"
+                    className="sticky top-0 z-1 bg-overlay py-2 text-xs text-muted-foreground"
                   >
                     {group.title}
                   </p>
@@ -202,10 +216,87 @@ export function LabNavBar({
                   </ul>
                 </div>
               ))}
+              {tab === "Pages" && (
+                <div className="-mx-2">
+                  <p className="px-2 py-2 text-xs text-muted-foreground">
+                    Components
+                  </p>
+                  <ComponentGroups
+                    pathname={pathname}
+                    groups={groups}
+                    onNavigate={() => setOpen(false)}
+                  />
+                </div>
+              )}
             </nav>
           </DrawerBody>
         </DrawerContent>
       </Drawer>
     </div>
+  )
+}
+
+/** Open the active category on first paint and on route changes. */
+export function ComponentGroups({
+  groups,
+  pathname,
+  onNavigate,
+}: {
+  groups: LabNavGroup[]
+  pathname: string
+  onNavigate?: () => void
+}) {
+  return (
+    <>
+      {groups.map((group) => {
+        const active = group.items.some((item) => item.href === pathname)
+        return (
+          <Collapsible
+            key={group.title + (active ? pathname : "")}
+            defaultOpen={active}
+          >
+            <CollapsibleTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="group/section w-full justify-between pointer-coarse:min-h-11 pointer-coarse:after:inset-y-0"
+                />
+              }
+            >
+              {group.title}
+              <ChevronRightIcon
+                aria-hidden
+                className="size-3.5 text-muted-foreground group-aria-expanded/section:rotate-90 motion-safe:transition-transform motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) rtl:-scale-x-100 rtl:group-aria-expanded/section:-rotate-90"
+              />
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <ul
+                aria-label={group.title}
+                className={
+                  onNavigate
+                    ? "grid grid-cols-2 gap-x-2 py-1"
+                    : "ms-2.5 flex flex-col gap-px border-s py-1 ps-2"
+                }
+              >
+                {group.items.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      prefetch={false}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      onClick={onNavigate}
+                      className="flex min-h-8 scroll-mt-10 scroll-mb-4 items-center rounded-md px-2 py-1 text-sm text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 active:bg-muted aria-[current=page]:bg-accent aria-[current=page]:text-foreground pointer-coarse:min-h-11"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </CollapsibleContent>
+          </Collapsible>
+        )
+      })}
+    </>
   )
 }

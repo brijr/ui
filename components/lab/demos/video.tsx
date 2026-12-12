@@ -104,7 +104,7 @@ export default function VideoDemo() {
 
       <Demo
         title="YouTube embed"
-        note="Before the press it loads only the thumbnail. Pressing it loads the player from youtube-nocookie.com, starts it and moves focus into it. Reset brings the thumbnail back."
+        note="Only the thumbnail loads at first. Play loads youtube-nocookie.com and focuses the player. Reset restores the thumbnail."
       >
         <Case label="press to load" className="w-full max-w-xl">
           <Embed />

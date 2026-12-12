@@ -92,6 +92,22 @@ function TypedPlan() {
 export default function RadioGroupDemo() {
   return (
     <>
+      <Demo title="Example" layout="stack">
+        <div className="flex flex-col gap-3">
+          <Label htmlFor="radio-group-demo-speed">Shipping speed</Label>
+          <RadioGroup id="radio-group-demo-speed" defaultValue="standard">
+            <Options
+              id="radio-group-demo-speed"
+              items={[
+                { value: "standard", label: "Standard" },
+                { value: "express", label: "Express" },
+                { value: "overnight", label: "Overnight" },
+              ]}
+            />
+          </RadioGroup>
+        </div>
+      </Demo>
+
       <Demo
         title="Items"
         note="Hold an item to see its press ring. Use the arrow keys to compare keyboard focus."
@@ -202,21 +218,6 @@ export default function RadioGroupDemo() {
       </Demo>
 
       <Demo title="With label" layout="stack">
-        <Case label="Label htmlFor group">
-          <div className="flex flex-col gap-3">
-            <Label htmlFor="radio-group-demo-speed">Shipping speed</Label>
-            <RadioGroup id="radio-group-demo-speed" defaultValue="standard">
-              <Options
-                id="radio-group-demo-speed"
-                items={[
-                  { value: "standard", label: "Standard" },
-                  { value: "express", label: "Express" },
-                  { value: "overnight", label: "Overnight" },
-                ]}
-              />
-            </RadioGroup>
-          </div>
-        </Case>
         <Case label="with descriptions" className="w-full max-w-sm">
           <div className="flex w-full flex-col gap-3">
             <p id="radio-group-demo-plan" className="text-sm">

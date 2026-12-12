@@ -60,7 +60,7 @@ export function PinToggle() {
       }}
     >
       {pinned ? <PinOffIcon /> : <PinIcon />}
-      {pinned ? "Unpin" : "Pin open"}
+      <span className="max-sm:sr-only">{pinned ? "Unpin" : "Pin open"}</span>
     </Button>
   )
 }

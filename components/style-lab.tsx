@@ -10,7 +10,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { CodeBlock } from "@/components/ui/code-block"
+import {
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockHeader,
+} from "@/components/ui/code-block"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -114,47 +118,54 @@ export function LabInstall({
   items: { name: string; title?: string }[]
 }) {
   return (
-    <LabSection title="Install">
+    <div className={s.body}>
       <div className={s.spanAll}>
         <CodeBlock
           language="bash"
           code={`npx shadcn@latest init https://ui.bridger.to\nnpx shadcn@latest add @brijr/button`}
-        />
+        >
+          <CodeBlockHeader />
+          <CodeBlockContent wrap />
+        </CodeBlock>
       </div>
-      <p className={cn(s.spanAll, "text-sm text-muted-foreground")}>
-        Agent guide:{" "}
+      <div
+        className={cn(s.spanAll, "flex flex-wrap items-center gap-x-5 text-sm")}
+      >
         <a
-          className="font-mono text-xs text-foreground underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center underline underline-offset-4"
           href="/llms.txt"
         >
-          /llms.txt
-        </a>{" "}
-        · Catalog:{" "}
+          Agent guide
+        </a>
         <a
-          className="font-mono text-xs text-foreground underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center underline underline-offset-4"
           href="/r/registry.json"
         >
-          /r/registry.json
+          Registry JSON
         </a>
-      </p>
-      {items.map((item) => (
-        <div key={item.name} className={cn(s.span3, "text-sm")}>
+      </div>
+      <div
+        className={cn(
+          s.spanAll,
+          "-mx-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+        )}
+      >
+        {items.map((item) => (
           <a
-            className="underline-offset-4 hover:underline"
+            key={item.name}
+            className="flex min-h-9 min-w-0 items-center rounded-md px-2 font-mono text-xs wrap-anywhere outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted pointer-coarse:min-h-11"
             href={`/r/${item.name}.json`}
+            title={item.title}
           >
             {item.name}
           </a>
-          {item.title ? (
-            <span className="text-muted-foreground"> · {item.title}</span>
-          ) : null}
-        </div>
-      ))}
-    </LabSection>
+        ))}
+      </div>
+    </div>
   )
 }
 
-export function StyleLab() {
+export function Foundations() {
   return (
     <>
       <LabSection title="Color">
@@ -247,7 +258,13 @@ export function StyleLab() {
           ))}
         </div>
       </LabSection>
+    </>
+  )
+}
 
+export function StyleLab() {
+  return (
+    <>
       <LabSection title="Button">
         <div className={cn(s.spanAll, "flex flex-wrap items-center gap-2")}>
           {buttonVariants.map((variant) => (

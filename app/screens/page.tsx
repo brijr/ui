@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { ThemeToggle } from "@/components/theme-toggle"
 import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 import { TypeSpecimen } from "@/components/lab/type-specimen"
 import { LabSection } from "@/components/lab/section"
@@ -20,10 +19,15 @@ export default async function Screens() {
     )
   )
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b py-4">
-        <h1 className="text-xl tracking-tight">Screen studies</h1>
-        <nav aria-label="Studies" className="flex items-center gap-5 text-sm">
+    <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-8">
+      <header className="flex flex-wrap items-center justify-between gap-3 pt-4 pb-2 sm:pt-7 sm:pb-0">
+        <h1 className="text-xl font-medium tracking-tight sm:text-2xl">
+          Screen studies
+        </h1>
+        <nav
+          aria-label="Studies"
+          className="flex items-center gap-5 text-sm text-muted-foreground"
+        >
           {["Layout", "Density", "Typography"].map((title) => (
             <a
               key={title}
@@ -40,9 +44,6 @@ export default async function Screens() {
             Design guide
             <ArrowUpRightIcon className="size-4 rtl:-scale-x-100" aria-hidden />
           </a>
-          <div className="hidden lg:flex">
-            <ThemeToggle />
-          </div>
         </nav>
       </header>
       <Gallery

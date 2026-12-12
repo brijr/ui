@@ -163,7 +163,7 @@ export const labExamples: LabEntry[] = [
     name: "chat",
     title: "Chat",
     description:
-      "A whole screen on a fake stream: stop, try again, edit, attach files, and step between replies.",
+      "Try a simulated conversation. Stop a reply, edit a message or attach a file.",
     parts: [
       "conversation",
       "message",

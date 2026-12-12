@@ -30,6 +30,15 @@ const notifications = [
 export default function CheckboxDemo() {
   return (
     <>
+      <Demo title="Example" layout="stack">
+        <div className="flex items-center gap-2">
+          <Checkbox id="checkbox-demo-terms" />
+          <Label htmlFor="checkbox-demo-terms">
+            Accept terms and conditions
+          </Label>
+        </div>
+      </Demo>
+
       <Demo
         title="States"
         note="Hold a checkbox to see the press ring. Tab through the row to compare keyboard focus."
@@ -72,14 +81,6 @@ export default function CheckboxDemo() {
       </Demo>
 
       <Demo title="With label" layout="stack">
-        <Case label="htmlFor">
-          <div className="flex items-center gap-2">
-            <Checkbox id="checkbox-demo-terms" />
-            <Label htmlFor="checkbox-demo-terms">
-              Accept terms and conditions
-            </Label>
-          </div>
-        </Case>
         <Case label="wrapped in Label">
           <Label>
             <Checkbox defaultChecked />

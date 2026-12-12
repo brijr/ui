@@ -40,14 +40,14 @@ export default function Page() {
     <LabPage
       href="/examples"
       title="Examples"
-      lead="Small pieces of an app, built only from the kit. Copy the code and connect it to your own data."
+      lead="Try a working example, then copy its source and connect your data."
     >
       {exampleGroups.map(({ title, columns }) => (
         <LabSection key={title} title={title}>
           <div
             className={cn(
               s.spanAll,
-              "grid items-start gap-x-6 gap-y-8 lg:grid-cols-2"
+              "grid items-start gap-x-8 gap-y-10 lg:grid-cols-2"
             )}
           >
             {columns.map((column, index) => (

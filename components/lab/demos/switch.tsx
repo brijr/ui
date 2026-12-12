@@ -15,6 +15,13 @@ const settings = [
 export default function SwitchDemo() {
   return (
     <>
+      <Demo title="Example" layout="stack">
+        <div className="flex items-center gap-2">
+          <Switch id="switch-demo-airplane" />
+          <Label htmlFor="switch-demo-airplane">Airplane mode</Label>
+        </div>
+      </Demo>
+
       <Demo
         title="Sizes"
         note="Hold a switch to stretch its thumb. Release to change the setting. Reduced motion keeps the thumb at its usual size."
@@ -62,12 +69,6 @@ export default function SwitchDemo() {
       </Demo>
 
       <Demo title="With label" layout="stack">
-        <Case label="label after">
-          <div className="flex items-center gap-2">
-            <Switch id="switch-demo-airplane" />
-            <Label htmlFor="switch-demo-airplane">Airplane mode</Label>
-          </div>
-        </Case>
         <Case label="sm · label after">
           <div className="flex items-center gap-2">
             <Switch id="switch-demo-sm" size="sm" defaultChecked />

@@ -12,6 +12,23 @@ const longText =
 export default function TextareaDemo() {
   return (
     <>
+      <Demo title="Example" layout="stack">
+        <div className="flex w-full max-w-sm flex-col gap-1.5">
+          <Label htmlFor="textarea-demo-bio">Bio</Label>
+          <Textarea
+            id="textarea-demo-bio"
+            placeholder="Tell us a little about yourself"
+            aria-describedby="textarea-demo-bio-hint"
+          />
+          <p
+            id="textarea-demo-bio-hint"
+            className="text-sm text-muted-foreground"
+          >
+            Shown on your public profile. Up to 160 characters.
+          </p>
+        </div>
+      </Demo>
+
       <Demo title="States" layout="stack">
         <Case label="empty · placeholder" className="w-full max-w-sm">
           <Textarea aria-label="Empty" placeholder="Write a message" />
@@ -135,20 +152,6 @@ export default function TextareaDemo() {
       </Demo>
 
       <Demo title="With label" layout="stack">
-        <div className="flex w-full max-w-sm flex-col gap-1.5">
-          <Label htmlFor="textarea-demo-bio">Bio</Label>
-          <Textarea
-            id="textarea-demo-bio"
-            placeholder="Tell us a little about yourself"
-            aria-describedby="textarea-demo-bio-hint"
-          />
-          <p
-            id="textarea-demo-bio-hint"
-            className="text-sm text-muted-foreground"
-          >
-            Shown on your public profile. Up to 160 characters.
-          </p>
-        </div>
         <div className="flex w-full max-w-sm flex-col gap-1.5">
           <Label htmlFor="textarea-demo-reason">Reason for refund</Label>
           <Textarea

@@ -2,7 +2,7 @@
 // simulate typing, drag gestures, navigation, form submissions or file picks.
 const targets = {
   "/lab/accordion": "[data-slot=accordion-trigger]",
-  "/lab/button": "#pending button",
+  "/lab/button": "#example button, #pending button",
   "/lab/checkbox": "[role=checkbox]",
   "/lab/copy-button": "[data-status]",
   "/lab/dialog": "[aria-haspopup=dialog]",

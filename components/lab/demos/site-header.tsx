@@ -43,7 +43,7 @@ export default function SiteHeaderDemo() {
       <Demo
         title="Live"
         layout="stack"
-        note="SiteHeader listens to the window, not to a box, so these follow this page’s scroll. From the top of the page, scroll a little: the first gains its edge past 8px, the second past 200px. Scroll back up and they lose it. They sit in short boxes, so they don’t stick here; in a page they stick to the top."
+        note="Scroll the page to compare edges at 8px and 200px. Scroll back to remove them. The short frames here limit sticky positioning."
       >
         <Case label="threshold=8 (default)" className="items-stretch">
           <div className="overflow-hidden rounded-xl border">

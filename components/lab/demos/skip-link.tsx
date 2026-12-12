@@ -11,7 +11,7 @@ export default function SkipLinkDemo() {
       <Demo
         title="In a page"
         layout="stack"
-        note="It’s hidden until it has focus. Click the box’s heading, then press Tab (Option-Tab in Safari). Press Enter on the link and the next Tab lands in the main content. Here it sits in the box; in an app it’s fixed to the top of the window."
+        note="Click the heading, then press Tab (Option-Tab in Safari) to reveal the link. Press Enter, then Tab to reach the main content."
       >
         <Case label='href="#skip-link-demo-main"' className="w-full max-w-lg">
           <div className="relative w-full overflow-hidden rounded-xl border">

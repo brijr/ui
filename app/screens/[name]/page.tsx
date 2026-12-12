@@ -96,7 +96,7 @@ export default async function Screen(props: Props) {
           render={<Link href={`/screens?screen=${name}`} prefetch={false} />}
         >
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
-          <span className="hidden min-[360px]:inline">Screens</span>
+          <span className="inline">Screens</span>
         </Button>
         <span className="hidden items-baseline gap-2 sm:flex">
           <span className="text-muted-foreground tabular-nums">
@@ -130,11 +130,17 @@ export default async function Screen(props: Props) {
                     </div>
                   ))}
                 </dl>
+                <div className="mt-4 flex items-center justify-between border-t pt-4 text-sm sm:hidden">
+                  Appearance
+                  <ThemeToggle />
+                </div>
               </DialogBody>
             </DialogContent>
           </Dialog>
           <ExampleActions name={name} title={title} code={code} inToolbar />
-          <ThemeToggle />
+          <div className="hidden sm:flex">
+            <ThemeToggle />
+          </div>
           <Tooltip>
             <TooltipTrigger
               render={

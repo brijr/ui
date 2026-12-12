@@ -139,7 +139,7 @@ export default function ProgressDemo() {
       <Demo
         title="Parts"
         layout="stack"
-        note="Progress adds a ProgressTrack after its children unless one of its direct children is a ProgressTrack, or track is passed. track takes the element to render, or null for none; use track={null} when your track sits inside a wrapper. ProgressTrack fills itself with a ProgressIndicator unless it has children."
+        note="Supply ProgressTrack directly or through track. Use track={null} for a nested track. An empty track renders ProgressIndicator."
       >
         <Case
           label='<ProgressTrack className="h-1" /> as a child · one track'
@@ -216,7 +216,7 @@ export default function ProgressDemo() {
       <Demo
         title="Changes"
         layout="stack"
-        note="The fill slides to each new value over --duration-layout, and jumps under reduced motion. Indeterminate sweeps at a constant speed; under reduced motion it pulses in place."
+        note="The fill moves over --duration-layout. Reduced motion snaps to the new value and pulses in place for an unknown total."
       >
         <Case label="value changes" className="w-full max-w-sm">
           <Changing />

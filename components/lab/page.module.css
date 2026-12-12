@@ -1,48 +1,42 @@
-/* Every page of the site: a header, a lead, sections, and links to them. */
-
-.header {
-  z-index: 5;
-  border-bottom: 1px solid var(--border);
-  background: var(--background);
+/* Keep the title, lead and specimens on the same edge. */
+.columns {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
 
-.headerInner {
+.header {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  max-width: 68rem;
-  margin-inline: auto;
-  padding: 0.75rem 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block: 1.25rem 0.75rem;
+  background: var(--background);
 }
 
 .page {
   position: relative;
   isolation: isolate;
   min-width: 0;
-  max-width: 56rem;
-  padding: 0 1rem calc(2.5rem + env(safe-area-inset-bottom));
-}
-
-.lead {
-  padding-block-start: 1.5rem;
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom));
 }
 
 .section {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding-block: 2rem;
-  scroll-margin-top: calc(4.25rem + env(safe-area-inset-top));
+  padding-block-start: 2rem;
+  scroll-margin-top: calc(3rem + env(safe-area-inset-top));
 }
 
-.section:not(:first-of-type),
+.section + .section {
+  padding-block-start: 2.5rem;
+}
+
 .pager {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border);
-}
-
-.pager {
-  padding-block: 2rem;
 }
 
 /* 12 columns, 4 below 768px. */
@@ -71,9 +65,16 @@
 }
 
 @media (min-width: 640px) {
-  .page,
-  .headerInner {
-    padding-inline: 1.5rem;
+  .columns {
+    padding-inline: 2rem;
+  }
+
+  .header {
+    padding-block: 2rem 0.75rem;
+  }
+
+  .section + .section {
+    padding-block-start: 3rem;
   }
 }
 
@@ -95,29 +96,27 @@
   .header {
     position: sticky;
     top: 0;
-  }
-  .headerInner {
-    min-height: 4rem;
+    z-index: 5;
+    padding-bottom: 1rem;
   }
 }
 
 @media (min-width: 1280px) {
-  /* Contents discovers headings after mount. Its track exists at first paint. */
-  .columns {
+  /* Reserve the outline track before its links arrive. */
+  .columns:not(.overview) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 12rem;
-    max-width: 68rem;
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: 3.5rem;
+    max-width: 71rem;
   }
 
   .contents {
     display: block;
     position: sticky;
-    top: 4.25rem;
+    top: 0;
     align-self: start;
-    max-height: calc(100svh - 4.25rem);
-    padding-block: 1.5rem;
-    padding-inline-end: 1rem;
+    max-height: 100svh;
+    padding-block: 2.5rem;
     overflow: hidden auto;
   }
 }
