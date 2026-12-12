@@ -40,6 +40,7 @@ function Press() {
   const [part, select] = React.useState(parts[0])
   const [count, setCount] = React.useState(12)
   const [plate, setPlate] = React.useState(plates[0])
+  const [choosing, setChoosing] = React.useState(false)
   const [mono, setMono] = React.useState(false)
   const slug = part.toLowerCase().replace(" ", "-")
   const command = "npx shadcn@latest add @brijr/" + slug
@@ -56,14 +57,14 @@ function Press() {
       >
         <defs>
           <g id={uid}>
-            {plates.map((name) => (
+            {(choosing ? plates : [plate]).map((name) => (
               <image
                 key={name}
                 x="0"
                 y="-66"
                 width="600"
                 height="400"
-                href={"/lab/art/" + name.toLowerCase() + ".jpg"}
+                href={"/lab/art/" + name.toLowerCase() + "-print.webp"}
                 preserveAspectRatio="xMidYMid slice"
                 className={
                   name === plate
@@ -89,7 +90,10 @@ function Press() {
           size="sm"
           value={part}
           aria-label="Live example"
-          onValueChange={(v) => v && select(v)}
+          onValueChange={(v) => {
+            if (v === "Segmented control") setChoosing(true)
+            if (v) select(v)
+          }}
         >
           {parts.map((name) => (
             <SegmentedControlItem key={name} value={name}>
@@ -242,7 +246,6 @@ export default function Kit() {
                   width={810}
                   height={540}
                   alt=""
-                  loading="eager"
                   outline={false}
                   className="w-full"
                 />

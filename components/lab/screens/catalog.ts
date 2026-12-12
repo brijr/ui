@@ -1,7 +1,7 @@
 export const screens = [
   {
     name: "product",
-    art: "dusk.jpg",
+    art: "dusk-small.webp",
     label: "Print",
     title: "Print editor",
     profile: "Editorial",
@@ -23,7 +23,7 @@ export const screens = [
   },
   {
     name: "files",
-    art: "lake.jpg",
+    art: "lake-small.webp",
     label: "Files",
     title: "File browser",
     profile: "Desktop",
@@ -45,7 +45,7 @@ export const screens = [
   },
   {
     name: "agent",
-    art: "ice.jpg",
+    art: "ice-small.webp",
     label: "Notes",
     title: "Studio assistant",
     profile: "Application",
@@ -67,7 +67,7 @@ export const screens = [
   },
   {
     name: "settings",
-    art: "sky-light.jpg",
+    art: "sky-light-small.webp",
     label: "Studio",
     title: "Workspace settings",
     profile: "Application",
@@ -89,7 +89,7 @@ export const screens = [
   },
   {
     name: "records",
-    art: "hudson.jpg",
+    art: "hudson-small.webp",
     label: "Bills",
     title: "Invoice table",
     profile: "Application",
@@ -111,7 +111,7 @@ export const screens = [
   },
   {
     name: "article",
-    art: "valley-dark.jpg",
+    art: "valley-dark-small.webp",
     label: "Essay",
     title: "Illustrated essay",
     profile: "Editorial",
@@ -156,7 +156,7 @@ export const screens = [
   },
   {
     name: "issues",
-    art: "thistle.jpg",
+    art: "thistle-small.webp",
     featured: true,
     label: "Issues",
     title: "Agent issues",

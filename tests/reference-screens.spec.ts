@@ -333,7 +333,7 @@ test("late photo decodes cannot paint over a newer selection", async ({
   const hold = new Promise<void>((done) => {
     release = done
   })
-  await page.route("**/lab/art/dolomite.webp", async (route) => {
+  await page.route("**/lab/art/dolomite-proof.webp", async (route) => {
     await hold
     await route.continue()
   })

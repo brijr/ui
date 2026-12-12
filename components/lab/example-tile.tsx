@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import { Button } from "@/components/ui/button"
 import {
   CodeBlock,
@@ -14,6 +15,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 
+import { highlight } from "./highlight"
+import { HighlightedSource } from "./highlighted"
+
 /** The command that installs every kit component a file imports. */
 function addCommand(code: string) {
   const names = [...code.matchAll(/@\/components\/ui\/([\w-]+)/g)].map(
@@ -23,8 +27,6 @@ function addCommand(code: string) {
   if (names.includes("@brijr/toast")) names.push("@brijr/overlay-host")
   return `npx shadcn@latest add ${[...new Set(names)].join(" ")}`
 }
-
-import { highlight } from "./highlight"
 
 function Highlighted({ code, lang }: { code: string; lang: "tsx" | "bash" }) {
   // Each token sets --l and --d; this picks the theme's.
@@ -73,6 +75,10 @@ export function ExampleActions({
   inToolbar?: boolean
 }) {
   const command = addCommand(code)
+  // Pin the optional markup to this exact build, even across deployments.
+  const digest = createHash("sha256")
+    .update(highlight(code, "tsx"))
+    .digest("base64")
   return (
     <>
       <Dialog>
@@ -112,7 +118,11 @@ export function ExampleActions({
             >
               <CodeBlockHeader />
               <CodeBlockContent>
-                <Highlighted code={code} lang="tsx" />
+                <HighlightedSource
+                  code={code}
+                  url={`/highlights/${inToolbar ? "screens" : "examples"}-${name}`}
+                  integrity={`sha256-${digest}`}
+                />
               </CodeBlockContent>
             </CodeBlock>
           </div>

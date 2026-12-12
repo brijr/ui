@@ -5,11 +5,17 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import s from "@/components/lab/page.module.css"
 import { ExampleActions } from "@/components/lab/example-tile"
 import { screens } from "@/components/lab/screens/catalog"
-import Settings from "@/components/lab/screens/settings"
-import Files from "@/components/lab/screens/files"
-import Agent from "@/components/lab/screens/agent"
-import Records from "@/components/lab/screens/records"
-import Product from "@/components/lab/screens/product"
+import {
+  Settings,
+  Files,
+  Agent,
+  Records,
+  Product,
+  Photos,
+  Issues,
+  Kit,
+  Docs,
+} from "./views"
 import Article from "@/components/lab/screens/article"
 import {
   Tooltip,
@@ -29,11 +35,6 @@ import {
 } from "@/components/ui/dialog"
 
 import { readScreenSource } from "../source"
-
-import Photos from "@/components/lab/screens/photos"
-import Issues from "@/components/lab/screens/issues"
-import Kit from "@/components/lab/screens/kit"
-import Docs from "@/components/lab/screens/docs"
 
 const views = {
   photos: Photos,
@@ -92,7 +93,7 @@ export default async function Screen(props: Props) {
           size="sm"
           variant="ghost"
           aria-label="Screens"
-          render={<Link href={`/screens?screen=${name}`} />}
+          render={<Link href={`/screens?screen=${name}`} prefetch={false} />}
         >
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
           <span className="hidden min-[360px]:inline">Screens</span>

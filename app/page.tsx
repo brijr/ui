@@ -88,6 +88,7 @@ export default async function Page() {
                     height={300}
                     alt=""
                     loading="eager"
+                    fetchPriority={name === "photos" ? "high" : undefined}
                     outline={false}
                     className="absolute inset-0 size-full object-cover"
                   />

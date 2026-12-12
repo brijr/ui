@@ -20,14 +20,18 @@ function Picture({
   caption?: string
   thumb?: string
 }) {
+  // Reserve the thumbnail's rounded pixel ratio before it decodes. Using the
+  // original's dimensions here can move the following rows by a pixel.
+  const width = 540
+  const height = Math.round((width * image.height) / image.width)
   return (
     <Lightbox>
       <LightboxTrigger>
         <img
-          src={image.src}
+          src={image.src.replace(".jpg", "-small.webp")}
           alt={image.alt}
-          width={image.width}
-          height={image.height}
+          width={width}
+          height={height}
           className={thumb}
         />
       </LightboxTrigger>

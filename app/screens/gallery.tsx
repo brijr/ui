@@ -61,6 +61,7 @@ function Plates({
                 width={810}
                 height={540}
                 alt=""
+                fetchPriority={index === 0 ? "high" : undefined}
                 className="w-24 shrink-0 min-[375px]:w-28 sm:w-40"
               />
               <span className="grid gap-1 text-sm">
@@ -101,7 +102,6 @@ function Plates({
                 height={320}
                 alt=""
                 outline={false}
-                loading="eager"
                 className="absolute inset-0 size-full object-cover"
               />
             </span>
@@ -171,7 +171,6 @@ function Plates({
             alt=""
             width={810}
             height={540}
-            loading="eager"
             className="w-full"
           />
         </Link>

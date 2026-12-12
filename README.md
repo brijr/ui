@@ -275,6 +275,8 @@ Run `bunx playwright install chromium` once, then `bun run test:ui`. The suite b
 
 The suite follows the lab and screen catalogs. It checks desktop light and narrow dark layouts, Inter, first-line alignment, touch targets, keyboard focus, copy failure and recovery, and reduced motion. The macOS Chromium run also compares button and toggle pixels. Inspect the actual and diff images in `test-results/` before accepting an intentional change with `bun run test:ui --grep specimens --update-snapshots`. Review the changed PNGs with the component diff.
 
+Run `bun run test:ui tests/performance.spec.ts --browser all` to check gallery requests, deferred image downloads, export retries, document size and source integrity. See [the performance audit](PERFORMANCE.md) for measured production results and how to repeat them.
+
 Run `bun run test:ui tests/stability.spec.ts` to isolate layout shifts. It holds back media and scripts on every catalog route, delays fonts in Chromium, and compares the first frame to the loaded page at 390 and 1280px. It also checks pending buttons, theme changes and modal scroll lock. Inspect the first changed box and its parent before adjusting the code.
 
 Run `bun run test:ui tests/early-press.spec.ts` to press the server-rendered controls while external scripts are held back. The lab retains only the latest eligible press for up to two seconds. Navigation, header and demo each take over when they mount. Escape or a newer action cancels the pending press. The opt-in list lives in `components/lab/early-press.tsx`. The kit ships without this lab script.

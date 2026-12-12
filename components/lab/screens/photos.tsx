@@ -62,6 +62,8 @@ type Edit = typeof initial
 const adjustments = ["Exposure", "Contrast", "Saturation", "Warmth"] as const
 type Photo = {
   src: string
+  thumbnail: string
+  original?: { url: string; width: number; height: number }
   name: string
   album: string
   star: boolean
@@ -75,14 +77,33 @@ function photo(name: string, src: string, star = false): Photo {
     : src.endsWith(".webp")
       ? "Field notes"
       : "Print archive"
-  return { src, name, album, star, history: [initial], index: 0 }
+  const thumbnail = src.startsWith("blob:")
+    ? src
+    : src.replace(/\.(jpg|webp)$/, "-small.webp")
+  return { src, thumbnail, name, album, star, history: [initial], index: 0 }
+}
+
+// Match the proof to the editor's maximum working size. Only export needs
+// the full photograph. Imports stay in the browser and use their own pixels.
+function photograph(
+  name: string,
+  file: string,
+  height: number,
+  star = false
+): Photo {
+  const url = "/lab/art/" + file
+  return {
+    ...photo(name, url + ".webp", star),
+    src: url + "-proof.webp",
+    original: { url: url + ".webp", width: 2560, height },
+  }
 }
 
 // Originals by Bridger Tower, alongside plates from the print archive.
 const library = [
-  photo("Salt Flats", "/lab/art/salt.webp", true),
-  photo("Dolomites", "/lab/art/dolomite.webp"),
-  photo("Oceanside", "/lab/art/beach.webp", true),
+  photograph("Salt Flats", "salt", 1707, true),
+  photograph("Dolomites", "dolomite", 1707),
+  photograph("Oceanside", "beach", 1713, true),
   ...[
     "lake",
     "dusk",
@@ -99,7 +120,7 @@ const library = [
   ),
 ]
 
-function dimensions(image: ImageBitmap, edit: Edit) {
+function dimensions(image: { width: number; height: number }, edit: Edit) {
   const portrait = edit.turns % 2
   const w = portrait ? image.height : image.width
   const h = portrait ? image.width : image.height
@@ -176,13 +197,21 @@ function brightness(data: Uint8ClampedArray, i: number) {
   )
 }
 
+async function bitmapFrom(url: string, signal?: AbortSignal) {
+  const response = await fetch(url, { signal })
+  if (!response.ok) throw new Error("Image unavailable")
+  return createImageBitmap(await response.blob())
+}
+
 function useProof({
+  original,
   adjusting,
   source,
   edit,
   compare,
   name,
 }: {
+  original?: Photo["original"]
   adjusting: boolean
   source: string
   edit: Edit
@@ -198,6 +227,7 @@ function useProof({
     src: string
     bitmap: ImageBitmap
   }>()
+  const [exportError, setExportError] = React.useState("")
   const [failed, setFailed] = React.useState("")
   const [retry, setRetry] = React.useState(0)
   const ready = image?.src === source ? image.bitmap : undefined
@@ -217,9 +247,7 @@ function useProof({
     async function load() {
       let bitmap = recent.get(source)
       if (!bitmap) {
-        const response = await fetch(source, { signal })
-        if (!response.ok) throw new Error("Image unavailable")
-        bitmap = await createImageBitmap(await response.blob())
+        bitmap = await bitmapFrom(source, signal)
         if (signal.aborted) {
           bitmap.close()
           return
@@ -298,9 +326,12 @@ function useProof({
   }, [ready, display, compare, source, adjusting])
   async function download() {
     if (!ready) return
+    setExportError("")
+    let full: ImageBitmap | undefined
     try {
       const result = document.createElement("canvas")
-      develop(result, ready, edit)
+      if (original) full = await bitmapFrom(original.url)
+      develop(result, full ?? ready, edit)
       const blob = await new Promise<Blob | null>((done) =>
         result.toBlob(done, "image/jpeg", 0.95)
       )
@@ -311,7 +342,9 @@ function useProof({
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 30000)
     } catch {
-      setFailed(source)
+      setExportError(source)
+    } finally {
+      full?.close()
     }
   }
   return {
@@ -328,6 +361,14 @@ function useProof({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 size-full bg-muted object-contain p-2 opacity-0 sm:p-6"
         />
+        {ready && exportError === source && (
+          <span
+            role="alert"
+            className="absolute bottom-2 rounded-md bg-background px-3 py-2 text-xs"
+          >
+            Couldn’t save the JPEG. Try exporting again.
+          </span>
+        )}
         {!ready && failed !== source && (
           <span
             role="status"
@@ -376,7 +417,9 @@ function useProof({
         <path ref={histogram} className="fill-muted-foreground" />
       </svg>
     ),
-    pixels: ready ? dimensions(ready, display).join(" × ") + " px" : "…",
+    pixels: ready
+      ? dimensions(original ?? ready, display).join(" × ") + " px"
+      : "…",
     save: (
       <Button size="sm" disabled={!ready} onClick={download}>
         <ArrowDownToLineIcon data-icon="inline-start" />
@@ -491,6 +534,7 @@ export default function Photos() {
   const index = visible.indexOf(current)
   const proof = useProof({
     source: current.src,
+    original: current.original,
     adjusting: draft !== null,
     edit,
     compare,
@@ -635,8 +679,8 @@ export default function Photos() {
               }}
             >
               <ThemedImage
-                light={p.src}
-                dark={p.src}
+                light={p.thumbnail}
+                dark={p.thumbnail}
                 width={72}
                 height={48}
                 alt=""

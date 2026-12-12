@@ -137,7 +137,7 @@ export default function Files() {
                 className="max-h-64 md:max-h-none"
               >
                 {visible.map((item) => {
-                  const url = `/lab/art/${item.name}.jpg`
+                  const url = `/lab/art/${item.name}-small.webp`
                   return (
                     <ListboxItem
                       key={item.name}
