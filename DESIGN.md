@@ -31,6 +31,21 @@ Use the relationship between the elements as the reference. Keep the host’s fo
 - **[DS](https://ds.bridger.to)** puts reading, wide media and full-width work on one 12-column grid. Align the start of all three. Keep them as siblings so the article width never constrains the opening image. Use a centered single column when there is only text.
 - **[Components Work](https://components.work)** puts an action at the point where someone has enough information to use it. Pair each working example with its own copy control and installation instructions. Keep copy and navigation as separate keyboard targets. In the gallery, use `/screens/<name>/source` for the same file as plain TSX.
 
+### What stays when the subject changes
+
+Decide what a person should notice first, what they compare next and which action follows. Sketch those three things with real content at phone width. Keep the edges that help someone move between them.
+
+| Decision | Use it when | Change course when |
+| --- | --- | --- |
+| Give one object the most room | The thing being edited can show the effect of the edit, as in Gui and the print editor. | People compare records. Give the column they compare a fixed end edge and spend the remaining width on names. |
+| Let two edges carry a row | WIP pairs a name with a short attribute. The first letter and last digit each form a line down the page. | The attribute depends on reading the name. Keep them on one edge, with the attribute beneath. Never squeeze a title to preserve a third column. |
+| Break the reading measure | One plate, plot or working surface benefits from extra width, as on DS. Return the next paragraph to its original measure. | The extra width would crop the subject. Contain the full object in the inspector and use crops only for recognition. |
+| Mark a boundary with space | Title, explanation and action belong to one decision. Keep them closer to each other than to the next decision. | The consequence changes. A rule can separate a submitted form from preferences that take effect immediately. |
+
+The shared choice is proportion. At a 1440px viewport, bridger.to gives a name and its description the same 16/20 type, while Gui sets a 40px headline above an 18px explanation. Both leave a clear path to the work. Keep this kit’s Inter scale. Copy neither Gui’s light weight nor WIP’s animated opening into an application header.
+
+**Check the composition without branding.** Cover the name and logo. Point to the object, its current state and the next action. If all three answers come from the headline, show a real example or the effect of the action. If an accent competes with that evidence, take it away. A favorite belongs beside the selection, a total beneath the amounts and a copy action beside the exact content it copies.
+
 ### Set the width by content
 
 Try the [layout study](/screens#layout) and copy the responsive grid. Place the grid inside the host's page gutters. With a 1344px canvas and 24px gutters between columns, six columns give text a maximum width of 660px.
