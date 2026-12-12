@@ -1,4 +1,14 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
+
+async function openDemo(page: Page, lab: string) {
+  await page.goto("/lab/" + lab)
+  // The lab builds its section links in an effect. Wait for hydration before
+  // measuring a specific interaction, especially on a cold deployment.
+  await expect(page.locator('nav[aria-label="On this page"]')).toBeAttached()
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
+}
 
 declare global {
   interface Window {
@@ -15,7 +25,7 @@ test("press feedback is visible on the first animation frame", async ({
     ["checkbox", "#states [role=checkbox]"],
     ["radio-group", "#items [role=radio]"],
   ] as const) {
-    await page.goto("/lab/" + lab)
+    await openDemo(page, lab)
     const control = page.locator(selector).first()
     await control.hover()
     const idle = await control.evaluate((el) => {
@@ -43,7 +53,7 @@ test("press feedback is visible on the first animation frame", async ({
 test("a second track press retargets the moving thumb, then arrows take over", async ({
   page,
 }) => {
-  await page.goto("/lab/slider")
+  await openDemo(page, "slider")
   // Stretch the transition so the second press cannot miss it on a busy runner.
   await page.addStyleTag({ content: "#values { --duration-layout: 3s }" })
   const area = page.locator("#values [data-slot=slider-control]").first()
@@ -86,7 +96,7 @@ test("reduced motion keeps icon swaps to opacity, even on reversal", async ({
     ["password-input", "#in-a-field [data-slot=password-input-toggle]"],
     ["prompt-input", "#default button"],
   ] as const) {
-    await page.goto("/lab/" + lab)
+    await openDemo(page, lab)
     if (lab === "prompt-input")
       await page.locator("#default textarea").nth(1).fill("Hello")
     const control = page.locator(selector).nth(lab === "prompt-input" ? 1 : 0)
@@ -131,7 +141,7 @@ for (const lab of ["copy-button", "share-button"]) {
           },
         })
       })
-      await page.goto("/lab/" + lab)
+      await openDemo(page, lab)
       const button = page.locator("main section [data-status]").first()
       await button.click()
       await button.click()
@@ -148,7 +158,7 @@ for (const lab of ["copy-button", "share-button"]) {
 }
 
 test("only the latest failed send can restore a draft", async ({ page }) => {
-  await page.goto("/lab/prompt-input")
+  await openDemo(page, "prompt-input")
   const text = page.locator("#default textarea").nth(2)
   const send = page.locator("#default button").nth(2)
   for (const message of ["First", "Second"]) {
@@ -167,7 +177,7 @@ test("a wrapped failure message leaves the next section in place", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 844 })
-  await page.goto("/lab/prompt-input")
+  await openDemo(page, "prompt-input")
   const text = page.locator("#default textarea").nth(2)
   await text.fill("Test")
   const nextTop = () =>
@@ -190,7 +200,7 @@ test("answers and theme labels leave the next mobile target in place", async ({
     ["theme-toggle", "states"],
     ["overlay-host", "confirm"],
   ]) {
-    await page.goto("/lab/" + lab)
+    await openDemo(page, lab)
     const section = page.locator("#" + id)
     const snapshot = () =>
       section.evaluate((el) =>
