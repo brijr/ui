@@ -17,7 +17,7 @@ export default function SliderDemo() {
       <Demo
         title="Values"
         layout="stack"
-        note="Hover a thumb, or tab to it, to see its ring."
+        note="Press two places on the track in quick succession. Drag the thumb or use arrow keys for direct movement."
       >
         {values.map((value) => (
           <Case

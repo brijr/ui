@@ -49,6 +49,8 @@ const models = [
   { value: "deep", label: "Deep" },
 ]
 
+const failureMessage = "Not sent. Check your connection and try again."
+
 export default function PromptInputDemo() {
   const [sent, setSent] = React.useState("")
   const [history, setHistory] = React.useState(["How much am I owed?"])
@@ -84,18 +86,23 @@ export default function PromptInputDemo() {
           />
         </Case>
         <Case
-          label="not sent · the text comes back"
+          label="not sent · only the latest draft returns"
           className="w-full max-w-xl"
         >
           <PromptInput
             onSubmit={async () => {
               setFailed("")
               await new Promise((resolve) => setTimeout(resolve, 600))
-              setFailed("Not sent. Check your connection and try again.")
+              setFailed(failureMessage)
               return false
             }}
           />
-          <output className="text-sm text-destructive">{failed}</output>
+          <div className="grid text-sm text-destructive">
+            <span aria-hidden className="invisible col-start-1 row-start-1">
+              {failureMessage}
+            </span>
+            <output className="col-start-1 row-start-1">{failed}</output>
+          </div>
         </Case>
       </Demo>
 

@@ -139,6 +139,10 @@ Use state timing for hover and press, popup timing for floating controls, overla
 
 ## Finish the interaction
 
+Watch the first frame of a press, the middle of the movement and the release. A button yields on contact and eases back. A selection control acknowledges the press before it commits the value. Keep its hit area still. A second press takes over from the current position. A drag or arrow key takes control immediately. Under reduced motion, swap icons with opacity alone.
+
+Try two requests and finish them in reverse order. Only the most recent action can change the feedback or restore a draft. Leave newer edits alone. Reserve space for the longest known result at the width where it wraps.
+
 Check the default, first use, long content, no results, pending, failure and recovery paths that apply. Preserve input after failure. Restore focus after dismissal or removal. A row action needs the object's name in its accessible label. Announce a finished agent response once, keeping the stream outside live regions.
 
 Look at the working screen at phone and desktop widths in light and dark. Navigate with the keyboard, zoom to 200%, try reduced motion and inspect the accessibility tree. Compare with the closest reference. If the spacing feels busy, remove a boundary or an action before shrinking the type.

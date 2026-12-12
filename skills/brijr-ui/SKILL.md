@@ -57,6 +57,10 @@ For visual work, render the implementation, critique it, refine it and render it
 
 Before signing off, compare the server frame with the hydrated frame on a cold load. Delay fonts, media and scripts. Check the document scroll position and the edges of headings, touch controls and below-fold sections. Reserve their space from the content, ratio or state that determines it. Repeat a slow action and an error while watching the next target. Keep intentional expansion and motion. Never hide a page to pass a stability check.
 
+For an interaction, record idle, first response, mid-transition and settled frames. Compare the face, focus, hit area and next target. Hold and release, reverse before settling, then take over with a drag or arrow key. Check touch, RTL and reduced motion. A press should register on the first available frame. Keep reduced icon swaps to opacity. Separate computed style samples from captured pixels when reporting timing.
+
+Finish two requests out of order. A late completion must leave newer feedback and drafts intact. Test the narrowest wrap of a known result, including an error. In this kit, add a failing case to `tests/interaction.spec.ts`, replay it after the fix and check the rendered sequence again.
+
 ## Verify the result
 
 Run the relevant project checks. Check directional icons and effect classes too. Prefer `rtl:-scale-x-100` for a horizontal mirror. Remove an optional filter transition when it needs an off-scale escape. In a consumer, run the installed ESLint config on the new TSX and global CSS, then build. A Vite project may use a different linter by default. Check the actual location of eslint.config.mjs. Fix the composition when a rule flags a restyled part. In the kit run lint, typecheck, registry validation and `bun run test:ui`. Inspect the rendered result and accessible names at narrow and wide widths, in both themes. Exercise keyboard paths, errors, empty results and long labels. Check focus return, touch spacing and reduced motion. Use the kit's dev-only /stress?data=worst&dir=rtl for matching fixtures. Report checks actually performed and any remaining limits.

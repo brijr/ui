@@ -48,11 +48,15 @@ function ShareButton({
   children?: React.ReactNode
 }) {
   const [status, finish] = useCopyStatus()
+  // Each request still reports its result to the caller. Only the latest
+  // press may update the icon, the announcement and the reset timer.
+  const latest = React.useRef(0)
   // A second press while the sheet is open would fail, so it waits.
   const sharing = React.useRef(false)
 
   async function share() {
     if (sharing.current) return
+    const press = ++latest.current
     const link = url ?? window.location.href
     const data: ShareData = { url: link, title, text }
 
@@ -76,11 +80,11 @@ function ShareButton({
     try {
       await navigator.clipboard.writeText(link)
     } catch (error) {
-      finish("failed", failedLabel)
+      if (press === latest.current) finish("failed", failedLabel)
       onCopyError?.(error)
       return
     }
-    finish("copied", copiedLabel)
+    if (press === latest.current) finish("copied", copiedLabel)
     onCopied?.(link)
   }
 

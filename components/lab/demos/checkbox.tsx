@@ -32,7 +32,7 @@ export default function CheckboxDemo() {
     <>
       <Demo
         title="States"
-        note="Tab through this row to see the focus ring on each state."
+        note="Hold a checkbox to see the press ring. Tab through the row to compare keyboard focus."
       >
         {checkedStates.map(({ label, value }) => (
           <Case key={label} label={label}>

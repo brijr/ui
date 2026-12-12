@@ -94,7 +94,7 @@ export default function RadioGroupDemo() {
     <>
       <Demo
         title="Items"
-        note="Tab into each group, then use the arrow keys to see the focus ring."
+        note="Hold an item to see its press ring. Use the arrow keys to compare keyboard focus."
       >
         <Case label="unchecked">
           <RadioGroup aria-label="Unchecked">

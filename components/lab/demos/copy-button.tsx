@@ -65,7 +65,7 @@ export default function CopyButtonDemo() {
 
       <Demo
         title="Status labels"
-        note="The longest label sets the width. Press twice to restart the confirmation."
+        note="The longest label sets the width. Press twice to restart the confirmation. The most recent press controls the result."
       >
         <Case label="showStatus">
           <CopyButton

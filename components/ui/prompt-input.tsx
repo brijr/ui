@@ -132,9 +132,12 @@ function PromptInput({
     pastRef.current.keydown(event.nativeEvent)
   }
 
+  const lastSend = React.useRef(0)
+
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (busy || disabled || empty) return
+    const send = ++lastSend.current
     const sent = { text: value.trim(), files }
     const result = onSubmit?.(sent)
     setValue("")
@@ -143,6 +146,9 @@ function PromptInput({
     if (!result) return
 
     const restore = () => {
+      // A second submission also clears the field. An earlier failure
+      // must not fill that empty space with the wrong draft.
+      if (send !== lastSend.current) return
       const now = latest.current
       // Keep the next message, if one was started. The two never mix.
       if (now.value !== "" || now.files.length > 0) return
@@ -475,7 +481,7 @@ function SubmitIcons({
   children: React.ReactNode
 }) {
   const icon =
-    "col-start-1 row-start-1 grid place-items-center opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) motion-safe:scale-30 data-shown:opacity-100 data-shown:blur-none motion-safe:data-shown:scale-100"
+    "col-start-1 row-start-1 grid place-items-center opacity-0 transition-opacity motion-safe:blur-[3px] motion-safe:transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) motion-safe:scale-30 data-shown:opacity-100 motion-safe:data-shown:blur-none motion-safe:data-shown:scale-100"
 
   return (
     <span aria-hidden="true" className="grid place-items-center">

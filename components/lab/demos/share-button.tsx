@@ -71,7 +71,7 @@ export default function ShareButtonDemo() {
 
       <Demo
         title="Behavior"
-        note="The last two skip the share sheet, to show the copy result."
+        note="The last two skip the share sheet. When copies overlap, the icon follows the latest press."
       >
         <Case label="title · text · onShared · onCopied">
           <ShareButton

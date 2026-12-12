@@ -17,7 +17,7 @@ export default function SwitchDemo() {
     <>
       <Demo
         title="Sizes"
-        note="Tab through this row to see the focus ring on each size."
+        note="Hold a switch to stretch its thumb. Release to change the setting. Reduced motion keeps the thumb at its usual size."
       >
         {sizes.map((size) => (
           <Case key={`${size}-off`} label={`${size} · off`}>

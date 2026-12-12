@@ -86,7 +86,7 @@ function ThemeToggle({
             // Unknown, both are shown and the `.dark` class hides one.
             data-shown={shown === undefined || scheme === shown || undefined}
             className={cn(
-              "col-start-1 row-start-1 opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 data-shown:blur-none motion-safe:not-data-shown:scale-30",
+              "col-start-1 row-start-1 opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 motion-safe:blur-[3px] motion-safe:transition-[opacity,scale,filter] motion-safe:not-data-shown:scale-30 motion-safe:data-shown:blur-none",
               shown === undefined &&
                 (scheme === "light" ? "dark:hidden" : "hidden dark:block")
             )}

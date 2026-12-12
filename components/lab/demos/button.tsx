@@ -109,7 +109,7 @@ export default function ButtonDemo() {
 
       <Demo
         title="States"
-        note="Tab through this row to see the focus ring on each variant."
+        note="Hold a button to see its pressed shape. Release to ease back. Tab through the row to check focus."
       >
         <Case label="aria-invalid">
           <Button variant="outline" aria-invalid>

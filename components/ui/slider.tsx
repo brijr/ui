@@ -12,6 +12,9 @@ import {
 } from "@ui-sdk/react/slider"
 import { cn } from "cn"
 
+// A canceled animation settles its promise after the next press has started.
+// Only the current press may end the glide on this control.
+const glides = new WeakMap<HTMLElement, () => void>()
 const thumbSelector = '[data-slot="slider-thumb"]'
 
 /**
@@ -25,33 +28,44 @@ function glideOnTrackPress(event: React.PointerEvent<HTMLDivElement>) {
     control.hasAttribute("data-disabled") ||
     control.hasAttribute("data-readonly") ||
     event.button !== 0 ||
-    (event.target as Element).closest(thumbSelector)
+    !event.isPrimary
   ) {
     return
   }
-  const { clientX, clientY } = event
+  glides.get(control)?.()
+  if ((event.target as Element).closest(thumbSelector)) return
+  const { clientX, clientY, pointerId } = event
   const doc = control.ownerDocument
   control.setAttribute("data-gliding", "")
   const stop = () => {
+    if (glides.get(control) !== stop) return
+    glides.delete(control)
     control.removeAttribute("data-gliding")
     doc.removeEventListener("pointermove", onMove)
     doc.removeEventListener("pointerup", onUp)
-    doc.removeEventListener("pointercancel", stop)
+    doc.removeEventListener("pointercancel", onCancel)
     control.removeEventListener("keydown", stop)
   }
   const onMove = (move: PointerEvent) => {
+    if (move.pointerId !== pointerId) return
     if (Math.hypot(move.clientX - clientX, move.clientY - clientY) > 3) stop()
   }
   // Let the glide finish after a quick click, then stop gliding.
-  const onUp = () => {
+  const onUp = (up: PointerEvent) => {
+    if (up.pointerId !== pointerId) return
+    doc.removeEventListener("pointerup", onUp)
     doc.removeEventListener("pointermove", onMove)
     Promise.allSettled(
       control.getAnimations({ subtree: true }).map((glide) => glide.finished)
     ).then(stop)
   }
+  const onCancel = (cancel: PointerEvent) => {
+    if (cancel.pointerId === pointerId) stop()
+  }
+  glides.set(control, stop)
   doc.addEventListener("pointermove", onMove)
   doc.addEventListener("pointerup", onUp)
-  doc.addEventListener("pointercancel", stop)
+  doc.addEventListener("pointercancel", onCancel)
   control.addEventListener("keydown", stop)
 }
 

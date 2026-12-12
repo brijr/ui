@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/input"
 
 const swapIconClassName =
-  "col-start-1 row-start-1 opacity-0 blur-[3px] transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 data-shown:blur-none motion-safe:not-data-shown:scale-30"
+  "col-start-1 row-start-1 opacity-0 transition-opacity motion-safe:blur-[3px] motion-safe:transition-[opacity,scale,filter] duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 motion-safe:data-shown:blur-none motion-safe:not-data-shown:scale-30"
 
 /**
  * Empty, it renders the input and the toggle, which a `Field` names. Without a

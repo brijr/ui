@@ -59,8 +59,13 @@ function LocalToggle({
         onValueChange={setValue}
         {...props}
       />
-      <output className="text-sm text-muted-foreground tabular-nums">
-        {value === "system" ? `system · ${resolved}` : value}
+      <output className="grid text-sm text-muted-foreground">
+        <span aria-hidden className="invisible col-start-1 row-start-1">
+          system · {system}
+        </span>
+        <span className="col-start-1 row-start-1">
+          {value === "system" ? `system · ${resolved}` : value}
+        </span>
       </output>
     </div>
   )

@@ -24,7 +24,7 @@ export default function PasswordInputDemo() {
     <>
       <Demo
         title="In a Field"
-        note="Empty, it renders the input and the toggle."
+        note="The default toggle swaps icons in place. With reduced motion the icons only fade."
       >
         <Case label="current password" className="w-64">
           <Field className="w-full">

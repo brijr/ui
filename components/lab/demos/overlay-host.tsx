@@ -105,7 +105,9 @@ export default function OverlayHostDemo() {
             Transfer
           </Button>
         </Case>
-        <output className="text-sm text-muted-foreground">{answer}</output>
+        <output className="min-h-lh min-w-24 text-sm text-muted-foreground">
+          {answer}
+        </output>
       </Demo>
 
       <Demo title="Toast" note="The shared toast() shows in the host.">

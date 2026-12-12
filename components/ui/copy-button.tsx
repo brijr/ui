@@ -43,18 +43,22 @@ function CopyButton({
   children?: React.ReactNode
 }) {
   const [status, finish] = useCopyStatus()
+  // Each request still reports its result to the caller. Only the latest
+  // press may update the icon, the announcement and the reset timer.
+  const latest = React.useRef(0)
 
   async function copy() {
+    const press = ++latest.current
     let text: string
     try {
       text = typeof value === "function" ? value() : value
       await navigator.clipboard.writeText(text)
     } catch (error) {
-      finish("failed", failedLabel)
+      if (press === latest.current) finish("failed", failedLabel)
       onCopyError?.(error)
       return
     }
-    finish("copied", copiedLabel)
+    if (press === latest.current) finish("copied", copiedLabel)
     onCopied?.(text)
   }
 
