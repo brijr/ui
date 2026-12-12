@@ -100,7 +100,7 @@ export function LabNavSearch({ controller }: { controller: DialogController }) {
       <SearchIcon data-icon="inline-start" />
       <span className="font-normal text-muted-foreground">Search</span>
       {shortcut ? (
-        <DialogShortcut render={<Kbd className="ms-auto" />} />
+        <DialogShortcut render={<Kbd className="ms-auto min-w-12" />} />
       ) : null}
     </DialogTrigger>
   )

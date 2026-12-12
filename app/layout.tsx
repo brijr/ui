@@ -49,13 +49,16 @@ export const viewport: Viewport = {
   ],
 }
 
+// Preload both Latin faces. Keep the first layout if the network misses first paint.
 const fontSans = Inter({
   subsets: ["latin"],
+  display: "optional",
   variable: "--font-sans",
 })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
+  display: "optional",
   variable: "--font-mono",
 })
 

@@ -52,9 +52,19 @@ export function LabNav({
 
   // Keep the open page's link in view when the list is taller than the window.
   React.useEffect(() => {
-    viewportRef.current
-      ?.querySelector('[aria-current="page"]')
-      ?.scrollIntoView({ block: "nearest" })
+    const viewport = viewportRef.current
+    const current = viewport?.querySelector('[aria-current="page"]')
+    if (!viewport || !current || !viewport.clientHeight) return
+
+    // scrollIntoView can also scroll the document past the page heading.
+    const rail = viewport.getBoundingClientRect()
+    const link = current.getBoundingClientRect()
+    const style = getComputedStyle(current)
+    const top = link.top - parseFloat(style.scrollMarginTop) - rail.top
+    const bottom =
+      link.bottom + parseFloat(style.scrollMarginBottom) - rail.bottom
+    if (top < 0) viewport.scrollTop += top
+    else if (bottom > 0) viewport.scrollTop += bottom
   }, [pathname])
 
   // Full-width references provide their own navigation.

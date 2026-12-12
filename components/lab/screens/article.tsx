@@ -27,7 +27,10 @@ function Plate({
   return (
     <figure>
       <Lightbox>
-        <LightboxTrigger aria-label={`Enlarge plate ${number}, ${alt}`}>
+        <LightboxTrigger
+          className="w-full"
+          aria-label={`Enlarge plate ${number}, ${alt}`}
+        >
           <ThemedImage
             {...image}
             loading={number === "01" ? "eager" : "lazy"}

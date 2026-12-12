@@ -1,0 +1,198 @@
+import { expect, test, type Page } from "@playwright/test"
+import { labEntries } from "../components/lab/entries"
+import { screens } from "../components/lab/screens/catalog"
+
+// Include recent input. A moving target is a bug even when CLS discounts it.
+declare global {
+  interface Window {
+    shifts: string[]
+  }
+}
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.shifts = []
+    if (!PerformanceObserver.supportedEntryTypes.includes("layout-shift"))
+      return
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        const { value, sources } = entry as PerformanceEntry & {
+          value: number
+          sources: { node?: Node }[]
+        }
+        const source = sources.map(({ node }) =>
+          node?.textContent?.trim().slice(0, 32)
+        )
+        window.shifts.push(
+          `${value} at ${entry.startTime}ms, ${source.join(", ")}`
+        )
+      }
+    }).observe({ type: "layout-shift", buffered: true })
+  })
+})
+
+// Also catch changes below the fold and in engines without LayoutShift.
+// Measure stationary frames, leaving a moving track free to animate inside.
+async function geometry(page: Page) {
+  return page.evaluate(async () => {
+    await new Promise((done) =>
+      requestAnimationFrame(() => requestAnimationFrame(done))
+    )
+    const anchors = document.querySelectorAll(
+      "main, main h1, main section[id], main article > figure, main [data-slot=marquee], main [data-slot=select-value], main [data-slot=token-input-host]"
+    )
+    return {
+      scroll: [scrollX, scrollY],
+      documentHeight: document.documentElement.scrollHeight,
+      boxes: [...anchors].map((el) => {
+        const { x, y, width, height } = el.getBoundingClientRect()
+        return [
+          el.id || el.getAttribute("data-slot") || el.tagName,
+          x,
+          y,
+          width,
+          height,
+        ]
+      }),
+    }
+  })
+}
+
+const routes = [
+  "/",
+  "/examples",
+  "/screens",
+  ...screens.map(({ name }) => "/screens/" + name),
+  ...labEntries.map(({ name }) => "/lab/" + name),
+]
+
+for (const width of [1280, 390]) {
+  test.describe(`cold load at ${width}px`, () => {
+    test.use({
+      viewport: { width, height: 940 },
+      ...(width === 390
+        ? { isMobile: true, hasTouch: true, colorScheme: "dark" }
+        : {}),
+    })
+    test("first paint, media and hydration keep the same anchors", async ({
+      page,
+      browserName,
+    }) => {
+      test.setTimeout(180_000)
+      for (const path of routes) {
+        await test.step(path, async () => {
+          const media = Promise.withResolvers<void>()
+          const scripts = Promise.withResolvers<void>()
+          await page.route("**/*", async (route) => {
+            const type = route.request().resourceType()
+            if (type === "script") await scripts.promise
+            if (
+              type === "image" ||
+              (type === "font" && browserName === "chromium")
+            )
+              await media.promise
+            await route.continue()
+          })
+          try {
+            await page.goto(path, { waitUntil: "commit" })
+            await page.locator("main").first().waitFor()
+            await page.waitForFunction(
+              () => getComputedStyle(document.body).margin === "0px"
+            )
+            // WebKit waits for the blocked scripts before resolving fonts.ready.
+            // Load the two faces directly there and compare media and hydration.
+            if (browserName !== "chromium") {
+              await page.evaluate(async () => {
+                await Promise.all([
+                  document.fonts.load("14px Inter"),
+                  document.fonts.load('12px "Geist Mono"'),
+                ])
+              })
+            }
+            const first = await geometry(page)
+            media.resolve()
+            if (browserName === "chromium")
+              await page.evaluate(async () => {
+                await document.fonts.ready
+              })
+            await page.evaluate(async () => {
+              await Promise.all(
+                [...document.images]
+                  .filter(
+                    (img) =>
+                      img.offsetWidth &&
+                      img.getBoundingClientRect().top < innerHeight
+                  )
+                  .map(async (img) => {
+                    // The avatar demo exercises a failed image on purpose.
+                    try {
+                      await img.decode()
+                    } catch (error) {
+                      if (!img.src.endsWith("/lab/missing-avatar.png"))
+                        throw error
+                    }
+                  })
+              )
+            })
+            expect.soft(await geometry(page), path + " media").toEqual(first)
+            scripts.resolve()
+            await page.waitForLoadState("load")
+            if (
+              path.startsWith("/lab/") &&
+              (await page.locator("main section[id]").count()) >= 2
+            )
+              await expect(
+                page.locator('nav[aria-label="On this page"]')
+              ).toBeAttached()
+            expect
+              .soft(await geometry(page), path + " hydration")
+              .toEqual(first)
+            expect
+              .soft(await page.evaluate(() => window.shifts), path)
+              .toEqual([])
+          } finally {
+            media.resolve()
+            scripts.resolve()
+            await page.unrouteAll({ behavior: "wait" })
+          }
+        })
+      }
+    })
+  })
+}
+
+test("pending labels, theme changes and modal scroll lock keep targets still", async ({
+  page,
+}) => {
+  await page.goto("/lab/button")
+  const row = page.locator("#pending")
+  const save = row.locator("button").first()
+  await save.scrollIntoViewIfNeeded()
+  const targets = () =>
+    row
+      .locator("button")
+      .evaluateAll((buttons) =>
+        buttons.map((el) => el.getBoundingClientRect().toJSON())
+      )
+  const idle = await targets()
+  await save.click()
+  await expect(save).toHaveAttribute("data-pending", "")
+  expect(await targets()).toEqual(idle)
+  await expect(save).not.toHaveAttribute("data-pending")
+  expect(await targets()).toEqual(idle)
+  expect(await page.evaluate(() => window.shifts)).toEqual([])
+
+  await page.goto("/lab/dialog")
+  const first = await geometry(page)
+  await page.getByRole("button", { name: "Toggle dark mode" }).click()
+  await expect(page.locator("html")).toHaveClass(/dark/)
+  expect(await geometry(page)).toEqual(first)
+  const trigger = page.locator("#triggers button").first()
+  await trigger.click()
+  await expect(page.getByRole("dialog")).toBeVisible()
+  expect(await geometry(page)).toEqual(first)
+  await page.keyboard.press("Escape")
+  await expect(trigger).toBeFocused()
+  expect(await geometry(page)).toEqual(first)
+  expect(await page.evaluate(() => window.shifts)).toEqual([])
+})

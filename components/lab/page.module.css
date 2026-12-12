@@ -19,7 +19,6 @@
 .page {
   position: relative;
   isolation: isolate;
-  flex: 1;
   min-width: 0;
   max-width: 56rem;
   padding: 0 1.5rem 2.5rem;
@@ -109,8 +108,10 @@
 }
 
 @media (min-width: 1280px) {
+  /* Contents discovers headings after mount. Its track exists at first paint. */
   .columns {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
     max-width: 68rem;
     margin-inline: auto;
   }
@@ -119,9 +120,7 @@
     display: block;
     position: sticky;
     top: 4.25rem;
-    flex-shrink: 0;
-    align-self: flex-start;
-    width: 12rem;
+    align-self: start;
     max-height: calc(100svh - 4.25rem);
     padding-block: 2rem;
     overflow: hidden auto;

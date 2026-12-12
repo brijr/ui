@@ -356,7 +356,7 @@ export default function SheetDemo() {
               shortcut="mod+b"
             >
               Sidebar
-              <SheetShortcut />
+              <SheetShortcut className="inline-flex min-w-10 justify-end" />
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>

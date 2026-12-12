@@ -215,7 +215,7 @@ function Marquee({
                 <div
                   ref={trackRef}
                   data-slot="marquee-track"
-                  className="flex w-max gap-(--marquee-gap) motion-reduce:w-auto"
+                  className="flex gap-(--marquee-gap)"
                 >
                   <div
                     ref={contentRef}

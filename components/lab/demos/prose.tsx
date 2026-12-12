@@ -111,6 +111,7 @@ function Article() {
       />
       <figure>
         <video
+          className="aspect-video w-full"
           controls
           muted
           playsInline

@@ -262,7 +262,7 @@ export default function DialogDemo() {
               shortcut="mod+k"
             >
               Search
-              <DialogShortcut />
+              <DialogShortcut className="inline-flex min-w-10 justify-end" />
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>

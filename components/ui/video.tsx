@@ -126,7 +126,7 @@ function Video({
             setPlaying(false)
             onPause?.(event)
           }}
-          className="block size-full rounded-[inherit] bg-muted object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
+          className="absolute inset-0 size-full rounded-[inherit] bg-muted object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
           {...props}
         >
           {children}

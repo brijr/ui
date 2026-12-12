@@ -100,7 +100,7 @@ export default function TokenInputDemo() {
           <Field className="w-full">
             <FieldLabel>Prompt</FieldLabel>
             <TokenInput defaultValue={draft} renderToken={renderTyped}>
-              <TokenInputEditor />
+              <TokenInputEditor data-token-icons="" />
               <TokenInputMenu
                 triggers={[
                   { char: "@", type: "mention", items: people },
@@ -249,7 +249,9 @@ export default function TokenInputDemo() {
               controller={controller}
               defaultValue={attachments}
               renderToken={renderTyped}
-            />
+            >
+              <TokenInputEditor data-token-icons="" />
+            </TokenInput>
           </Field>
           <div
             className="flex gap-2"

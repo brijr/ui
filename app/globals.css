@@ -354,6 +354,8 @@
     }
   html {
     @apply font-sans antialiased;
+    /* Keep the same center line on short and scrolling lab pages. */
+    scrollbar-gutter: stable;
     /* Every control draws its own press state, so the browser's tap flash goes. */
     -webkit-tap-highlight-color: transparent;
     }

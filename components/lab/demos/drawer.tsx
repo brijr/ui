@@ -239,7 +239,7 @@ export default function DrawerDemo() {
               render={<Button variant="outline" />}
             >
               Open
-              <DrawerShortcut />
+              <DrawerShortcut className="inline-flex min-w-10 justify-end" />
             </DrawerTrigger>
             <DrawerContent>
               <DrawerHeader>

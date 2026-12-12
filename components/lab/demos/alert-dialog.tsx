@@ -212,7 +212,7 @@ export default function AlertDialogDemo() {
               shortcut="mod+backspace"
             >
               Clear history
-              <AlertDialogShortcut />
+              <AlertDialogShortcut className="inline-flex min-w-24 justify-end" />
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>

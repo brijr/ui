@@ -47,7 +47,7 @@ export default function VideoDemo() {
     <>
       <Demo
         title="Autoplay"
-        note="Plays muted and inline once it scrolls into view, pauses when it leaves, and comes back where it was. Pause it, scroll away and back: it stays paused."
+        note="The frame keeps its ratio as the poster gives way to video. Plays muted and inline in view and pauses offscreen. Pause it, scroll away and back: it stays paused."
       >
         <Case label="autoPlay loop · control" className="w-80">
           <Video autoPlay loop poster={poster} width={960} height={540}>

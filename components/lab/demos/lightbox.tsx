@@ -14,11 +14,11 @@ type Art = { src: string; alt: string; width: number; height: number }
 function Picture({
   image,
   caption,
-  thumb = 240,
+  thumb = "w-60",
 }: {
   image: Art
   caption?: string
-  thumb?: number
+  thumb?: string
 }) {
   return (
     <Lightbox>
@@ -26,8 +26,9 @@ function Picture({
         <img
           src={image.src}
           alt={image.alt}
-          width={thumb}
-          height={Math.round((thumb * image.height) / image.width)}
+          width={image.width}
+          height={image.height}
+          className={thumb}
         />
       </LightboxTrigger>
       <LightboxContent title={image.alt}>
@@ -54,7 +55,7 @@ export default function LightboxDemo() {
           <Picture image={art.dusk} />
         </Case>
         <Case label="portrait">
-          <Picture image={art.thistle} thumb={140} />
+          <Picture image={art.thistle} thumb="w-35" />
         </Case>
         <Case label="caption">
           <Picture
@@ -83,7 +84,7 @@ export default function LightboxDemo() {
         <Case label="gallery">
           <div className="flex flex-wrap gap-3">
             {[art.dusk, art.ice, art.lake, art.hudson].map((image) => (
-              <Picture key={image.src} image={image} thumb={160} />
+              <Picture key={image.src} image={image} thumb="w-40" />
             ))}
           </div>
         </Case>

@@ -142,7 +142,9 @@ export default function SelectDemo() {
                 <div className="flex flex-col gap-1.5">
                   <SelectFieldLabel>Preview device</SelectFieldLabel>
                   <SelectTrigger className="w-56">
-                    <SelectValueIcon />
+                    <span className="size-4 shrink-0">
+                      <SelectValueIcon />
+                    </span>
                     <SelectValue />
                   </SelectTrigger>
                 </div>
@@ -235,7 +237,9 @@ export default function SelectDemo() {
         <Case label="with value icon">
           <Select defaultValue="dark">
             <SelectTrigger aria-label="Theme" className="w-40">
-              <SelectValueIcon />
+              <span className="size-4 shrink-0">
+                <SelectValueIcon />
+              </span>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

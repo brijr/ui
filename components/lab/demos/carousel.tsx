@@ -44,20 +44,20 @@ function Slides({ className }: { className?: string }) {
   )
 }
 
-function Dots({ label = "Choose a photo" }: { label?: string }) {
+function Dots({ pages = photos }: { pages?: string[] }) {
   return (
-    <CarouselIndicatorGroup aria-label={label}>
-      {photos.map((name, index) => (
+    <CarouselIndicatorGroup aria-label="Choose a photo">
+      {pages.map((name, index) => (
         <CarouselIndicator key={name} page={index + 1} aria-label={name} />
       ))}
     </CarouselIndicatorGroup>
   )
 }
 
-function Footer({ dots = true }: { dots?: boolean }) {
+function Footer({ pages }: { pages?: string[] }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      {dots ? <Dots /> : <span />}
+      <Dots pages={pages} />
       <div className="flex gap-2 pointer-coarse:gap-3">
         <CarouselPrevious />
         <CarouselNext />
@@ -197,13 +197,13 @@ export default function CarouselDemo() {
         >
           <Carousel aria-label="Photos, two in view" slidesPerPage="auto">
             <Slides className="basis-1/2" />
-            <Footer />
+            <Footer pages={photos.filter((_, index) => index % 2 === 0)} />
           </Carousel>
         </Case>
         <Case label="basis-1/3 · slidesPerPage={1}" className="w-full max-w-xl">
           <Carousel aria-label="Photos, three in view">
             <Slides className="basis-1/3" />
-            <Footer />
+            <Footer pages={photos.slice(0, -2)} />
           </Carousel>
         </Case>
         <Case label='basis-4/5 · align="center"' className="w-full max-w-xl">

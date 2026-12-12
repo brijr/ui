@@ -76,6 +76,12 @@ Use the full canvas for two things people work with together. On the product scr
 | Use a [ruler](/lab/slider#ruler) with the keyboard. | Set `step` for precision and `divisions` for orientation. In the print editor 20 divisions mark every 5% while arrows move 1%. Pass units through `format` so the visible and spoken values agree. |
 | Move through [the plates](/screens?screen=files), open a screen, then return. | Keep the selected object in the URL. Replace the current entry when arrowing through choices, so one Back press leaves the gallery. |
 
+### Keep the first layout
+
+The first frame should already answer how much room each part needs. Give media its true aspect ratio and size the parent when its child fills it. Reserve a column before its links exist. Render the right page count before a carousel measures itself. Give an icon, a translated shortcut or a pending label a place without displacing its neighbor. Let a user expand a region on purpose.
+
+Load the page cold with fonts, images and JavaScript delayed. Compare the same headings and controls before and after each arrives, including the last section below the fold. Check the width where a column first appears. Repeat with a touch pointer. Check actual ink as well as the declared font family. Then press the control and check its neighbors through success, failure and retry. A zero layout shift score alone misses movement after input and outside the viewport.
+
 ## Type
 
 The kit uses Inter Regular. The body uses `tracking-ui` (−0.02em). Let each text size set its own tracking. A 12px timestamp needs more air between letters than a 36px headline. Use `tracking-tight` (−0.035em) on titles and `tracking-tighter` (−0.05em) on large display lines. Code keeps its natural spacing. The [type specimen](/screens#typography) shows each setting with a copy action. Preserve the host’s typeface in existing products and check the fit before transferring these values.

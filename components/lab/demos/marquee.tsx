@@ -101,7 +101,14 @@ function SharedControl() {
         ) : (
           <PauseIcon data-icon="inline-start" />
         )}
-        {paused ? "Play both" : "Pause both"}
+        <span className="inline-grid">
+          <span className="invisible col-start-1 row-start-1" aria-hidden>
+            Pause both
+          </span>
+          <span className="col-start-1 row-start-1">
+            {paused ? "Play both" : "Pause both"}
+          </span>
+        </span>
       </Button>
       <Marquee paused={paused} control={null} className="w-full">
         <Logos />

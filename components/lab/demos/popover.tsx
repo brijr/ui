@@ -368,7 +368,7 @@ export default function PopoverDemo() {
               render={<Button variant="outline" />}
             >
               Info
-              <PopoverShortcut />
+              <PopoverShortcut className="inline-flex min-w-10 justify-end" />
             </PopoverTrigger>
             <PopoverContent>
               <PopoverTitle>Opened from the keyboard</PopoverTitle>

@@ -93,7 +93,7 @@ function AllItems() {
               <Icon />
             </CommandItemIcon>
             <CommandItemText>{label}</CommandItemText>
-            <CommandShortcut />
+            <CommandShortcut className="inline-flex min-w-20 justify-end" />
           </CommandItem>
         ))}
       </CommandGroup>
@@ -110,7 +110,7 @@ function Palette() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger shortcut="mod+k" render={<Button variant="outline" />}>
           Search…
-          <DialogShortcut render={<Kbd />} />
+          <DialogShortcut render={<Kbd className="min-w-12" />} />
         </DialogTrigger>
         <CommandDialogContent description="Search for a command to run.">
           <Command
@@ -203,6 +203,8 @@ function Pages() {
 }
 
 export default function CommandDemo() {
+  const [query, setQuery] = React.useState("zzz")
+
   return (
     <>
       <Demo
@@ -232,9 +234,18 @@ export default function CommandDemo() {
           </Command>
         </Case>
         <Case label="empty" className="w-full max-w-md">
-          <Command variant="outline" defaultQuery="zzz">
+          <Command variant="outline" query={query} onQueryChange={setQuery}>
             <CommandInput aria-label="Search with no results" />
-            <CommandEmpty>No commands match “zzz”.</CommandEmpty>
+            {/* The initial query is known to miss before the list registers. */}
+            <CommandEmpty
+              className={
+                query === "zzz"
+                  ? "empty:before:my-2.5 empty:before:block empty:before:h-lh"
+                  : undefined
+              }
+            >
+              No commands match “{query}”.
+            </CommandEmpty>
             <CommandList>
               <AllItems />
             </CommandList>
@@ -259,7 +270,10 @@ export default function CommandDemo() {
               {settings.map(({ value, label, shortcut }) => (
                 <CommandItem key={value} value={value}>
                   {label}
-                  <CommandShortcut shortcut={shortcut} render={<Kbd />} />
+                  <CommandShortcut
+                    shortcut={shortcut}
+                    render={<Kbd className="min-w-20" />}
+                  />
                 </CommandItem>
               ))}
             </CommandList>
