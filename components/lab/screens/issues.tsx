@@ -396,12 +396,16 @@ export default function Issues() {
   const panel = React.useRef<HTMLElement>(null)
   const offsets = React.useRef(new Map<string, number>())
   const activeId = current?.id
+  function returnTarget() {
+    return document.getElementById("row-" + id) ?? searchBox.current
+  }
   React.useEffect(() => {
     if (!inspecting) return
     const desktop = matchMedia("(min-width: 48rem)")
     function showInspector() {
       if (desktop.matches) inspect(false)
     }
+    showInspector()
     desktop.addEventListener("change", showInspector)
     return () => desktop.removeEventListener("change", showInspector)
   }, [inspecting])
@@ -770,13 +774,22 @@ export default function Issues() {
           >
             {details}
           </aside>
-          <Drawer driver="pointer" open={inspecting} onOpenChange={inspect}>
+          <Drawer
+            driver="pointer"
+            open={inspecting}
+            onOpenChange={inspect}
+            onOpenChangeComplete={(open) => {
+              // Return after the inspector has released the inert queue.
+              if (!open && matchMedia("(min-width: 48rem)").matches)
+                queueMicrotask(() =>
+                  returnTarget()?.focus({ preventScroll: true })
+                )
+            }}
+          >
             <DrawerContent
               className="h-dvh"
               initialFocus="content"
-              finalFocus={() =>
-                document.getElementById("row-" + id) ?? searchBox.current
-              }
+              finalFocus={returnTarget}
               showCloseButton
             >
               <DrawerHeader>
