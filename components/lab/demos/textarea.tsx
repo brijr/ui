@@ -62,7 +62,11 @@ export default function TextareaDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Sizing" layout="stack">
+      <Demo
+        title="Sizing"
+        layout="stack"
+        note="Paste several lines, then clear them. The growing fields scroll once they reach their limit."
+      >
         <Case
           label="field-sizing-content · long value grows"
           className="w-full max-w-sm"

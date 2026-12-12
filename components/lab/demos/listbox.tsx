@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import * as React from "react"
 import {
   ArchiveIcon,
@@ -302,7 +303,22 @@ export default function ListboxDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Content">
+      <Demo
+        title="Content"
+        note={
+          <>
+            Try the Starred filter in{" "}
+            <Link
+              href="/screens/files"
+              className="underline underline-offset-4"
+            >
+              Files
+            </Link>{" "}
+            and search for a missing file. The listboxResultsRef on the parent
+            follows the switch to an empty state.
+          </>
+        }
+      >
         <Case label="ListboxGroup · ListboxSeparator" className="w-56">
           <Listbox multiple defaultValue={["banana"]} aria-label="Produce">
             {produce.map((group, index) => (

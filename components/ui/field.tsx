@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   Field as FieldPrimitive,
@@ -10,8 +12,13 @@ import {
   FieldSet as FieldSetPrimitive,
   useFieldControl,
 } from "@ui-sdk/react/field"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import { cn } from "cn"
+import { layoutMotion } from "@/lib/layout-motion"
 
 function FieldSet({
   className,
@@ -59,6 +66,8 @@ function FieldGroup({
   )
 }
 
+const moveField = layoutMotion("field-error")
+
 function Field({
   className,
   orientation = "vertical",
@@ -75,7 +84,7 @@ function Field({
         "group/field flex min-w-0 flex-col gap-1.5 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:items-start data-[orientation=horizontal]:gap-2 data-[orientation=horizontal]:[&>:is([data-slot=checkbox],[data-slot=radio],[data-slot=switch][data-size=sm])]:mt-px data-[orientation=horizontal]:has-[>[data-slot=switch][data-size=default]]:[&>:is([data-slot=field-label],[data-slot=field-content])]:pt-0.5",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: moveField }, props)}
     />
   )
 }

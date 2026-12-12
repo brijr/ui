@@ -137,6 +137,8 @@ Use foreground for content, muted foreground for secondary information. Brand ma
 
 Use state timing for hover and press, popup timing for floating controls, overlay timing for modal surfaces and layout timing for resizing. Keep focus immediate. Name transitioned properties, put movement behind `motion-safe:` and retain short fades. A state should survive forced colors without depending on a shadow.
 
+When content grows or shrinks after an action, keep the top edge in place. Move the remaining rows and the content below them together, including the gap that disappears with the last row. Use `--duration-layout` with `--easing-move` on the smallest enclosing control. Move focus immediately and skip the travel under reduced motion.
+
 ## Finish the interaction
 
 Watch the first frame of a press, the middle of the movement and the release. A button yields on contact and eases back. A selection control acknowledges the press before it commits the value. Keep its hit area still. A second press takes over from the current position. A drag or arrow key takes control immediately. Under reduced motion, swap icons with opacity alone.

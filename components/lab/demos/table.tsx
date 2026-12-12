@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { MoreHorizontalIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -257,7 +258,22 @@ export default function TableDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Empty" layout="stack">
+      <Demo
+        title="Empty"
+        layout="stack"
+        note={
+          <>
+            Filter by payment status in{" "}
+            <Link
+              href="/screens/records"
+              className="underline underline-offset-4"
+            >
+              Records
+            </Link>{" "}
+            to see the table adjust to fewer rows.
+          </>
+        }
+      >
         <Case label="no rows" className="w-full max-w-lg">
           <Table>
             <TableHeader>

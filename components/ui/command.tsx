@@ -1,4 +1,7 @@
+"use client"
+
 import * as React from "react"
+import { mergeProps } from "@ui-sdk/react/primitive"
 import {
   Command as CommandPrimitive,
   CommandEmpty as CommandEmptyPrimitive,
@@ -17,6 +20,7 @@ import {
 } from "@ui-sdk/react/command"
 import { SearchIcon } from "lucide-react"
 import { cn } from "cn"
+import { layoutMotion } from "@/lib/layout-motion"
 import {
   DialogClose,
   DialogContent,
@@ -24,6 +28,8 @@ import {
   DialogOverlay,
   DialogTitle,
 } from "@/components/ui/dialog"
+
+const moveCommand = layoutMotion("command-item")
 
 function Command({
   className,
@@ -41,7 +47,7 @@ function Command({
         "flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground data-[variant=outline]:border data-[variant=outline]:has-[input:focus-visible]:border-ring data-[variant=outline]:has-[input:focus-visible]:ring-3 data-[variant=outline]:has-[input:focus-visible]:ring-ring/50",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: moveCommand }, props)}
     />
   )
 }

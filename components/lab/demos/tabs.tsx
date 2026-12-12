@@ -315,7 +315,11 @@ export default function TabsDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Content" layout="stack">
+      <Demo
+        title="Content"
+        layout="stack"
+        note="Switch between Terms and Privacy. The list stays put as the panel changes height."
+      >
         <Case label="long panel" className="w-full max-w-md">
           <Tabs defaultValue="terms" className="w-full">
             <TabsList aria-label="Legal">

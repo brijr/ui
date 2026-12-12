@@ -2,9 +2,14 @@
 
 import * as React from "react"
 import { Input as InputPrimitive } from "@ui-sdk/react/input"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import { Textarea as TextareaPrimitive } from "@ui-sdk/react/textarea"
 import { cn } from "cn"
+import { resizeText } from "@/lib/layout-motion"
 import { Button } from "@/components/ui/button"
 import {
   inputGroupClassName,
@@ -65,7 +70,7 @@ function InputGroupTextarea({
         "h-auto min-h-16 resize-none py-2 not-[[rows]]:field-sizing-content not-[[rows]]:max-h-64",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: resizeText }, props)}
     />
   )
 }

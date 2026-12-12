@@ -1,4 +1,7 @@
+"use client"
+
 import * as React from "react"
+import { mergeProps } from "@ui-sdk/react/primitive"
 import {
   Listbox as ListboxPrimitive,
   ListboxGroup,
@@ -13,13 +16,19 @@ import {
 } from "@ui-sdk/react/listbox"
 import { CheckIcon } from "lucide-react"
 import { cn } from "cn"
+import { layoutMotion } from "@/lib/layout-motion"
+
+const moveListbox = layoutMotion("listbox-item")
+
+/** Put this ref on the stable region that swaps a Listbox for its empty state. */
+const listboxResultsRef = layoutMotion("listbox")
 
 function Listbox<T = string, Multiple extends boolean | undefined = false>(
   props: ListboxProps<T, Multiple> & { className?: string }
 ) {
   return (
     <ListboxPrimitive<T, Multiple>
-      {...props}
+      {...(mergeProps({ ref: moveListbox }, props) as typeof props)}
       className={cn(
         // Options take focus, so the box draws the ring for the one inside.
         "group/listbox flex w-full min-w-0 scroll-py-1 flex-col gap-px overflow-y-auto overscroll-contain rounded-lg border border-input bg-transparent p-1 text-base transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 aria-invalid:has-focus-visible:ring-destructive/60 data-readonly:bg-muted/50 data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overflow-y-hidden dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:aria-invalid:has-focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-fine:text-sm data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80",
@@ -150,6 +159,7 @@ export {
   ListboxItemIcon,
   ListboxItemIndicator,
   ListboxSeparator,
+  listboxResultsRef,
   createListboxController,
   type ListData,
 }

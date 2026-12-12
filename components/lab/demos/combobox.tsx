@@ -392,7 +392,7 @@ export default function ComboboxDemo() {
       <Demo
         title="Multiple"
         layout="stack"
-        note="Backspace removes the last chip. Arrow keys move between chips."
+        note="Choose enough options for a second line. Backspace removes the last chip. Arrow keys move between chips."
       >
         <Case label="chips" className="w-full max-w-sm">
           <Combobox multiple defaultValue={["fr", "jp"]} itemToLabel={toLabel}>

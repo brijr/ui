@@ -467,7 +467,7 @@ export default function FieldDemo() {
       <Demo
         title="Native validation"
         layout="stack"
-        note="Press Save with the form empty. Each control turns invalid, its error shows and the first one takes focus. Errors clear as you fix them."
+        note="Press Save with the form empty. The first invalid control takes focus as the fields make room for errors. Fix each value to close the gap."
       >
         <NativeValidationForm />
       </Demo>

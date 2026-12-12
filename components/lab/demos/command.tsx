@@ -219,7 +219,7 @@ export default function CommandDemo() {
       <Demo
         title="Inline"
         layout="stack"
-        note="The dialog supplies its own edge. Use outline on the page. Try the same commands on touch to compare row heights."
+        note="Use outline on the page. Type “prof” and clear the search. The input stays in place as the results resize."
       >
         <Case label="all parts" className="w-full max-w-md">
           <Command variant="outline">

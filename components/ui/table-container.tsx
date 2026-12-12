@@ -1,6 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { layoutMotion } from "@/lib/layout-motion"
+
+const moveRows = layoutMotion("table-row")
 
 /** Whether the element scrolls. `ref` goes on it. */
 function useScrolls() {
@@ -15,7 +18,11 @@ function useScrolls() {
     )
     resize.observe(el)
     for (const child of el.children) resize.observe(child)
-    return () => resize.disconnect()
+    const cleanup = moveRows(el)
+    return () => {
+      resize.disconnect()
+      cleanup?.()
+    }
   }, [])
   return { scrolls, ref }
 }

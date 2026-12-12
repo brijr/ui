@@ -265,23 +265,27 @@ export default function Records() {
                 </TableRow>
               )
             })}
+            {!rows.length && (
+              <TableRow>
+                <TableCell colSpan={6} className="whitespace-normal">
+                  <div className="flex flex-col items-start gap-3 py-3.5">
+                    <p>No invoices match these filters.</p>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        setQuery("")
+                        setStatus("All")
+                        input.current?.focus()
+                      }}
+                    >
+                      Clear filters
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
-        {!rows.length && (
-          <div className="flex flex-col items-start gap-3 py-6">
-            <p>No invoices match these filters.</p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setQuery("")
-                setStatus("All")
-                input.current?.focus()
-              }}
-            >
-              Clear filters
-            </Button>
-          </div>
-        )}
         <div
           role="status"
           className="flex items-baseline justify-between gap-4 border-t px-2.5 pt-4 tabular-nums"

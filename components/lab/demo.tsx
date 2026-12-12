@@ -1,8 +1,15 @@
+import { resizeText } from "@/lib/layout-motion"
 import { cn } from "@/lib/utils"
 
 import s from "./page.module.css"
 import { LabSection } from "./section"
 import { usePressReady } from "./use-press-ready"
+
+function watchOutputs(node: HTMLDivElement | null) {
+  if (!node) return
+  const cleanups = Array.from(node.querySelectorAll("output"), resizeText)
+  return () => cleanups.forEach((stop) => stop?.())
+}
 
 /**
  * One section of a component page: a title over its specimens. `row` wraps specimens side by side; `stack` gives each one the
@@ -31,6 +38,7 @@ export function Demo({
         </p>
       ) : null}
       <div
+        ref={watchOutputs}
         data-lab-press="demo"
         className={cn(
           s.spanAll,

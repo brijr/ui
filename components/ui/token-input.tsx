@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@ui-sdk/react/primitive"
 import {
   TokenInput as TokenInputPrimitive,
   TokenInputEditor as TokenInputEditorPrimitive,
@@ -29,6 +30,7 @@ import {
 import { type VariantProps } from "class-variance-authority"
 import { XIcon } from "lucide-react"
 import { cn } from "cn"
+import { layoutMotion } from "@/lib/layout-motion"
 import { badgeVariants } from "@/components/ui/badge"
 
 /**
@@ -57,6 +59,8 @@ function defaultRenderToken(token: Token) {
   )
 }
 
+const moveTokenInputEditor = layoutMotion("token-input-host")
+
 /**
  * The box people type in. It grows with its text, up to a height that then
  * scrolls. A `Field` names it; without one, pass `aria-label`.
@@ -75,10 +79,10 @@ function TokenInputEditor({
   return (
     <TokenInputEditorPrimitive
       className={cn(
-        "relative block max-h-40 min-h-9 w-full min-w-0 overflow-y-auto rounded-lg border border-input bg-transparent px-3 py-1.5 text-base/6 break-words whitespace-pre-wrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/60 data-empty:before:pointer-events-none data-empty:before:absolute data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] data-readonly:bg-muted/50 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-fine:text-sm/6 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_[data-token-index]>span:first-child]:mx-px [&_[data-token-index]>span:first-child]:inline-flex [&_[data-token-index]>span:first-child]:h-5.5 [&_[data-token-index]>span:first-child]:max-w-60 [&_[data-token-index]>span:first-child]:items-center [&_[data-token-index]>span:first-child]:truncate [&_[data-token-index]>span:first-child]:rounded-4xl [&_[data-token-index]>span:first-child]:border [&_[data-token-index]>span:first-child]:border-transparent [&_[data-token-index]>span:first-child]:bg-secondary [&_[data-token-index]>span:first-child]:ps-2 data-token-icons:[&_[data-token-index]>span:first-child]:ps-6 [&_[data-token-index]>span:first-child]:pe-5.5 [&_[data-token-index]>span:first-child]:align-middle [&_[data-token-index]>span:first-child]:text-xs [&_[data-token-index]>span:first-child]:text-secondary-foreground data-readonly:[&_[data-token-index]>span:first-child]:pe-2 pointer-coarse:[&_[data-token-index]>span:first-child]:pe-7.5 data-disabled:[&_[data-token-index]>span:first-child]:pe-2",
+        "relative block max-h-40 min-h-9 w-full min-w-0 overflow-y-auto rounded-lg border border-input bg-transparent px-3 py-1.5 text-base/6 break-words whitespace-pre-wrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/60 data-empty:before:pointer-events-none data-empty:before:absolute data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] data-readonly:bg-muted/50 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-fine:text-sm/6 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_[data-token-index]>span:first-child]:mx-px [&_[data-token-index]>span:first-child]:inline-flex [&_[data-token-index]>span:first-child]:h-5.5 [&_[data-token-index]>span:first-child]:max-w-60 [&_[data-token-index]>span:first-child]:items-center [&_[data-token-index]>span:first-child]:truncate [&_[data-token-index]>span:first-child]:rounded-4xl [&_[data-token-index]>span:first-child]:border [&_[data-token-index]>span:first-child]:border-transparent [&_[data-token-index]>span:first-child]:bg-secondary [&_[data-token-index]>span:first-child]:ps-2 [&_[data-token-index]>span:first-child]:pe-5.5 [&_[data-token-index]>span:first-child]:align-middle [&_[data-token-index]>span:first-child]:text-xs [&_[data-token-index]>span:first-child]:text-secondary-foreground data-readonly:[&_[data-token-index]>span:first-child]:pe-2 data-token-icons:[&_[data-token-index]>span:first-child]:ps-6 pointer-coarse:[&_[data-token-index]>span:first-child]:pe-7.5 data-disabled:[&_[data-token-index]>span:first-child]:pe-2",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: moveTokenInputEditor }, props)}
     />
   )
 }

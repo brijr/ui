@@ -55,6 +55,7 @@
       "description": "Give a form control a visible label, optional help and an associated error message.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/layout-motion"],
       "files": [
         {
           "path": "field.tsx",
@@ -69,6 +70,7 @@
       "description": "A multiline text field.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/layout-motion"],
       "files": [
         {
           "path": "textarea.tsx",
@@ -509,6 +511,7 @@
       "description": "An always-visible list for choosing one option or several, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/layout-motion"],
       "files": [
         {
           "path": "listbox.tsx",
@@ -565,6 +568,7 @@
       "description": "Compare records across columns. Use row headers for identity and align numeric headings, values and totals on one end edge.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/layout-motion"],
       "files": [
         {
           "path": "table.tsx",
@@ -583,6 +587,7 @@
       "description": "Toggle between related panels, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
+      "registryDependencies": ["brijr/ui/layout-motion"],
       "files": [
         {
           "path": "tabs.tsx",
@@ -665,7 +670,7 @@
       "description": "A searchable select, single or multiple, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "registryDependencies": ["brijr/ui/input"],
+      "registryDependencies": ["brijr/ui/input", "brijr/ui/layout-motion"],
       "files": [
         {
           "path": "combobox.tsx",
@@ -695,7 +700,7 @@
       "description": "A filterable list of actions, for a command palette, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
-      "registryDependencies": ["brijr/ui/dialog"],
+      "registryDependencies": ["brijr/ui/dialog", "brijr/ui/layout-motion"],
       "files": [
         {
           "path": "command.tsx",
@@ -789,7 +794,7 @@
         "cn",
         "lucide-react"
       ],
-      "registryDependencies": ["brijr/ui/button"],
+      "registryDependencies": ["brijr/ui/button", "brijr/ui/layout-motion"],
       "files": [
         {
           "path": "file-input.tsx",
@@ -947,7 +952,7 @@
         "cn",
         "lucide-react"
       ],
-      "registryDependencies": ["brijr/ui/badge"],
+      "registryDependencies": ["brijr/ui/badge", "brijr/ui/layout-motion"],
       "files": [
         {
           "path": "token-input.tsx",
@@ -962,7 +967,11 @@
       "description": "One box around an input or textarea, its addons and buttons, built on UI SDK.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn"],
-      "registryDependencies": ["brijr/ui/button", "brijr/ui/input"],
+      "registryDependencies": [
+        "brijr/ui/button",
+        "brijr/ui/input",
+        "brijr/ui/layout-motion"
+      ],
       "files": [
         {
           "path": "input-group.tsx",
@@ -1066,7 +1075,8 @@
         "brijr/ui/button",
         "brijr/ui/file-input",
         "brijr/ui/input",
-        "brijr/ui/spinner"
+        "brijr/ui/spinner",
+        "brijr/ui/layout-motion"
       ],
       "files": [
         {

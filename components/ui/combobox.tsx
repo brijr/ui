@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@ui-sdk/react/primitive"
 import {
   Combobox,
   ComboboxChip as ComboboxChipPrimitive,
@@ -33,6 +34,7 @@ import {
 import { useFieldControl } from "@ui-sdk/react/field"
 import { CheckIcon, ChevronDownIcon, SearchIcon, XIcon } from "lucide-react"
 import { cn } from "cn"
+import { layoutMotion } from "@/lib/layout-motion"
 import {
   inputClassName,
   inputGroupButtonClassName,
@@ -268,6 +270,10 @@ function useComboboxPopup({
   }
 }
 
+const moveComboboxChips = layoutMotion("combobox-chip", {
+  moving: ":scope > [data-slot=combobox-chip]",
+})
+
 /** The box for a multiple combobox: its chips and a `ComboboxChipsInput`. */
 function ComboboxChips({
   className,
@@ -282,7 +288,7 @@ function ComboboxChips({
         "h-auto min-h-9 flex-wrap gap-1 px-1.25 py-1 has-data-[slot=combobox-chips-overflow]:flex-nowrap has-data-[slot=combobox-chips-overflow]:overflow-hidden has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:shrink-0 pointer-coarse:gap-2",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: moveComboboxChips }, props)}
     />
   )
 }

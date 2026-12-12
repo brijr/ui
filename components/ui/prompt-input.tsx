@@ -7,7 +7,11 @@ import {
   FileInputDropzone as FileInputDropzonePrimitive,
   FileInputTrigger as FileInputTriggerPrimitive,
 } from "@ui-sdk/react/file-input"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import {
   Textarea as TextareaPrimitive,
   createInputController,
@@ -15,6 +19,7 @@ import {
 import { type VariantProps } from "class-variance-authority"
 import { ArrowUpIcon, PaperclipIcon, SquareIcon } from "lucide-react"
 import { cn } from "cn"
+import { resizeText } from "@/lib/layout-motion"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { FileInputItem, FileInputList } from "@/components/ui/file-input"
 import { inputGroupClassName } from "@/components/ui/input"
@@ -301,7 +306,7 @@ function PromptInputTextarea({
         "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-fine:text-sm",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: resizeText }, props)}
     />
   )
 }

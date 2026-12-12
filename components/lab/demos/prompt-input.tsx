@@ -109,7 +109,7 @@ export default function PromptInputDemo() {
       <Demo
         title="Attachments"
         layout="stack"
-        note="Drop or paste files on the box, or choose them."
+        note="Drop, paste or choose files. Remove an attachment to move the message and its controls up together."
       >
         <Case label="attachments" className="w-full max-w-xl">
           <PromptInput attachments />
@@ -127,7 +127,7 @@ export default function PromptInputDemo() {
             }}
             onFilesChange={() => setRejected("")}
           />
-          <p className="text-sm text-destructive">{rejected}</p>
+          <output className="text-sm text-destructive">{rejected}</output>
         </Case>
         <Case label="with files" className="w-full max-w-xl">
           <PromptInput

@@ -276,6 +276,8 @@ Run `bun run test:ui tests/stability.spec.ts` to isolate layout shifts. It holds
 
 Run `bun run test:ui tests/early-press.spec.ts` to press the server-rendered controls while external scripts are held back. The lab retains only the latest eligible press for up to two seconds. Navigation, header and demo each take over when they mount. Escape or a newer action cancels the pending press. The opt-in list lives in `components/lab/early-press.tsx`. The kit ships without this lab script.
 
+Run `bun run test:ui tests/layout-motion.spec.ts --browser all` for changes in height after an action. The tests stretch the timing token and seek to intermediate frames to check moving rows, the last gap, nested errors, interruptions, scroll position and reduced motion.
+
 Run `bun run test:ui tests/interaction.spec.ts` for first-frame press feedback, interrupted glides, reduced motion, late responses and changing mobile labels. The press test samples computed styles at the next animation frame. Inspect recorded pixels separately for flashes and alignment.
 
 Run the narrow layout checks in WebKit too. After `bunx playwright install webkit`, use `bun run test:ui --browser webkit --grep "narrow layouts"`. This covers the chart before hydration, regular table headers, invoice amounts inside the scroll container, separate pagination targets and the intrinsic sizing of calendar grids and long page numbers in RTL.

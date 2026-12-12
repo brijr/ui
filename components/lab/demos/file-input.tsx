@@ -46,7 +46,7 @@ export default function FileInputDemo() {
       <Demo
         title="Default"
         layout="stack"
-        note="Empty, it renders a drop zone with a trigger, then the files. Drop, paste or choose some."
+        note="Drop, paste or choose files. Remove the first file with × or Delete, then remove the last to return focus to the trigger."
       >
         <Case label="multiple" className="w-full max-w-md">
           <FileInput multiple />

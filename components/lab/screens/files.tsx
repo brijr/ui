@@ -19,7 +19,11 @@ import {
   LightboxTrigger,
   LightboxCaption,
 } from "@/components/ui/lightbox"
-import { Listbox, ListboxItem } from "@/components/ui/listbox"
+import {
+  Listbox,
+  ListboxItem,
+  listboxResultsRef,
+} from "@/components/ui/listbox"
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -105,7 +109,10 @@ export default function Files() {
           <SegmentedControlItem value="Starred">Starred</SegmentedControlItem>
         </SegmentedControl>
       </header>
-      <div className="grid items-start gap-6 md:grid-cols-5 md:gap-8">
+      <div
+        ref={listboxResultsRef}
+        className="grid items-start gap-6 md:grid-cols-5 md:gap-8"
+      >
         <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
           <InputGroup>
             <InputGroupAddon>
@@ -120,57 +127,59 @@ export default function Files() {
               onValueChange={setQuery}
             />
           </InputGroup>
-          {file ? (
-            <Listbox
-              aria-label="Files"
-              activation="automatic"
-              value={file.name}
-              onValueChange={(value) => value && setSelection(value)}
-              className="max-h-64 md:max-h-none"
-            >
-              {visible.map((item) => {
-                const url = `/lab/art/${item.name}.jpg`
-                return (
-                  <ListboxItem
-                    key={item.name}
-                    value={item.name}
-                    aria-label={`${item.name}.jpg${stars.includes(item.name) ? ", starred" : ""}`}
-                  >
-                    <ThemedImage
-                      light={url}
-                      dark={url}
-                      width={28}
-                      height={28}
-                      className="size-7 shrink-0 object-cover"
-                      alt=""
-                    />
-                    <span className="flex min-w-0 flex-1">
-                      <span className="truncate">{item.name}</span>
-                      <span className="shrink-0 text-muted-foreground">
-                        .jpg
-                      </span>
-                    </span>
-                    {stars.includes(item.name) && <StarIcon aria-hidden />}
-                  </ListboxItem>
-                )
-              })}
-            </Listbox>
-          ) : (
-            <div className="flex flex-col items-start gap-3 py-6">
-              <p>{query ? "No matching files." : "No starred files yet."}</p>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setFilter("All")
-                  setQuery("")
-                  search.current?.focus()
-                }}
+          <div ref={listboxResultsRef} className="min-w-0">
+            {file ? (
+              <Listbox
+                aria-label="Files"
+                activation="automatic"
+                value={file.name}
+                onValueChange={(value) => value && setSelection(value)}
+                className="max-h-64 md:max-h-none"
               >
-                Show all files
-              </Button>
-            </div>
-          )}
+                {visible.map((item) => {
+                  const url = `/lab/art/${item.name}.jpg`
+                  return (
+                    <ListboxItem
+                      key={item.name}
+                      value={item.name}
+                      aria-label={`${item.name}.jpg${stars.includes(item.name) ? ", starred" : ""}`}
+                    >
+                      <ThemedImage
+                        light={url}
+                        dark={url}
+                        width={28}
+                        height={28}
+                        className="size-7 shrink-0 object-cover"
+                        alt=""
+                      />
+                      <span className="flex min-w-0 flex-1">
+                        <span className="truncate">{item.name}</span>
+                        <span className="shrink-0 text-muted-foreground">
+                          .jpg
+                        </span>
+                      </span>
+                      {stars.includes(item.name) && <StarIcon aria-hidden />}
+                    </ListboxItem>
+                  )
+                })}
+              </Listbox>
+            ) : (
+              <div className="flex flex-col items-start gap-3 py-6">
+                <p>{query ? "No matching files." : "No starred files yet."}</p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setFilter("All")
+                    setQuery("")
+                    search.current?.focus()
+                  }}
+                >
+                  Show all files
+                </Button>
+              </div>
+            )}
+          </div>
           <p
             role="status"
             className="text-xs text-muted-foreground tabular-nums"

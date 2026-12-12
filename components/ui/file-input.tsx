@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@ui-sdk/react/primitive"
 import {
   FileInput as FileInputPrimitive,
   FileInputDropzone as FileInputDropzonePrimitive,
@@ -15,6 +16,7 @@ import {
 import { type VariantProps } from "class-variance-authority"
 import { FileIcon, UploadIcon, XIcon } from "lucide-react"
 import { cn } from "cn"
+import { layoutMotion } from "@/lib/layout-motion"
 import { buttonVariants } from "@/components/ui/button"
 
 /** Whether the input around a part takes several files. The SDK's state leaves it out. */
@@ -109,6 +111,12 @@ function FileInputDropzone({
   )
 }
 
+const moveFileInputList = layoutMotion("file-input-item", {
+  parent: true,
+  moving:
+    "[data-slot=file-input-item], :scope > [data-slot=textarea], :scope > [data-slot=prompt-input-footer]",
+})
+
 /** One item for each file. Its child is the item, rendered once per file. */
 function FileInputList({
   className,
@@ -125,7 +133,7 @@ function FileInputList({
         "flex w-full min-w-0 flex-col gap-1 not-has-data-[slot=file-input-item]:hidden",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: moveFileInputList }, props)}
     >
       {children ?? <FileInputItem />}
     </FileInputListPrimitive>

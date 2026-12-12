@@ -84,7 +84,11 @@ export default function InputGroupDemo() {
         </Case>
       </Demo>
 
-      <Demo title="Textarea and block addons" layout="stack">
+      <Demo
+        title="Textarea and block addons"
+        layout="stack"
+        note="Paste a few lines to see the bottom row follow the text."
+      >
         <Case label="block-end" className="w-full max-w-md">
           <InputGroup>
             <InputGroupTextarea

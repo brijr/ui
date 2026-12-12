@@ -1,4 +1,7 @@
+"use client"
+
 import * as React from "react"
+import { mergeProps } from "@ui-sdk/react/primitive"
 import {
   Tabs as TabsPrimitive,
   TabsIndicator as TabsIndicatorPrimitive,
@@ -8,6 +11,9 @@ import {
   createTabsController,
 } from "@ui-sdk/react/tabs"
 import { cn } from "cn"
+import { layoutMotion } from "@/lib/layout-motion"
+
+const moveTabs = layoutMotion("tabs-panel")
 
 function Tabs<T extends string = string>({
   className,
@@ -21,7 +27,7 @@ function Tabs<T extends string = string>({
         "flex max-w-full min-w-0 flex-col gap-2 data-[orientation=vertical]:flex-row data-[orientation=vertical]:items-start",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: moveTabs }, props)}
     />
   )
 }
