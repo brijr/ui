@@ -144,6 +144,18 @@ html:has(.screen) {
   padding-block: env(safe-area-inset-top) var(--reference-clearance);
 }
 
+/* Size the work area before laying out the panels. The controls have
+   their own space, so no content or focus target sits under the pills. */
+.workspace {
+  position: relative;
+  height: 100dvh;
+}
+
+html:has(.workspace) {
+  overscroll-behavior-y: none;
+  scroll-padding-bottom: 0;
+}
+
 .referenceBar {
   --inset: 1rem;
   bottom: calc(var(--inset) + env(safe-area-inset-bottom));
@@ -158,7 +170,7 @@ html:has(.screen) {
 }
 
 /* Let the page scroll between the two pills. */
-.referenceBar::before {
+.screen:not(.workspace) > .referenceBar::before {
   content: "";
   position: fixed;
   z-index: -1;

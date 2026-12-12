@@ -399,3 +399,75 @@ test("the pills stay in place as the document scrolls and keep the middle clear"
   await expect(page).toHaveURL(/screens\/photos$/)
   await expect(page.locator("main h1")).toBeInViewport()
 })
+
+test("the first docs chapter fits a laptop without displacing the frame", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1284, height: 898 })
+  await visit(page, "docs")
+  const chapter = page.getByRole("region", { name: "Chapter", exact: true })
+  const next = chapter.getByRole("link", { name: "Installation" })
+  await expect(next).toBeInViewport({ ratio: 1 })
+  expect(
+    await chapter.evaluate((el) => el.scrollHeight - el.clientHeight)
+  ).toBe(0)
+  await chapter.hover()
+  await page.mouse.wheel(0, 750)
+  await page.evaluate(() =>
+    window.scrollTo(0, document.documentElement.scrollHeight)
+  )
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+  await expect(page.getByLabel("Search docs")).toBeInViewport({ ratio: 1 })
+})
+
+test("long chapters scroll independently and navigation reveals the new title", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1080, height: 640 })
+  await visit(page, "docs")
+  const chapter = page.getByRole("region", { name: "Chapter", exact: true })
+  const fixed = page.locator(
+    'main header, nav[aria-label="Chapters"], aside[aria-label="Playground"], nav[aria-label="Screen references"]'
+  )
+  const positions = () =>
+    fixed.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top))
+  const before = await positions()
+  expect(before).toHaveLength(4)
+  await chapter.press("End")
+  await expect
+    .poll(() => chapter.evaluate((el) => el.scrollTop))
+    .toBeGreaterThan(100)
+  const next = chapter.getByRole("link", { name: "Installation" })
+  await expect(next).toBeInViewport({ ratio: 1 })
+  expect(await positions()).toEqual(before)
+  await next.click()
+  await expect(
+    page.getByRole("heading", { name: "Installation", level: 1 })
+  ).toBeInViewport({ ratio: 1 })
+  expect(await positions()).toEqual(before)
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+test("the editor, docs, queue and conversation keep the document at viewport height", async ({
+  page,
+}) => {
+  for (const name of ["docs", "photos", "issues", "agent"]) {
+    await page.goto("/screens/" + name)
+    for (const [width, height] of [
+      [1024, 590],
+      [820, 768],
+      [320, 640],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height })
+      const overflow = await page.evaluate(() => {
+        const root = document.documentElement
+        return [
+          root.scrollWidth - root.clientWidth,
+          root.scrollHeight - root.clientHeight,
+        ]
+      })
+      expect(overflow, name + " at " + width).toEqual([0, 0])
+    }
+  }
+})

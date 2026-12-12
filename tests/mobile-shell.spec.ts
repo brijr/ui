@@ -147,3 +147,24 @@ test("changing a filtered ticket keeps its details until dismissal", async ({
   await expect(row).toHaveCount(0)
   await expect(page.getByLabel("Search issues")).toBeFocused()
 })
+
+test("on short phones the editor and queue make room for the last control", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto("/screens/photos")
+  const crop = page.getByRole("radio", { name: "4:5" })
+  await crop.tap()
+  await expect(crop).toBeChecked()
+  await expect(
+    page.getByRole("button", { name: "Library", exact: true })
+  ).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+  await page.setViewportSize({ width: 568, height: 320 })
+  await page.goto("/screens/issues")
+  await page.getByRole("button", { name: /Document local fixtures/ }).tap()
+  await expect(
+    page.getByRole("dialog", { name: "Issue details" })
+  ).toBeVisible()
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})

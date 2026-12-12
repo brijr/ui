@@ -72,6 +72,8 @@ export default async function Screen(props: Props) {
   const { name, title } = screen
   const index = screens.indexOf(screen)
   const next = screens[(index + 1) % screens.length]
+  // These workspaces own their scroll areas. Editorial pages use the document.
+  const workspace = ["agent", "docs", "issues", "photos"].includes(name)
   const View = views[name]
   const code = await readScreenSource(name)
 
@@ -80,7 +82,7 @@ export default async function Screen(props: Props) {
       className={cn(
         s.screen,
         "flex flex-col",
-        name === "agent" ? "h-dvh min-h-96" : "min-h-dvh"
+        workspace ? s.workspace : "min-h-dvh"
       )}
     >
       <nav

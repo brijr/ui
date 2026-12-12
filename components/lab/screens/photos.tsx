@@ -643,7 +643,7 @@ export default function Photos() {
         value={query}
         onValueChange={setQuery}
       />
-      <div className="relative min-h-18 lg:min-h-96 lg:flex-1">
+      <div className="relative min-h-18 lg:flex-1">
         <div
           className="grid grid-cols-3 gap-2 p-1 md:flex md:h-18 md:overflow-x-auto lg:absolute lg:inset-0 lg:h-auto lg:flex-col lg:overflow-y-auto"
           onKeyDown={(e) => {
@@ -726,8 +726,8 @@ export default function Photos() {
     </aside>
   )
   return (
-    <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col text-sm">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-3 py-3 md:p-4">
+    <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-3 py-3 md:p-4">
         <div className="md:hidden">
           <Drawer open={browsing} onOpenChange={browse}>
             <DrawerTrigger render={<Button size="sm" variant="outline" />}>
@@ -786,12 +786,12 @@ export default function Photos() {
           </p>
         )}
       </AutoHeight>
-      <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
-        <div className="hidden min-w-0 md:flex md:flex-col lg:shrink-0 lg:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:flex-row lg:overflow-visible">
+        <div className="hidden min-w-0 md:flex md:shrink-0 md:flex-col lg:flex-row lg:overflow-y-auto lg:overscroll-contain">
           {collection}
         </div>
         <div className="flex min-w-0 flex-1 flex-col md:flex-row">
-          <div className="top-0 z-10 flex min-w-0 flex-col bg-background md:z-auto md:flex-1 max-md:portrait:sticky">
+          <div className="top-0 z-10 flex min-w-0 flex-col bg-background md:z-auto md:flex-1 lg:overflow-y-auto lg:overscroll-contain max-md:portrait:[@media(height>=40rem)]:sticky">
             <div className="flex items-center gap-2 p-3 pointer-coarse:gap-3">
               <Button
                 variant="ghost"
@@ -893,7 +893,7 @@ export default function Photos() {
           </div>
           <aside
             aria-label="Adjustments"
-            className="flex w-full shrink-0 flex-col gap-4 border-t p-4 md:w-64 md:border-s md:border-t-0"
+            className="flex w-full shrink-0 flex-col gap-4 border-t p-4 md:w-64 md:border-s md:border-t-0 lg:overflow-y-auto lg:overscroll-contain"
           >
             <div className="flex items-center justify-between gap-2">
               <h2 className="flex items-center gap-1.5">

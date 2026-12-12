@@ -561,8 +561,8 @@ export default function Issues() {
     </AutoHeight>
   )
   return (
-    <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col text-sm">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
+    <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b p-4">
         <div className="flex items-center gap-2">
           <Layers3Icon className="size-5" />
           <span className="hidden sm:inline">Relay &nbsp; /</span>
@@ -600,10 +600,10 @@ export default function Issues() {
           />
         </div>
       </header>
-      <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:flex-row">
         <aside
           aria-label="Filter issues"
-          className="hidden w-48 shrink-0 flex-col gap-6 border-e p-3 lg:flex"
+          className="hidden w-48 shrink-0 flex-col gap-6 overflow-y-auto overscroll-contain border-e p-3 lg:flex"
         >
           {[
             ["Queue", ["All issues", ...states]],
@@ -639,9 +639,9 @@ export default function Issues() {
             </div>
           ))}
         </aside>
-        <div className="grid min-w-0 flex-1 md:grid-cols-12">
-          <div className="min-w-0 md:col-span-7 md:border-e">
-            <div className="grid grid-cols-2 items-center gap-3 border-b p-4 min-[400px]:grid-cols-3 lg:flex">
+        <div className="grid min-h-0 min-w-0 flex-1 grid-rows-1 md:grid-cols-12">
+          <div className="relative flex min-w-0 flex-col overflow-y-auto overscroll-contain md:col-span-7 md:border-e">
+            <div className="grid shrink-0 grid-cols-2 items-center gap-3 border-b p-4 min-[400px]:grid-cols-3 lg:flex">
               <Input
                 ref={searchBox}
                 type="search"
@@ -679,60 +679,62 @@ export default function Issues() {
                 {rows.length} issues
               </span>
             </div>
-            <AutoHeight>
-              <div className="divide-y">
-                {rows.map((issue) => {
-                  const Priority = [
-                    SignalHighIcon,
-                    SignalMediumIcon,
-                    SignalLowIcon,
-                  ][priorities.indexOf(issue.priority)]
-                  return (
-                    <button
-                      type="button"
-                      key={issue.id}
-                      id={"row-" + issue.id}
-                      aria-pressed={issue === current}
-                      onClick={() => open(issue)}
-                      className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-start transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-pressed:bg-accent aria-pressed:inset-ring-1 aria-pressed:inset-ring-border"
-                    >
-                      <Status value={issue.status} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate">{issue.title}</span>
-                        <span className="mt-1 flex gap-2 text-xs text-muted-foreground">
-                          <span className="font-mono">{issue.id}</span>
-                          {issue.status}
-                          <span className="sm:hidden">{issue.agent}</span>
+            <div className="relative overscroll-contain [@media(height>=28rem)]:overflow-y-auto">
+              <AutoHeight>
+                <div className="divide-y">
+                  {rows.map((issue) => {
+                    const Priority = [
+                      SignalHighIcon,
+                      SignalMediumIcon,
+                      SignalLowIcon,
+                    ][priorities.indexOf(issue.priority)]
+                    return (
+                      <button
+                        type="button"
+                        key={issue.id}
+                        id={"row-" + issue.id}
+                        aria-pressed={issue === current}
+                        onClick={() => open(issue)}
+                        className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-start transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-pressed:bg-accent aria-pressed:inset-ring-1 aria-pressed:inset-ring-border"
+                      >
+                        <Status value={issue.status} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate">{issue.title}</span>
+                          <span className="mt-1 flex gap-2 text-xs text-muted-foreground">
+                            <span className="font-mono">{issue.id}</span>
+                            {issue.status}
+                            <span className="sm:hidden">{issue.agent}</span>
+                          </span>
                         </span>
-                      </span>
-                      <span className="hidden w-26 items-center gap-1.5 text-xs text-muted-foreground sm:flex">
-                        <AgentIcon name={issue.agent} />
-                        {issue.agent}
-                      </span>
-                      <Priority
-                        className="size-4 shrink-0"
-                        aria-label={issue.priority + " priority"}
-                      />
-                    </button>
-                  )
-                })}
-              </div>
-              {!current && (
-                <div className="flex flex-col items-center gap-3 p-8">
-                  <p>No issues match these filters.</p>
-                  <Button variant="outline" onClick={reset}>
-                    Clear filters
-                  </Button>
+                        <span className="hidden w-26 items-center gap-1.5 text-xs text-muted-foreground sm:flex">
+                          <AgentIcon name={issue.agent} />
+                          {issue.agent}
+                        </span>
+                        <Priority
+                          className="size-4 shrink-0"
+                          aria-label={issue.priority + " priority"}
+                        />
+                      </button>
+                    )
+                  })}
                 </div>
-              )}
-            </AutoHeight>
-            <p className="border-t px-4 py-3 text-xs text-muted-foreground">
-              Changes stay in this tab. Download the filtered queue as JSON.
-            </p>
+                {!current && (
+                  <div className="flex flex-col items-center gap-3 p-8">
+                    <p>No issues match these filters.</p>
+                    <Button variant="outline" onClick={reset}>
+                      Clear filters
+                    </Button>
+                  </div>
+                )}
+              </AutoHeight>
+              <p className="border-t px-4 py-3 text-xs text-muted-foreground">
+                Changes stay in this tab. Download the filtered queue as JSON.
+              </p>
+            </div>
           </div>
           <aside
             aria-label="Issue details"
-            className="hidden min-w-0 md:col-span-5 md:block"
+            className="relative hidden min-w-0 overflow-y-auto overscroll-contain md:col-span-5 md:block"
           >
             {details}
           </aside>

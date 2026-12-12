@@ -68,11 +68,11 @@ const pages = [
     description:
       "Route a support request to one of two tools. This agent runs locally, so you can inspect every decision without a model key.",
     heading: "Define the tools",
-    body: "A tool takes the request and returns a string. Give each function a name so you can tell which one ran.",
+    body: "Each tool returns a string. Its function name tells you which tool ran.",
     code: tools,
     second: "Choose a route",
     detail:
-      "Pass a router to agent. When the message contains the word “urgent”, the router selects page. Everything else goes to queue.",
+      "The router sends requests with the word “urgent” to page and the rest to queue.",
     example: usage,
   },
   {
@@ -235,7 +235,7 @@ function Playground() {
   }, [phase, busy])
   return (
     <aside
-      className="min-w-0 border-t p-5 lg:sticky lg:top-0 lg:border-t-0"
+      className="min-w-0 border-t p-5 lg:border-t-0"
       aria-label="Playground"
     >
       <div className="flex items-center justify-between gap-2">
@@ -370,10 +370,12 @@ export default function Docs() {
   )
   const page = pages.find((p) => p.id === hash) ?? pages[0]
   const index = pages.indexOf(page)
+  const header = React.useRef<HTMLElement>(null)
   const title = React.useRef<HTMLHeadingElement>(null)
   React.useLayoutEffect(() => {
     const heading = title.current
-    if (!heading || heading.getBoundingClientRect().top >= 0) return
+    const top = header.current?.getBoundingClientRect().bottom ?? 0
+    if (!heading || heading.getBoundingClientRect().top >= top) return
     heading.focus({ preventScroll: true })
     heading.scrollIntoView({
       block: "start",
@@ -455,8 +457,11 @@ export default function Docs() {
     </nav>
   )
   return (
-    <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col text-sm">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
+    <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
+      <header
+        ref={header}
+        className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-5 py-4"
+      >
         <div className="flex items-center gap-2 text-lg tracking-tight">
           <svg
             width="26"
@@ -493,8 +498,8 @@ export default function Docs() {
           </Button>
         </div>
       </header>
-      <div className="grid flex-1 md:grid-cols-12">
-        <div className="hidden border-e md:col-span-3 md:block xl:col-span-2">
+      <div className="relative grid min-h-0 flex-1 overflow-y-auto overscroll-contain md:grid-cols-12 lg:grid-rows-1 lg:overflow-visible">
+        <div className="hidden border-e md:col-span-3 md:block lg:overflow-y-auto lg:overscroll-contain xl:col-span-2">
           {chapters}
         </div>
         <div className="flex items-center justify-between gap-3 border-b px-4 py-3 md:hidden">
@@ -532,9 +537,14 @@ export default function Docs() {
             Playground
           </Button>
         </div>
-        <div className="min-w-0 md:col-span-9 lg:col-span-6 xl:col-span-7">
-          <article className="mx-auto max-w-2xl px-5 py-8 sm:px-8">
-            <div className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
+        <div
+          role="region"
+          aria-label="Chapter"
+          tabIndex={0}
+          className="min-w-0 outline-none focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 md:col-span-9 lg:col-span-6 lg:overflow-y-auto lg:overscroll-contain xl:col-span-7"
+        >
+          <article className="mx-auto max-w-2xl px-5 py-5 sm:px-8">
+            <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
               {page.group}
               <ChevronRightIcon className="size-3 rtl:rotate-180" />
               {page.title}
@@ -551,15 +561,15 @@ export default function Docs() {
               <h1
                 ref={title}
                 tabIndex={-1}
-                className="scroll-mt-20 text-3xl tracking-tight text-balance"
+                className="scroll-mt-15 text-3xl tracking-tight text-balance"
               >
                 {page.title}
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-pretty text-muted-foreground">
+              <p className="mt-2 text-base leading-relaxed text-pretty text-muted-foreground">
                 {page.description}
               </p>
-              <h2 className="mt-7 text-lg tracking-tight">{page.heading}</h2>
-              <p className="mt-2 mb-4 leading-relaxed">{page.body}</p>
+              <h2 className="mt-5 text-lg tracking-tight">{page.heading}</h2>
+              <p className="mt-1.5 mb-3 leading-relaxed">{page.body}</p>
               <CodeBlock
                 code={page.code}
                 filename={page.id === "setup" ? "Terminal" : "relay.ts"}
@@ -567,8 +577,8 @@ export default function Docs() {
                 <CodeBlockHeader />
                 <Sample code={page.code} />
               </CodeBlock>
-              <h2 className="mt-7 text-lg tracking-tight">{page.second}</h2>
-              <p className="mt-2 mb-4 leading-relaxed">{page.detail}</p>
+              <h2 className="mt-5 text-lg tracking-tight">{page.second}</h2>
+              <p className="mt-1.5 mb-3 leading-relaxed">{page.detail}</p>
               <CodeBlock
                 code={page.example}
                 filename={page.id === "setup" ? "Output" : "example.ts"}
@@ -579,7 +589,7 @@ export default function Docs() {
             </AutoHeight>
             <nav
               aria-label="Chapter navigation"
-              className="mt-6 flex flex-wrap justify-between gap-2 border-t pt-4"
+              className="mt-4 flex flex-wrap justify-between gap-2 border-t pt-3"
             >
               {index > 0 && (
                 <Button
@@ -614,7 +624,7 @@ export default function Docs() {
         <div
           tabIndex={-1}
           ref={playground}
-          className="min-w-0 outline-none md:col-span-9 md:col-start-4 lg:col-span-3 lg:col-start-auto lg:border-s"
+          className="relative min-w-0 outline-none md:col-span-9 md:col-start-4 lg:col-span-3 lg:col-start-auto lg:overflow-y-auto lg:overscroll-contain lg:border-s"
         >
           <Playground />
         </div>
