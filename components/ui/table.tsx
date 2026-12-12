@@ -124,7 +124,7 @@ function TableCell({
     {
       "data-slot": "table-cell",
       className: cn(
-        "p-2.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pe-0",
+        "p-2.5 align-middle font-normal whitespace-nowrap [&:has([role=checkbox])]:pe-0",
         className
       ),
       ...props,

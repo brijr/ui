@@ -55,7 +55,7 @@ export default function TableDemo() {
                 <TableHead>Invoice</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Method</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="text-end">Amount</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -79,7 +79,7 @@ export default function TableDemo() {
                     </Badge>
                   </TableCell>
                   <TableCell>{invoice.method}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <span className="tabular-nums">{invoice.total}</span>
                   </TableCell>
                 </TableRow>
@@ -88,7 +88,7 @@ export default function TableDemo() {
             <TableFooter>
               <TableRow>
                 <TableCell colSpan={3}>Total</TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <span className="tabular-nums">$13,885.50</span>
                 </TableCell>
               </TableRow>
@@ -141,7 +141,7 @@ export default function TableDemo() {
                   </TableCell>
                   <TableCell>{email}</TableCell>
                   <TableCell>{role}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <Button
                       variant="ghost"
                       size="icon-sm"
@@ -159,17 +159,17 @@ export default function TableDemo() {
 
       <Demo
         title="Numeric"
-        note="Right-aligned numeric columns with tabular-nums."
+        note="End-aligned numeric columns with tabular-nums."
         layout="stack"
       >
-        <Case label="text-right · tabular-nums" className="w-full max-w-lg">
+        <Case label="text-end · tabular-nums" className="w-full max-w-lg">
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Region</TableHead>
-                <TableHead className="text-right">Requests</TableHead>
-                <TableHead className="text-right">p95 (ms)</TableHead>
-                <TableHead className="text-right">Errors</TableHead>
+                <TableHead className="text-end">Requests</TableHead>
+                <TableHead className="text-end">p95 (ms)</TableHead>
+                <TableHead className="text-end">Errors</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -180,13 +180,13 @@ export default function TableDemo() {
               ].map(([region, requests, p95, errors]) => (
                 <TableRow key={region}>
                   <TableCell>{region}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <span className="tabular-nums">{requests}</span>
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <span className="tabular-nums">{p95}</span>
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <span className="tabular-nums">{errors}</span>
                   </TableCell>
                 </TableRow>
@@ -207,7 +207,7 @@ export default function TableDemo() {
               <TableRow>
                 <TableHead>Service</TableHead>
                 {regions.map((region) => (
-                  <TableHead key={region} className="text-right">
+                  <TableHead key={region} className="text-end">
                     {region}
                   </TableHead>
                 ))}
@@ -220,7 +220,7 @@ export default function TableDemo() {
                     <span>{service}</span>
                   </TableCell>
                   {regions.map((region, col) => (
-                    <TableCell key={region} className="text-right">
+                    <TableCell key={region} className="text-end">
                       <span className="tabular-nums">
                         {((row + 1) * (col + 3) * 37) % 1000}
                       </span>
@@ -239,7 +239,7 @@ export default function TableDemo() {
             <TableHeader>
               <TableRow>
                 <TableHead>Event</TableHead>
-                <TableHead className="text-right">Time</TableHead>
+                <TableHead className="text-end">Time</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -248,7 +248,7 @@ export default function TableDemo() {
                   Deployment of commit 4f9a2c1 to production failed health
                   checks and was rolled back automatically
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-end">
                   <span className="tabular-nums">09:41</span>
                 </TableCell>
               </TableRow>
@@ -264,7 +264,7 @@ export default function TableDemo() {
               <TableRow>
                 <TableHead>Invoice</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="text-end">Amount</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -284,7 +284,7 @@ export default function TableDemo() {
               <TableRow>
                 <TableHead>Invoice</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="text-end">Amount</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody />
@@ -295,7 +295,7 @@ export default function TableDemo() {
       <Demo
         title="Render"
         layout="stack"
-        note="Every part takes render. Here the first cell of each row is a row header."
+        note="The first cell uses a semantic row header. It keeps the weight and start edge of a normal cell."
       >
         <Case
           label='TableCell render={<th scope="row" />}'
@@ -306,17 +306,17 @@ export default function TableDemo() {
               <TableRow>
                 <TableHead>Invoice</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="text-end">Amount</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {invoices.slice(0, 3).map((invoice) => (
                 <TableRow key={invoice.id}>
-                  <TableCell render={<th scope="row" />} className="text-left">
+                  <TableCell render={<th scope="row" />} className="text-start">
                     {invoice.id}
                   </TableCell>
                   <TableCell>{invoice.status}</TableCell>
-                  <TableCell className="text-right">{invoice.total}</TableCell>
+                  <TableCell className="text-end">{invoice.total}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

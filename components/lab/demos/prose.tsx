@@ -148,7 +148,7 @@ export default function ProseDemo() {
       <Demo
         title="Size"
         layout="stack"
-        note="sm is the size Markdown uses in chat. Headings stay regular weight at both sizes."
+        note="sm is the size Markdown uses in chat. Headings and table headers stay regular at both sizes."
       >
         <Case label="sm" className="w-full max-w-md">
           <Prose size="sm">
