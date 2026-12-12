@@ -390,12 +390,16 @@ export default function Docs() {
   function remember(event: React.UIEvent<HTMLDivElement>) {
     positions.current.set(page.id, event.currentTarget.scrollTop)
   }
+  function desktopSearch() {
+    return matchMedia("(min-width: 48rem)").matches ? input.current : null
+  }
   React.useEffect(() => {
     if (!browsing) return
     const desktop = matchMedia("(min-width: 48rem)")
     function moveSearch() {
       if (desktop.matches) browse(false)
     }
+    moveSearch()
     desktop.addEventListener("change", moveSearch)
     return () => desktop.removeEventListener("change", moveSearch)
   }, [browsing])
@@ -519,7 +523,19 @@ export default function Docs() {
           {chapters()}
         </div>
         <div className="flex items-center justify-between gap-3 border-b px-4 py-3 md:hidden">
-          <Drawer driver="pointer" open={browsing} onOpenChange={browse}>
+          <Drawer
+            driver="pointer"
+            open={browsing}
+            onOpenChange={browse}
+            onOpenChangeComplete={(open) => {
+              // With reduced motion the SDK can finish before it releases
+              // the inert background and returns focus to the hidden trigger.
+              if (!open && matchMedia("(min-width: 48rem)").matches)
+                queueMicrotask(() =>
+                  desktopSearch()?.focus({ preventScroll: true })
+                )
+            }}
+          >
             <DrawerTrigger render={<Button size="sm" variant="outline" />}>
               <BookOpenIcon data-icon="inline-start" />
               Chapters
@@ -527,10 +543,8 @@ export default function Docs() {
             <DrawerContent
               className="h-dvh"
               showCloseButton
+              finalFocus={desktopSearch}
               initialFocus="content"
-              finalFocus={() =>
-                matchMedia("(min-width: 48rem)").matches ? input.current : null
-              }
             >
               <DrawerHeader>
                 <DrawerTitle>Chapters</DrawerTitle>

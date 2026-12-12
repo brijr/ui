@@ -540,12 +540,18 @@ export default function Photos() {
     )
     if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" })
   }, [current.src, index])
+  function desktopSearch() {
+    return matchMedia("(min-width: 48rem)").matches
+      ? rail.current?.querySelector<HTMLInputElement>("input[type=search]")
+      : null
+  }
   React.useEffect(() => {
     if (!browsing) return
     const desktop = matchMedia("(min-width: 48rem)")
     function moveLibrary() {
       if (desktop.matches) browse(false)
     }
+    moveLibrary()
     desktop.addEventListener("change", moveLibrary)
     return () => desktop.removeEventListener("change", moveLibrary)
   }, [browsing])
@@ -747,7 +753,19 @@ export default function Photos() {
     <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-3 py-3 md:p-4 [@media(height<42rem)]:py-2">
         <div className="md:hidden">
-          <Drawer driver="pointer" open={browsing} onOpenChange={browse}>
+          <Drawer
+            driver="pointer"
+            open={browsing}
+            onOpenChange={browse}
+            onOpenChangeComplete={(open) => {
+              // With reduced motion the SDK can finish before it releases
+              // the inert background and returns focus to the hidden trigger.
+              if (!open && matchMedia("(min-width: 48rem)").matches)
+                queueMicrotask(() =>
+                  desktopSearch()?.focus({ preventScroll: true })
+                )
+            }}
+          >
             <DrawerTrigger render={<Button size="sm" variant="outline" />}>
               <ApertureIcon data-icon="inline-start" />
               Library
@@ -755,14 +773,8 @@ export default function Photos() {
             <DrawerContent
               className="h-dvh"
               showCloseButton
+              finalFocus={desktopSearch}
               initialFocus="content"
-              finalFocus={() =>
-                rail.current?.clientWidth
-                  ? rail.current.querySelector<HTMLInputElement>(
-                      "input[type=search]"
-                    )
-                  : null
-              }
             >
               <DrawerHeader>
                 <DrawerTitle>Photo library</DrawerTitle>

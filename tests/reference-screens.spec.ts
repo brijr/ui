@@ -66,8 +66,14 @@ test("photo import recovers from a bad file and rapid keyboard navigation", asyn
   page,
 }) => {
   await visit(page, "photos")
-  const input = page.locator("input[type=file]")
-  await input.setInputFiles({
+  await expect(page.getByText("2560 × 1707 px")).toBeVisible()
+  const choose = async () => {
+    const picker = page.waitForEvent("filechooser")
+    await page.getByRole("button", { name: "Import", exact: true }).click()
+    return picker
+  }
+  const first = await choose()
+  await first.setFiles({
     name: "bad.png",
     mimeType: "image/png",
     buffer: Buffer.from("broken"),
@@ -75,7 +81,8 @@ test("photo import recovers from a bad file and rapid keyboard navigation", asyn
   await expect(
     page.getByRole("alert").filter({ hasText: "skipped" })
   ).toBeVisible()
-  await input.setInputFiles("public/lab/art/ice.jpg")
+  const retry = await choose()
+  await retry.setFiles("public/lab/art/ice.jpg")
   const selected = page.getByRole("button", { name: "ice.jpg", exact: true })
   await expect(selected).toHaveAttribute("aria-pressed", "true")
   await selected.press("ArrowDown")
