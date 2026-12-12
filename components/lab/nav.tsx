@@ -4,13 +4,14 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { createDialogController } from "@/components/ui/dialog"
+import { createDialogController, Dialog } from "@/components/ui/dialog"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
 
 import { BrandMark } from "./brand-mark"
 import { LabNavBar } from "./nav-menu"
 import { LabNavPalette, LabNavSearch } from "./nav-palette"
+import { usePressReady } from "./use-press-ready"
 
 export type LabNavItem = { href: string; title: string }
 export type LabNavGroup = { title: string; items: LabNavItem[] }
@@ -46,6 +47,7 @@ export function LabNav({
   pages: LabNavItem[]
   groups: LabNavGroup[]
 }) {
+  usePressReady("nav")
   const pathname = usePathname()
   const [palette] = React.useState(() => createDialogController())
   const viewportRef = React.useRef<HTMLDivElement>(null)
@@ -71,10 +73,11 @@ export function LabNav({
   if (pathname === "/screens" || pathname.startsWith("/screens/")) return null
 
   return (
-    <>
-      <LabNavBar pages={pages} groups={groups} palette={palette} />
+    <Dialog controller={palette}>
+      <LabNavBar pages={pages} groups={groups} />
 
       <nav
+        data-lab-press="nav"
         aria-label="Lab pages"
         className="sticky top-0 hidden h-svh w-56 shrink-0 py-2 ps-2 lg:block"
       >
@@ -89,7 +92,7 @@ export function LabNav({
               brijr/ui
             </Link>
             <div className="px-2 pt-2">
-              <LabNavSearch controller={palette} />
+              <LabNavSearch />
             </div>
             <ul className="flex flex-col p-2">
               {pages.map((item) => (
@@ -141,6 +144,6 @@ export function LabNav({
         </div>
       </nav>
       <LabNavPalette pages={pages} groups={groups} controller={palette} />
-    </>
+    </Dialog>
   )
 }

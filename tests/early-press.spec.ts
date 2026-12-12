@@ -1,0 +1,172 @@
+import { expect, test, type Page } from "@playwright/test"
+
+// Hold back the framework and the dynamically imported demo. The first
+// press must land on the real server HTML, before React can listen.
+async function coldLoad(page: Page, name: string, press: () => Promise<void>) {
+  const scripts = Promise.withResolvers<void>()
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await scripts.promise
+    await route.continue()
+  })
+  try {
+    await page.goto("/lab/" + name, { waitUntil: "commit" })
+    await page.locator("main section").first().waitFor()
+    await expect(page.locator('nav[aria-label="On this page"]')).toHaveCount(0)
+    await press()
+  } finally {
+    scripts.resolve()
+  }
+  await page.waitForLoadState("load")
+}
+
+test("an early click opens one confirmation and Escape returns focus", async ({
+  page,
+}) => {
+  const publish = page.locator("#confirm button").first()
+  await coldLoad(page, "overlay-host", () => publish.click())
+  const dialog = page.getByRole("alertdialog")
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toHaveCount(0)
+  await expect(publish).toBeFocused()
+  await expect(page.locator("#confirm output")).toHaveText("Canceled.")
+})
+
+test("an early keyboard press toggles once and the next press still works", async ({
+  page,
+}) => {
+  const control = page.locator("#sizes [role=switch]").first()
+  await coldLoad(page, "switch", () => control.press("Space"))
+  await expect(control).toBeChecked()
+  await control.press("Space")
+  await expect(control).not.toBeChecked()
+})
+
+test.describe("touch", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+  test("an early tap copies the share link once", async ({ page }) => {
+    const copies: string[] = []
+    await page.exposeFunction("recordCopy", (value: string) => {
+      copies.push(value)
+    })
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { value: undefined })
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          writeText: (value: string) =>
+            Reflect.get(window, "recordCopy")(value),
+        },
+      })
+    })
+    const share = page.locator("#icon button").first()
+    await coldLoad(page, "share-button", () => share.tap())
+    await expect(share).toHaveAttribute("data-status", "copied")
+    expect(copies).toEqual(["https://ui.bridger.to/lab/share-button"])
+  })
+})
+
+test("Escape cancels a pending press before the demo loads", async ({
+  page,
+}) => {
+  const publish = page.locator("#confirm button").first()
+  await coldLoad(page, "overlay-host", async () => {
+    await publish.click()
+    await page.keyboard.press("Escape")
+  })
+  await expect(page.locator('nav[aria-label="On this page"]')).toBeAttached()
+  await expect(page.getByRole("alertdialog")).toHaveCount(0)
+  await publish.click()
+  await expect(page.getByRole("alertdialog")).toBeVisible()
+})
+
+for (const [name, selector, attribute, value] of [
+  [
+    "accordion",
+    "#open-state [data-slot=accordion-trigger]",
+    "aria-expanded",
+    "true",
+  ],
+  ["button", "#pending button", "data-pending", ""],
+  ["checkbox", "#states [role=checkbox]", "aria-checked", "true"],
+  ["radio-group", "#items [role=radio]", "aria-checked", "true"],
+  ["theme-toggle", "#states button", "aria-pressed", "true"],
+]) {
+  test("an early press works in " + name, async ({ page }) => {
+    const button = page.locator(selector).first()
+    await coldLoad(page, name, () => button.click())
+    await expect(button).toHaveAttribute(attribute, value)
+  })
+}
+
+test("an early dialog press returns focus on dismissal", async ({ page }) => {
+  const opener = page.locator("#parts button").first()
+  await coldLoad(page, "dialog", () => opener.click())
+  await expect(page.getByRole("dialog")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(opener).toBeFocused()
+})
+
+test("only the latest early copy request runs", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async () => {} },
+    })
+  })
+  const buttons = page.locator("#icon button")
+  await coldLoad(page, "copy-button", async () => {
+    await buttons.first().click()
+    await buttons.nth(1).click()
+  })
+  await expect(buttons.nth(1)).toHaveAttribute("data-status", "copied")
+  await expect(buttons.first()).toHaveAttribute("data-status", "idle")
+})
+
+test("the page header handles an early theme change", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" })
+  const toggle = page.getByRole("button", { name: "Toggle dark mode" })
+  await coldLoad(page, "switch", () => toggle.click())
+  await expect(page.locator("html")).toHaveClass(/dark/)
+  await toggle.click()
+  await expect(page.locator("html")).not.toHaveClass(/dark/)
+})
+
+test("sidebar search opens even if the demo has not loaded", async ({
+  page,
+}) => {
+  const search = page.locator('nav[aria-label="Lab pages"] button').first()
+  await coldLoad(page, "switch", () => search.click())
+  await expect(page.getByRole("dialog")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(search).toBeFocused()
+})
+
+test("an early mobile menu press opens the page list", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const menu = page.getByRole("button", { name: /Menu, current page/ })
+  await coldLoad(page, "switch", () => menu.click())
+  await expect(page.getByRole("dialog")).toBeVisible()
+})
+
+test("a stale press cannot open a dialog after a slow load", async ({
+  page,
+}) => {
+  await page.clock.install()
+  const publish = page.locator("#confirm button").first()
+  await coldLoad(page, "overlay-host", async () => {
+    await publish.click()
+    await page.clock.fastForward(2100)
+  })
+  await expect(page.locator('nav[aria-label="On this page"]')).toBeAttached()
+  await expect(page.getByRole("alertdialog")).toHaveCount(0)
+  await publish.click()
+  await expect(page.getByRole("alertdialog")).toBeVisible()
+})
+
+test("mobile search returns focus to the trigger", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const search = page.getByRole("button", { name: "Search pages" })
+  await coldLoad(page, "switch", () => search.click())
+  await expect(page.getByRole("dialog")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(search).toBeFocused()
+})

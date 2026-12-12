@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 
 import s from "./page.module.css"
 import { usePinned } from "./pin"
+import { usePressReady } from "./use-press-ready"
 
 /**
  * Every page: a header that stays in view, a lead, sections in one column, and
@@ -28,11 +29,12 @@ export function LabPageFrame({
   children?: React.ReactNode
 }) {
   const pinned = usePinned()
+  usePressReady("header")
   const pageRef = React.useRef<HTMLDivElement>(null)
 
   return (
     <div data-room={pinned || undefined}>
-      <header className={s.header}>
+      <header data-lab-press="header" className={s.header}>
         <div className={s.headerInner}>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="text-lg tracking-tight">{title}</h1>

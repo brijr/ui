@@ -4,6 +4,7 @@ import { ChevronLeftIcon, ChevronRightIcon, FileCodeIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+import { EarlyPress } from "./early-press"
 import { labExamples, labGroups, type LabEntry } from "./entries"
 import { LabNav } from "./nav"
 import { LabPageFrame } from "./page-frame"
@@ -59,6 +60,7 @@ function getNeighbours(href: string): { previous?: PageLink; next?: PageLink } {
 export function LabShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="lg:flex">
+      <EarlyPress />
       <a
         href="#main"
         className="fixed top-2 left-2 z-20 -translate-y-16 rounded-md bg-background px-3 py-2 text-sm shadow-(--elevation-popup) outline-none focus:translate-y-0 focus-visible:ring-3 focus-visible:ring-ring/50"

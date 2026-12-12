@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 
 import s from "./page.module.css"
 import { LabSection } from "./section"
+import { usePressReady } from "./use-press-ready"
 
 /**
  * One section of a component page: a title over its specimens. `row` wraps specimens side by side; `stack` gives each one the
@@ -18,6 +19,8 @@ export function Demo({
   layout?: "row" | "stack"
   children: React.ReactNode
 }) {
+  usePressReady("demo")
+
   return (
     <LabSection title={title}>
       {note ? (
@@ -28,6 +31,7 @@ export function Demo({
         </p>
       ) : null}
       <div
+        data-lab-press="demo"
         className={cn(
           s.spanAll,
           layout === "row"

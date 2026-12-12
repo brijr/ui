@@ -3,7 +3,6 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import type { DialogController } from "@ui-sdk/react/dialog"
 import { ChevronDownIcon, SearchIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -26,11 +25,9 @@ import s from "./page.module.css"
 export function LabNavBar({
   pages,
   groups,
-  palette,
 }: {
   pages: LabNavItem[]
   groups: LabNavGroup[]
-  palette: DialogController
 }) {
   const pathname = usePathname()
   const [open, setOpen] = React.useState(false)
@@ -52,6 +49,7 @@ export function LabNavBar({
 
   return (
     <div
+      data-lab-press="nav"
       className={cn(
         s.mobileHeader,
         "sticky top-0 z-10 flex items-center gap-2 bg-muted lg:hidden"
@@ -66,7 +64,6 @@ export function LabNavBar({
         brijr/ui
       </Link>
       <DialogTrigger
-        controller={palette}
         aria-label="Search pages"
         render={<Button variant="ghost" size="icon-sm" />}
       >
