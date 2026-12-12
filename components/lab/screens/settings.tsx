@@ -51,7 +51,7 @@ export default function Settings() {
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-4 py-8 text-sm sm:px-6 sm:py-12">
-      <header className="flex items-center gap-3">
+      <header className="flex items-start gap-3">
         <ThemedImage
           light="/lab/art/sky-light.jpg"
           dark="/lab/art/sky-light.jpg"
@@ -140,9 +140,13 @@ export default function Settings() {
             <Switch defaultChecked={item.enabled} />
           </Field>
         ))}
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t pt-4">
-          <span className="text-muted-foreground">Delivery address</span>
-          <span className="min-w-0 wrap-anywhere">{saved.email}</span>
+        <div className="flex flex-col gap-1 border-t pt-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+          <span className="shrink-0 text-muted-foreground">
+            Delivery address
+          </span>
+          <span className="min-w-0 wrap-anywhere sm:text-end">
+            {saved.email}
+          </span>
         </div>
       </section>
     </div>

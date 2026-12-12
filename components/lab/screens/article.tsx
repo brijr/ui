@@ -40,7 +40,7 @@ function Plate({
         </LightboxContent>
       </Lightbox>
       <figcaption className="mt-2 flex items-baseline justify-between gap-4 text-sm text-muted-foreground">
-        <span>{caption}</span>
+        <span className="text-pretty">{caption}</span>
         <span className="shrink-0 tabular-nums">Plate {number}</span>
       </figcaption>
     </figure>
@@ -66,7 +66,7 @@ export default function Article() {
           <h1 className="text-4xl tracking-tighter text-balance sm:text-5xl">
             Where the sky ends
           </h1>
-          <p className="max-w-100 text-lg tracking-tight text-pretty text-muted-foreground">
+          <p className="max-w-100 text-lg leading-6 tracking-ui text-pretty text-muted-foreground">
             An afternoon with two paintings, a paper window and a horizon that
             kept moving.
           </p>

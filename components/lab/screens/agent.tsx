@@ -137,7 +137,7 @@ export default function Agent() {
                             </CollapsibleTrigger>
                           </div>
                           <CollapsibleContent>
-                            <ul className="mt-2 flex flex-col gap-1.5 border-s ps-3 text-sm text-muted-foreground">
+                            <ul className="mt-2 flex flex-col gap-1.5 border-s ps-3 text-xs text-muted-foreground">
                               {(results.length ? results : notes).map(
                                 (note) => (
                                   <li
@@ -169,6 +169,12 @@ export default function Agent() {
                                   key={note.file}
                                   className="flex items-start gap-3"
                                 >
+                                  <div className="min-w-0 flex-1">
+                                    <h2 className="text-base">{note.title}</h2>
+                                    <p className="mt-1.5 text-sm leading-relaxed text-pretty">
+                                      {note.text}
+                                    </p>
+                                  </div>
                                   {note.file === "cover.md" && (
                                     <ThemedImage
                                       light="/lab/art/dusk.jpg"
@@ -179,12 +185,6 @@ export default function Agent() {
                                       className="aspect-3/2 w-16 shrink-0 object-cover sm:w-22"
                                     />
                                   )}
-                                  <div>
-                                    <h2 className="text-base">{note.title}</h2>
-                                    <p className="mt-1.5 text-sm leading-relaxed text-pretty">
-                                      {note.text}
-                                    </p>
-                                  </div>
                                 </section>
                               ))}
                             </div>

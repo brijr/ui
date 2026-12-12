@@ -191,13 +191,16 @@ export default function Product() {
           )}
         </div>
         <figcaption className="flex items-baseline justify-between gap-4 text-sm">
-          <span className="wrap-anywhere">
-            <span className="me-2 text-muted-foreground tabular-nums">
+          <span className="flex min-w-0 items-baseline gap-2">
+            <span className="shrink-0 text-muted-foreground tabular-nums">
               0{index + 1}
             </span>
-            {caption}
+            <span className="wrap-anywhere">{caption}</span>
           </span>
-          <span className="shrink-0 text-muted-foreground tabular-nums">
+          <span
+            className="shrink-0 text-muted-foreground tabular-nums"
+            dir="ltr"
+          >
             1800 × 1200
           </span>
         </figcaption>
@@ -286,6 +289,7 @@ export default function Product() {
                 render={
                   <Button
                     variant="ghost"
+                    className="ms-auto"
                     size="icon"
                     aria-label="Reset strips and shift"
                     disabled={

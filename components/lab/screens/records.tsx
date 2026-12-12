@@ -161,7 +161,7 @@ export default function Records() {
           ))}
         </SegmentedControl>
       </div>
-      <div className="min-w-0">
+      <div className="@container min-w-0">
         <Table aria-label="December invoices">
           <TableHeader>
             <TableRow>
@@ -190,7 +190,7 @@ export default function Records() {
               <TableHead>Client</TableHead>
               <TableHead className="hidden sm:table-cell">Invoice</TableHead>
               <TableHead className="hidden sm:table-cell">Due</TableHead>
-              <TableHead>Status</TableHead>
+              <TableHead className="hidden @sm:table-cell">Status</TableHead>
               <TableHead aria-sort={sort}>
                 {/* Let the trigger's padding and transparent edge hang past the digits. */}
                 <div className="-me-2.75 flex justify-end">
@@ -232,7 +232,9 @@ export default function Records() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <p className="whitespace-normal">{row.client}</p>
+                    <p className="wrap-anywhere whitespace-normal">
+                      {row.client}
+                    </p>
                     <p className="mt-1 text-xs text-muted-foreground sm:hidden">
                       #{row.id} · {row.due}
                     </p>
@@ -245,7 +247,7 @@ export default function Records() {
                   <TableCell className="hidden sm:table-cell">
                     {row.due}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="hidden @sm:table-cell">
                     <Badge
                       variant={row.status === "Paid" ? "success" : "outline"}
                     >
@@ -253,7 +255,12 @@ export default function Records() {
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <div className="text-end">{dollars.format(row.amount)}</div>
+                    <div className="text-end">
+                      {dollars.format(row.amount)}
+                      <p className="mt-1 text-xs text-muted-foreground @sm:hidden">
+                        {row.status}
+                      </p>
+                    </div>
                   </TableCell>
                 </TableRow>
               )

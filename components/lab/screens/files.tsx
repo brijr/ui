@@ -204,8 +204,8 @@ export default function Files() {
                 </LightboxCaption>
               </LightboxContent>
             </Lightbox>
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="me-auto">
+            <div className="flex items-center gap-3">
+              <div className="me-auto min-w-0 wrap-anywhere">
                 <h2 className="text-base">{file.name}.jpg</h2>
                 <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                   {file.width} × {file.height} px · JPEG
@@ -231,10 +231,11 @@ export default function Files() {
               <Button
                 variant="outline"
                 size="sm"
+                aria-label="Download"
                 render={<a href={src} download />}
               >
                 <DownloadIcon data-icon="inline-start" />
-                Download
+                <span className="hidden sm:inline">Download</span>
               </Button>
             </div>
           </section>

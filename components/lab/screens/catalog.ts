@@ -17,7 +17,7 @@ export const screens = [
       ],
       [
         "Try it",
-        "Set Shift to zero and watch the mark flatten. Rename the print, then reset the sliders. The title stays. Save the JPEG and its Markdown note in the same folder.",
+        "Set Shift to zero and watch the mark flatten. Rename the print, then reset the sliders. The title stays. A long caption wraps under its first letter, clear of the plate number. Save the JPEG and its Markdown note in the same folder.",
       ],
     ],
   },
@@ -31,7 +31,7 @@ export const screens = [
     details: [
       [
         "Framing",
-        "Use a square crop to recognize a file. In the inspector, contain the entire image in a fixed 3:2 frame. The actions below stay put as the orientation changes.",
+        "Use a square crop to recognize a file. In the inspector, contain the entire image in a fixed 3:2 frame. The actions below stay put as the orientation changes. On phones the download icon keeps its accessible name.",
       ],
       [
         "Navigation",
@@ -53,7 +53,7 @@ export const screens = [
     details: [
       [
         "Reading order",
-        "Keep the prompt, search activity and finished work on the same start edge. Give the brief more space than the filenames.",
+        "Keep the prompt, search activity and finished work on the same start edge. Give the brief more space than the filenames. Put the cover thumbnail at the far edge so all section titles line up.",
       ],
       [
         "Scrolling",
@@ -75,7 +75,7 @@ export const screens = [
     details: [
       [
         "Measure",
-        "Use a 36rem container with 24px desktop gutters. The name and address share one start edge, even when the workspace name wraps.",
+        "Use a 36rem container with 24px desktop gutters. Keep the studio image beside the title when the name wraps. Stack the delivery address below its label on phones.",
       ],
       [
         "Commit",
@@ -101,7 +101,7 @@ export const screens = [
       ],
       [
         "Reflow",
-        "At phone widths, move the invoice number and due date below the client. Preserve the amount and status columns.",
+        "Move invoice and due date below the client on phones. Below 24rem of table width, place status under the amount. Keep the full amount visible.",
       ],
       [
         "Try it",
@@ -119,7 +119,7 @@ export const screens = [
     details: [
       [
         "Measure",
-        "Keep the introduction and essay in a 33rem column. Let the first painting extend beyond both edges. Apply Prose to the essay and its inline figure. Give the byline and Share button their own type and spacing.",
+        "Keep the introduction and essay in a 33rem column. Give the introduction 24px leading for multi-line reading. Let the first painting extend beyond both edges. Apply Prose to the essay and its inline figure. Give the byline and Share button their own type and spacing.",
       ],
       [
         "Captions",
