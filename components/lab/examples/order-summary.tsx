@@ -37,9 +37,7 @@ export default function OrderSummary({ start = cart }: { start?: Item[] }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle
-          render={<h3 ref={title} tabIndex={-1} className="outline-none" />}
-        >
+        <CardTitle render={<h3 ref={title} tabIndex={-1} />}>
           Your order
         </CardTitle>
       </CardHeader>

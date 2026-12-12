@@ -170,7 +170,8 @@ export default defineConfig([
               message: `Use the styled part from @/components/ui (${add("<name>")}); the list is at https://ui.bridger.to/llms.txt. @ui-sdk/* is for building new parts inside components/ui.`,
             },
             {
-              group: ["@radix-ui/*", "radix-ui", "@headlessui/*", "@base-ui-components/*", "react-aria-components", "sonner", "react-hot-toast", "cmdk", "vaul", "downshift", "react-select", "react-day-picker", "input-otp", "react-resizable-panels", "react-colorful", "react-easy-crop", "react-image-crop"],
+              // Anchor the package so the kit’s own components/ui/input-otp stays importable.
+              group: ["@radix-ui/*", "radix-ui", "@headlessui/*", "@base-ui-components/*", "react-aria-components", "sonner", "react-hot-toast", "cmdk", "vaul", "downshift", "react-select", "react-day-picker", "/input-otp", "react-resizable-panels", "react-colorful", "react-easy-crop", "react-image-crop"],
               message: `brijr/ui already has this component; the list is at https://ui.bridger.to/llms.txt (${add("<name>")}).`,
             },
             {
