@@ -3,7 +3,7 @@
 const targets = {
   "/lab/accordion": "[data-slot=accordion-trigger]",
   "/lab/button": "#example button, #pending button",
-  "/lab/checkbox": "[role=checkbox], [data-specimen-action]",
+  "/lab/checkbox": "[role=checkbox]",
   "/lab/copy-button": "[data-status]",
   "/lab/dialog": "[aria-haspopup=dialog]",
   "/lab/overlay-host": "#confirm button",
@@ -31,7 +31,9 @@ const capture = `(() => {
   const path = location.pathname
   const drawer = path === "/screens/docs" || path === "/screens/photos"
   if (path.startsWith("/screens/") && !drawer) return
-  const demo = JSON.parse(script.dataset.targets)[path]
+  const demo = path.startsWith("/lab/")
+    ? [JSON.parse(script.dataset.targets)[path], "[data-specimen-action]"].filter(Boolean).join(", ")
+    : null
   const waiting = new Set(drawer ? ["drawer"] : ["nav", "header"])
   if (demo) waiting.add("demo")
   const controller = new AbortController()

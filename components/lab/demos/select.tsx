@@ -26,7 +26,7 @@ import {
   SelectValueIcon,
 } from "@/components/ui/select"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { Pinned } from "../pin"
 
 const sides = ["top", "right", "bottom", "left"] as const
@@ -132,10 +132,12 @@ export default function SelectDemo() {
   return (
     <>
       <Demo
-        title="Parts"
+        title="Example"
+        anchor="parts"
         note="Choose a preview device. Pin the list open to compare groups, icons and disabled options."
+        preview="plain"
       >
-        <Case label="all parts · open" className="in-data-room:mb-80">
+        <div className="in-data-room:mb-80">
           <Pinned>
             {(pin) => (
               <Select defaultValue="laptop" {...pin}>
@@ -180,10 +182,9 @@ export default function SelectDemo() {
               </Select>
             )}
           </Pinned>
-        </Case>
+        </div>
       </Demo>
-
-      <Demo title="Trigger states">
+      <Demo title="Trigger states" resettable>
         {sizes.map((size) => (
           <Case key={`${size}-placeholder`} label={`${size} · placeholder`}>
             <FruitSelect label={`${size} placeholder`} size={size} />
@@ -259,300 +260,338 @@ export default function SelectDemo() {
           </Select>
         </Case>
       </Demo>
-
-      <Demo
-        title="Sides"
-        note="Each side, pinned. A side flips when there is not enough room."
-      >
-        {sides.map((side) => (
-          <Case
-            key={side}
-            label={side}
-            className="in-data-room:mx-32 in-data-room:my-32"
-          >
-            <Pinned>
-              {(pin) => (
-                <Select defaultValue="banana" {...pin}>
-                  <SelectTrigger aria-label={`Side ${side}`} className="w-32">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent side={side}>
-                    <FruitItems />
-                  </SelectContent>
-                </Select>
-              )}
-            </Pinned>
-          </Case>
-        ))}
-      </Demo>
-
-      <Demo
-        title="Align"
-        note="A narrow trigger with wider options, so the list overhangs and the alignment shows. Items set label for the short trigger text."
-      >
-        {aligns.map((align) => (
-          <Case
-            key={align}
-            label={align}
-            className="in-data-room:mx-16 in-data-room:mb-32"
-          >
-            <Pinned>
-              {(pin) => (
-                <Select defaultValue="pt" {...pin}>
-                  <SelectTrigger aria-label={`Align ${align}`} className="w-24">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent side="bottom" align={align}>
-                    {languages.slice(3).map((language) => (
-                      <SelectItem
-                        key={language.value}
-                        value={language.value}
-                        label={language.label.slice(0, 2)}
-                      >
-                        {language.label} (Brazil)
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            </Pinned>
-          </Case>
-        ))}
-      </Demo>
-
-      <Demo
-        title="Multiple"
-        note="Choosing an item toggles it and keeps the list open."
-      >
-        <Case label="multiple · 2 selected">
-          <Select multiple defaultValue={["en", "ja"]} placeholder="Languages">
-            <SelectTrigger aria-label="Languages" className="w-56">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {languages.map((language) => (
-                <SelectItem key={language.value} value={language.value}>
-                  {language.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="multiple · maxLabels 2">
-          <Select
-            multiple
-            defaultValue={["en", "fr", "de", "es"]}
-            placeholder="Languages"
-          >
-            <SelectTrigger aria-label="Languages, summarized" className="w-56">
-              <SelectValue maxLabels={2} />
-            </SelectTrigger>
-            <SelectContent>
-              {languages.map((language) => (
-                <SelectItem key={language.value} value={language.value}>
-                  {language.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="multiple · empty">
-          <Select multiple placeholder="Languages">
-            <SelectTrigger aria-label="Languages, empty" className="w-56">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {languages.map((language) => (
-                <SelectItem key={language.value} value={language.value}>
-                  {language.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Case>
-      </Demo>
-
-      <Demo title="Content">
-        <Case label="long list · scrolls · max-h-64">
-          <Select defaultValue="Europe/London">
-            <SelectTrigger aria-label="Time zone" className="w-56">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="max-h-64">
-              {timezones.map((zone) => (
-                <SelectItem key={zone} value={zone}>
-                  {zone}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="long list · available height">
-          <Select defaultValue="Asia/Tokyo">
-            <SelectTrigger aria-label="Time zone, full height" className="w-56">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {timezones.map((zone) => (
-                <SelectItem key={zone} value={zone}>
-                  {zone}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="alignItemWithTrigger">
-          <Select defaultValue="cherry">
-            <SelectTrigger aria-label="Aligned with trigger" className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent alignItemWithTrigger>
-              <FruitItems />
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="long value · narrow trigger">
-          <Select defaultValue="long">
-            <SelectTrigger aria-label="Long value" className="w-36">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="long">Western European Summer Time</SelectItem>
-              <SelectItem value="short">UTC</SelectItem>
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="long option labels">
-          <Select placeholder="Choose a plan">
-            <SelectTrigger aria-label="Long options" className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="max-w-xs">
-              <SelectItem value="starter">
-                Starter, for individuals trying things out on a few projects
-              </SelectItem>
-              <SelectItem value="team">
-                Team, with shared folders, roles and unlimited projects
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="no items">
-          <Select placeholder="Nothing to pick">
-            <SelectTrigger aria-label="No items" className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent />
-          </Select>
-        </Case>
-        <Case label="all items disabled">
-          <Select placeholder="Choose a fruit">
-            <SelectTrigger aria-label="All disabled" className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {fruits.map((fruit) => (
-                <SelectItem key={fruit.value} value={fruit.value} disabled>
-                  {fruit.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="full width" className="w-full">
-          <Select placeholder="Choose a fruit">
-            <SelectTrigger aria-label="Full width" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <FruitItems />
-            </SelectContent>
-          </Select>
-        </Case>
-      </Demo>
-
-      <Demo title="In a form" layout="stack">
-        <Case label="SelectFieldLabel · helper text">
-          <Select defaultValue="en">
-            <div className="flex w-64 flex-col gap-1.5">
-              <SelectFieldLabel>Language</SelectFieldLabel>
-              <SelectTrigger
-                className="w-full"
-                aria-describedby="select-demo-language-hint"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <p
-                id="select-demo-language-hint"
-                className="text-sm text-muted-foreground"
-              >
-                Used for emails and notifications.
-              </p>
-            </div>
-            <SelectContent>
-              {languages.map((language) => (
-                <SelectItem key={language.value} value={language.value}>
-                  {language.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="SelectFieldLabel · aria-invalid · error text">
-          <Select placeholder="Choose a country" required>
-            <div className="flex w-64 flex-col gap-1.5">
-              <SelectFieldLabel>Country</SelectFieldLabel>
-              <SelectTrigger
-                className="w-full"
-                aria-invalid
-                aria-describedby="select-demo-country-error"
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <p
-                id="select-demo-country-error"
-                className="text-xs text-destructive"
-              >
-                Choose a country to continue.
-              </p>
-            </div>
-            <SelectContent>
-              <SelectItem value="ca">Canada</SelectItem>
-              <SelectItem value="fr">France</SelectItem>
-              <SelectItem value="jp">Japan</SelectItem>
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="SelectFieldLabel · disabled">
-          <Select defaultValue="fr" disabled>
-            <div className="flex w-64 flex-col gap-1.5">
-              <SelectFieldLabel>Billing country</SelectFieldLabel>
-              <SelectTrigger className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-            </div>
-            <SelectContent>
-              <SelectItem value="ca">Canada</SelectItem>
-              <SelectItem value="fr">France</SelectItem>
-            </SelectContent>
-          </Select>
-        </Case>
-        <Case label="form row · sm" className="w-full">
-          <div className="grid w-full max-w-xl grid-cols-3 gap-3">
-            <Select defaultValue="10">
-              <SelectTrigger size="sm" aria-label="Day" className="w-full">
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Sides"
+          note="Each side, pinned. A side flips when there is not enough room."
+        >
+          {sides.map((side) => (
+            <Case
+              key={side}
+              label={side}
+              className="in-data-room:mx-32 in-data-room:my-32"
+            >
+              <Pinned>
+                {(pin) => (
+                  <Select defaultValue="banana" {...pin}>
+                    <SelectTrigger aria-label={`Side ${side}`} className="w-32">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent side={side}>
+                      <FruitItems />
+                    </SelectContent>
+                  </Select>
+                )}
+              </Pinned>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern
+          title="Align"
+          note="A narrow trigger with wider options, so the list overhangs and the alignment shows. Items set label for the short trigger text."
+        >
+          {aligns.map((align) => (
+            <Case
+              key={align}
+              label={align}
+              className="in-data-room:mx-16 in-data-room:mb-32"
+            >
+              <Pinned>
+                {(pin) => (
+                  <Select defaultValue="pt" {...pin}>
+                    <SelectTrigger
+                      aria-label={`Align ${align}`}
+                      className="w-24"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent side="bottom" align={align}>
+                      {languages.slice(3).map((language) => (
+                        <SelectItem
+                          key={language.value}
+                          value={language.value}
+                          label={language.label.slice(0, 2)}
+                        >
+                          {language.label} (Brazil)
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              </Pinned>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern
+          title="Multiple"
+          note="Choosing an item toggles it and keeps the list open."
+        >
+          <Case label="multiple · 2 selected">
+            <Select
+              multiple
+              defaultValue={["en", "ja"]}
+              placeholder="Languages"
+            >
+              <SelectTrigger aria-label="Languages" className="w-56">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {Array.from({ length: 28 }, (_, index) => (
-                  <SelectItem key={index} value={String(index + 1)}>
-                    {index + 1}
+                {languages.map((language) => (
+                  <SelectItem key={language.value} value={language.value}>
+                    {language.label}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Select defaultValue="mar">
-              <SelectTrigger size="sm" aria-label="Month" className="w-full">
+          </Case>
+          <Case label="multiple · maxLabels 2">
+            <Select
+              multiple
+              defaultValue={["en", "fr", "de", "es"]}
+              placeholder="Languages"
+            >
+              <SelectTrigger
+                aria-label="Languages, summarized"
+                className="w-56"
+              >
+                <SelectValue maxLabels={2} />
+              </SelectTrigger>
+              <SelectContent>
+                {languages.map((language) => (
+                  <SelectItem key={language.value} value={language.value}>
+                    {language.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="multiple · empty">
+            <Select multiple placeholder="Languages">
+              <SelectTrigger aria-label="Languages, empty" className="w-56">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {languages.map((language) => (
+                  <SelectItem key={language.value} value={language.value}>
+                    {language.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Case>
+        </Pattern>
+        <Pattern title="Content">
+          <Case label="long list · scrolls · max-h-64">
+            <Select defaultValue="Europe/London">
+              <SelectTrigger aria-label="Time zone" className="w-56">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="max-h-64">
+                {timezones.map((zone) => (
+                  <SelectItem key={zone} value={zone}>
+                    {zone}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="long list · available height">
+            <Select defaultValue="Asia/Tokyo">
+              <SelectTrigger
+                aria-label="Time zone, full height"
+                className="w-56"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {timezones.map((zone) => (
+                  <SelectItem key={zone} value={zone}>
+                    {zone}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="alignItemWithTrigger">
+            <Select defaultValue="cherry">
+              <SelectTrigger aria-label="Aligned with trigger" className="w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent alignItemWithTrigger>
+                <FruitItems />
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="long value · narrow trigger">
+            <Select defaultValue="long">
+              <SelectTrigger aria-label="Long value" className="w-36">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="long">
+                  Western European Summer Time
+                </SelectItem>
+                <SelectItem value="short">UTC</SelectItem>
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="long option labels">
+            <Select placeholder="Choose a plan">
+              <SelectTrigger aria-label="Long options" className="w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="max-w-xs">
+                <SelectItem value="starter">
+                  Starter, for individuals trying things out on a few projects
+                </SelectItem>
+                <SelectItem value="team">
+                  Team, with shared folders, roles and unlimited projects
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="no items">
+            <Select placeholder="Nothing to pick">
+              <SelectTrigger aria-label="No items" className="w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent />
+            </Select>
+          </Case>
+          <Case label="all items disabled">
+            <Select placeholder="Choose a fruit">
+              <SelectTrigger aria-label="All disabled" className="w-40">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {fruits.map((fruit) => (
+                  <SelectItem key={fruit.value} value={fruit.value} disabled>
+                    {fruit.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="full width" className="w-full">
+            <Select placeholder="Choose a fruit">
+              <SelectTrigger aria-label="Full width" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <FruitItems />
+              </SelectContent>
+            </Select>
+          </Case>
+        </Pattern>
+        <Pattern title="In a form" layout="stack">
+          <Case label="SelectFieldLabel · helper text">
+            <Select defaultValue="en">
+              <div className="flex w-64 flex-col gap-1.5">
+                <SelectFieldLabel>Language</SelectFieldLabel>
+                <SelectTrigger
+                  className="w-full"
+                  aria-describedby="select-demo-language-hint"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <p
+                  id="select-demo-language-hint"
+                  className="text-sm text-muted-foreground"
+                >
+                  Used for emails and notifications.
+                </p>
+              </div>
+              <SelectContent>
+                {languages.map((language) => (
+                  <SelectItem key={language.value} value={language.value}>
+                    {language.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="SelectFieldLabel · aria-invalid · error text">
+            <Select placeholder="Choose a country" required>
+              <div className="flex w-64 flex-col gap-1.5">
+                <SelectFieldLabel>Country</SelectFieldLabel>
+                <SelectTrigger
+                  className="w-full"
+                  aria-invalid
+                  aria-describedby="select-demo-country-error"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <p
+                  id="select-demo-country-error"
+                  className="text-xs text-destructive"
+                >
+                  Choose a country to continue.
+                </p>
+              </div>
+              <SelectContent>
+                <SelectItem value="ca">Canada</SelectItem>
+                <SelectItem value="fr">France</SelectItem>
+                <SelectItem value="jp">Japan</SelectItem>
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="SelectFieldLabel · disabled">
+            <Select defaultValue="fr" disabled>
+              <div className="flex w-64 flex-col gap-1.5">
+                <SelectFieldLabel>Billing country</SelectFieldLabel>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+              </div>
+              <SelectContent>
+                <SelectItem value="ca">Canada</SelectItem>
+                <SelectItem value="fr">France</SelectItem>
+              </SelectContent>
+            </Select>
+          </Case>
+          <Case label="form row · sm" className="w-full">
+            <div className="grid w-full max-w-xl grid-cols-3 gap-3">
+              <Select defaultValue="10">
+                <SelectTrigger size="sm" aria-label="Day" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: 28 }, (_, index) => (
+                    <SelectItem key={index} value={String(index + 1)}>
+                      {index + 1}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <Select defaultValue="mar">
+                <SelectTrigger size="sm" aria-label="Month" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="jan">January</SelectItem>
+                  <SelectItem value="feb">February</SelectItem>
+                  <SelectItem value="mar">March</SelectItem>
+                </SelectContent>
+              </Select>
+              <Select placeholder="Year">
+                <SelectTrigger size="sm" aria-label="Year" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="2025">2025</SelectItem>
+                  <SelectItem value="2026">2026</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Sheet"
+          note={'presentation="auto" does this on small touch screens.'}
+        >
+          <Case label='presentation="sheet"'>
+            <Select presentation="sheet" defaultValue="mar">
+              <SelectTrigger aria-label="Month as a sheet" className="w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -561,56 +600,29 @@ export default function SelectDemo() {
                 <SelectItem value="mar">March</SelectItem>
               </SelectContent>
             </Select>
-            <Select placeholder="Year">
-              <SelectTrigger size="sm" aria-label="Year" className="w-full">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="2025">2025</SelectItem>
-                <SelectItem value="2026">2026</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </Case>
-      </Demo>
-      <Demo
-        title="Sheet"
-        note={'presentation="auto" does this on small touch screens.'}
-      >
-        <Case label='presentation="sheet"'>
-          <Select presentation="sheet" defaultValue="mar">
-            <SelectTrigger aria-label="Month as a sheet" className="w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="jan">January</SelectItem>
-              <SelectItem value="feb">February</SelectItem>
-              <SelectItem value="mar">March</SelectItem>
-            </SelectContent>
-          </Select>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Long value"
-        note="The trigger shrinks beside a button in a row, and its value truncates."
-      >
-        <Case label="beside a button · narrow" className="w-64 max-w-full">
-          <div className="flex w-full gap-2">
-            <Select defaultValue="billing">
-              <SelectTrigger aria-label="Role" size="sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="member">Member</SelectItem>
-                <SelectItem value="billing">
-                  Billing administrator (read-only)
-                </SelectItem>
-              </SelectContent>
-            </Select>
-            <Button size="sm">Send invite</Button>
-          </div>
-        </Case>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Long value"
+          note="The trigger shrinks beside a button in a row, and its value truncates."
+        >
+          <Case label="beside a button · narrow" className="w-64 max-w-full">
+            <div className="flex w-full gap-2">
+              <Select defaultValue="billing">
+                <SelectTrigger aria-label="Role" size="sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="member">Member</SelectItem>
+                  <SelectItem value="billing">
+                    Billing administrator (read-only)
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <Button size="sm">Send invite</Button>
+            </div>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

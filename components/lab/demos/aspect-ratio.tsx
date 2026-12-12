@@ -2,7 +2,7 @@ import Image from "next/image"
 
 import { AspectRatio } from "@/components/ui/aspect-ratio"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { art } from "../example-image"
 
 const ratios = [
@@ -36,20 +36,13 @@ function Photo() {
 export default function AspectRatioDemo() {
   return (
     <>
-      <Demo title="Ratios · block" note="Each specimen is w-64.">
-        {ratios.map((ratio) => (
-          <Case
-            key={ratio.label}
-            label={`ratio={${ratio.label}}`}
-            className="w-64"
-          >
-            <AspectRatio ratio={ratio.value}>
-              <Block label={ratio.label} />
-            </AspectRatio>
-          </Case>
-        ))}
+      <Demo title="Example" preview="wide">
+        <div className="w-full max-w-lg">
+          <AspectRatio ratio={16 / 9}>
+            <Photo />
+          </AspectRatio>
+        </div>
       </Demo>
-
       <Demo
         title="Ratios · image"
         note="next/image with fill and object-cover inside the ratio box."
@@ -66,39 +59,52 @@ export default function AspectRatioDemo() {
           </Case>
         ))}
       </Demo>
-
-      <Demo
-        title="Widths"
-        note="16 / 9 at w-40 and w-80; 21 / 9 at full width."
-      >
-        <Case label="w-40" className="w-40">
-          <AspectRatio ratio={16 / 9}>
-            <Photo />
-          </AspectRatio>
-        </Case>
-        <Case label="w-80" className="w-80">
-          <AspectRatio ratio={16 / 9}>
-            <Photo />
-          </AspectRatio>
-        </Case>
-        <Case label="w-full · 21 / 9" className="w-full">
-          <AspectRatio ratio={21 / 9}>
-            <Photo />
-          </AspectRatio>
-        </Case>
-      </Demo>
-
-      <Demo title="Portrait" note="Ratios below 1.">
-        <Case label="ratio={3 / 4}" className="w-40">
-          <AspectRatio ratio={3 / 4}>
-            <Photo />
-          </AspectRatio>
-        </Case>
-        <Case label="ratio={9 / 16}" className="w-32">
-          <AspectRatio ratio={9 / 16}>
-            <Block label="9 / 16" />
-          </AspectRatio>
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Ratios · block" note="Each specimen is w-64.">
+          {ratios.map((ratio) => (
+            <Case
+              key={ratio.label}
+              label={`ratio={${ratio.label}}`}
+              className="w-64"
+            >
+              <AspectRatio ratio={ratio.value}>
+                <Block label={ratio.label} />
+              </AspectRatio>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern
+          title="Widths"
+          note="16 / 9 at w-40 and w-80; 21 / 9 at full width."
+        >
+          <Case label="w-40" className="w-40">
+            <AspectRatio ratio={16 / 9}>
+              <Photo />
+            </AspectRatio>
+          </Case>
+          <Case label="w-80" className="w-80">
+            <AspectRatio ratio={16 / 9}>
+              <Photo />
+            </AspectRatio>
+          </Case>
+          <Case label="w-full · 21 / 9" className="w-full">
+            <AspectRatio ratio={21 / 9}>
+              <Photo />
+            </AspectRatio>
+          </Case>
+        </Pattern>
+        <Pattern title="Portrait" note="Ratios below 1.">
+          <Case label="ratio={3 / 4}" className="w-40">
+            <AspectRatio ratio={3 / 4}>
+              <Photo />
+            </AspectRatio>
+          </Case>
+          <Case label="ratio={9 / 16}" className="w-32">
+            <AspectRatio ratio={9 / 16}>
+              <Block label="9 / 16" />
+            </AspectRatio>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

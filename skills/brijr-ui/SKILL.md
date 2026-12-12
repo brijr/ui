@@ -24,6 +24,8 @@ First compose installed parts in a feature component. If a new reusable behavior
 
 In the brijr/ui source repository, register the item and its dependencies in the colocated registry, add its lab demo and exercise its variants. Use namespaced dependencies. Update both globals.css and the base registry item for new tokens. In a consuming app keep a new part local unless publishing it is in scope.
 
+For a component page in `components/lab/demos`, start with one working `<Demo title="Example" preview="card">`. Use `plain` for a standalone control, `wide` for a larger composition and `paper` for wide content that needs a solid surface. Keep the most useful comparisons visible with `layout="compare"` or `StateTable`. Use `resettable` only when remounting the samples restores their state. Put supporting examples in `Pattern` rows inside `<Demo title="Patterns" layout="patterns">`. Keep Demo titles literal for the server-rendered outline. Preserve old section links with `anchor` on a preview or `id` on a pattern. Check the default and Compact views on a phone.
+
 ## Compose the screen
 
 Give each page one main task. Put a working example before the comparison grid when the component benefits from context. Keep labels close to controls, align comparable states in columns and give independent sections more space. Reserve rules for rows that need a boundary. On a narrow screen, keep the primary action visible and put related secondary actions together in a named drawer. Test the return path, including Escape, focus and direct links into collapsed sections.

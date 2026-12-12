@@ -4,6 +4,8 @@ import { observeDemo, waitForDemo } from "./demo-ready"
 test.beforeEach(async ({ page }) => observeDemo(page))
 
 async function open(page: Page, path: string) {
+  if (path.startsWith("/lab/"))
+    await page.addInitScript(() => localStorage.setItem("lab-view", "compact"))
   await page.goto(path)
   if (path.startsWith("/lab/")) {
     await waitForDemo(page)

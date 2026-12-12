@@ -29,7 +29,7 @@ import {
   type TimelineStatus,
 } from "@/components/ui/timeline"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const activity = [
   {
@@ -259,40 +259,8 @@ function Feed() {
 export default function TimelineDemo() {
   return (
     <>
-      <Demo
-        title="Activity"
-        note="A list with one tab stop. Tab in, then Up and Down move between events, and Home and End jump to the ends."
-      >
-        <Case label="dots" className="w-72">
-          <Timeline aria-label="Activity">
-            {activity.map((event) => (
-              <TimelineItem key={event.title}>
-                <TimelineMarker />
-                <TimelineConnector />
-                <TimelineTitle>{event.title}</TimelineTitle>
-                <TimelineTime dateTime={event.dateTime}>
-                  {event.time}
-                </TimelineTime>
-                <TimelineDescription>{event.description}</TimelineDescription>
-              </TimelineItem>
-            ))}
-          </Timeline>
-        </Case>
-        <Case label="title and time only" className="w-72">
-          <Timeline aria-label="Activity, compact">
-            {activity.map((event) => (
-              <TimelineItem key={event.title}>
-                <TimelineMarker />
-                <TimelineConnector />
-                <TimelineTitle>{event.title}</TimelineTitle>
-                <TimelineTime dateTime={event.dateTime}>
-                  {event.time}
-                </TimelineTime>
-              </TimelineItem>
-            ))}
-          </Timeline>
-        </Case>
-        <Case label="icon marker" className="w-72">
+      <Demo title="Example" preview="card">
+        <div className="w-72">
           <Timeline aria-label="Pull request">
             <TimelineItem>
               <TimelineMarker>
@@ -308,22 +276,8 @@ export default function TimelineDemo() {
               <TimelineTime dateTime="2026-11-09T10:12">Yesterday</TimelineTime>
             </TimelineItem>
           </Timeline>
-        </Case>
-        <Case label="unbreakable title and description" className="w-56">
-          <Timeline aria-label="Uploads">
-            <TimelineItem>
-              <TimelineMarker />
-              <TimelineTitle>
-                Uploaded IMG_20250914_183022_HDR_portrait_edited.HEIC
-              </TimelineTitle>
-              <TimelineDescription>
-                https://files.example.com/uploads/9f8e7d6c5b4a/original
-              </TimelineDescription>
-            </TimelineItem>
-          </Timeline>
-        </Case>
+        </div>
       </Demo>
-
       <Demo
         title="Marker variant"
         note="Status tokens color the dot or the icon. Say the status in the text too: a marker only shows it to sighted people."
@@ -359,121 +313,174 @@ export default function TimelineDemo() {
           </Timeline>
         </Case>
       </Demo>
-
-      <Demo
-        title="Status"
-        note='status="complete", "current" or "upcoming" shows a process. The current step takes the tab stop first and has aria-current="step".'
-      >
-        <Case label="status · controller" className="w-72">
-          <OrderStatus />
-        </Case>
-        <Case label="status · no icons" className="w-72">
-          <Timeline aria-label="Order status, dots">
-            {order.map((step) => (
-              <TimelineItem key={step.value} status={step.status}>
-                <TimelineMarker />
-                <TimelineConnector />
-                <TimelineTitle>{step.title}</TimelineTitle>
-                <TimelineTime dateTime={step.dateTime}>
-                  {step.time}
-                </TimelineTime>
-              </TimelineItem>
-            ))}
-          </Timeline>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Horizontal"
-        layout="stack"
-        note='orientation="horizontal" lays the events out in a row, and Left and Right move between them. loop={false} stops at the ends.'
-      >
-        <Case
-          label='orientation="horizontal" · loop={false}'
-          className="w-full max-w-xl"
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Activity"
+          note="A list with one tab stop. Tab in, then Up and Down move between events, and Home and End jump to the ends."
         >
-          <Timeline orientation="horizontal" loop={false} aria-label="Roadmap">
-            {milestones.map((milestone) => (
-              <TimelineItem key={milestone.title} status={milestone.status}>
-                <TimelineMarker>
-                  {milestone.status === "complete" ? (
-                    <CheckIcon aria-hidden="true" />
-                  ) : null}
-                </TimelineMarker>
-                <TimelineConnector />
-                <TimelineTitle>{milestone.title}</TimelineTitle>
-                <TimelineTime dateTime={milestone.dateTime}>
-                  {milestone.time}
-                </TimelineTime>
-              </TimelineItem>
-            ))}
-          </Timeline>
-        </Case>
-        <Case
-          label='orientation="horizontal" · no status'
-          className="w-full max-w-xl"
-        >
-          <Timeline orientation="horizontal" aria-label="Roadmap, plain">
-            {milestones.map((milestone) => (
-              <TimelineItem key={milestone.title}>
-                <TimelineMarker />
-                <TimelineConnector />
-                <TimelineTitle>{milestone.title}</TimelineTitle>
-                <TimelineTime dateTime={milestone.dateTime}>
-                  {milestone.time}
-                </TimelineTime>
-              </TimelineItem>
-            ))}
-          </Timeline>
-        </Case>
-      </Demo>
+          <Case label="dots" className="w-72">
+            <Timeline aria-label="Activity">
+              {activity.map((event) => (
+                <TimelineItem key={event.title}>
+                  <TimelineMarker />
+                  <TimelineConnector />
+                  <TimelineTitle>{event.title}</TimelineTitle>
+                  <TimelineTime dateTime={event.dateTime}>
+                    {event.time}
+                  </TimelineTime>
+                  <TimelineDescription>{event.description}</TimelineDescription>
+                </TimelineItem>
+              ))}
+            </Timeline>
+          </Case>
+          <Case label="title and time only" className="w-72">
+            <Timeline aria-label="Activity, compact">
+              {activity.map((event) => (
+                <TimelineItem key={event.title}>
+                  <TimelineMarker />
+                  <TimelineConnector />
+                  <TimelineTitle>{event.title}</TimelineTitle>
+                  <TimelineTime dateTime={event.dateTime}>
+                    {event.time}
+                  </TimelineTime>
+                </TimelineItem>
+              ))}
+            </Timeline>
+          </Case>
 
-      <Demo
-        title="Details and feed"
-        note="A Collapsible inside an event stays in the tab order after it. With feed, the events are articles, and Page Down and Page Up move between them."
-      >
-        <Case label="Collapsible inside" className="w-72">
-          <Timeline aria-label="Changelog">
-            {releases.map((release) => (
-              <TimelineItem key={release.title}>
+          <Case label="unbreakable title and description" className="w-56">
+            <Timeline aria-label="Uploads">
+              <TimelineItem>
                 <TimelineMarker />
-                <TimelineConnector />
-                <TimelineTitle>{release.title}</TimelineTitle>
-                <TimelineTime dateTime={release.dateTime}>
-                  {release.time}
-                </TimelineTime>
-                <TimelineDescription>{release.description}</TimelineDescription>
-                <Collapsible>
-                  <CollapsibleTrigger
-                    render={
-                      <Button
-                        variant="ghost"
-                        size="xs"
-                        className="group/details -ms-2.5 mt-1"
+                <TimelineTitle>
+                  Uploaded IMG_20250914_183022_HDR_portrait_edited.HEIC
+                </TimelineTitle>
+                <TimelineDescription>
+                  https://files.example.com/uploads/9f8e7d6c5b4a/original
+                </TimelineDescription>
+              </TimelineItem>
+            </Timeline>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Status"
+          note='status="complete", "current" or "upcoming" shows a process. The current step takes the tab stop first and has aria-current="step".'
+        >
+          <Case label="status · controller" className="w-72">
+            <OrderStatus />
+          </Case>
+          <Case label="status · no icons" className="w-72">
+            <Timeline aria-label="Order status, dots">
+              {order.map((step) => (
+                <TimelineItem key={step.value} status={step.status}>
+                  <TimelineMarker />
+                  <TimelineConnector />
+                  <TimelineTitle>{step.title}</TimelineTitle>
+                  <TimelineTime dateTime={step.dateTime}>
+                    {step.time}
+                  </TimelineTime>
+                </TimelineItem>
+              ))}
+            </Timeline>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Horizontal"
+          layout="stack"
+          note='orientation="horizontal" lays the events out in a row, and Left and Right move between them. loop={false} stops at the ends.'
+        >
+          <Case
+            label='orientation="horizontal" · loop={false}'
+            className="w-full max-w-xl"
+          >
+            <Timeline
+              orientation="horizontal"
+              loop={false}
+              aria-label="Roadmap"
+            >
+              {milestones.map((milestone) => (
+                <TimelineItem key={milestone.title} status={milestone.status}>
+                  <TimelineMarker>
+                    {milestone.status === "complete" ? (
+                      <CheckIcon aria-hidden="true" />
+                    ) : null}
+                  </TimelineMarker>
+                  <TimelineConnector />
+                  <TimelineTitle>{milestone.title}</TimelineTitle>
+                  <TimelineTime dateTime={milestone.dateTime}>
+                    {milestone.time}
+                  </TimelineTime>
+                </TimelineItem>
+              ))}
+            </Timeline>
+          </Case>
+          <Case
+            label='orientation="horizontal" · no status'
+            className="w-full max-w-xl"
+          >
+            <Timeline orientation="horizontal" aria-label="Roadmap, plain">
+              {milestones.map((milestone) => (
+                <TimelineItem key={milestone.title}>
+                  <TimelineMarker />
+                  <TimelineConnector />
+                  <TimelineTitle>{milestone.title}</TimelineTitle>
+                  <TimelineTime dateTime={milestone.dateTime}>
+                    {milestone.time}
+                  </TimelineTime>
+                </TimelineItem>
+              ))}
+            </Timeline>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Details and feed"
+          note="A Collapsible inside an event stays in the tab order after it. With feed, the events are articles, and Page Down and Page Up move between them."
+        >
+          <Case label="Collapsible inside" className="w-72">
+            <Timeline aria-label="Changelog">
+              {releases.map((release) => (
+                <TimelineItem key={release.title}>
+                  <TimelineMarker />
+                  <TimelineConnector />
+                  <TimelineTitle>{release.title}</TimelineTitle>
+                  <TimelineTime dateTime={release.dateTime}>
+                    {release.time}
+                  </TimelineTime>
+                  <TimelineDescription>
+                    {release.description}
+                  </TimelineDescription>
+                  <Collapsible>
+                    <CollapsibleTrigger
+                      render={
+                        <Button
+                          variant="ghost"
+                          size="xs"
+                          className="group/details -ms-2.5 mt-1"
+                        />
+                      }
+                    >
+                      What changed
+                      <ChevronDownIcon
+                        aria-hidden="true"
+                        className="transition-transform duration-(--duration-layout) ease-(--easing-move) group-data-[open]/details:rotate-180"
                       />
-                    }
-                  >
-                    What changed
-                    <ChevronDownIcon
-                      aria-hidden="true"
-                      className="transition-transform duration-(--duration-layout) ease-(--easing-move) group-data-[open]/details:rotate-180"
-                    />
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <ul className="list-disc ps-4 pt-1 text-muted-foreground">
-                      {release.changes.map((change) => (
-                        <li key={change}>{change}</li>
-                      ))}
-                    </ul>
-                  </CollapsibleContent>
-                </Collapsible>
-              </TimelineItem>
-            ))}
-          </Timeline>
-        </Case>
-        <Case label="feed · busy" className="w-72">
-          <Feed />
-        </Case>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <ul className="list-disc ps-4 pt-1 text-muted-foreground">
+                        {release.changes.map((change) => (
+                          <li key={change}>{change}</li>
+                        ))}
+                      </ul>
+                    </CollapsibleContent>
+                  </Collapsible>
+                </TimelineItem>
+              ))}
+            </Timeline>
+          </Case>
+          <Case label="feed · busy" className="w-72">
+            <Feed />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

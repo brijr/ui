@@ -32,7 +32,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { Pinned } from "../pin"
 
 // `room` goes around the case, `pad` sits above the caption, so a pinned menu
@@ -61,6 +61,61 @@ function ShortItems() {
 export default function DropdownMenuDemo() {
   return (
     <>
+      <Demo title="Example" preview="plain">
+        <div className="flex justify-center">
+          <div className="in-data-room:pb-96">
+            <Pinned>
+              {(pin) => (
+                <DropdownMenu {...pin}>
+                  <DropdownMenuTrigger render={<Button variant="outline" />}>
+                    More
+                    <ChevronDownIcon data-icon="inline-end" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-40">
+                    <DropdownMenuItem>New tab</DropdownMenuItem>
+                    <DropdownMenuSub {...pin}>
+                      <DropdownMenuSubTrigger>
+                        <ShareIcon />
+                        Share
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        <DropdownMenuItem>
+                          <MailIcon />
+                          Email link
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                          <MessageSquareIcon />
+                          Messages
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem>More…</DropdownMenuItem>
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger inset>
+                        Inset
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        <ShortItems />
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                    <DropdownMenuSub>
+                      <DropdownMenuSubTrigger disabled>
+                        Disabled
+                      </DropdownMenuSubTrigger>
+                      <DropdownMenuSubContent>
+                        <ShortItems />
+                      </DropdownMenuSubContent>
+                    </DropdownMenuSub>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>Print</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </Pinned>
+          </div>
+        </div>
+      </Demo>
       <Demo
         title="Parts"
         note="Pin open holds the menus and Share submenu open. On touch, each action gets at least 44px of height."
@@ -176,289 +231,245 @@ export default function DropdownMenuDemo() {
             </Pinned>
           </div>
         </Case>
-        <Case label="submenu" className="w-60">
-          <div className="in-data-room:pb-96">
-            <Pinned>
-              {(pin) => (
-                <DropdownMenu {...pin}>
-                  <DropdownMenuTrigger render={<Button variant="outline" />}>
-                    More
-                    <ChevronDownIcon data-icon="inline-end" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-40">
-                    <DropdownMenuItem>New tab</DropdownMenuItem>
-                    <DropdownMenuSub {...pin}>
-                      <DropdownMenuSubTrigger>
-                        <ShareIcon />
-                        Share
-                      </DropdownMenuSubTrigger>
-                      <DropdownMenuSubContent>
-                        <DropdownMenuItem>
-                          <MailIcon />
-                          Email link
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
-                          <MessageSquareIcon />
-                          Messages
-                        </DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem>More…</DropdownMenuItem>
-                      </DropdownMenuSubContent>
-                    </DropdownMenuSub>
-                    <DropdownMenuSub>
-                      <DropdownMenuSubTrigger inset>
-                        Inset
-                      </DropdownMenuSubTrigger>
-                      <DropdownMenuSubContent>
-                        <ShortItems />
-                      </DropdownMenuSubContent>
-                    </DropdownMenuSub>
-                    <DropdownMenuSub>
-                      <DropdownMenuSubTrigger disabled>
-                        Disabled
-                      </DropdownMenuSubTrigger>
-                      <DropdownMenuSubContent>
-                        <ShortItems />
-                      </DropdownMenuSubContent>
-                    </DropdownMenuSub>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>Print</DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
-            </Pinned>
-          </div>
-        </Case>
       </Demo>
-
-      <Demo title="Sides" layout="stack">
-        {sides.map(({ side, room, pad }) => (
-          <Case key={side} label={side} className={room}>
-            <div className={pad}>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Sides" layout="stack">
+          {sides.map(({ side, room, pad }) => (
+            <Case key={side} label={side} className={room}>
+              <div className={pad}>
+                <Pinned>
+                  {(pin) => (
+                    <DropdownMenu {...pin}>
+                      <DropdownMenuTrigger
+                        render={<Button variant="outline" />}
+                      >
+                        Open
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent side={side}>
+                        <ShortItems />
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </Pinned>
+              </div>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern
+          title="Align"
+          layout="stack"
+          note="side bottom, on a wide trigger. The default is start."
+        >
+          {aligns.map((align) => (
+            <Case key={align} label={align}>
+              <div className="w-full in-data-room:pb-32">
+                <Pinned>
+                  {(pin) => (
+                    <DropdownMenu {...pin}>
+                      <DropdownMenuTrigger
+                        render={
+                          <Button
+                            variant="outline"
+                            className="w-96 max-w-full"
+                          />
+                        }
+                      >
+                        A wide trigger
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align={align}>
+                        <ShortItems />
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </Pinned>
+              </div>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern
+          title="Long menu"
+          note="Content caps at the available height and scrolls. The second case caps itself with max-h-64."
+        >
+          <Case label="30 items" className="w-60">
+            <div className="in-data-room:pb-72">
+              <DropdownMenu>
+                <DropdownMenuTrigger render={<Button variant="outline" />}>
+                  Open file
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  {files.map((file) => (
+                    <DropdownMenuItem key={file}>{file}</DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </Case>
+          <Case label="max-h-64" className="w-60">
+            <div className="in-data-room:pb-72">
               <Pinned>
                 {(pin) => (
                   <DropdownMenu {...pin}>
                     <DropdownMenuTrigger render={<Button variant="outline" />}>
-                      Open
+                      Recent files
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent side={side}>
-                      <ShortItems />
+                    <DropdownMenuContent className="max-h-64">
+                      <DropdownMenuLabel>Recent</DropdownMenuLabel>
+                      {files.map((file) => (
+                        <DropdownMenuItem key={file}>{file}</DropdownMenuItem>
+                      ))}
                     </DropdownMenuContent>
                   </DropdownMenu>
                 )}
               </Pinned>
             </div>
           </Case>
-        ))}
-      </Demo>
-
-      <Demo
-        title="Align"
-        layout="stack"
-        note="side bottom, on a wide trigger. The default is start."
-      >
-        {aligns.map((align) => (
-          <Case key={align} label={align}>
-            <div className="w-full in-data-room:pb-32">
-              <Pinned>
-                {(pin) => (
-                  <DropdownMenu {...pin}>
-                    <DropdownMenuTrigger
-                      render={
-                        <Button variant="outline" className="w-96 max-w-full" />
-                      }
-                    >
-                      A wide trigger
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align={align}>
-                      <ShortItems />
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
-              </Pinned>
-            </div>
-          </Case>
-        ))}
-      </Demo>
-
-      <Demo
-        title="Long menu"
-        note="Content caps at the available height and scrolls. The second case caps itself with max-h-64."
-      >
-        <Case label="30 items" className="w-60">
-          <div className="in-data-room:pb-72">
+        </Pattern>
+        <Pattern title="Content">
+          <Case label="one item">
             <DropdownMenu>
               <DropdownMenuTrigger render={<Button variant="outline" />}>
-                Open file
+                One
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                {files.map((file) => (
-                  <DropdownMenuItem key={file}>{file}</DropdownMenuItem>
-                ))}
+                <DropdownMenuItem>Rename</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          </div>
-        </Case>
-        <Case label="max-h-64" className="w-60">
-          <div className="in-data-room:pb-72">
-            <Pinned>
-              {(pin) => (
-                <DropdownMenu {...pin}>
-                  <DropdownMenuTrigger render={<Button variant="outline" />}>
-                    Recent files
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="max-h-64">
-                    <DropdownMenuLabel>Recent</DropdownMenuLabel>
-                    {files.map((file) => (
-                      <DropdownMenuItem key={file}>{file}</DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
-            </Pinned>
-          </div>
-        </Case>
-      </Demo>
-
-      <Demo title="Content">
-        <Case label="one item">
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              One
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem>Rename</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="long labels">
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              Long
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuItem shortcut="mod+shift+m">
-                Move to the shared folder for the whole design team
-              </DropdownMenuItem>
-              <DropdownMenuItem>Short</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="long labels · w-56">
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              Wrapped
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56">
-              <DropdownMenuItem shortcut="mod+shift+m">
-                Move to the shared folder for the whole design team
-              </DropdownMenuItem>
-              <DropdownMenuItem>Short</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="only checkboxes">
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              Columns
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuCheckboxItem value="name" defaultChecked>
-                Name
-              </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem value="owner" defaultChecked>
-                Owner
-              </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem value="size">
-                Size
-              </DropdownMenuCheckboxItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-      </Demo>
-
-      <Demo title="Triggers">
-        <Case label="icon button">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button variant="ghost" size="icon" aria-label="More actions" />
-              }
-            >
-              <MoreHorizontalIcon />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <ShortItems />
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="shortcut mod+j">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={<Button variant="outline" />}
-              shortcut="mod+j"
-            >
-              Commands
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <ShortItems />
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="disabled">
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />} disabled>
-              Disabled
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <ShortItems />
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="focusableWhenDisabled">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={<Button variant="outline" />}
-              disabled
-              focusableWhenDisabled
-            >
-              Focusable
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <ShortItems />
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="unstyled trigger">
-          <DropdownMenu>
-            <DropdownMenuTrigger>Plain</DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <ShortItems />
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-      </Demo>
-      <Demo
-        title="Sheet"
-        note={'presentation="auto" does this on small touch screens.'}
-      >
-        <Case label='presentation="sheet"'>
-          <DropdownMenu presentation="sheet">
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              As a sheet
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <ShortItems />
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
-                  <DropdownMenuItem>Copy link</DropdownMenuItem>
-                  <DropdownMenuItem>Email</DropdownMenuItem>
-                </DropdownMenuSubContent>
-              </DropdownMenuSub>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
+          </Case>
+          <Case label="long labels">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Long
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem shortcut="mod+shift+m">
+                  Move to the shared folder for the whole design team
+                </DropdownMenuItem>
+                <DropdownMenuItem>Short</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+          <Case label="long labels · w-56">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Wrapped
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56">
+                <DropdownMenuItem shortcut="mod+shift+m">
+                  Move to the shared folder for the whole design team
+                </DropdownMenuItem>
+                <DropdownMenuItem>Short</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+          <Case label="only checkboxes">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Columns
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuCheckboxItem value="name" defaultChecked>
+                  Name
+                </DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem value="owner" defaultChecked>
+                  Owner
+                </DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem value="size">
+                  Size
+                </DropdownMenuCheckboxItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+        </Pattern>
+        <Pattern title="Triggers">
+          <Case label="icon button">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="More actions"
+                  />
+                }
+              >
+                <MoreHorizontalIcon />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <ShortItems />
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+          <Case label="shortcut mod+j">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<Button variant="outline" />}
+                shortcut="mod+j"
+              >
+                Commands
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <ShortItems />
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+          <Case label="disabled">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<Button variant="outline" />}
+                disabled
+              >
+                Disabled
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <ShortItems />
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+          <Case label="focusableWhenDisabled">
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={<Button variant="outline" />}
+                disabled
+                focusableWhenDisabled
+              >
+                Focusable
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <ShortItems />
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+          <Case label="unstyled trigger">
+            <DropdownMenu>
+              <DropdownMenuTrigger>Plain</DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <ShortItems />
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Sheet"
+          note={'presentation="auto" does this on small touch screens.'}
+        >
+          <Case label='presentation="sheet"'>
+            <DropdownMenu presentation="sheet">
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                As a sheet
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <ShortItems />
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger>Share</DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent>
+                    <DropdownMenuItem>Copy link</DropdownMenuItem>
+                    <DropdownMenuItem>Email</DropdownMenuItem>
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

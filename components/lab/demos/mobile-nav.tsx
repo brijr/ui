@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/mobile-nav"
 import { SiteHeader } from "@/components/ui/site-header"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 // Every link goes back to this page through Next's Link, so choosing one shows
 // the menu close after a soft navigation without leaving the lab.
@@ -39,14 +39,12 @@ export default function MobileNavDemo() {
   return (
     <>
       <Demo
-        title="In a header"
-        layout="stack"
+        title="Example"
+        anchor="in-a-header"
         note="Narrow the window below 768px to open the menu. Widen it again to return to the desktop links."
+        preview="wide"
       >
-        <Case
-          label="SiteHeader · desktop links · MobileNav"
-          className="items-stretch"
-        >
+        <div className="items-stretch">
           <div className="overflow-hidden rounded-xl border">
             <SiteHeader>
               <div className="flex h-14 items-center gap-6 px-4">
@@ -100,9 +98,8 @@ export default function MobileNavDemo() {
               </div>
             </SiteHeader>
           </div>
-        </Case>
+        </div>
       </Demo>
-
       <Demo
         title="Parts"
         note="Follow a link or press Escape to close the sheet and return focus to the trigger. Opening a link in a new tab keeps the sheet open."
@@ -218,83 +215,83 @@ export default function MobileNavDemo() {
           </MobileNav>
         </Case>
       </Demo>
-
-      <Demo
-        title="Trigger"
-        note="With no children it shows the menu icon, named “Menu” by label. It takes Button’s variant and size; every size reaches 44px on touch."
-      >
-        <Case label="default · label=“Menu”">
-          <MobileNav>
-            <MobileNavTrigger />
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
-        <Case label="variant=outline">
-          <MobileNav>
-            <MobileNavTrigger variant="outline" />
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
-        <Case label="size=icon-sm">
-          <MobileNav>
-            <MobileNavTrigger size="icon-sm" />
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
-        <Case label="text children · size=sm">
-          <MobileNav>
-            <MobileNavTrigger variant="outline" size="sm">
-              Menu
-            </MobileNavTrigger>
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Breakpoint and side"
-        note="The menu closes when its breakpoint matches. Hide the trigger at the same width with a class like md:hidden. Set breakpoint to null to keep the menu open."
-      >
-        <Case label="default · (min-width: 768px)">
-          <MobileNav>
-            <MobileNavTrigger />
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
-        <Case label="breakpoint=“(min-width: 1280px)”">
-          <MobileNav breakpoint="(min-width: 1280px)">
-            <MobileNavTrigger />
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
-        <Case label="breakpoint={null}">
-          <MobileNav breakpoint={null}>
-            <MobileNavTrigger />
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
-        <Case label="side=start">
-          <MobileNav side="start">
-            <MobileNavTrigger />
-            <MobileNavContent>
-              <MobileNavLink render={here}>Home</MobileNavLink>
-            </MobileNavContent>
-          </MobileNav>
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Trigger"
+          note="With no children it shows the menu icon, named “Menu” by label. It takes Button’s variant and size; every size reaches 44px on touch."
+        >
+          <Case label="default · label=“Menu”">
+            <MobileNav>
+              <MobileNavTrigger />
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+          <Case label="variant=outline">
+            <MobileNav>
+              <MobileNavTrigger variant="outline" />
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+          <Case label="size=icon-sm">
+            <MobileNav>
+              <MobileNavTrigger size="icon-sm" />
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+          <Case label="text children · size=sm">
+            <MobileNav>
+              <MobileNavTrigger variant="outline" size="sm">
+                Menu
+              </MobileNavTrigger>
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Breakpoint and side"
+          note="The menu closes when its breakpoint matches. Hide the trigger at the same width with a class like md:hidden. Set breakpoint to null to keep the menu open."
+        >
+          <Case label="default · (min-width: 768px)">
+            <MobileNav>
+              <MobileNavTrigger />
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+          <Case label="breakpoint=“(min-width: 1280px)”">
+            <MobileNav breakpoint="(min-width: 1280px)">
+              <MobileNavTrigger />
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+          <Case label="breakpoint={null}">
+            <MobileNav breakpoint={null}>
+              <MobileNavTrigger />
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+          <Case label="side=start">
+            <MobileNav side="start">
+              <MobileNavTrigger />
+              <MobileNavContent>
+                <MobileNavLink render={here}>Home</MobileNavLink>
+              </MobileNavContent>
+            </MobileNav>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

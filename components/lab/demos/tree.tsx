@@ -20,7 +20,7 @@ import {
   type TreeItemData,
 } from "@/components/ui/tree"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const files: TreeItemData[] = [
   {
@@ -299,24 +299,8 @@ function ControlledTree() {
 export default function TreeDemo() {
   return (
     <>
-      <Demo
-        title="Expanded and collapsed"
-        note="Without children, Tree renders rows. Leaves align with sibling branches, including in the taller touch layout."
-      >
-        <Case label="all collapsed" className="w-64">
-          <Tree aria-label="Project, collapsed" items={files} />
-        </Case>
-        <Case
-          label='defaultExpanded={["app", "app/settings"]}'
-          className="w-64"
-        >
-          <Tree
-            aria-label="Project, expanded"
-            items={files}
-            defaultExpanded={["app", "app/settings"]}
-          />
-        </Case>
-        <Case label="icons · custom rows" className="w-64">
+      <Demo title="Example" preview="card">
+        <div className="w-64">
           <Tree
             aria-label="Project, with icons"
             items={files}
@@ -324,9 +308,8 @@ export default function TreeDemo() {
           >
             <FileRows items={files} />
           </Tree>
-        </Case>
+        </div>
       </Demo>
-
       <Demo
         title="Selection"
         note='Single selection by default. With mode="multiple", Cmd- or Ctrl-click toggles a row, Shift extends a range, and Cmd+A selects every visible row.'
@@ -359,83 +342,99 @@ export default function TreeDemo() {
           />
         </Case>
       </Demo>
-
-      <Demo
-        title="Checkboxes"
-        note="checkable gives every row a checkbox, apart from the selection. Space checks the focused row, and a partly checked branch shows mixed."
-      >
-        <Case label='checkable · checkStrategy="trunk"' className="w-64">
-          <Tree
-            aria-label="Stack"
-            items={stack}
-            checkable
-            mode="none"
-            checkStrategy="trunk"
-            defaultChecked={["react", "postgres"]}
-            defaultExpanded={["frontend", "backend", "databases"]}
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Expanded and collapsed"
+          note="Without children, Tree renders rows. Leaves align with sibling branches, including in the taller touch layout."
+        >
+          <Case label="all collapsed" className="w-64">
+            <Tree aria-label="Project, collapsed" items={files} />
+          </Case>
+          <Case
+            label='defaultExpanded={["app", "app/settings"]}'
+            className="w-64"
           >
-            <CheckRows items={stack} />
-          </Tree>
-        </Case>
-        <Case label="checkable · rows from items" className="w-64">
-          <Tree
-            aria-label="Stack, from items"
-            items={stack}
-            checkable
-            mode="none"
-            defaultChecked={["frontend"]}
-            defaultExpanded={["frontend"]}
-          />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Disabled"
-        note="Disabled rows stay focusable so screen readers find them, but cannot be selected, checked or expanded."
-      >
-        <Case label="TreeItem disabled" className="w-64">
-          <Tree
-            aria-label="Plans"
-            items={plans}
-            defaultExpanded={["plans"]}
-            defaultValue="pro"
-          />
-        </Case>
-        <Case label="focusableWhenDisabled={false}" className="w-64">
-          <Tree
-            aria-label="Plans, skipping disabled"
-            items={plans}
-            defaultExpanded={["plans"]}
-            focusableWhenDisabled={false}
-          />
-        </Case>
-        <Case label="Tree disabled" className="w-64">
-          <Tree
-            aria-label="Plans, all disabled"
-            items={plans}
-            defaultExpanded={["plans"]}
-            defaultValue="free"
-            disabled
-          />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Links and loading"
-        note='mode="none" with links makes a navigation tree, and current marks the page. loadChildren fills a branch the first time it opens.'
-      >
-        <Case label='mode="none" · current · href' className="w-64">
-          <DocsTree />
-        </Case>
-        <Case label="loadChildren" className="w-64">
-          <LazyTree />
-        </Case>
-      </Demo>
-
-      <Demo title="Controller" layout="stack">
-        <Case label="createTreeController()" className="w-full max-w-sm">
-          <ControlledTree />
-        </Case>
+            <Tree
+              aria-label="Project, expanded"
+              items={files}
+              defaultExpanded={["app", "app/settings"]}
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Checkboxes"
+          note="checkable gives every row a checkbox, apart from the selection. Space checks the focused row, and a partly checked branch shows mixed."
+        >
+          <Case label='checkable · checkStrategy="trunk"' className="w-64">
+            <Tree
+              aria-label="Stack"
+              items={stack}
+              checkable
+              mode="none"
+              checkStrategy="trunk"
+              defaultChecked={["react", "postgres"]}
+              defaultExpanded={["frontend", "backend", "databases"]}
+            >
+              <CheckRows items={stack} />
+            </Tree>
+          </Case>
+          <Case label="checkable · rows from items" className="w-64">
+            <Tree
+              aria-label="Stack, from items"
+              items={stack}
+              checkable
+              mode="none"
+              defaultChecked={["frontend"]}
+              defaultExpanded={["frontend"]}
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Disabled"
+          note="Disabled rows stay focusable so screen readers find them, but cannot be selected, checked or expanded."
+        >
+          <Case label="TreeItem disabled" className="w-64">
+            <Tree
+              aria-label="Plans"
+              items={plans}
+              defaultExpanded={["plans"]}
+              defaultValue="pro"
+            />
+          </Case>
+          <Case label="focusableWhenDisabled={false}" className="w-64">
+            <Tree
+              aria-label="Plans, skipping disabled"
+              items={plans}
+              defaultExpanded={["plans"]}
+              focusableWhenDisabled={false}
+            />
+          </Case>
+          <Case label="Tree disabled" className="w-64">
+            <Tree
+              aria-label="Plans, all disabled"
+              items={plans}
+              defaultExpanded={["plans"]}
+              defaultValue="free"
+              disabled
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Links and loading"
+          note='mode="none" with links makes a navigation tree, and current marks the page. loadChildren fills a branch the first time it opens.'
+        >
+          <Case label='mode="none" · current · href' className="w-64">
+            <DocsTree />
+          </Case>
+          <Case label="loadChildren" className="w-64">
+            <LazyTree />
+          </Case>
+        </Pattern>
+        <Pattern title="Controller" layout="stack">
+          <Case label="createTreeController()" className="w-full max-w-sm">
+            <ControlledTree />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

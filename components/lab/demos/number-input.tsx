@@ -20,24 +20,15 @@ import {
   NumberInputScrubAreaCursor,
 } from "@/components/ui/number-input"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 export default function NumberInputDemo() {
   const [sent, setSent] = React.useState("")
 
   return (
     <>
-      <Demo
-        title="In a Field"
-        note="Empty, it renders the input and both buttons. Type, use arrow keys, or hold a button."
-      >
-        <Case label="default" className="w-40">
-          <Field className="w-full">
-            <FieldLabel>Quantity</FieldLabel>
-            <NumberInput defaultValue={1} min={0} max={10} />
-          </Field>
-        </Case>
-        <Case label="currency" className="w-40">
+      <Demo title="Example" preview="card">
+        <div className="w-40">
           <Field className="w-full">
             <FieldLabel>Price</FieldLabel>
             <NumberInput
@@ -46,92 +37,8 @@ export default function NumberInputDemo() {
               format={{ style: "currency", currency: "USD" }}
             />
           </Field>
-        </Case>
-        <Case label="percent" className="w-40">
-          <Field className="w-full">
-            <FieldLabel>Discount</FieldLabel>
-            <NumberInput
-              defaultValue={0.15}
-              min={0}
-              max={1}
-              step={0.05}
-              format={{ style: "percent" }}
-            />
-          </Field>
-        </Case>
-        <Case label="scrub the label" className="w-40">
-          <Field className="w-full">
-            <NumberInput defaultValue={320} min={0}>
-              <NumberInputScrubArea>
-                <FieldLabel>Width</FieldLabel>
-              </NumberInputScrubArea>
-              <NumberInputGroup />
-            </NumberInput>
-          </Field>
-        </Case>
+        </div>
       </Demo>
-
-      <Demo
-        title="Parts"
-        note="Without a Field, name NumberInputControl with aria-label."
-      >
-        <Case label="no buttons" className="w-32">
-          <NumberInput defaultValue={42}>
-            <NumberInputGroup>
-              <NumberInputControl aria-label="Answer" />
-            </NumberInputGroup>
-          </NumberInput>
-        </Case>
-        <Case label="buttons at the end" className="w-40">
-          <NumberInput defaultValue={4} min={1}>
-            <NumberInputGroup>
-              <NumberInputControl aria-label="Seats" />
-              <NumberInputDecrement aria-label="Fewer seats" />
-              <NumberInputIncrement aria-label="More seats" />
-            </NumberInputGroup>
-          </NumberInput>
-        </Case>
-        <Case label="scrub a letter" className="w-32">
-          <NumberInput defaultValue={120}>
-            <NumberInputGroup>
-              <NumberInputScrubArea>
-                <span aria-hidden="true">X</span>
-              </NumberInputScrubArea>
-              <NumberInputControl aria-label="X position" />
-            </NumberInputGroup>
-          </NumberInput>
-        </Case>
-      </Demo>
-
-      <Demo title="Scrub cursor" note="Drag a letter to see its cursor.">
-        <Case label="cursor" className="w-32">
-          <NumberInput defaultValue={120}>
-            <NumberInputGroup>
-              <NumberInputScrubArea
-                cursor={
-                  <NumberInputScrubAreaCursor>
-                    <MoveIcon />
-                  </NumberInputScrubAreaCursor>
-                }
-              >
-                <span aria-hidden="true">Y</span>
-              </NumberInputScrubArea>
-              <NumberInputControl aria-label="Y position" />
-            </NumberInputGroup>
-          </NumberInput>
-        </Case>
-        <Case label="cursor null" className="w-32">
-          <NumberInput defaultValue={24}>
-            <NumberInputGroup>
-              <NumberInputScrubArea cursor={null}>
-                <span aria-hidden="true">Z</span>
-              </NumberInputScrubArea>
-              <NumberInputControl aria-label="Z position" />
-            </NumberInputGroup>
-          </NumberInput>
-        </Case>
-      </Demo>
-
       <Demo title="States">
         <Case label="at min" className="w-36">
           <Field className="w-full">
@@ -174,33 +81,127 @@ export default function NumberInputDemo() {
           </Field>
         </Case>
       </Demo>
-
-      <Demo title="Form">
-        <form
-          className="flex w-full max-w-sm flex-col items-start gap-4"
-          onSubmit={(event) => {
-            event.preventDefault()
-            setSent(String(new FormData(event.currentTarget).get("age")))
-          }}
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="In a Field"
+          note="Empty, it renders the input and both buttons. Type, use arrow keys, or hold a button."
         >
-          <Field name="age" className="w-40">
-            <FieldLabel>Age</FieldLabel>
-            <NumberInput required min={18} max={120} />
-            <FieldDescription>18 or older.</FieldDescription>
-            <FieldError match="valueMissing">Enter your age.</FieldError>
-          </Field>
-          <div className="flex items-center gap-2">
-            <Button type="submit" size="sm">
-              Save
-            </Button>
-            <Button type="reset" size="sm" variant="outline">
-              Reset
-            </Button>
-            <output className="text-sm text-muted-foreground">
-              {sent ? `Submitted ${sent}.` : null}
-            </output>
-          </div>
-        </form>
+          <Case label="default" className="w-40">
+            <Field className="w-full">
+              <FieldLabel>Quantity</FieldLabel>
+              <NumberInput defaultValue={1} min={0} max={10} />
+            </Field>
+          </Case>
+
+          <Case label="percent" className="w-40">
+            <Field className="w-full">
+              <FieldLabel>Discount</FieldLabel>
+              <NumberInput
+                defaultValue={0.15}
+                min={0}
+                max={1}
+                step={0.05}
+                format={{ style: "percent" }}
+              />
+            </Field>
+          </Case>
+          <Case label="scrub the label" className="w-40">
+            <Field className="w-full">
+              <NumberInput defaultValue={320} min={0}>
+                <NumberInputScrubArea>
+                  <FieldLabel>Width</FieldLabel>
+                </NumberInputScrubArea>
+                <NumberInputGroup />
+              </NumberInput>
+            </Field>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Parts"
+          note="Without a Field, name NumberInputControl with aria-label."
+        >
+          <Case label="no buttons" className="w-32">
+            <NumberInput defaultValue={42}>
+              <NumberInputGroup>
+                <NumberInputControl aria-label="Answer" />
+              </NumberInputGroup>
+            </NumberInput>
+          </Case>
+          <Case label="buttons at the end" className="w-40">
+            <NumberInput defaultValue={4} min={1}>
+              <NumberInputGroup>
+                <NumberInputControl aria-label="Seats" />
+                <NumberInputDecrement aria-label="Fewer seats" />
+                <NumberInputIncrement aria-label="More seats" />
+              </NumberInputGroup>
+            </NumberInput>
+          </Case>
+          <Case label="scrub a letter" className="w-32">
+            <NumberInput defaultValue={120}>
+              <NumberInputGroup>
+                <NumberInputScrubArea>
+                  <span aria-hidden="true">X</span>
+                </NumberInputScrubArea>
+                <NumberInputControl aria-label="X position" />
+              </NumberInputGroup>
+            </NumberInput>
+          </Case>
+        </Pattern>
+        <Pattern title="Scrub cursor" note="Drag a letter to see its cursor.">
+          <Case label="cursor" className="w-32">
+            <NumberInput defaultValue={120}>
+              <NumberInputGroup>
+                <NumberInputScrubArea
+                  cursor={
+                    <NumberInputScrubAreaCursor>
+                      <MoveIcon />
+                    </NumberInputScrubAreaCursor>
+                  }
+                >
+                  <span aria-hidden="true">Y</span>
+                </NumberInputScrubArea>
+                <NumberInputControl aria-label="Y position" />
+              </NumberInputGroup>
+            </NumberInput>
+          </Case>
+          <Case label="cursor null" className="w-32">
+            <NumberInput defaultValue={24}>
+              <NumberInputGroup>
+                <NumberInputScrubArea cursor={null}>
+                  <span aria-hidden="true">Z</span>
+                </NumberInputScrubArea>
+                <NumberInputControl aria-label="Z position" />
+              </NumberInputGroup>
+            </NumberInput>
+          </Case>
+        </Pattern>
+        <Pattern title="Form">
+          <form
+            className="flex w-full max-w-sm flex-col items-start gap-4"
+            onSubmit={(event) => {
+              event.preventDefault()
+              setSent(String(new FormData(event.currentTarget).get("age")))
+            }}
+          >
+            <Field name="age" className="w-40">
+              <FieldLabel>Age</FieldLabel>
+              <NumberInput required min={18} max={120} />
+              <FieldDescription>18 or older.</FieldDescription>
+              <FieldError match="valueMissing">Enter your age.</FieldError>
+            </Field>
+            <div className="flex items-center gap-2">
+              <Button type="submit" size="sm">
+                Save
+              </Button>
+              <Button type="reset" size="sm" variant="outline">
+                Reset
+              </Button>
+              <output className="text-sm text-muted-foreground">
+                {sent ? `Submitted ${sent}.` : null}
+              </output>
+            </div>
+          </form>
+        </Pattern>
       </Demo>
     </>
   )

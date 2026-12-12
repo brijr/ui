@@ -20,7 +20,7 @@ import {
   createToaster,
 } from "@/components/ui/toast"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const types = ["success", "info", "warning", "error"] as const
 
@@ -102,6 +102,19 @@ export default function ToastDemo() {
         )}
       </ToastRegion>
 
+      <Demo title="Example" preview="plain">
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.error("Payment failed", {
+              description:
+                "Your card was declined. Update your billing details and try again.",
+            })
+          }
+        >
+          With description
+        </Button>
+      </Demo>
       <Demo
         title="Types"
         note="toast() works from anywhere. Errors are announced at once; the rest wait for a pause."
@@ -121,19 +134,7 @@ export default function ToastDemo() {
             </Button>
           </Case>
         ))}
-        <Case label="description">
-          <Button
-            variant="outline"
-            onClick={() =>
-              toast.error("Payment failed", {
-                description:
-                  "Your card was declined. Update your billing details and try again.",
-              })
-            }
-          >
-            With description
-          </Button>
-        </Case>
+
         <Case label="promise">
           <Button
             variant="outline"
@@ -149,166 +150,165 @@ export default function ToastDemo() {
           </Button>
         </Case>
       </Demo>
-
-      <Demo title="Buttons">
-        <Case label="action">
-          <Button
-            variant="outline"
-            onClick={() =>
-              toast("Invoice archived", {
-                action: {
-                  label: "Undo",
-                  onAction: () => {
-                    toast.success("Invoice restored")
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Buttons">
+          <Case label="action">
+            <Button
+              variant="outline"
+              onClick={() =>
+                toast("Invoice archived", {
+                  action: {
+                    label: "Undo",
+                    onAction: () => {
+                      toast.success("Invoice restored")
+                    },
                   },
-                },
-              })
-            }
-          >
-            Undo
-          </Button>
-        </Case>
-        <Case label="async action">
-          <Button
-            variant="outline"
-            onClick={() =>
-              toast("Message sent", {
-                action: { label: "Unsend", onAction: () => wait(1500) },
-              })
-            }
-          >
-            Async action
-          </Button>
-        </Case>
-        <Case label="action · cancel">
-          <Button
-            variant="outline"
-            onClick={() =>
-              toast.info("Update ready", {
-                duration: Infinity,
-                action: { label: "Reload" },
-                cancel: { label: "Later" },
-              })
-            }
-          >
-            Cancel
-          </Button>
-        </Case>
-        <Case label="link">
-          <Button
-            variant="outline"
-            onClick={() =>
-              toast("Invoice sent", {
-                description: "Hollis Grant · $240.00",
-                action: { label: "View", href: "#toast" },
-              })
-            }
-          >
-            Link
-          </Button>
-        </Case>
-        <Case label="dismissible false">
-          <Button
-            variant="outline"
-            onClick={() =>
-              toast("Reconnecting…", { dismissible: false, duration: 3000 })
-            }
-          >
-            Not dismissible
-          </Button>
-        </Case>
-        <Case label="long text · buttons wrap">
-          <Button
-            variant="outline"
-            onClick={() =>
-              toast.error("Couldn’t sync “Q3 board deck (revised).pdf”", {
-                description:
-                  "Hollis Grant no longer has access to Acme, so 1,284 files stayed on this device.",
-                action: { label: "Retry all 1,284 files" },
-                cancel: { label: "Keep local" },
-              })
-            }
-          >
-            Long
-          </Button>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Stack and position"
-        note="Three show at once. Hover or focus the stack to expand it, swipe one away, or press F6 to reach it."
-      >
-        <Case label="side">
-          <SegmentedControl<Side>
-            aria-label="Side"
-            value={side}
-            onValueChange={(next) => next && setSide(next)}
-          >
-            <SegmentedControlItem value="top">Top</SegmentedControlItem>
-            <SegmentedControlItem value="bottom">Bottom</SegmentedControlItem>
-          </SegmentedControl>
-        </Case>
-        <Case label="align">
-          <SegmentedControl<Align>
-            aria-label="Align"
-            value={align}
-            onValueChange={(next) => next && setAlign(next)}
-          >
-            <SegmentedControlItem value="start">Start</SegmentedControlItem>
-            <SegmentedControlItem value="center">Center</SegmentedControlItem>
-            <SegmentedControlItem value="end">End</SegmentedControlItem>
-          </SegmentedControl>
-        </Case>
-        <Case label="add">
-          <Button
-            variant="outline"
-            onClick={() => {
-              count.current += 1
-              toast(`Toast ${count.current}`, {
-                description:
-                  count.current % 2 === 0
-                    ? "A longer message, so the heights in the stack differ from one toast to the next."
-                    : undefined,
-              })
-            }}
-          >
-            Add toast
-          </Button>
-        </Case>
-        <Case label="dismiss all">
-          <Button variant="outline" onClick={() => toast.dismiss()}>
-            Dismiss all
-          </Button>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Custom"
-        note="Pass ToastRegion a function to lay each toast out yourself."
-      >
-        <Case label="data · second region">
-          <Button
-            variant="outline"
-            onClick={() =>
-              messageToast({
-                title: "Hollis Grant",
-                description: "Can you review the draft?",
-                data: { initials: "HG" },
-                action: { label: "Reply" },
-              })
-            }
-          >
-            New message
-          </Button>
-        </Case>
-        <Case label="ToastIcon">
-          <Button
-            variant="outline"
-            onClick={() => iconToast("Call with Ines in 10 minutes")}
-          >
-            New reminder
-          </Button>
-        </Case>
+                })
+              }
+            >
+              Undo
+            </Button>
+          </Case>
+          <Case label="async action">
+            <Button
+              variant="outline"
+              onClick={() =>
+                toast("Message sent", {
+                  action: { label: "Unsend", onAction: () => wait(1500) },
+                })
+              }
+            >
+              Async action
+            </Button>
+          </Case>
+          <Case label="action · cancel">
+            <Button
+              variant="outline"
+              onClick={() =>
+                toast.info("Update ready", {
+                  duration: Infinity,
+                  action: { label: "Reload" },
+                  cancel: { label: "Later" },
+                })
+              }
+            >
+              Cancel
+            </Button>
+          </Case>
+          <Case label="link">
+            <Button
+              variant="outline"
+              onClick={() =>
+                toast("Invoice sent", {
+                  description: "Hollis Grant · $240.00",
+                  action: { label: "View", href: "#toast" },
+                })
+              }
+            >
+              Link
+            </Button>
+          </Case>
+          <Case label="dismissible false">
+            <Button
+              variant="outline"
+              onClick={() =>
+                toast("Reconnecting…", { dismissible: false, duration: 3000 })
+              }
+            >
+              Not dismissible
+            </Button>
+          </Case>
+          <Case label="long text · buttons wrap">
+            <Button
+              variant="outline"
+              onClick={() =>
+                toast.error("Couldn’t sync “Q3 board deck (revised).pdf”", {
+                  description:
+                    "Hollis Grant no longer has access to Acme, so 1,284 files stayed on this device.",
+                  action: { label: "Retry all 1,284 files" },
+                  cancel: { label: "Keep local" },
+                })
+              }
+            >
+              Long
+            </Button>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Stack and position"
+          note="Three show at once. Hover or focus the stack to expand it, swipe one away, or press F6 to reach it."
+        >
+          <Case label="side">
+            <SegmentedControl<Side>
+              aria-label="Side"
+              value={side}
+              onValueChange={(next) => next && setSide(next)}
+            >
+              <SegmentedControlItem value="top">Top</SegmentedControlItem>
+              <SegmentedControlItem value="bottom">Bottom</SegmentedControlItem>
+            </SegmentedControl>
+          </Case>
+          <Case label="align">
+            <SegmentedControl<Align>
+              aria-label="Align"
+              value={align}
+              onValueChange={(next) => next && setAlign(next)}
+            >
+              <SegmentedControlItem value="start">Start</SegmentedControlItem>
+              <SegmentedControlItem value="center">Center</SegmentedControlItem>
+              <SegmentedControlItem value="end">End</SegmentedControlItem>
+            </SegmentedControl>
+          </Case>
+          <Case label="add">
+            <Button
+              variant="outline"
+              onClick={() => {
+                count.current += 1
+                toast(`Toast ${count.current}`, {
+                  description:
+                    count.current % 2 === 0
+                      ? "A longer message, so the heights in the stack differ from one toast to the next."
+                      : undefined,
+                })
+              }}
+            >
+              Add toast
+            </Button>
+          </Case>
+          <Case label="dismiss all">
+            <Button variant="outline" onClick={() => toast.dismiss()}>
+              Dismiss all
+            </Button>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Custom"
+          note="Pass ToastRegion a function to lay each toast out yourself."
+        >
+          <Case label="data · second region">
+            <Button
+              variant="outline"
+              onClick={() =>
+                messageToast({
+                  title: "Hollis Grant",
+                  description: "Can you review the draft?",
+                  data: { initials: "HG" },
+                  action: { label: "Reply" },
+                })
+              }
+            >
+              New message
+            </Button>
+          </Case>
+          <Case label="ToastIcon">
+            <Button
+              variant="outline"
+              onClick={() => iconToast("Call with Ines in 10 minutes")}
+            >
+              New reminder
+            </Button>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

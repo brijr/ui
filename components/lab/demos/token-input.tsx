@@ -27,7 +27,7 @@ import {
   type TokenInputValue,
 } from "@/components/ui/token-input"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const people = [
   { value: "hollis", label: "Hollis Grant" },
@@ -82,11 +82,8 @@ export default function TokenInputDemo() {
 
   return (
     <>
-      <Demo
-        title="In a Field"
-        note="Type @ and choose a person with Enter or tap a 44px suggestion. Fill a second line, then remove a token with Backspace or ×."
-      >
-        <Case label="mentions · placeholder" className="w-full max-w-md">
+      <Demo title="Example" preview="card">
+        <div className="w-full max-w-md">
           <Field className="w-full">
             <FieldLabel>Message</FieldLabel>
             <TokenInput>
@@ -95,116 +92,9 @@ export default function TokenInputDemo() {
             </TokenInput>
             <FieldDescription>Mentioned people get an email.</FieldDescription>
           </Field>
-        </Case>
-        <Case label="two triggers · icons · empty" className="w-full max-w-md">
-          <Field className="w-full">
-            <FieldLabel>Prompt</FieldLabel>
-            <TokenInput defaultValue={draft} renderToken={renderTyped}>
-              <TokenInputEditor data-token-icons="" />
-              <TokenInputMenu
-                triggers={[
-                  { char: "@", type: "mention", items: people },
-                  { char: "#", type: "file", items: files },
-                ]}
-              >
-                <TokenInputMenuContent>
-                  <TokenInputMenuEmpty>No matches.</TokenInputMenuEmpty>
-                  <TokenInputMenuList>
-                    {(state) =>
-                      (state.items as { value: string; label: string }[]).map(
-                        (item) => (
-                          <TokenInputMenuItem
-                            key={item.value}
-                            value={item.value}
-                            label={item.label}
-                          >
-                            <TokenInputMenuItemIcon>
-                              {state.trigger === "#" ? (
-                                <FileIcon aria-hidden="true" />
-                              ) : (
-                                <UserIcon aria-hidden="true" />
-                              )}
-                            </TokenInputMenuItemIcon>
-                            {item.label}
-                          </TokenInputMenuItem>
-                        )
-                      )
-                    }
-                  </TokenInputMenuList>
-                </TokenInputMenuContent>
-              </TokenInputMenu>
-            </TokenInput>
-            <FieldDescription>@ for people, # for files.</FieldDescription>
-          </Field>
-        </Case>
+        </div>
       </Demo>
-
-      <Demo
-        title="Tokens"
-        note="Chips take a Badge's variant. A pending token loads; an unresolved one needs someone to choose."
-      >
-        <Case
-          label="variants · pending · unresolved"
-          className="w-full max-w-md"
-        >
-          <Field className="w-full">
-            <FieldLabel>Chips</FieldLabel>
-            <TokenInput
-              defaultValue={[
-                { type: "tag", value: "a", label: "secondary" },
-                " ",
-                { type: "outline", value: "b", label: "outline" },
-                " ",
-                { type: "default", value: "c", label: "default" },
-                " ",
-                { type: "info", value: "d", label: "info" },
-                " ",
-                {
-                  type: "file",
-                  value: "e",
-                  label: "uploading.png",
-                  status: "pending",
-                },
-                " ",
-                {
-                  type: "mention",
-                  value: "f",
-                  label: "@sam",
-                  status: "unresolved",
-                },
-              ]}
-              renderToken={(token) => (
-                <TokenInputToken
-                  variant={
-                    token.type === "outline" ||
-                    token.type === "default" ||
-                    token.type === "info"
-                      ? token.type
-                      : "secondary"
-                  }
-                >
-                  <span>{token.label}</span>
-                  <TokenInputTokenRemove />
-                </TokenInputToken>
-              )}
-            />
-          </Field>
-        </Case>
-        <Case label='tokenDeletion="select"' className="w-full max-w-md">
-          <Field className="w-full">
-            <FieldLabel>Select first</FieldLabel>
-            <TokenInput tokenDeletion="select" defaultValue={draft}>
-              <TokenInputEditor />
-              <TokenInputMenu triggers={mentions} />
-            </TokenInput>
-            <FieldDescription>
-              The first Backspace selects a token, the second removes it.
-            </FieldDescription>
-          </Field>
-        </Case>
-      </Demo>
-
-      <Demo title="States" layout="stack">
+      <Demo title="States" layout="compare">
         <Case label="disabled" className="w-full max-w-md">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
@@ -228,134 +118,246 @@ export default function TokenInputDemo() {
           </Field>
         </Case>
       </Demo>
-
-      <Demo title="Controlled" layout="stack">
-        <Case label="value · onValueChange" className="w-full max-w-md">
-          <Field className="w-full">
-            <FieldLabel>Prompt</FieldLabel>
-            <TokenInput value={value} onValueChange={setValue}>
-              <TokenInputEditor />
-              <TokenInputMenu triggers={mentions} />
-            </TokenInput>
-            <FieldDescription>
-              <code className="font-mono break-all">{toText(value)}</code>
-            </FieldDescription>
-          </Field>
-        </Case>
-        <Case label="controller" className="w-full max-w-md">
-          <Field className="w-full">
-            <FieldLabel>Attachments</FieldLabel>
-            <TokenInput
-              controller={controller}
-              defaultValue={attachments}
-              renderToken={renderTyped}
-            >
-              <TokenInputEditor data-token-icons="" />
-            </TokenInput>
-          </Field>
-          <div
-            className="flex gap-2"
-            onMouseDown={(event) => event.preventDefault()}
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="In a Field"
+          note="Type @ and choose a person with Enter or tap a 44px suggestion. Fill a second line, then remove a token with Backspace or ×."
+        >
+          <Case
+            label="two triggers · icons · empty"
+            className="w-full max-w-md"
           >
-            <Button
-              size="xs"
-              variant="outline"
-              onClick={() =>
-                controller.insert(
+            <Field className="w-full">
+              <FieldLabel>Prompt</FieldLabel>
+              <TokenInput defaultValue={draft} renderToken={renderTyped}>
+                <TokenInputEditor data-token-icons="" />
+                <TokenInputMenu
+                  triggers={[
+                    { char: "@", type: "mention", items: people },
+                    { char: "#", type: "file", items: files },
+                  ]}
+                >
+                  <TokenInputMenuContent>
+                    <TokenInputMenuEmpty>No matches.</TokenInputMenuEmpty>
+                    <TokenInputMenuList>
+                      {(state) =>
+                        (state.items as { value: string; label: string }[]).map(
+                          (item) => (
+                            <TokenInputMenuItem
+                              key={item.value}
+                              value={item.value}
+                              label={item.label}
+                            >
+                              <TokenInputMenuItemIcon>
+                                {state.trigger === "#" ? (
+                                  <FileIcon aria-hidden="true" />
+                                ) : (
+                                  <UserIcon aria-hidden="true" />
+                                )}
+                              </TokenInputMenuItemIcon>
+                              {item.label}
+                            </TokenInputMenuItem>
+                          )
+                        )
+                      }
+                    </TokenInputMenuList>
+                  </TokenInputMenuContent>
+                </TokenInputMenu>
+              </TokenInput>
+              <FieldDescription>@ for people, # for files.</FieldDescription>
+            </Field>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Tokens"
+          note="Chips take a Badge's variant. A pending token loads; an unresolved one needs someone to choose."
+        >
+          <Case
+            label="variants · pending · unresolved"
+            className="w-full max-w-md"
+          >
+            <Field className="w-full">
+              <FieldLabel>Chips</FieldLabel>
+              <TokenInput
+                defaultValue={[
+                  { type: "tag", value: "a", label: "secondary" },
+                  " ",
+                  { type: "outline", value: "b", label: "outline" },
+                  " ",
+                  { type: "default", value: "c", label: "default" },
+                  " ",
+                  { type: "info", value: "d", label: "info" },
+                  " ",
                   {
                     type: "file",
-                    value: "package.json",
-                    label: "package.json",
+                    value: "e",
+                    label: "uploading.png",
+                    status: "pending",
                   },
+                  " ",
                   {
-                    at: "end",
-                    resolve: new Promise<void>((resolve) =>
-                      setTimeout(resolve, 800)
-                    ),
-                  }
-                )
-              }
+                    type: "mention",
+                    value: "f",
+                    label: "@sam",
+                    status: "unresolved",
+                  },
+                ]}
+                renderToken={(token) => (
+                  <TokenInputToken
+                    variant={
+                      token.type === "outline" ||
+                      token.type === "default" ||
+                      token.type === "info"
+                        ? token.type
+                        : "secondary"
+                    }
+                  >
+                    <span>{token.label}</span>
+                    <TokenInputTokenRemove />
+                  </TokenInputToken>
+                )}
+              />
+            </Field>
+          </Case>
+          <Case label='tokenDeletion="select"' className="w-full max-w-md">
+            <Field className="w-full">
+              <FieldLabel>Select first</FieldLabel>
+              <TokenInput tokenDeletion="select" defaultValue={draft}>
+                <TokenInputEditor />
+                <TokenInputMenu triggers={mentions} />
+              </TokenInput>
+              <FieldDescription>
+                The first Backspace selects a token, the second removes it.
+              </FieldDescription>
+            </Field>
+          </Case>
+        </Pattern>
+        <Pattern title="Controlled" layout="stack">
+          <Case label="value · onValueChange" className="w-full max-w-md">
+            <Field className="w-full">
+              <FieldLabel>Prompt</FieldLabel>
+              <TokenInput value={value} onValueChange={setValue}>
+                <TokenInputEditor />
+                <TokenInputMenu triggers={mentions} />
+              </TokenInput>
+              <FieldDescription>
+                <code className="font-mono break-all">{toText(value)}</code>
+              </FieldDescription>
+            </Field>
+          </Case>
+          <Case label="controller" className="w-full max-w-md">
+            <Field className="w-full">
+              <FieldLabel>Attachments</FieldLabel>
+              <TokenInput
+                controller={controller}
+                defaultValue={attachments}
+                renderToken={renderTyped}
+              >
+                <TokenInputEditor data-token-icons="" />
+              </TokenInput>
+            </Field>
+            <div
+              className="flex gap-2"
+              onMouseDown={(event) => event.preventDefault()}
             >
-              Attach file
-            </Button>
-            <Button
-              size="xs"
-              variant="outline"
-              onClick={() => controller.undo()}
-            >
-              Undo
-            </Button>
-            <Button
-              size="xs"
-              variant="ghost"
-              onClick={() => controller.clear()}
-            >
-              Clear
-            </Button>
-          </div>
-        </Case>
-      </Demo>
-
-      <Demo title="Form">
-        <form
-          className="flex w-full max-w-md flex-col items-start gap-4"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const data = new FormData(event.currentTarget)
-            setSent(`Submitted ${data.get("message")}`)
-          }}
-          onReset={() => setSent("")}
-        >
-          <Field name="message" className="w-full">
-            <FieldLabel>Message</FieldLabel>
-            <TokenInput required defaultValue={draft}>
-              <TokenInputEditor />
-              <TokenInputMenu triggers={mentions} />
-            </TokenInput>
-            <FieldDescription>
-              It submits as text, each token as [@label](type:value).
-            </FieldDescription>
-            <FieldError match="valueMissing">Write a message.</FieldError>
-          </Field>
-          <div className="flex items-center gap-2">
-            <Button type="submit" size="sm">
-              Send
-            </Button>
-            <Button type="reset" size="sm" variant="outline">
-              Reset
-            </Button>
-          </div>
-          <output className="text-sm break-all text-muted-foreground">
-            {sent}
-          </output>
-        </form>
-      </Demo>
-
-      <Demo
-        title="Long tokens"
-        note="A long token truncates, and keeps its × in view."
-      >
-        <Case label="long labels · narrow" className="w-72">
-          <TokenInput
-            defaultValue={[
-              "Send ",
-              {
-                type: "file",
-                value: "deck",
-                label: "Q3 Board Deck — FINAL (revised) v12 [approved].pdf",
-              },
-              " to ",
-              {
-                type: "mention",
-                value: "bart",
-                label:
-                  "bartholomew.fitzgerald@northwind-industries.example.com",
-              },
-            ]}
+              <Button
+                size="xs"
+                variant="outline"
+                onClick={() =>
+                  controller.insert(
+                    {
+                      type: "file",
+                      value: "package.json",
+                      label: "package.json",
+                    },
+                    {
+                      at: "end",
+                      resolve: new Promise<void>((resolve) =>
+                        setTimeout(resolve, 800)
+                      ),
+                    }
+                  )
+                }
+              >
+                Attach file
+              </Button>
+              <Button
+                size="xs"
+                variant="outline"
+                onClick={() => controller.undo()}
+              >
+                Undo
+              </Button>
+              <Button
+                size="xs"
+                variant="ghost"
+                onClick={() => controller.clear()}
+              >
+                Clear
+              </Button>
+            </div>
+          </Case>
+        </Pattern>
+        <Pattern title="Form">
+          <form
+            className="flex w-full max-w-md flex-col items-start gap-4"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const data = new FormData(event.currentTarget)
+              setSent(`Submitted ${data.get("message")}`)
+            }}
+            onReset={() => setSent("")}
           >
-            <TokenInputEditor aria-label="Long tokens" />
-          </TokenInput>
-        </Case>
+            <Field name="message" className="w-full">
+              <FieldLabel>Message</FieldLabel>
+              <TokenInput required defaultValue={draft}>
+                <TokenInputEditor />
+                <TokenInputMenu triggers={mentions} />
+              </TokenInput>
+              <FieldDescription>
+                It submits as text, each token as [@label](type:value).
+              </FieldDescription>
+              <FieldError match="valueMissing">Write a message.</FieldError>
+            </Field>
+            <div className="flex items-center gap-2">
+              <Button type="submit" size="sm">
+                Send
+              </Button>
+              <Button type="reset" size="sm" variant="outline">
+                Reset
+              </Button>
+            </div>
+            <output className="text-sm break-all text-muted-foreground">
+              {sent}
+            </output>
+          </form>
+        </Pattern>
+        <Pattern
+          title="Long tokens"
+          note="A long token truncates, and keeps its × in view."
+        >
+          <Case label="long labels · narrow" className="w-72">
+            <TokenInput
+              defaultValue={[
+                "Send ",
+                {
+                  type: "file",
+                  value: "deck",
+                  label: "Q3 Board Deck — FINAL (revised) v12 [approved].pdf",
+                },
+                " to ",
+                {
+                  type: "mention",
+                  value: "bart",
+                  label:
+                    "bartholomew.fitzgerald@northwind-industries.example.com",
+                },
+              ]}
+            >
+              <TokenInputEditor aria-label="Long tokens" />
+            </TokenInput>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

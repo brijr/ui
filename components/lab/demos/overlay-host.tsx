@@ -23,6 +23,16 @@ export default function OverlayHostDemo() {
       <OverlayHost toast={{ side: "bottom", align: "center" }} />
 
       <Demo
+        title="Example"
+        anchor="toast"
+        note="The shared toast() shows in the host."
+        preview="plain"
+      >
+        <Button variant="outline" onClick={() => toast("Event created")}>
+          Show toast
+        </Button>
+      </Demo>
+      <Demo
         title="Confirm"
         note="Mount OverlayHost once near the root. confirm() resolves true when someone agrees."
       >
@@ -108,14 +118,6 @@ export default function OverlayHostDemo() {
         <output className="min-h-lh min-w-24 text-sm text-muted-foreground">
           {answer}
         </output>
-      </Demo>
-
-      <Demo title="Toast" note="The shared toast() shows in the host.">
-        <Case label='toast() · toast={{ side: "bottom", align: "center" }}'>
-          <Button variant="outline" onClick={() => toast("Event created")}>
-            Show toast
-          </Button>
-        </Case>
       </Demo>
     </>
   )

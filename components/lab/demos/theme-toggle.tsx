@@ -8,7 +8,7 @@ import {
   type ColorSchemeChoice,
 } from "@/components/ui/theme-toggle"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const query = "(prefers-color-scheme: dark)"
 
@@ -75,14 +75,13 @@ export default function ThemeToggleDemo() {
   return (
     <>
       <Demo
-        title="With next-themes"
+        title="Example"
+        anchor="with-next-themes"
         note="This one switches the whole site, as the D key does. Switch to what your system uses and the choice goes back to system."
+        preview="plain"
       >
-        <Case label="value={theme} resolvedValue={resolvedTheme} onValueChange={setTheme}">
-          <SiteToggle />
-        </Case>
+        <SiteToggle />
       </Demo>
-
       <Demo
         title="States"
         note="These keep their choice in local state and leave the page alone. Screen readers hear “Dark mode, toggle button”, pressed or not."
@@ -103,25 +102,25 @@ export default function ThemeToggleDemo() {
           <ThemeToggle value="dark" resolvedValue="dark" disabled />
         </Case>
       </Demo>
-
-      <Demo title="Sizes and variants">
-        {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
-          <Case key={size} label={size}>
-            <LocalToggle size={size} />
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Sizes and variants">
+          {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
+            <Case key={size} label={size}>
+              <LocalToggle size={size} />
+            </Case>
+          ))}
+          <Case label="outline">
+            <LocalToggle variant="outline" />
           </Case>
-        ))}
-        <Case label="outline">
-          <LocalToggle variant="outline" />
-        </Case>
-      </Demo>
-
-      <Demo title="Text" note="Children make it a text button.">
-        <Case label="sm">
-          <LocalToggle variant="outline">Dark mode</LocalToggle>
-        </Case>
-        <Case label='label="Dark theme"'>
-          <LocalToggle label="Dark theme" />
-        </Case>
+        </Pattern>
+        <Pattern title="Text" note="Children make it a text button.">
+          <Case label="sm">
+            <LocalToggle variant="outline">Dark mode</LocalToggle>
+          </Case>
+          <Case label='label="Dark theme"'>
+            <LocalToggle label="Dark theme" />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

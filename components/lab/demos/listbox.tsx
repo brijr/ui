@@ -28,7 +28,7 @@ import {
   createListboxController,
 } from "@/components/ui/listbox"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const frameworks = [
   { value: "next", label: "Next.js" },
@@ -204,218 +204,13 @@ function FormExample() {
 export default function ListboxDemo() {
   return (
     <>
-      <Demo
-        title="States"
-        note="Tab in and use the arrow keys. In a single list selection follows focus. Touch options have a 44px minimum height."
-      >
-        <Case label="defaultValue" className="w-56">
+      <Demo title="Example" preview="plain">
+        <div className="w-56">
           <Listbox defaultValue="astro" aria-label="Framework">
             <Options />
           </Listbox>
-        </Case>
-        <Case label="no value" className="w-56">
-          <Listbox aria-label="Framework, no value">
-            <Options />
-          </Listbox>
-        </Case>
-        <Case label="one item disabled" className="w-56">
-          <Listbox defaultValue="next" aria-label="Framework, one disabled">
-            <Options disabledValue="remix" />
-          </Listbox>
-        </Case>
-        <Case label="disabled" className="w-56">
-          <Listbox
-            defaultValue="astro"
-            aria-label="Framework, disabled"
-            disabled
-          >
-            <Options />
-          </Listbox>
-        </Case>
-        <Case label="readOnly" className="w-56">
-          <Listbox
-            defaultValue="nuxt"
-            aria-label="Framework, read only"
-            readOnly
-          >
-            <Options />
-          </Listbox>
-        </Case>
-        <Case label="aria-invalid" className="w-56">
-          <Listbox aria-label="Framework, invalid" aria-invalid required>
-            <Options />
-          </Listbox>
-        </Case>
-        <Case label="controlled · Listbox<Framework>" className="w-56">
-          <TypedSingle />
-        </Case>
+        </div>
       </Demo>
-
-      <Demo
-        title="Selection"
-        note="multiple toggles each option; Shift selects a range and Ctrl or ⌘ with A selects all. activation decides whether the selection follows focus."
-      >
-        <Case label="multiple" className="w-56">
-          <Listbox
-            multiple
-            defaultValue={["cheese", "onion"]}
-            aria-label="Toppings"
-          >
-            <Options items={toppings} />
-          </Listbox>
-        </Case>
-        <Case label='multiple · activation="automatic"' className="w-56">
-          <Listbox
-            multiple
-            activation="automatic"
-            defaultValue={["basil"]}
-            aria-label="Toppings, automatic"
-          >
-            <Options items={toppings} />
-          </Listbox>
-        </Case>
-        <Case label='activation="manual"' className="w-56">
-          <Listbox activation="manual" aria-label="Framework, manual">
-            <Options />
-          </Listbox>
-        </Case>
-        <Case label="deselectable" className="w-56">
-          <Listbox
-            deselectable
-            defaultValue="astro"
-            aria-label="Framework, deselectable"
-          >
-            <Options />
-          </Listbox>
-        </Case>
-        <Case label="virtualFocus" className="w-56">
-          <Listbox
-            virtualFocus
-            activation="manual"
-            defaultValue="remix"
-            aria-label="Framework, virtual focus"
-          >
-            <Options />
-          </Listbox>
-        </Case>
-        <Case label="multiple · controller" className="w-56">
-          <Controlled />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Content"
-        note={
-          <>
-            Try the Starred filter in{" "}
-            <Link
-              href="/screens/files"
-              className="underline underline-offset-4"
-            >
-              Files
-            </Link>{" "}
-            and search for a missing file. The listboxResultsRef on the parent
-            follows the switch to an empty state.
-          </>
-        }
-      >
-        <Case label="ListboxGroup · ListboxSeparator" className="w-56">
-          <Listbox multiple defaultValue={["banana"]} aria-label="Produce">
-            {produce.map((group, index) => (
-              <React.Fragment key={group.label}>
-                {index > 0 && <ListboxSeparator />}
-                <ListboxGroup>
-                  <ListboxGroupLabel>{group.label}</ListboxGroupLabel>
-                  {group.items.map((item) => (
-                    <ListboxItem key={item.value} value={item.value}>
-                      {item.label}
-                    </ListboxItem>
-                  ))}
-                </ListboxGroup>
-              </React.Fragment>
-            ))}
-          </Listbox>
-        </Case>
-        <Case label="ListboxItemIcon · one without" className="w-56">
-          <Listbox defaultValue="inbox" aria-label="Mailbox">
-            <ListboxItem value="inbox">
-              <ListboxItemIcon>
-                <InboxIcon />
-              </ListboxItemIcon>
-              Inbox
-            </ListboxItem>
-            <ListboxItem value="starred">
-              <ListboxItemIcon>
-                <StarIcon />
-              </ListboxItemIcon>
-              Starred
-            </ListboxItem>
-            <ListboxItem value="sent">
-              <ListboxItemIcon mirror>
-                <SendIcon />
-              </ListboxItemIcon>
-              Sent
-            </ListboxItem>
-            <ListboxItem value="drafts">
-              <ListboxItemIcon>
-                <FileIcon />
-              </ListboxItemIcon>
-              Drafts
-            </ListboxItem>
-            <ListboxItem value="spam">Spam</ListboxItem>
-            <ListboxItem value="archive">
-              <ListboxItemIcon>
-                <ArchiveIcon />
-              </ListboxItemIcon>
-              Archive
-            </ListboxItem>
-          </Listbox>
-        </Case>
-        <Case label="indicator={null}" className="w-56">
-          <Listbox defaultValue="remix" aria-label="Framework, no check">
-            {frameworks.map((item) => (
-              <ListboxItem key={item.value} value={item.value} indicator={null}>
-                {item.label}
-              </ListboxItem>
-            ))}
-          </Listbox>
-        </Case>
-        <Case label="ListboxItemIndicator children" className="w-56">
-          <Listbox defaultValue="remix" aria-label="Framework, own check">
-            {frameworks.map((item) => (
-              <ListboxItem key={item.value} value={item.value}>
-                {item.label}
-                <ListboxItemIndicator>
-                  <StarIcon />
-                </ListboxItemIndicator>
-              </ListboxItem>
-            ))}
-          </Listbox>
-        </Case>
-        <Case label="scrollable · max-h-48" className="w-56">
-          <Listbox
-            defaultValue="Europe/London"
-            aria-label="Time zone"
-            className="max-h-48"
-          >
-            {timezones.map((zone) => (
-              <ListboxItem key={zone} value={zone}>
-                {zone}
-              </ListboxItem>
-            ))}
-          </Listbox>
-        </Case>
-        <Case label="long labels · wrap" className="w-56">
-          <Listbox defaultValue="all" aria-label="Notification scope">
-            <ListboxItem value="all">
-              Every change in projects I own, follow or am mentioned in
-            </ListboxItem>
-            <ListboxItem value="mentions">Only mentions</ListboxItem>
-            <ListboxItem value="none">Nothing</ListboxItem>
-          </Listbox>
-        </Case>
-      </Demo>
-
       <Demo title="Orientation">
         <Case label='orientation="horizontal" · loop={false}'>
           <Listbox
@@ -455,39 +250,247 @@ export default function ListboxDemo() {
           </div>
         </Case>
       </Demo>
-
-      <Demo
-        title="In a Field"
-        note="The Field names, describes, invalidates and disables the list, and gives it a name to submit under."
-      >
-        {(["default", "invalid", "disabled"] as const).map((state) => (
-          <Case key={state} label={state} className="w-56">
-            <Field
-              name={`framework-${state}`}
-              invalid={state === "invalid" || undefined}
-              disabled={state === "disabled"}
-              className="w-full"
-            >
-              <FieldLabel>Framework</FieldLabel>
-              <Listbox defaultValue={state === "invalid" ? null : "next"}>
-                <Options items={frameworks.slice(0, 3)} />
-              </Listbox>
-              {/* A disabled Field dims its description below 4.5:1. */}
-              {state === "disabled" ? null : (
-                <FieldDescription>Used for new projects.</FieldDescription>
-              )}
-              <FieldError>Choose a framework.</FieldError>
-            </Field>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="States"
+          note="Tab in and use the arrow keys. In a single list selection follows focus. Touch options have a 44px minimum height."
+        >
+          <Case label="no value" className="w-56">
+            <Listbox aria-label="Framework, no value">
+              <Options />
+            </Listbox>
           </Case>
-        ))}
-      </Demo>
-
-      <Demo
-        title="In a form"
-        layout="stack"
-        note="A multiple list submits one entry per value. required blocks an empty submit, and a reset returns to defaultValue."
-      >
-        <FormExample />
+          <Case label="one item disabled" className="w-56">
+            <Listbox defaultValue="next" aria-label="Framework, one disabled">
+              <Options disabledValue="remix" />
+            </Listbox>
+          </Case>
+          <Case label="disabled" className="w-56">
+            <Listbox
+              defaultValue="astro"
+              aria-label="Framework, disabled"
+              disabled
+            >
+              <Options />
+            </Listbox>
+          </Case>
+          <Case label="readOnly" className="w-56">
+            <Listbox
+              defaultValue="nuxt"
+              aria-label="Framework, read only"
+              readOnly
+            >
+              <Options />
+            </Listbox>
+          </Case>
+          <Case label="aria-invalid" className="w-56">
+            <Listbox aria-label="Framework, invalid" aria-invalid required>
+              <Options />
+            </Listbox>
+          </Case>
+          <Case label="controlled · Listbox<Framework>" className="w-56">
+            <TypedSingle />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Selection"
+          note="multiple toggles each option; Shift selects a range and Ctrl or ⌘ with A selects all. activation decides whether the selection follows focus."
+        >
+          <Case label="multiple" className="w-56">
+            <Listbox
+              multiple
+              defaultValue={["cheese", "onion"]}
+              aria-label="Toppings"
+            >
+              <Options items={toppings} />
+            </Listbox>
+          </Case>
+          <Case label='multiple · activation="automatic"' className="w-56">
+            <Listbox
+              multiple
+              activation="automatic"
+              defaultValue={["basil"]}
+              aria-label="Toppings, automatic"
+            >
+              <Options items={toppings} />
+            </Listbox>
+          </Case>
+          <Case label='activation="manual"' className="w-56">
+            <Listbox activation="manual" aria-label="Framework, manual">
+              <Options />
+            </Listbox>
+          </Case>
+          <Case label="deselectable" className="w-56">
+            <Listbox
+              deselectable
+              defaultValue="astro"
+              aria-label="Framework, deselectable"
+            >
+              <Options />
+            </Listbox>
+          </Case>
+          <Case label="virtualFocus" className="w-56">
+            <Listbox
+              virtualFocus
+              activation="manual"
+              defaultValue="remix"
+              aria-label="Framework, virtual focus"
+            >
+              <Options />
+            </Listbox>
+          </Case>
+          <Case label="multiple · controller" className="w-56">
+            <Controlled />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Content"
+          note={
+            <>
+              Try the Starred filter in{" "}
+              <Link
+                href="/screens/files"
+                className="underline underline-offset-4"
+              >
+                Files
+              </Link>{" "}
+              and search for a missing file. The listboxResultsRef on the parent
+              follows the switch to an empty state.
+            </>
+          }
+        >
+          <Case label="ListboxGroup · ListboxSeparator" className="w-56">
+            <Listbox multiple defaultValue={["banana"]} aria-label="Produce">
+              {produce.map((group, index) => (
+                <React.Fragment key={group.label}>
+                  {index > 0 && <ListboxSeparator />}
+                  <ListboxGroup>
+                    <ListboxGroupLabel>{group.label}</ListboxGroupLabel>
+                    {group.items.map((item) => (
+                      <ListboxItem key={item.value} value={item.value}>
+                        {item.label}
+                      </ListboxItem>
+                    ))}
+                  </ListboxGroup>
+                </React.Fragment>
+              ))}
+            </Listbox>
+          </Case>
+          <Case label="ListboxItemIcon · one without" className="w-56">
+            <Listbox defaultValue="inbox" aria-label="Mailbox">
+              <ListboxItem value="inbox">
+                <ListboxItemIcon>
+                  <InboxIcon />
+                </ListboxItemIcon>
+                Inbox
+              </ListboxItem>
+              <ListboxItem value="starred">
+                <ListboxItemIcon>
+                  <StarIcon />
+                </ListboxItemIcon>
+                Starred
+              </ListboxItem>
+              <ListboxItem value="sent">
+                <ListboxItemIcon mirror>
+                  <SendIcon />
+                </ListboxItemIcon>
+                Sent
+              </ListboxItem>
+              <ListboxItem value="drafts">
+                <ListboxItemIcon>
+                  <FileIcon />
+                </ListboxItemIcon>
+                Drafts
+              </ListboxItem>
+              <ListboxItem value="spam">Spam</ListboxItem>
+              <ListboxItem value="archive">
+                <ListboxItemIcon>
+                  <ArchiveIcon />
+                </ListboxItemIcon>
+                Archive
+              </ListboxItem>
+            </Listbox>
+          </Case>
+          <Case label="indicator={null}" className="w-56">
+            <Listbox defaultValue="remix" aria-label="Framework, no check">
+              {frameworks.map((item) => (
+                <ListboxItem
+                  key={item.value}
+                  value={item.value}
+                  indicator={null}
+                >
+                  {item.label}
+                </ListboxItem>
+              ))}
+            </Listbox>
+          </Case>
+          <Case label="ListboxItemIndicator children" className="w-56">
+            <Listbox defaultValue="remix" aria-label="Framework, own check">
+              {frameworks.map((item) => (
+                <ListboxItem key={item.value} value={item.value}>
+                  {item.label}
+                  <ListboxItemIndicator>
+                    <StarIcon />
+                  </ListboxItemIndicator>
+                </ListboxItem>
+              ))}
+            </Listbox>
+          </Case>
+          <Case label="scrollable · max-h-48" className="w-56">
+            <Listbox
+              defaultValue="Europe/London"
+              aria-label="Time zone"
+              className="max-h-48"
+            >
+              {timezones.map((zone) => (
+                <ListboxItem key={zone} value={zone}>
+                  {zone}
+                </ListboxItem>
+              ))}
+            </Listbox>
+          </Case>
+          <Case label="long labels · wrap" className="w-56">
+            <Listbox defaultValue="all" aria-label="Notification scope">
+              <ListboxItem value="all">
+                Every change in projects I own, follow or am mentioned in
+              </ListboxItem>
+              <ListboxItem value="mentions">Only mentions</ListboxItem>
+              <ListboxItem value="none">Nothing</ListboxItem>
+            </Listbox>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="In a Field"
+          note="The Field names, describes, invalidates and disables the list, and gives it a name to submit under."
+        >
+          {(["default", "invalid", "disabled"] as const).map((state) => (
+            <Case key={state} label={state} className="w-56">
+              <Field
+                name={`framework-${state}`}
+                invalid={state === "invalid" || undefined}
+                disabled={state === "disabled"}
+                className="w-full"
+              >
+                <FieldLabel>Framework</FieldLabel>
+                <Listbox defaultValue={state === "invalid" ? null : "next"}>
+                  <Options items={frameworks.slice(0, 3)} />
+                </Listbox>
+                {/* A disabled Field dims its description below 4.5:1. */}
+                {state === "disabled" ? null : (
+                  <FieldDescription>Used for new projects.</FieldDescription>
+                )}
+                <FieldError>Choose a framework.</FieldError>
+              </Field>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern
+          title="In a form"
+          layout="stack"
+          note="A multiple list submits one entry per value. required blocks an empty submit, and a reset returns to defaultValue."
+        >
+          <FormExample />
+        </Pattern>
       </Demo>
     </>
   )

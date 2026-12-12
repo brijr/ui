@@ -37,7 +37,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const mail = [
   { title: "Inbox", Icon: InboxIcon, active: true },
@@ -239,48 +239,53 @@ function ControlledExample() {
 export default function SidebarDemo() {
   return (
     <>
-      <Demo
-        title="Collapsible"
-        layout="stack"
-        note="Use each header button to hide the sidebar or collapse it to icons. Below 768px, both open in a sheet."
-      >
-        <Case label="offcanvas · expanded" className="w-full">
+      <Demo title="Example" preview="wide">
+        <div className="w-full">
           <Shell label="Offcanvas sidebar" collapsible="offcanvas" />
-        </Case>
-        <Case label="icon · collapsed" className="w-full">
-          <Shell label="Icon sidebar" collapsible="icon" defaultOpen={false} />
-        </Case>
-        <Case label="offcanvas · collapsed" className="w-full">
-          <Shell
-            label="Hidden sidebar"
-            collapsible="offcanvas"
-            defaultOpen={false}
-          />
-        </Case>
+        </div>
       </Demo>
-
-      <Demo
-        title="Side"
-        layout="stack"
-        note="side follows the page’s direction. Put a right sidebar after SidebarInset so the focus order matches."
-      >
-        <Case label="right · icon" className="w-full">
-          <Shell label="Right sidebar" side="right" collapsible="icon" />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Sheet"
-        layout="stack"
-        note="mobile forces the sheet that narrow windows get. The trigger opens it; Escape or the close button dismisses it."
-      >
-        <Case label="mobile" className="w-full">
-          <Shell label="Mobile sidebar" mobile />
-        </Case>
-      </Demo>
-
-      <Demo title="Controlled" layout="stack">
-        <ControlledExample />
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Collapsible"
+          layout="stack"
+          note="Use each header button to hide the sidebar or collapse it to icons. Below 768px, both open in a sheet."
+        >
+          <Case label="icon · collapsed" className="w-full">
+            <Shell
+              label="Icon sidebar"
+              collapsible="icon"
+              defaultOpen={false}
+            />
+          </Case>
+          <Case label="offcanvas · collapsed" className="w-full">
+            <Shell
+              label="Hidden sidebar"
+              collapsible="offcanvas"
+              defaultOpen={false}
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Side"
+          layout="stack"
+          note="side follows the page’s direction. Put a right sidebar after SidebarInset so the focus order matches."
+        >
+          <Case label="right · icon" className="w-full">
+            <Shell label="Right sidebar" side="right" collapsible="icon" />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Sheet"
+          layout="stack"
+          note="mobile forces the sheet that narrow windows get. The trigger opens it; Escape or the close button dismisses it."
+        >
+          <Case label="mobile" className="w-full">
+            <Shell label="Mobile sidebar" mobile />
+          </Case>
+        </Pattern>
+        <Pattern title="Controlled" layout="stack">
+          <ControlledExample />
+        </Pattern>
       </Demo>
     </>
   )

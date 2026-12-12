@@ -19,7 +19,7 @@ import {
   SegmentedControlItem,
 } from "@/components/ui/segmented-control"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { art } from "../example-image"
 
 const photo = art.ice.src
@@ -84,14 +84,12 @@ export default function ImageCropperDemo() {
   return (
     <>
       <Demo
-        title="Box"
-        layout="stack"
+        title="Example"
+        anchor="box"
         note="Drag the selection or a handle. Tab to the selection and use the arrow keys, with Shift to move further; R rotates. The grid shows while you drag."
+        preview="wide"
       >
-        <Case
-          label="aspectRatio · 8 handles · grid"
-          className="w-full max-w-md"
-        >
+        <div className="w-full max-w-md">
           <div className="flex w-full flex-col gap-3">
             <SegmentedControl<Ratio>
               aria-label="Aspect ratio"
@@ -110,12 +108,11 @@ export default function ImageCropperDemo() {
               aspectRatio={ratios.find((item) => item.value === ratio)?.ratio}
             />
           </div>
-        </Case>
+        </div>
       </Demo>
-
       <Demo
         title="Frame"
-        layout="stack"
+        layout="compare"
         note="The selection stays put. Drag to pan, and zoom with the wheel, a pinch, the slider, or Plus and Minus."
       >
         <Case
@@ -174,20 +171,28 @@ export default function ImageCropperDemo() {
           </ImageCropper>
         </Case>
       </Demo>
-
-      <Demo title="States">
-        <Case label="disabled" className="w-full max-w-xs">
-          <BoxCropper label="Disabled photo" aspectRatio={1} disabled />
-        </Case>
-        <Case label="panorama · box keeps a floor" className="w-full max-w-xs">
-          <BoxCropper label="Panorama" src={panorama} imageAspectRatio={20} />
-        </Case>
-        <Case label="tall · box keeps a ceiling" className="w-full max-w-xs">
-          <BoxCropper label="Tall photo" src={tall} imageAspectRatio={1 / 20} />
-        </Case>
-        <Case label="error · image failed" className="w-full max-w-xs">
-          <BoxCropper label="Broken photo" src="data:image/png;base64,AAAA" />
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="States">
+          <Case label="disabled" className="w-full max-w-xs">
+            <BoxCropper label="Disabled photo" aspectRatio={1} disabled />
+          </Case>
+          <Case
+            label="panorama · box keeps a floor"
+            className="w-full max-w-xs"
+          >
+            <BoxCropper label="Panorama" src={panorama} imageAspectRatio={20} />
+          </Case>
+          <Case label="tall · box keeps a ceiling" className="w-full max-w-xs">
+            <BoxCropper
+              label="Tall photo"
+              src={tall}
+              imageAspectRatio={1 / 20}
+            />
+          </Case>
+          <Case label="error · image failed" className="w-full max-w-xs">
+            <BoxCropper label="Broken photo" src="data:image/png;base64,AAAA" />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

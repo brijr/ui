@@ -1,0 +1,45 @@
+.states {
+  width: 100%;
+  table-layout: fixed;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.states th {
+  font-weight: 400;
+}
+
+.states thead th {
+  font: var(--text-xs)/1.25 var(--font-mono);
+  color: var(--muted-foreground);
+  padding-bottom: 0.75rem;
+}
+
+.states tbody th {
+  text-align: start;
+}
+
+.states tbody tr {
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 6rem;
+}
+
+.states td {
+  height: 3rem;
+}
+
+@media (pointer: fine) {
+  :global([data-compact-specimens]) .states td {
+    height: 2rem;
+  }
+}
+@media (width < 24rem) {
+  .states thead th {
+    font-family: var(--font-sans);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .states td {
+    transition: height var(--duration-layout) var(--easing-move);
+  }
+}

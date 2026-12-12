@@ -23,7 +23,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { Pinned } from "../pin"
 
 const products = [
@@ -172,242 +172,19 @@ function SiteMenu({
 export default function NavigationMenuDemo() {
   return (
     <>
-      <Demo
-        title="With viewport"
-        layout="stack"
-        note="One popup resizes as you move between triggers. Pin open holds the panels open. Check short and descriptive links at touch size."
-      >
-        <Case label="viewport · Products open">
-          <div className="in-data-room:pb-60">
-            <Pinned>
-              {(pin) => (
-                <SiteMenu
-                  label="Main"
-                  viewport
-                  value={pinValue(pin, "products")}
-                />
-              )}
-            </Pinned>
-          </div>
-        </Case>
-        <Case label="viewport · Resources open">
-          <div className="in-data-room:pb-48">
-            <Pinned>
-              {(pin) => (
-                <SiteMenu
-                  label="Main, resources"
-                  viewport
-                  value={pinValue(pin, "resources")}
-                />
-              )}
-            </Pinned>
-          </div>
-        </Case>
+      <Demo title="Example" preview="wide">
+        <div className="in-data-room:pb-60">
+          <Pinned>
+            {(pin) => (
+              <SiteMenu
+                label="Main"
+                viewport
+                value={pinValue(pin, "products")}
+              />
+            )}
+          </Pinned>
+        </div>
       </Demo>
-
-      <Demo
-        title="Viewport slot"
-        layout="stack"
-        note="viewport also takes the element to render, so the shared popup can carry its own placement props. null works like false."
-      >
-        <Case label="viewport={<NavigationMenuViewport sideOffset={20} />} · Products open">
-          <div className="in-data-room:pb-64">
-            <Pinned>
-              {(pin) => (
-                <SiteMenu
-                  label="Main, own viewport"
-                  viewport={<NavigationMenuViewport sideOffset={20} />}
-                  value={pinValue(pin, "products")}
-                />
-              )}
-            </Pinned>
-          </div>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Without viewport"
-        layout="stack"
-        note="viewport={false}: each panel is its own popup, placed against its trigger."
-      >
-        <Case label="viewport false · Products open">
-          <div className="in-data-room:pb-60">
-            <Pinned>
-              {(pin) => (
-                <SiteMenu
-                  label="Main, no viewport"
-                  viewport={false}
-                  value={pinValue(pin, "products")}
-                />
-              )}
-            </Pinned>
-          </div>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Side and align"
-        layout="stack"
-        note="Without a viewport, NavigationMenuContent takes side and align."
-      >
-        {sides.flatMap((side) =>
-          aligns.map((align) => (
-            <Case
-              key={`${side}-${align}`}
-              label={`${side} · ${align}`}
-              className={
-                side === "top"
-                  ? "in-data-room:mt-48 in-data-room:ml-40"
-                  : "in-data-room:ml-40"
-              }
-            >
-              <div className={side === "bottom" ? "in-data-room:pb-48" : ""}>
-                <Pinned>
-                  {(pin) => (
-                    <NavigationMenu
-                      aria-label={`${side} ${align}`}
-                      viewport={false}
-                      {...pinValue(pin, "resources")}
-                    >
-                      <NavigationMenuList>
-                        <NavigationMenuItem value="resources">
-                          <NavigationMenuTrigger>
-                            Resources
-                          </NavigationMenuTrigger>
-                          <NavigationMenuContent side={side} align={align}>
-                            <ResourcesPanel />
-                          </NavigationMenuContent>
-                        </NavigationMenuItem>
-                      </NavigationMenuList>
-                    </NavigationMenu>
-                  )}
-                </Pinned>
-              </div>
-            </Case>
-          ))
-        )}
-      </Demo>
-
-      <Demo title="Links">
-        <Case label="title only">
-          <LinkHost label="title only">
-            <NavigationMenuLink href={href("plain")}>
-              Documentation
-            </NavigationMenuLink>
-          </LinkHost>
-        </Case>
-        <Case label="current">
-          <LinkHost label="current">
-            <NavigationMenuLink href={href("current")} current>
-              Changelog
-            </NavigationMenuLink>
-          </LinkHost>
-        </Case>
-        <Case label="title · description">
-          <LinkHost label="title · description">
-            <NavigationMenuLink href={href("described")} className="w-56">
-              <span>Analytics</span>
-              <span className="text-muted-foreground">
-                See how people find and use your product.
-              </span>
-            </NavigationMenuLink>
-          </LinkHost>
-        </Case>
-        <Case label="icon · stacked">
-          <LinkHost label="icon · stacked">
-            <NavigationMenuLink href={href("icon")} className="w-56">
-              <NavigationMenuLinkIcon>
-                <BookOpenIcon />
-              </NavigationMenuLinkIcon>
-              <span>Guides</span>
-            </NavigationMenuLink>
-          </LinkHost>
-        </Case>
-        <Case label="icon · flex-row">
-          <LinkHost label="icon · flex-row">
-            <NavigationMenuLink
-              href={href("icon-row")}
-              className="flex-row items-center"
-            >
-              <NavigationMenuLinkIcon>
-                <BookOpenIcon />
-              </NavigationMenuLinkIcon>
-              Guides
-            </NavigationMenuLink>
-          </LinkHost>
-        </Case>
-        <Case label="icon end · mirror">
-          <LinkHost label="icon end · mirror">
-            <NavigationMenuLink
-              href={href("icon-end")}
-              className="flex-row items-center"
-            >
-              All resources
-              <NavigationMenuLinkIcon mirror>
-                <ArrowRightIcon />
-              </NavigationMenuLinkIcon>
-            </NavigationMenuLink>
-          </LinkHost>
-        </Case>
-      </Demo>
-
-      <Demo title="Content">
-        <Case label="long panel">
-          <NavigationMenu aria-label="Guides">
-            <NavigationMenuList>
-              <NavigationMenuItem value="guides">
-                <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-56 max-w-full gap-1">
-                    {guides.map((guide) => (
-                      <li key={guide}>
-                        <NavigationMenuLink
-                          href={href(guide.toLowerCase().replace(" ", "-"))}
-                        >
-                          {guide}
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-        </Case>
-        <Case label="one link">
-          <NavigationMenu aria-label="Company">
-            <NavigationMenuList>
-              <NavigationMenuItem value="company">
-                <NavigationMenuTrigger>Company</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <NavigationMenuLink href={href("about")}>
-                    About
-                  </NavigationMenuLink>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
-        </Case>
-        <Case label="many items">
-          <NavigationMenu aria-label="Many items">
-            <NavigationMenuList>
-              {["Products", "Solutions", "Resources", "Company"].map(
-                (label) => (
-                  <NavigationMenuItem key={label} value={label.toLowerCase()}>
-                    <NavigationMenuTrigger>{label}</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <NavigationMenuLink href={href(label.toLowerCase())}>
-                        {label} overview
-                      </NavigationMenuLink>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
-                )
-              )}
-            </NavigationMenuList>
-          </NavigationMenu>
-        </Case>
-      </Demo>
-
       <Demo title="States">
         <Case label="trigger disabled">
           <NavigationMenu aria-label="Disabled trigger">
@@ -459,6 +236,225 @@ export default function NavigationMenuDemo() {
             </NavigationMenuList>
           </NavigationMenu>
         </Case>
+      </Demo>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="With viewport"
+          layout="stack"
+          note="One popup resizes as you move between triggers. Pin open holds the panels open. Check short and descriptive links at touch size."
+        >
+          <Case label="viewport · Resources open">
+            <div className="in-data-room:pb-48">
+              <Pinned>
+                {(pin) => (
+                  <SiteMenu
+                    label="Main, resources"
+                    viewport
+                    value={pinValue(pin, "resources")}
+                  />
+                )}
+              </Pinned>
+            </div>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Viewport slot"
+          layout="stack"
+          note="viewport also takes the element to render, so the shared popup can carry its own placement props. null works like false."
+        >
+          <Case label="viewport={<NavigationMenuViewport sideOffset={20} />} · Products open">
+            <div className="in-data-room:pb-64">
+              <Pinned>
+                {(pin) => (
+                  <SiteMenu
+                    label="Main, own viewport"
+                    viewport={<NavigationMenuViewport sideOffset={20} />}
+                    value={pinValue(pin, "products")}
+                  />
+                )}
+              </Pinned>
+            </div>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Without viewport"
+          layout="stack"
+          note="viewport={false}: each panel is its own popup, placed against its trigger."
+        >
+          <Case label="viewport false · Products open">
+            <div className="in-data-room:pb-60">
+              <Pinned>
+                {(pin) => (
+                  <SiteMenu
+                    label="Main, no viewport"
+                    viewport={false}
+                    value={pinValue(pin, "products")}
+                  />
+                )}
+              </Pinned>
+            </div>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Side and align"
+          layout="stack"
+          note="Without a viewport, NavigationMenuContent takes side and align."
+        >
+          {sides.flatMap((side) =>
+            aligns.map((align) => (
+              <Case
+                key={`${side}-${align}`}
+                label={`${side} · ${align}`}
+                className={
+                  side === "top"
+                    ? "in-data-room:mt-48 in-data-room:ml-40"
+                    : "in-data-room:ml-40"
+                }
+              >
+                <div className={side === "bottom" ? "in-data-room:pb-48" : ""}>
+                  <Pinned>
+                    {(pin) => (
+                      <NavigationMenu
+                        aria-label={`${side} ${align}`}
+                        viewport={false}
+                        {...pinValue(pin, "resources")}
+                      >
+                        <NavigationMenuList>
+                          <NavigationMenuItem value="resources">
+                            <NavigationMenuTrigger>
+                              Resources
+                            </NavigationMenuTrigger>
+                            <NavigationMenuContent side={side} align={align}>
+                              <ResourcesPanel />
+                            </NavigationMenuContent>
+                          </NavigationMenuItem>
+                        </NavigationMenuList>
+                      </NavigationMenu>
+                    )}
+                  </Pinned>
+                </div>
+              </Case>
+            ))
+          )}
+        </Pattern>
+        <Pattern title="Links">
+          <Case label="title only">
+            <LinkHost label="title only">
+              <NavigationMenuLink href={href("plain")}>
+                Documentation
+              </NavigationMenuLink>
+            </LinkHost>
+          </Case>
+          <Case label="current">
+            <LinkHost label="current">
+              <NavigationMenuLink href={href("current")} current>
+                Changelog
+              </NavigationMenuLink>
+            </LinkHost>
+          </Case>
+          <Case label="title · description">
+            <LinkHost label="title · description">
+              <NavigationMenuLink href={href("described")} className="w-56">
+                <span>Analytics</span>
+                <span className="text-muted-foreground">
+                  See how people find and use your product.
+                </span>
+              </NavigationMenuLink>
+            </LinkHost>
+          </Case>
+          <Case label="icon · stacked">
+            <LinkHost label="icon · stacked">
+              <NavigationMenuLink href={href("icon")} className="w-56">
+                <NavigationMenuLinkIcon>
+                  <BookOpenIcon />
+                </NavigationMenuLinkIcon>
+                <span>Guides</span>
+              </NavigationMenuLink>
+            </LinkHost>
+          </Case>
+          <Case label="icon · flex-row">
+            <LinkHost label="icon · flex-row">
+              <NavigationMenuLink
+                href={href("icon-row")}
+                className="flex-row items-center"
+              >
+                <NavigationMenuLinkIcon>
+                  <BookOpenIcon />
+                </NavigationMenuLinkIcon>
+                Guides
+              </NavigationMenuLink>
+            </LinkHost>
+          </Case>
+          <Case label="icon end · mirror">
+            <LinkHost label="icon end · mirror">
+              <NavigationMenuLink
+                href={href("icon-end")}
+                className="flex-row items-center"
+              >
+                All resources
+                <NavigationMenuLinkIcon mirror>
+                  <ArrowRightIcon />
+                </NavigationMenuLinkIcon>
+              </NavigationMenuLink>
+            </LinkHost>
+          </Case>
+        </Pattern>
+        <Pattern title="Content">
+          <Case label="long panel">
+            <NavigationMenu aria-label="Guides">
+              <NavigationMenuList>
+                <NavigationMenuItem value="guides">
+                  <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-56 max-w-full gap-1">
+                      {guides.map((guide) => (
+                        <li key={guide}>
+                          <NavigationMenuLink
+                            href={href(guide.toLowerCase().replace(" ", "-"))}
+                          >
+                            {guide}
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </Case>
+          <Case label="one link">
+            <NavigationMenu aria-label="Company">
+              <NavigationMenuList>
+                <NavigationMenuItem value="company">
+                  <NavigationMenuTrigger>Company</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <NavigationMenuLink href={href("about")}>
+                      About
+                    </NavigationMenuLink>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </Case>
+          <Case label="many items">
+            <NavigationMenu aria-label="Many items">
+              <NavigationMenuList>
+                {["Products", "Solutions", "Resources", "Company"].map(
+                  (label) => (
+                    <NavigationMenuItem key={label} value={label.toLowerCase()}>
+                      <NavigationMenuTrigger>{label}</NavigationMenuTrigger>
+                      <NavigationMenuContent>
+                        <NavigationMenuLink href={href(label.toLowerCase())}>
+                          {label} overview
+                        </NavigationMenuLink>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  )
+                )}
+              </NavigationMenuList>
+            </NavigationMenu>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

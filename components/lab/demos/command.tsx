@@ -34,7 +34,7 @@ import {
 import { Dialog, DialogShortcut, DialogTrigger } from "@/components/ui/dialog"
 import { Kbd } from "@/components/ui/kbd"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const suggestions = [
   { value: "calendar", label: "Calendar", Icon: CalendarIcon },
@@ -208,91 +208,96 @@ export default function CommandDemo() {
   return (
     <>
       <Demo
-        title="Palette"
+        title="Example"
+        anchor="palette"
         note="CommandDialogContent inside a Dialog. Press Cmd+K or Ctrl+K."
+        preview="plain"
       >
-        <Case label="CommandDialogContent">
-          <Palette />
-        </Case>
+        <Palette />
       </Demo>
-
-      <Demo
-        title="Inline"
-        layout="stack"
-        note="Use outline on the page. Type “prof” and clear the search. The input stays in place as the results resize."
-      >
-        <Case label="all parts" className="w-full max-w-md">
-          <Command variant="outline">
-            <CommandInput
-              aria-label="Search all commands"
-              placeholder="Type a command or search"
-            />
-            <CommandEmpty>No results found.</CommandEmpty>
-            <CommandList>
-              <AllItems />
-            </CommandList>
-          </Command>
-        </Case>
-        <Case label="empty" className="w-full max-w-md">
-          <Command variant="outline" query={query} onQueryChange={setQuery}>
-            <CommandInput aria-label="Search with no results" />
-            {/* The initial query is known to miss before the list registers. */}
-            <CommandEmpty
-              className={
-                query === "zzz"
-                  ? "empty:before:my-2.5 empty:before:block empty:before:h-lh"
-                  : undefined
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Inline"
+          layout="stack"
+          note="Use outline on the page. Type “prof” and clear the search. The input stays in place as the results resize."
+        >
+          <Case label="all parts" className="w-full max-w-md">
+            <Command variant="outline">
+              <CommandInput
+                aria-label="Search all commands"
+                placeholder="Type a command or search"
+              />
+              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandList>
+                <AllItems />
+              </CommandList>
+            </Command>
+          </Case>
+          <Case label="empty" className="w-full max-w-md">
+            <Command variant="outline" query={query} onQueryChange={setQuery}>
+              <CommandInput aria-label="Search with no results" />
+              {/* The initial query is known to miss before the list registers. */}
+              <CommandEmpty
+                className={
+                  query === "zzz"
+                    ? "empty:before:my-2.5 empty:before:block empty:before:h-lh"
+                    : undefined
+                }
+              >
+                No commands match “{query}”.
+              </CommandEmpty>
+              <CommandList>
+                <AllItems />
+              </CommandList>
+            </Command>
+          </Case>
+          <Case label="CommandStatus · loading" className="w-full max-w-md">
+            <Command variant="outline" status="loading">
+              <CommandInput aria-label="Search while loading" />
+              <CommandStatus>Loading commands…</CommandStatus>
+              <CommandList />
+            </Command>
+          </Case>
+          <Case label="icon null · Kbd shortcuts" className="w-full max-w-md">
+            <Command variant="outline">
+              <CommandInput
+                icon={null}
+                aria-label="Search settings"
+                placeholder="Search settings"
+              />
+              <CommandEmpty>No settings found.</CommandEmpty>
+              <CommandList>
+                {settings.map(({ value, label, shortcut }) => (
+                  <CommandItem key={value} value={value}>
+                    {label}
+                    <CommandShortcut
+                      shortcut={shortcut}
+                      render={<Kbd className="min-w-20" />}
+                    />
+                  </CommandItem>
+                ))}
+              </CommandList>
+            </Command>
+          </Case>
+          <Case label="pending action" className="w-full max-w-md">
+            <Command
+              variant="outline"
+              onAction={() =>
+                new Promise((resolve) => setTimeout(resolve, 2000))
               }
             >
-              No commands match “{query}”.
-            </CommandEmpty>
-            <CommandList>
-              <AllItems />
-            </CommandList>
-          </Command>
-        </Case>
-        <Case label="CommandStatus · loading" className="w-full max-w-md">
-          <Command variant="outline" status="loading">
-            <CommandInput aria-label="Search while loading" />
-            <CommandStatus>Loading commands…</CommandStatus>
-            <CommandList />
-          </Command>
-        </Case>
-        <Case label="icon null · Kbd shortcuts" className="w-full max-w-md">
-          <Command variant="outline">
-            <CommandInput
-              icon={null}
-              aria-label="Search settings"
-              placeholder="Search settings"
-            />
-            <CommandEmpty>No settings found.</CommandEmpty>
-            <CommandList>
-              {settings.map(({ value, label, shortcut }) => (
-                <CommandItem key={value} value={value}>
-                  {label}
-                  <CommandShortcut
-                    shortcut={shortcut}
-                    render={<Kbd className="min-w-20" />}
-                  />
+              <CommandInput aria-label="Search slow commands" />
+              <CommandList>
+                <CommandItem value="deploy">
+                  Deploy (takes 2 seconds)
                 </CommandItem>
-              ))}
-            </CommandList>
-          </Command>
-        </Case>
-        <Case label="pending action" className="w-full max-w-md">
-          <Command
-            variant="outline"
-            onAction={() => new Promise((resolve) => setTimeout(resolve, 2000))}
-          >
-            <CommandInput aria-label="Search slow commands" />
-            <CommandList>
-              <CommandItem value="deploy">Deploy (takes 2 seconds)</CommandItem>
-            </CommandList>
-          </Command>
-        </Case>
-        <Case label="pages" className="w-full max-w-md">
-          <Pages />
-        </Case>
+              </CommandList>
+            </Command>
+          </Case>
+          <Case label="pages" className="w-full max-w-md">
+            <Pages />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

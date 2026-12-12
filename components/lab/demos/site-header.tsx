@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/mobile-nav"
 import { SiteHeader } from "@/components/ui/site-header"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const links = ["Work", "Writing", "About"]
 
@@ -40,27 +40,15 @@ function Bar({ label }: { label?: string }) {
 export default function SiteHeaderDemo() {
   return (
     <>
-      <Demo
-        title="Live"
-        layout="stack"
-        note="Scroll the page to compare edges at 8px and 200px. Scroll back to remove them. The short frames here limit sticky positioning."
-      >
-        <Case label="threshold=8 (default)" className="items-stretch">
+      <Demo title="Example" preview="wide">
+        <div className="w-full">
           <div className="overflow-hidden rounded-xl border">
             <SiteHeader>
               <Bar />
             </SiteHeader>
           </div>
-        </Case>
-        <Case label="threshold={200}" className="items-stretch">
-          <div className="overflow-hidden rounded-xl border">
-            <SiteHeader threshold={200}>
-              <Bar />
-            </SiteHeader>
-          </div>
-        </Case>
+        </div>
       </Demo>
-
       <Demo
         title="States"
         layout="stack"
@@ -81,59 +69,73 @@ export default function SiteHeaderDemo() {
           </div>
         </Case>
       </Demo>
-
-      <Demo
-        title="Composed"
-        layout="stack"
-        note="A header with desktop links and a MobileNav below 768px. render={<div />} swaps the element when the page already has a banner landmark."
-      >
-        <Case label="links · actions · MobileNav" className="items-stretch">
-          <div className="overflow-hidden rounded-xl border">
-            <SiteHeader>
-              <div className="flex h-14 items-center gap-6 px-4">
-                <a href="#composed" className="text-base tracking-tight">
-                  Acme
-                </a>
-                <nav
-                  aria-label="Main"
-                  className="hidden items-center gap-5 md:flex"
-                >
-                  {links.map((label) => (
-                    <a
-                      key={label}
-                      href="#composed"
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </nav>
-                <div className="ms-auto flex items-center gap-2">
-                  <Button size="sm" className="hidden md:inline-flex">
-                    Contact
-                  </Button>
-                  <MobileNav>
-                    <MobileNavTrigger className="md:hidden" />
-                    <MobileNavContent>
-                      {links.map((label) => (
-                        <MobileNavLink key={label} render={here}>
-                          {label}
-                        </MobileNavLink>
-                      ))}
-                    </MobileNavContent>
-                  </MobileNav>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Live"
+          layout="stack"
+          note="Scroll the page to compare edges at 8px and 200px. Scroll back to remove them. The short frames here limit sticky positioning."
+        >
+          <Case label="threshold={200}" className="items-stretch">
+            <div className="overflow-hidden rounded-xl border">
+              <SiteHeader threshold={200}>
+                <Bar />
+              </SiteHeader>
+            </div>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Composed"
+          layout="stack"
+          note="A header with desktop links and a MobileNav below 768px. render={<div />} swaps the element when the page already has a banner landmark."
+        >
+          <Case label="links · actions · MobileNav" className="items-stretch">
+            <div className="overflow-hidden rounded-xl border">
+              <SiteHeader>
+                <div className="flex h-14 items-center gap-6 px-4">
+                  <a href="#composed" className="text-base tracking-tight">
+                    Acme
+                  </a>
+                  <nav
+                    aria-label="Main"
+                    className="hidden items-center gap-5 md:flex"
+                  >
+                    {links.map((label) => (
+                      <a
+                        key={label}
+                        href="#composed"
+                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </nav>
+                  <div className="ms-auto flex items-center gap-2">
+                    <Button size="sm" className="hidden md:inline-flex">
+                      Contact
+                    </Button>
+                    <MobileNav>
+                      <MobileNavTrigger className="md:hidden" />
+                      <MobileNavContent>
+                        {links.map((label) => (
+                          <MobileNavLink key={label} render={here}>
+                            {label}
+                          </MobileNavLink>
+                        ))}
+                      </MobileNavContent>
+                    </MobileNav>
+                  </div>
                 </div>
-              </div>
-            </SiteHeader>
-          </div>
-        </Case>
-        <Case label="render={<div />}" className="items-stretch">
-          <div className="overflow-hidden rounded-xl border">
-            <SiteHeader render={<div />}>
-              <Bar />
-            </SiteHeader>
-          </div>
-        </Case>
+              </SiteHeader>
+            </div>
+          </Case>
+          <Case label="render={<div />}" className="items-stretch">
+            <div className="overflow-hidden rounded-xl border">
+              <SiteHeader render={<div />}>
+                <Bar />
+              </SiteHeader>
+            </div>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

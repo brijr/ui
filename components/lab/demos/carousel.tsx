@@ -15,7 +15,7 @@ import {
   createCarouselController,
 } from "@/components/ui/carousel"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const photos = ["Dunes", "Forest", "Glacier", "Canyon", "Meadow", "Harbor"]
 
@@ -111,8 +111,21 @@ export default function CarouselDemo() {
   return (
     <>
       <Demo
+        title="Example"
+        anchor="loop"
+        note="Next on the last page goes round to the first. Previous and Next never dim."
+        preview="wide"
+      >
+        <div className="w-full max-w-md">
+          <Carousel aria-label="Photos, looping" loop>
+            <Slides />
+            <Footer />
+          </Carousel>
+        </div>
+      </Demo>
+      <Demo
         title="Horizontal"
-        layout="stack"
+        layout="compare"
         note="Swipe, drag, use Previous and Next, or focus the slides and use the arrow keys. Previous and Next stay focusable at the ends and dim."
       >
         <Case label="indicators · Previous · Next" className="w-full max-w-md">
@@ -159,145 +172,132 @@ export default function CarouselDemo() {
           </Carousel>
         </Case>
       </Demo>
-
-      <Demo
-        title="Page indicator"
-        layout="stack"
-        note="A controller reads the page, the page count, and canPrevious and canNext from anywhere."
-      >
-        <Case
-          label="createCarouselController() · subscribe"
-          className="w-full max-w-md"
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Page indicator"
+          layout="stack"
+          note="A controller reads the page, the page count, and canPrevious and canNext from anywhere."
         >
-          <PageStatus />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Loop"
-        layout="stack"
-        note="Next on the last page goes round to the first. Previous and Next never dim."
-      >
-        <Case label="loop" className="w-full max-w-md">
-          <Carousel aria-label="Photos, looping" loop>
-            <Slides />
-            <Footer />
-          </Carousel>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Several in view"
-        layout="stack"
-        note="Slides carry the gap as padding, so basis-1/2 or basis-1/3 fits that many. slidesPerPage sets how far Next moves."
-      >
-        <Case
-          label='basis-1/2 · slidesPerPage="auto"'
-          className="w-full max-w-xl"
-        >
-          <Carousel aria-label="Photos, two in view" slidesPerPage="auto">
-            <Slides className="basis-1/2" />
-            <Footer pages={photos.filter((_, index) => index % 2 === 0)} />
-          </Carousel>
-        </Case>
-        <Case label="basis-1/3 · slidesPerPage={1}" className="w-full max-w-xl">
-          <Carousel aria-label="Photos, three in view">
-            <Slides className="basis-1/3" />
-            <Footer pages={photos.slice(0, -2)} />
-          </Carousel>
-        </Case>
-        <Case label='basis-4/5 · align="center"' className="w-full max-w-xl">
-          <Carousel
-            aria-label="Photos, centered"
-            align="center"
-            defaultPage={2}
+          <Case
+            label="createCarouselController() · subscribe"
+            className="w-full max-w-md"
           >
-            <Slides className="basis-4/5" />
-            <Footer />
-          </Carousel>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Vertical"
-        note='orientation="vertical" pages up and down. Give the viewport a height.'
-      >
-        <Case label='orientation="vertical"' className="w-full max-w-xs">
-          <Carousel aria-label="Photos, vertical" orientation="vertical">
-            <div className="flex items-center gap-3">
-              <CarouselViewport className="h-44 flex-1">
-                <CarouselContent>
-                  {photos.map((name, index) => (
-                    <CarouselItem key={name}>
-                      <div className="flex h-full flex-col justify-end rounded-lg border bg-muted p-4">
-                        <span className="text-xs text-muted-foreground tabular-nums">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="text-lg">{name}</span>
-                      </div>
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-              </CarouselViewport>
-              <div className="flex flex-col gap-2 pointer-coarse:gap-3">
-                <CarouselPrevious />
-                <CarouselNext />
-              </div>
-            </div>
-          </Carousel>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Autoplay"
-        layout="stack"
-        note="Rotation pauses on hover, stops when keyboard focus moves in, and never starts on its own under reduced motion."
-      >
-        <Case
-          label="defaultPlaying · CarouselPlayToggle"
-          className="w-full max-w-md"
+            <PageStatus />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Several in view"
+          layout="stack"
+          note="Slides carry the gap as padding, so basis-1/2 or basis-1/3 fits that many. slidesPerPage sets how far Next moves."
         >
-          <Carousel
-            aria-label="Photos, rotating"
-            defaultPlaying
-            loop
-            interval={4000}
+          <Case
+            label='basis-1/2 · slidesPerPage="auto"'
+            className="w-full max-w-xl"
           >
-            <Slides />
-            <div className="flex items-center justify-between gap-4">
-              <Dots />
-              <div className="flex gap-2 pointer-coarse:gap-3">
-                <CarouselPlayToggle />
-                <CarouselPrevious />
-                <CarouselNext />
+            <Carousel aria-label="Photos, two in view" slidesPerPage="auto">
+              <Slides className="basis-1/2" />
+              <Footer pages={photos.filter((_, index) => index % 2 === 0)} />
+            </Carousel>
+          </Case>
+          <Case
+            label="basis-1/3 · slidesPerPage={1}"
+            className="w-full max-w-xl"
+          >
+            <Carousel aria-label="Photos, three in view">
+              <Slides className="basis-1/3" />
+              <Footer pages={photos.slice(0, -2)} />
+            </Carousel>
+          </Case>
+          <Case label='basis-4/5 · align="center"' className="w-full max-w-xl">
+            <Carousel
+              aria-label="Photos, centered"
+              align="center"
+              defaultPage={2}
+            >
+              <Slides className="basis-4/5" />
+              <Footer />
+            </Carousel>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Vertical"
+          note='orientation="vertical" pages up and down. Give the viewport a height.'
+        >
+          <Case label='orientation="vertical"' className="w-full max-w-xs">
+            <Carousel aria-label="Photos, vertical" orientation="vertical">
+              <div className="flex items-center gap-3">
+                <CarouselViewport className="h-44 flex-1">
+                  <CarouselContent>
+                    {photos.map((name, index) => (
+                      <CarouselItem key={name}>
+                        <div className="flex h-full flex-col justify-end rounded-lg border bg-muted p-4">
+                          <span className="text-xs text-muted-foreground tabular-nums">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <span className="text-lg">{name}</span>
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                </CarouselViewport>
+                <div className="flex flex-col gap-2 pointer-coarse:gap-3">
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </div>
               </div>
-            </div>
-          </Carousel>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Controls"
-        note="Previous, Next and the play toggle take Button's variant and size."
-      >
-        <Case label='variant="ghost" · size="icon"'>
-          <Carousel aria-label="Photos, ghost controls" className="w-72">
-            <Slides />
-            <div className="flex justify-end gap-2">
-              <CarouselPrevious variant="ghost" size="icon" />
-              <CarouselNext variant="ghost" size="icon" />
-            </div>
-          </Carousel>
-        </Case>
-        <Case label="with text">
-          <Carousel aria-label="Photos, labelled controls" className="w-72">
-            <Slides />
-            <div className="flex justify-between gap-2">
-              <CarouselPrevious size="sm">Previous</CarouselPrevious>
-              <CarouselNext size="sm">Next</CarouselNext>
-            </div>
-          </Carousel>
-        </Case>
+            </Carousel>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Autoplay"
+          layout="stack"
+          note="Rotation pauses on hover, stops when keyboard focus moves in, and never starts on its own under reduced motion."
+        >
+          <Case
+            label="defaultPlaying · CarouselPlayToggle"
+            className="w-full max-w-md"
+          >
+            <Carousel
+              aria-label="Photos, rotating"
+              defaultPlaying
+              loop
+              interval={4000}
+            >
+              <Slides />
+              <div className="flex items-center justify-between gap-4">
+                <Dots />
+                <div className="flex gap-2 pointer-coarse:gap-3">
+                  <CarouselPlayToggle />
+                  <CarouselPrevious />
+                  <CarouselNext />
+                </div>
+              </div>
+            </Carousel>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Controls"
+          note="Previous, Next and the play toggle take Button's variant and size."
+        >
+          <Case label='variant="ghost" · size="icon"'>
+            <Carousel aria-label="Photos, ghost controls" className="w-72">
+              <Slides />
+              <div className="flex justify-end gap-2">
+                <CarouselPrevious variant="ghost" size="icon" />
+                <CarouselNext variant="ghost" size="icon" />
+              </div>
+            </Carousel>
+          </Case>
+          <Case label="with text">
+            <Carousel aria-label="Photos, labelled controls" className="w-72">
+              <Slides />
+              <div className="flex justify-between gap-2">
+                <CarouselPrevious size="sm">Previous</CarouselPrevious>
+                <CarouselNext size="sm">Next</CarouselNext>
+              </div>
+            </Carousel>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

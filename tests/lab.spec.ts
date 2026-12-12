@@ -36,6 +36,17 @@ for (const theme of ["light", "dark"] as const) {
           await visit(page, path)
           const content = path.startsWith("/lab/") ? "main section[id]" : "main"
           await expect(page.locator(content).first()).toBeVisible()
+          if (path.startsWith("/lab/")) {
+            const sections = page.locator(content)
+            await expect(sections.first()).toHaveAttribute("id", "example")
+            expect(await sections.count(), path).toBeLessThanOrEqual(4)
+            await expect(
+              sections.first().locator("[data-preview]")
+            ).toBeVisible()
+            await expect(
+              sections.first().getByRole("button", { name: "Compact view" })
+            ).toBeVisible()
+          }
           const { width, dark, inter } = await page.evaluate(() => ({
             width: document.documentElement.scrollWidth,
             dark: document.documentElement.classList.contains("dark"),
@@ -145,6 +156,7 @@ test("button corners follow the theme and leave circular controls round", async 
 })
 
 test("icons and controls align to the first line of text", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("lab-view", "compact"))
   for (const [name, selector] of [
     ["accordion", "#content [data-slot=accordion-trigger]"],
     ["alert", "[data-slot=alert]"],
@@ -233,6 +245,10 @@ test("clipboard failure and retry keep a stable width and a quiet fade", async (
 
 test.describe("touch", () => {
   test.use(phone)
+  // Include every pattern in touch target and localization checks.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("lab-view", "compact"))
+  })
   const menus = [
     ["dropdown-menu", "#parts button", "menu-item"],
     ["context-menu", "#parts [data-slot=menu-context-trigger]", "menu-item"],
@@ -322,10 +338,14 @@ for (const [name, trigger] of [
     async ({ page }) => {
       await page.setViewportSize({ width: 820, height: 520 })
       await visit(page, "/lab/" + name)
+      if (name !== "drawer") {
+        await page.getByRole("button", { name: "Content", exact: true }).click()
+      }
       const opener = page
         .locator("main section")
         .getByText(trigger, { exact: true })
         .first()
+      await expect(opener).toBeVisible()
       await opener.press("Enter")
       const body = page.locator("[data-slot=" + name + "-body]:visible").first()
       await expect(body).toBeVisible()
@@ -479,6 +499,7 @@ test.describe("narrow layouts", () => {
     ]) {
       await visit(page, "/lab/" + name)
       await page.locator("html").evaluate((el) => el.setAttribute("dir", "rtl"))
+      if (name === "pagination") await page.locator("#range > h3 button").tap()
       const parts = page.locator(selector)
       await expect(parts.first()).toBeVisible()
       const overflow = await parts.evaluateAll((els) =>

@@ -5,7 +5,8 @@ import * as React from "react"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
+import { StateTable } from "../state-table"
 
 const densities = [
   { value: "default", label: "Default" },
@@ -92,9 +93,11 @@ function TypedPlan() {
 export default function RadioGroupDemo() {
   return (
     <>
-      <Demo title="Example" layout="stack">
-        <div className="flex flex-col gap-3">
-          <Label htmlFor="radio-group-demo-speed">Shipping speed</Label>
+      <Demo title="Example" preview="card">
+        <div className="flex w-full flex-col gap-4">
+          <div className="border-b pb-4">
+            <Label htmlFor="radio-group-demo-speed">Shipping speed</Label>
+          </div>
           <RadioGroup id="radio-group-demo-speed" defaultValue="standard">
             <Options
               id="radio-group-demo-speed"
@@ -107,214 +110,213 @@ export default function RadioGroupDemo() {
           </RadioGroup>
         </div>
       </Demo>
-
       <Demo
         title="Items"
-        note="Hold an item to see its press ring. Use the arrow keys to compare keyboard focus."
+        layout="stack"
+        resettable
+        note="Hold an item to see its press ring. Use the arrow keys in the shipping example to move between options."
       >
-        <Case label="unchecked">
-          <RadioGroup aria-label="Unchecked">
-            <RadioGroupItem value="a" aria-label="Unchecked item" />
-          </RadioGroup>
-        </Case>
-        <Case label="checked">
-          <RadioGroup defaultValue="a" aria-label="Checked">
-            <RadioGroupItem value="a" aria-label="Checked item" />
-          </RadioGroup>
-        </Case>
-        <Case label="disabled">
-          <RadioGroup aria-label="Disabled">
-            <RadioGroupItem value="a" aria-label="Disabled item" disabled />
-          </RadioGroup>
-        </Case>
-        <Case label="disabled · checked">
-          <RadioGroup defaultValue="a" aria-label="Disabled checked" disabled>
-            <RadioGroupItem value="a" aria-label="Disabled checked item" />
-          </RadioGroup>
-        </Case>
-        <Case label="aria-invalid">
-          <RadioGroup aria-label="Invalid">
-            <RadioGroupItem value="a" aria-label="Invalid item" aria-invalid />
-          </RadioGroup>
-        </Case>
-        <Case label="aria-invalid · checked">
-          <RadioGroup defaultValue="a" aria-label="Invalid checked">
-            <RadioGroupItem
-              value="a"
-              aria-label="Invalid checked item"
-              aria-invalid
-            />
-          </RadioGroup>
-        </Case>
-      </Demo>
-
-      <Demo title="Group states">
-        <Case label="defaultValue">
-          <RadioGroup defaultValue="comfortable" aria-label="Density">
-            <Options id="radio-group-demo-default" />
-          </RadioGroup>
-        </Case>
-        <Case label="no value">
-          <RadioGroup aria-label="Density, no value">
-            <Options id="radio-group-demo-empty" />
-          </RadioGroup>
-        </Case>
-        <Case label="one item disabled">
-          <RadioGroup defaultValue="default" aria-label="Density, one disabled">
-            <Options
-              id="radio-group-demo-one-disabled"
-              disabledValue="compact"
-            />
-          </RadioGroup>
-        </Case>
-        <Case label="disabled">
-          <RadioGroup
-            defaultValue="comfortable"
-            aria-label="Density, disabled"
-            disabled
-          >
-            <Options id="radio-group-demo-disabled" />
-          </RadioGroup>
-        </Case>
-        <Case label="readOnly">
-          <RadioGroup
-            defaultValue="comfortable"
-            aria-label="Density, read only"
-            readOnly
-          >
-            <Options id="radio-group-demo-readonly" />
-          </RadioGroup>
-        </Case>
-        <Case label="required">
-          <RadioGroup aria-label="Density, required" required>
-            <Options id="radio-group-demo-required" />
-          </RadioGroup>
-        </Case>
-        <Case label="aria-invalid on the group">
-          <RadioGroup aria-label="Density, invalid" aria-invalid required>
-            <Options id="radio-group-demo-group-invalid" />
-          </RadioGroup>
-        </Case>
-        <Case label="controlled · RadioGroup<Plan>">
-          <TypedPlan />
-        </Case>
-      </Demo>
-
-      <Demo title="Orientation" layout="stack">
-        <Case label="vertical (default)">
-          <RadioGroup defaultValue="comfortable" aria-label="Vertical density">
-            <Options id="radio-group-demo-vertical" />
-          </RadioGroup>
-        </Case>
-        <Case label="horizontal · flex row">
-          <RadioGroup
-            defaultValue="comfortable"
-            aria-label="Horizontal density"
-            className="flex flex-wrap"
-          >
-            <Options id="radio-group-demo-horizontal" />
-          </RadioGroup>
-        </Case>
-      </Demo>
-
-      <Demo title="With label" layout="stack">
-        <Case label="with descriptions" className="w-full max-w-sm">
-          <div className="flex w-full flex-col gap-3">
-            <p id="radio-group-demo-plan" className="text-sm">
-              Plan
-            </p>
-            <RadioGroup
-              defaultValue="team"
-              aria-labelledby="radio-group-demo-plan"
-            >
-              {plans.map((plan) => (
-                <div key={plan.value} className="flex items-start gap-2">
+        <StateTable
+          label="Radio item states"
+          columns={["Unchecked", "Checked"]}
+          rows={["Default", "Disabled", "Invalid"].map((name) => ({
+            name,
+            cells: [false, true].map((checked) => {
+              const label = name + (checked ? " checked" : " unchecked")
+              return (
+                <RadioGroup
+                  key={label}
+                  aria-label={label}
+                  defaultValue={checked ? "a" : undefined}
+                  disabled={name === "Disabled" && checked}
+                >
                   <RadioGroupItem
-                    value={plan.value}
-                    id={`radio-group-demo-plan-${plan.value}`}
-                    aria-describedby={`radio-group-demo-plan-${plan.value}-hint`}
+                    value="a"
+                    aria-label={label + " item"}
+                    disabled={name === "Disabled" && !checked}
+                    aria-invalid={name === "Invalid" || undefined}
                   />
-                  <div className="flex flex-col gap-1.5">
-                    <Label htmlFor={`radio-group-demo-plan-${plan.value}`}>
-                      {plan.label}
-                    </Label>
-                    <p
-                      id={`radio-group-demo-plan-${plan.value}-hint`}
-                      className="text-sm text-muted-foreground"
-                    >
-                      {plan.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                </RadioGroup>
+              )
+            }),
+          }))}
+        />
+      </Demo>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Group states">
+          <Case label="defaultValue">
+            <RadioGroup defaultValue="comfortable" aria-label="Density">
+              <Options id="radio-group-demo-default" />
             </RadioGroup>
-          </div>
-        </Case>
-        <Case label="aria-invalid · error text">
-          <div className="flex flex-col gap-3">
-            <p id="radio-group-demo-invalid" className="text-sm">
-              Contact method
-            </p>
+          </Case>
+          <Case label="no value">
+            <RadioGroup aria-label="Density, no value">
+              <Options id="radio-group-demo-empty" />
+            </RadioGroup>
+          </Case>
+          <Case label="one item disabled">
             <RadioGroup
-              aria-labelledby="radio-group-demo-invalid"
-              aria-describedby="radio-group-demo-invalid-error"
-              aria-invalid
-              required
+              defaultValue="default"
+              aria-label="Density, one disabled"
             >
-              {["Email", "Phone", "Post"].map((method) => (
-                <div key={method} className="flex items-center gap-2">
+              <Options
+                id="radio-group-demo-one-disabled"
+                disabledValue="compact"
+              />
+            </RadioGroup>
+          </Case>
+          <Case label="disabled">
+            <RadioGroup
+              defaultValue="comfortable"
+              aria-label="Density, disabled"
+              disabled
+            >
+              <Options id="radio-group-demo-disabled" />
+            </RadioGroup>
+          </Case>
+          <Case label="readOnly">
+            <RadioGroup
+              defaultValue="comfortable"
+              aria-label="Density, read only"
+              readOnly
+            >
+              <Options id="radio-group-demo-readonly" />
+            </RadioGroup>
+          </Case>
+          <Case label="required">
+            <RadioGroup aria-label="Density, required" required>
+              <Options id="radio-group-demo-required" />
+            </RadioGroup>
+          </Case>
+          <Case label="aria-invalid on the group">
+            <RadioGroup aria-label="Density, invalid" aria-invalid required>
+              <Options id="radio-group-demo-group-invalid" />
+            </RadioGroup>
+          </Case>
+          <Case label="controlled · RadioGroup<Plan>">
+            <TypedPlan />
+          </Case>
+        </Pattern>
+        <Pattern title="Orientation" layout="stack">
+          <Case label="vertical (default)">
+            <RadioGroup
+              defaultValue="comfortable"
+              aria-label="Vertical density"
+            >
+              <Options id="radio-group-demo-vertical" />
+            </RadioGroup>
+          </Case>
+          <Case label="horizontal · flex row">
+            <RadioGroup
+              defaultValue="comfortable"
+              aria-label="Horizontal density"
+              className="flex flex-wrap"
+            >
+              <Options id="radio-group-demo-horizontal" />
+            </RadioGroup>
+          </Case>
+        </Pattern>
+        <Pattern title="With label" layout="stack">
+          <Case label="with descriptions" className="w-full max-w-sm">
+            <div className="flex w-full flex-col gap-3">
+              <p id="radio-group-demo-plan" className="text-sm">
+                Plan
+              </p>
+              <RadioGroup
+                defaultValue="team"
+                aria-labelledby="radio-group-demo-plan"
+              >
+                {plans.map((plan) => (
+                  <div key={plan.value} className="flex items-start gap-2">
+                    <RadioGroupItem
+                      value={plan.value}
+                      id={`radio-group-demo-plan-${plan.value}`}
+                      aria-describedby={`radio-group-demo-plan-${plan.value}-hint`}
+                    />
+                    <div className="flex flex-col gap-1.5">
+                      <Label htmlFor={`radio-group-demo-plan-${plan.value}`}>
+                        {plan.label}
+                      </Label>
+                      <p
+                        id={`radio-group-demo-plan-${plan.value}-hint`}
+                        className="text-sm text-muted-foreground"
+                      >
+                        {plan.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </RadioGroup>
+            </div>
+          </Case>
+          <Case label="aria-invalid · error text">
+            <div className="flex flex-col gap-3">
+              <p id="radio-group-demo-invalid" className="text-sm">
+                Contact method
+              </p>
+              <RadioGroup
+                aria-labelledby="radio-group-demo-invalid"
+                aria-describedby="radio-group-demo-invalid-error"
+                aria-invalid
+                required
+              >
+                {["Email", "Phone", "Post"].map((method) => (
+                  <div key={method} className="flex items-center gap-2">
+                    <RadioGroupItem
+                      value={method}
+                      id={`radio-group-demo-invalid-${method}`}
+                    />
+                    <Label htmlFor={`radio-group-demo-invalid-${method}`}>
+                      {method}
+                    </Label>
+                  </div>
+                ))}
+              </RadioGroup>
+              <p
+                id="radio-group-demo-invalid-error"
+                className="text-xs text-destructive"
+              >
+                Choose how we should reach you.
+              </p>
+            </div>
+          </Case>
+        </Pattern>
+        <Pattern title="Content" layout="stack">
+          <Case label="long label · wraps" className="max-w-xs">
+            <RadioGroup defaultValue="all" aria-label="Notification scope">
+              <div className="flex items-start gap-2">
+                <RadioGroupItem value="all" id="radio-group-demo-long-all" />
+                <Label htmlFor="radio-group-demo-long-all">
+                  Every change in projects I own, follow or have been mentioned
+                  in
+                </Label>
+              </div>
+              <div className="flex items-start gap-2">
+                <RadioGroupItem value="none" id="radio-group-demo-long-none" />
+                <Label htmlFor="radio-group-demo-long-none">Nothing</Label>
+              </div>
+            </RadioGroup>
+          </Case>
+          <Case label="many items · grid">
+            <RadioGroup
+              defaultValue="Europe/London"
+              aria-label="Time zone"
+              className="sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {timezones.map((zone, index) => (
+                <div key={zone} className="flex items-center gap-2">
                   <RadioGroupItem
-                    value={method}
-                    id={`radio-group-demo-invalid-${method}`}
+                    value={zone}
+                    id={`radio-group-demo-zone-${index}`}
                   />
-                  <Label htmlFor={`radio-group-demo-invalid-${method}`}>
-                    {method}
+                  <Label htmlFor={`radio-group-demo-zone-${index}`}>
+                    {zone}
                   </Label>
                 </div>
               ))}
             </RadioGroup>
-            <p
-              id="radio-group-demo-invalid-error"
-              className="text-xs text-destructive"
-            >
-              Choose how we should reach you.
-            </p>
-          </div>
-        </Case>
-      </Demo>
-
-      <Demo title="Content" layout="stack">
-        <Case label="long label · wraps" className="max-w-xs">
-          <RadioGroup defaultValue="all" aria-label="Notification scope">
-            <div className="flex items-start gap-2">
-              <RadioGroupItem value="all" id="radio-group-demo-long-all" />
-              <Label htmlFor="radio-group-demo-long-all">
-                Every change in projects I own, follow or have been mentioned in
-              </Label>
-            </div>
-            <div className="flex items-start gap-2">
-              <RadioGroupItem value="none" id="radio-group-demo-long-none" />
-              <Label htmlFor="radio-group-demo-long-none">Nothing</Label>
-            </div>
-          </RadioGroup>
-        </Case>
-        <Case label="many items · grid">
-          <RadioGroup
-            defaultValue="Europe/London"
-            aria-label="Time zone"
-            className="sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {timezones.map((zone, index) => (
-              <div key={zone} className="flex items-center gap-2">
-                <RadioGroupItem
-                  value={zone}
-                  id={`radio-group-demo-zone-${index}`}
-                />
-                <Label htmlFor={`radio-group-demo-zone-${index}`}>{zone}</Label>
-              </div>
-            ))}
-          </RadioGroup>
-        </Case>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

@@ -9,16 +9,17 @@ export default function SkipLinkDemo() {
   return (
     <>
       <Demo
-        title="In a page"
-        layout="stack"
+        title="Example"
+        anchor="in-a-page"
         note="Click the heading, then press Tab (Option-Tab in Safari) to reveal the link. Press Enter, then Tab to reach the main content."
+        preview="wide"
       >
-        <Case label='href="#skip-link-demo-main"' className="w-full max-w-lg">
-          <div className="relative w-full overflow-hidden rounded-xl border">
+        <div className="w-full max-w-lg">
+          <div className="relative w-full overflow-hidden rounded-xl border bg-card">
             <SkipLink href="#skip-link-demo-main" className="absolute" />
-            <header className="flex items-center justify-between gap-4 border-b px-4 py-3">
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
               <p className="text-sm font-medium">Acme</p>
-              <nav aria-label="Demo" className="flex gap-1">
+              <nav aria-label="Demo" className="flex flex-wrap gap-1">
                 {["Work", "About", "Journal", "Contact"].map((item) => (
                   <Button key={item} variant="ghost" size="sm">
                     {item}
@@ -39,26 +40,29 @@ export default function SkipLinkDemo() {
               </Button>
             </div>
           </div>
-        </Case>
+        </div>
       </Demo>
-
       <Demo
         title="Shown"
         note="Pinned open to show the pill. Tab to it to see the focus ring."
       >
         <Case label="default">
-          <SkipLink
-            href="#skip-link-demo-main"
-            className="static not-focus:not-sr-only"
-          />
+          <div className="relative">
+            <SkipLink
+              href="#skip-link-demo-main"
+              className="static not-focus:not-sr-only"
+            />
+          </div>
         </Case>
         <Case label="children">
-          <SkipLink
-            href="#skip-link-demo-main"
-            className="static not-focus:not-sr-only"
-          >
-            Skip to the article
-          </SkipLink>
+          <div className="relative">
+            <SkipLink
+              href="#skip-link-demo-main"
+              className="static not-focus:not-sr-only"
+            >
+              Skip to the article
+            </SkipLink>
+          </div>
         </Case>
       </Demo>
     </>

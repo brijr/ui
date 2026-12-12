@@ -36,7 +36,7 @@ import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const roles = [
   { value: "viewer", label: "Viewer" },
@@ -432,203 +432,208 @@ function CompleteForm() {
 export default function FieldDemo() {
   return (
     <>
-      <Demo
-        title="Controls"
-        layout="stack"
-        note="A Field gives its control a label, a description and an error. Press a label: it focuses, checks or toggles its control."
-      >
-        <ControlFields id="field-demo-valid" />
+      <Demo title="Example" preview="card">
+        <Field id="field-demo-receipts" className="w-full">
+          <FieldLabel>Billing email</FieldLabel>
+          <Input type="email" defaultValue="ada@example.com" required />
+          <FieldDescription>Receipts go to this address.</FieldDescription>
+          <FieldError match="typeMismatch">
+            Enter a full email address.
+          </FieldError>
+          <FieldError match="valueMissing">Add a billing email.</FieldError>
+        </Field>
       </Demo>
-
-      <Demo
-        title="Invalid"
-        layout="stack"
-        note="invalid on the Field marks the control and shows the error now, for a message from your server or form library."
-      >
-        <ControlFields id="field-demo-invalid" invalid />
-      </Demo>
-
-      <Demo
-        title="Disabled"
-        layout="stack"
-        note="disabled on the Field disables the control and dims the label and description."
-      >
-        <ControlFields id="field-demo-disabled" disabled />
-      </Demo>
-
-      <Demo
-        title="Required"
-        layout="stack"
-        note="A required control marks its label. A slider always has a value, so it never blocks a form."
-      >
-        <ControlFields id="field-demo-required" required />
-      </Demo>
-
-      <Demo
-        title="Native validation"
-        layout="stack"
-        note="Press Save with the form empty. The first invalid control takes focus as the fields make room for errors. Fix each value to close the gap."
-      >
-        <NativeValidationForm />
-      </Demo>
-
-      <Demo
-        title="Your own control"
-        note="FieldControl connects a native element. useFieldControl lets a component of yours join the field."
-      >
-        <Case label="FieldControl">
-          <Field>
-            <FieldLabel>Department</FieldLabel>
-            <FieldControl
-              render={
-                <select className="h-9 rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:pointer-fine:text-sm" />
-              }
-              defaultValue="design"
-            >
-              <option value="design">Design</option>
-              <option value="sales">Sales</option>
-            </FieldControl>
-          </Field>
-        </Case>
-        <Case label="useFieldControl">
-          <Field>
-            <FieldLabel>Accent color</FieldLabel>
-            <ColorInput defaultValue="#2563eb" />
-          </Field>
-        </Case>
-      </Demo>
-
-      <Demo title="Layout" layout="stack">
-        <Case label="wrapped label · small switch" className="w-52">
-          <Field orientation="horizontal">
-            <Switch size="sm" />
-            <FieldLabel>Keep a copy of every revision for 30 days</FieldLabel>
-          </Field>
-        </Case>
-        <Case label="orientation horizontal · label after">
-          <Field orientation="horizontal">
-            <Checkbox defaultChecked />
-            <FieldLabel>Remember this device</FieldLabel>
-          </Field>
-        </Case>
-        <Case
-          label="orientation horizontal · label before"
-          className="w-full max-w-sm"
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Complete form"
+          layout="stack"
+          note="Try submitting an empty form, then correct the errors and reset the fields."
         >
-          <Field orientation="horizontal" className="w-full justify-between">
-            <FieldContent>
-              <FieldLabel>Automatic backups</FieldLabel>
-              <FieldDescription>
-                Back up the workspace every night at 2:00.
-              </FieldDescription>
-            </FieldContent>
-            <Switch defaultChecked />
-          </Field>
-        </Case>
-        <Case label="FieldLabel around a Field · choice card">
-          <RadioGroup defaultValue="team" aria-label="Plan">
-            {plans.map((plan) => (
-              <FieldLabel key={plan.value}>
-                <Field orientation="horizontal">
-                  <RadioGroupItem value={plan.value} />
-                  <FieldContent>
-                    <span>{plan.label}</span>
-                    <FieldDescription>{plan.description}</FieldDescription>
-                  </FieldContent>
-                </Field>
-              </FieldLabel>
-            ))}
-          </RadioGroup>
-        </Case>
-        <Case label="control disabled" className="w-full max-w-sm">
-          <div
-            id="field-demo-control-disabled"
-            className="flex w-full flex-col gap-4"
-          >
+          <CompleteForm />
+        </Pattern>
+        <Pattern
+          title="Controls"
+          layout="stack"
+          note="A Field gives its control a label, a description and an error. Press a label: it focuses, checks or toggles its control."
+        >
+          <ControlFields id="field-demo-valid" />
+        </Pattern>
+        <Pattern
+          title="Invalid"
+          layout="stack"
+          note="invalid on the Field marks the control and shows the error now, for a message from your server or form library."
+        >
+          <ControlFields id="field-demo-invalid" invalid />
+        </Pattern>
+        <Pattern
+          title="Disabled"
+          layout="stack"
+          note="disabled on the Field disables the control and dims the label and description."
+        >
+          <ControlFields id="field-demo-disabled" disabled />
+        </Pattern>
+        <Pattern
+          title="Required"
+          layout="stack"
+          note="A required control marks its label. A slider always has a value, so it never blocks a form."
+        >
+          <ControlFields id="field-demo-required" required />
+        </Pattern>
+        <Pattern
+          title="Native validation"
+          layout="stack"
+          note="Press Save with the form empty. The first invalid control takes focus as the fields make room for errors. Fix each value to close the gap."
+        >
+          <NativeValidationForm />
+        </Pattern>
+        <Pattern
+          title="Your own control"
+          note="FieldControl connects a native element. useFieldControl lets a component of yours join the field."
+        >
+          <Case label="FieldControl">
             <Field>
-              <FieldLabel>Workspace URL</FieldLabel>
-              <Input defaultValue="acme.example.com" disabled />
-              <FieldDescription>Set by your administrator.</FieldDescription>
+              <FieldLabel>Department</FieldLabel>
+              <FieldControl
+                render={
+                  <select className="h-9 rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:pointer-fine:text-sm" />
+                }
+                defaultValue="design"
+              >
+                <option value="design">Design</option>
+                <option value="sales">Sales</option>
+              </FieldControl>
             </Field>
+          </Case>
+          <Case label="useFieldControl">
             <Field>
-              <Label htmlFor="field-demo-kit-label">Kit Label</Label>
-              <Input
-                id="field-demo-kit-label"
-                defaultValue="acme.example.com"
-                disabled
-              />
+              <FieldLabel>Accent color</FieldLabel>
+              <ColorInput defaultValue="#2563eb" />
             </Field>
+          </Case>
+        </Pattern>
+        <Pattern title="Layout" layout="stack">
+          <Case label="wrapped label · small switch" className="w-52">
             <Field orientation="horizontal">
-              <Switch disabled />
-              <FieldLabel>Managed by your admin</FieldLabel>
+              <Switch size="sm" />
+              <FieldLabel>Keep a copy of every revision for 30 days</FieldLabel>
             </Field>
-            <Field>
-              <FieldLabel>Plan</FieldLabel>
-              <RadioGroup defaultValue="starter">
-                <Label>
-                  <RadioGroupItem value="starter" />
-                  Starter
-                </Label>
-                <Label>
-                  <RadioGroupItem value="team" disabled />
-                  Team
-                </Label>
-              </RadioGroup>
+          </Case>
+          <Case label="orientation horizontal · label after">
+            <Field orientation="horizontal">
+              <Checkbox defaultChecked />
+              <FieldLabel>Remember this device</FieldLabel>
             </Field>
-            <Field>
-              <FieldLabel>Plan</FieldLabel>
-              <RadioGroup defaultValue="starter" disabled>
-                <Label>
-                  <RadioGroupItem value="starter" />
-                  Starter
-                </Label>
-              </RadioGroup>
+          </Case>
+          <Case
+            label="orientation horizontal · label before"
+            className="w-full max-w-sm"
+          >
+            <Field orientation="horizontal" className="w-full justify-between">
+              <FieldContent>
+                <FieldLabel>Automatic backups</FieldLabel>
+                <FieldDescription>
+                  Back up the workspace every night at 2:00.
+                </FieldDescription>
+              </FieldContent>
+              <Switch defaultChecked />
             </Field>
-          </div>
-        </Case>
-        <Case label="FieldSet disabled" className="w-full max-w-sm">
-          <FieldSet disabled className="w-full">
-            <FieldLegend>Billing address</FieldLegend>
-            <FieldDescription>Same as the shipping address.</FieldDescription>
-            <FieldGroup>
+          </Case>
+          <Case label="FieldLabel around a Field · choice card">
+            <RadioGroup defaultValue="team" aria-label="Plan">
+              {plans.map((plan) => (
+                <FieldLabel key={plan.value}>
+                  <Field orientation="horizontal">
+                    <RadioGroupItem value={plan.value} />
+                    <FieldContent>
+                      <span>{plan.label}</span>
+                      <FieldDescription>{plan.description}</FieldDescription>
+                    </FieldContent>
+                  </Field>
+                </FieldLabel>
+              ))}
+            </RadioGroup>
+          </Case>
+          <Case label="control disabled" className="w-full max-w-sm">
+            <div
+              id="field-demo-control-disabled"
+              className="flex w-full flex-col gap-4"
+            >
               <Field>
-                <FieldLabel>Street address</FieldLabel>
-                <Input defaultValue="12 Analytical Row" />
+                <FieldLabel>Workspace URL</FieldLabel>
+                <Input defaultValue="acme.example.com" disabled />
+                <FieldDescription>Set by your administrator.</FieldDescription>
+              </Field>
+              <Field>
+                <Label htmlFor="field-demo-kit-label">Kit Label</Label>
+                <Input
+                  id="field-demo-kit-label"
+                  defaultValue="acme.example.com"
+                  disabled
+                />
               </Field>
               <Field orientation="horizontal">
-                <Checkbox defaultChecked />
-                <FieldLabel>Save for next time</FieldLabel>
+                <Switch disabled />
+                <FieldLabel>Managed by your admin</FieldLabel>
               </Field>
-            </FieldGroup>
-          </FieldSet>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Complete form"
-        layout="stack"
-        note="Field sets, native validation, a server error and reset together. Values submit under each Field’s name."
-      >
-        <CompleteForm />
-      </Demo>
-
-      <Demo
-        title="Long text"
-        layout="stack"
-        note="A wrapped label keeps its * after the last word, and a long error wraps."
-      >
-        <Case label="required · narrow" className="w-64">
-          <Field invalid>
-            <FieldLabel>
-              E-Mail-Adresse für Rechnungsbenachrichtigungen
-            </FieldLabel>
-            <Input required defaultValue="bartholomew@example.com" />
-            <FieldError>
-              Diese Adresse ist bereits mit einem anderen Arbeitsbereich
-              verknüpft.
-            </FieldError>
-          </Field>
-        </Case>
+              <Field>
+                <FieldLabel>Plan</FieldLabel>
+                <RadioGroup defaultValue="starter">
+                  <Label>
+                    <RadioGroupItem value="starter" />
+                    Starter
+                  </Label>
+                  <Label>
+                    <RadioGroupItem value="team" disabled />
+                    Team
+                  </Label>
+                </RadioGroup>
+              </Field>
+              <Field>
+                <FieldLabel>Plan</FieldLabel>
+                <RadioGroup defaultValue="starter" disabled>
+                  <Label>
+                    <RadioGroupItem value="starter" />
+                    Starter
+                  </Label>
+                </RadioGroup>
+              </Field>
+            </div>
+          </Case>
+          <Case label="FieldSet disabled" className="w-full max-w-sm">
+            <FieldSet disabled className="w-full">
+              <FieldLegend>Billing address</FieldLegend>
+              <FieldDescription>Same as the shipping address.</FieldDescription>
+              <FieldGroup>
+                <Field>
+                  <FieldLabel>Street address</FieldLabel>
+                  <Input defaultValue="12 Analytical Row" />
+                </Field>
+                <Field orientation="horizontal">
+                  <Checkbox defaultChecked />
+                  <FieldLabel>Save for next time</FieldLabel>
+                </Field>
+              </FieldGroup>
+            </FieldSet>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Long text"
+          layout="stack"
+          note="A wrapped label keeps its * after the last word, and a long error wraps."
+        >
+          <Case label="required · narrow" className="w-64">
+            <Field invalid>
+              <FieldLabel>
+                E-Mail-Adresse für Rechnungsbenachrichtigungen
+              </FieldLabel>
+              <Input required defaultValue="bartholomew@example.com" />
+              <FieldError>
+                Diese Adresse ist bereits mit einem anderen Arbeitsbereich
+                verknüpft.
+              </FieldError>
+            </Field>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

@@ -10,7 +10,7 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { art } from "../example-image"
 import { Pinned } from "../pin"
 
@@ -51,150 +51,8 @@ function Profile() {
 export default function HoverCardDemo() {
   return (
     <>
-      <Demo
-        title="Sides"
-        layout="stack"
-        note="Use Pin open in the header to hold the cards in Sides, Align and Arrow open."
-      >
-        {sides.map(({ side, room, pad }) => (
-          <Case key={side} label={side} className={room}>
-            <div className={pad}>
-              <Pinned>
-                {(pin) => (
-                  <HoverCard open={pin.open}>
-                    <HoverCardTrigger
-                      href="#hover-card-demo-hollis"
-                      render={<a className={link} />}
-                    >
-                      @hollis
-                    </HoverCardTrigger>
-                    <HoverCardContent side={side}>
-                      <Profile />
-                    </HoverCardContent>
-                  </HoverCard>
-                )}
-              </Pinned>
-            </div>
-          </Case>
-        ))}
-      </Demo>
-
-      <Demo title="Align" layout="stack" note="side bottom, on a long link.">
-        {aligns.map((align) => (
-          <Case key={align} label={align}>
-            <div className="in-data-room:pb-20">
-              <Pinned>
-                {(pin) => (
-                  <HoverCard open={pin.open}>
-                    <HoverCardTrigger
-                      href="#hover-card-demo-release"
-                      render={<a className={link} />}
-                    >
-                      Release notes for version 4.2, published last week
-                    </HoverCardTrigger>
-                    <HoverCardContent align={align} className="w-56">
-                      <p>align {align}</p>
-                      <p className="text-muted-foreground">
-                        Lines up with the link’s {align}.
-                      </p>
-                    </HoverCardContent>
-                  </HoverCard>
-                )}
-              </Pinned>
-            </div>
-          </Case>
-        ))}
-      </Demo>
-
-      <Demo title="Arrow" layout="stack" note="sideOffset 10.">
-        {sides.map(({ side, room, pad }) => (
-          <Case key={side} label={side} className={room}>
-            <div className={pad}>
-              <Pinned>
-                {(pin) => (
-                  <HoverCard open={pin.open}>
-                    <HoverCardTrigger
-                      href="#hover-card-demo-hollis"
-                      render={<a className={link} />}
-                    >
-                      @hollis
-                    </HoverCardTrigger>
-                    <HoverCardContent side={side} sideOffset={10}>
-                      <HoverCardArrow />
-                      <Profile />
-                    </HoverCardContent>
-                  </HoverCard>
-                )}
-              </Pinned>
-            </div>
-          </Case>
-        ))}
-      </Demo>
-
-      <Demo title="Content">
-        <Case label="very little · w-auto">
-          <HoverCard>
-            <HoverCardTrigger
-              href="#hover-card-demo-short"
-              render={<a className={link} />}
-            >
-              Short
-            </HoverCardTrigger>
-            <HoverCardContent className="w-auto">Archived</HoverCardContent>
-          </HoverCard>
-        </Case>
-        <Case label="long text">
-          <HoverCard>
-            <HoverCardTrigger
-              href="#hover-card-demo-long"
-              render={<a className={link} />}
-            >
-              Long
-            </HoverCardTrigger>
-            <HoverCardContent>
-              <p>Billing migration</p>
-              <p className="text-muted-foreground">
-                Moves every workspace from monthly invoices to usage-based
-                billing. Workspaces on annual plans keep their current terms
-                until renewal, and anyone with an open invoice is migrated once
-                it is paid. Support has a script for the questions we expect.
-              </p>
-            </HoverCardContent>
-          </HoverCard>
-        </Case>
-        <Case label="unbroken string">
-          <HoverCard>
-            <HoverCardTrigger
-              href="#hover-card-demo-url"
-              render={<a className={link} />}
-            >
-              URL
-            </HoverCardTrigger>
-            <HoverCardContent>
-              https://example.com/files/0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a
-            </HoverCardContent>
-          </HoverCard>
-        </Case>
-        <Case label="className w-80">
-          <HoverCard>
-            <HoverCardTrigger
-              href="#hover-card-demo-wide"
-              render={<a className={link} />}
-            >
-              Wide
-            </HoverCardTrigger>
-            <HoverCardContent className="w-80">
-              <Profile />
-            </HoverCardContent>
-          </HoverCard>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Triggers"
-        note="The trigger is a link: pressing it navigates, hover or focus opens the card."
-      >
-        <Case label="inline in text" className="max-w-sm">
+      <Demo title="Example" preview="card">
+        <div className="max-w-sm">
           <div className="text-sm text-muted-foreground">
             Reviewed by{" "}
             <HoverCard>
@@ -210,54 +68,201 @@ export default function HoverCardDemo() {
             </HoverCard>{" "}
             and merged into the release branch on Tuesday.
           </div>
-        </Case>
-        <Case label="unstyled trigger">
-          <HoverCard>
-            <HoverCardTrigger href="#hover-card-demo-plain">
-              @hollis
-            </HoverCardTrigger>
-            <HoverCardContent>
-              <Profile />
-            </HoverCardContent>
-          </HoverCard>
-        </Case>
-        <Case label="delay 0 · closeDelay 0">
-          <HoverCard delay={0} closeDelay={0}>
-            <HoverCardTrigger
-              href="#hover-card-demo-instant"
-              render={<a className={link} />}
-            >
-              Instant
-            </HoverCardTrigger>
-            <HoverCardContent>
-              <Profile />
-            </HoverCardContent>
-          </HoverCard>
-        </Case>
-        <Case label="delay 1000">
-          <HoverCard delay={1000}>
-            <HoverCardTrigger
-              href="#hover-card-demo-slow"
-              render={<a className={link} />}
-            >
-              Slow
-            </HoverCardTrigger>
-            <HoverCardContent>
-              <Profile />
-            </HoverCardContent>
-          </HoverCard>
-        </Case>
-        <Case label="disabled">
-          <HoverCard disabled>
-            <HoverCardTrigger
-              href="#hover-card-demo-disabled"
-              render={<a className={link} />}
-            >
-              Disabled
-            </HoverCardTrigger>
-            <HoverCardContent>Never opens</HoverCardContent>
-          </HoverCard>
-        </Case>
+        </div>
+      </Demo>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Sides"
+          layout="stack"
+          note="Use Pin open in the header to hold the cards in Sides, Align and Arrow open."
+        >
+          {sides.map(({ side, room, pad }) => (
+            <Case key={side} label={side} className={room}>
+              <div className={pad}>
+                <Pinned>
+                  {(pin) => (
+                    <HoverCard open={pin.open}>
+                      <HoverCardTrigger
+                        href="#hover-card-demo-hollis"
+                        render={<a className={link} />}
+                      >
+                        @hollis
+                      </HoverCardTrigger>
+                      <HoverCardContent side={side}>
+                        <Profile />
+                      </HoverCardContent>
+                    </HoverCard>
+                  )}
+                </Pinned>
+              </div>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern
+          title="Align"
+          layout="stack"
+          note="side bottom, on a long link."
+        >
+          {aligns.map((align) => (
+            <Case key={align} label={align}>
+              <div className="in-data-room:pb-20">
+                <Pinned>
+                  {(pin) => (
+                    <HoverCard open={pin.open}>
+                      <HoverCardTrigger
+                        href="#hover-card-demo-release"
+                        render={<a className={link} />}
+                      >
+                        Release notes for version 4.2, published last week
+                      </HoverCardTrigger>
+                      <HoverCardContent align={align} className="w-56">
+                        <p>align {align}</p>
+                        <p className="text-muted-foreground">
+                          Lines up with the link’s {align}.
+                        </p>
+                      </HoverCardContent>
+                    </HoverCard>
+                  )}
+                </Pinned>
+              </div>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern title="Arrow" layout="stack" note="sideOffset 10.">
+          {sides.map(({ side, room, pad }) => (
+            <Case key={side} label={side} className={room}>
+              <div className={pad}>
+                <Pinned>
+                  {(pin) => (
+                    <HoverCard open={pin.open}>
+                      <HoverCardTrigger
+                        href="#hover-card-demo-hollis"
+                        render={<a className={link} />}
+                      >
+                        @hollis
+                      </HoverCardTrigger>
+                      <HoverCardContent side={side} sideOffset={10}>
+                        <HoverCardArrow />
+                        <Profile />
+                      </HoverCardContent>
+                    </HoverCard>
+                  )}
+                </Pinned>
+              </div>
+            </Case>
+          ))}
+        </Pattern>
+        <Pattern title="Content">
+          <Case label="very little · w-auto">
+            <HoverCard>
+              <HoverCardTrigger
+                href="#hover-card-demo-short"
+                render={<a className={link} />}
+              >
+                Short
+              </HoverCardTrigger>
+              <HoverCardContent className="w-auto">Archived</HoverCardContent>
+            </HoverCard>
+          </Case>
+          <Case label="long text">
+            <HoverCard>
+              <HoverCardTrigger
+                href="#hover-card-demo-long"
+                render={<a className={link} />}
+              >
+                Long
+              </HoverCardTrigger>
+              <HoverCardContent>
+                <p>Billing migration</p>
+                <p className="text-muted-foreground">
+                  Moves every workspace from monthly invoices to usage-based
+                  billing. Workspaces on annual plans keep their current terms
+                  until renewal, and anyone with an open invoice is migrated
+                  once it is paid. Support has a script for the questions we
+                  expect.
+                </p>
+              </HoverCardContent>
+            </HoverCard>
+          </Case>
+          <Case label="unbroken string">
+            <HoverCard>
+              <HoverCardTrigger
+                href="#hover-card-demo-url"
+                render={<a className={link} />}
+              >
+                URL
+              </HoverCardTrigger>
+              <HoverCardContent>
+                https://example.com/files/0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a
+              </HoverCardContent>
+            </HoverCard>
+          </Case>
+          <Case label="className w-80">
+            <HoverCard>
+              <HoverCardTrigger
+                href="#hover-card-demo-wide"
+                render={<a className={link} />}
+              >
+                Wide
+              </HoverCardTrigger>
+              <HoverCardContent className="w-80">
+                <Profile />
+              </HoverCardContent>
+            </HoverCard>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Triggers"
+          note="The trigger is a link: pressing it navigates, hover or focus opens the card."
+        >
+          <Case label="unstyled trigger">
+            <HoverCard>
+              <HoverCardTrigger href="#hover-card-demo-plain">
+                @hollis
+              </HoverCardTrigger>
+              <HoverCardContent>
+                <Profile />
+              </HoverCardContent>
+            </HoverCard>
+          </Case>
+          <Case label="delay 0 · closeDelay 0">
+            <HoverCard delay={0} closeDelay={0}>
+              <HoverCardTrigger
+                href="#hover-card-demo-instant"
+                render={<a className={link} />}
+              >
+                Instant
+              </HoverCardTrigger>
+              <HoverCardContent>
+                <Profile />
+              </HoverCardContent>
+            </HoverCard>
+          </Case>
+          <Case label="delay 1000">
+            <HoverCard delay={1000}>
+              <HoverCardTrigger
+                href="#hover-card-demo-slow"
+                render={<a className={link} />}
+              >
+                Slow
+              </HoverCardTrigger>
+              <HoverCardContent>
+                <Profile />
+              </HoverCardContent>
+            </HoverCard>
+          </Case>
+          <Case label="disabled">
+            <HoverCard disabled>
+              <HoverCardTrigger
+                href="#hover-card-demo-disabled"
+                render={<a className={link} />}
+              >
+                Disabled
+              </HoverCardTrigger>
+              <HoverCardContent>Never opens</HoverCardContent>
+            </HoverCard>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

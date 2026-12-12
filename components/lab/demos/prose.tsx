@@ -2,7 +2,7 @@ import { CodeBlock } from "@/components/ui/code-block"
 import { Kbd } from "@/components/ui/kbd"
 import { Prose } from "@/components/ui/prose"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { art } from "../example-image"
 
 /** Stands in for an article a CMS or MDX renders: plain HTML, no classes. */
@@ -135,17 +135,15 @@ export default function ProseDemo() {
   return (
     <>
       <Demo
-        title="Article"
-        layout="stack"
+        title="Example"
+        anchor="article"
         note="Prose sets no width. This one adds max-w-prose for a readable line, and renders an article."
+        preview="paper"
       >
-        <Case label="default · max-w-prose · render={<article />}">
-          <Prose render={<article />} className="max-w-prose">
-            <Article />
-          </Prose>
-        </Case>
+        <Prose render={<article />} className="max-w-prose">
+          <Article />
+        </Prose>
       </Demo>
-
       <Demo
         title="Size"
         layout="stack"
@@ -178,71 +176,74 @@ export default function ProseDemo() {
           </Prose>
         </Case>
       </Demo>
-
-      <Demo title="Edges" layout="stack">
-        <Case
-          label="wide table scrolls · narrow column"
-          className="w-full max-w-xs"
-        >
-          <Prose size="sm">
-            <table>
-              <thead>
-                <tr>
-                  <th>Endpoint</th>
-                  <th>Before</th>
-                  <th>After</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Create</td>
-                  <td>POST /invoice</td>
-                  <td>POST /v2/invoices</td>
-                </tr>
-                <tr>
-                  <td>List</td>
-                  <td>GET /invoices</td>
-                  <td>GET /v2/invoices</td>
-                </tr>
-              </tbody>
-            </table>
-          </Prose>
-        </Case>
-        <Case label="wrapped table" className="w-full max-w-xs">
-          <Prose size="sm">
-            <div>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Edges" layout="stack">
+          <Case
+            label="wide table scrolls · narrow column"
+            className="w-full max-w-xs"
+          >
+            <Prose size="sm">
               <table>
+                <thead>
+                  <tr>
+                    <th>Endpoint</th>
+                    <th>Before</th>
+                    <th>After</th>
+                  </tr>
+                </thead>
                 <tbody>
                   <tr>
-                    <td>A table inside a wrapper</td>
-                    <td>scrolls the same way</td>
-                    <td>with no extra classes</td>
+                    <td>Create</td>
+                    <td>POST /invoice</td>
+                    <td>POST /v2/invoices</td>
+                  </tr>
+                  <tr>
+                    <td>List</td>
+                    <td>GET /invoices</td>
+                    <td>GET /v2/invoices</td>
                   </tr>
                 </tbody>
               </table>
-            </div>
-          </Prose>
-        </Case>
-        <Case
-          label="first and last child add no margin"
-          className="w-full max-w-md"
-        >
-          <div className="rounded-lg bg-muted/50 p-4">
-            <Prose>
-              <h2 id="edge-first">A heading first</h2>
-              <p>The box above and below this text has only its own padding.</p>
             </Prose>
-          </div>
-        </Case>
-        <Case label="long word" className="w-full max-w-xs">
-          <Prose>
-            <p>
-              See
-              https://example.com/a-very-long-address-without-any-spaces-in-it
-              for the details.
-            </p>
-          </Prose>
-        </Case>
+          </Case>
+          <Case label="wrapped table" className="w-full max-w-xs">
+            <Prose size="sm">
+              <div>
+                <table>
+                  <tbody>
+                    <tr>
+                      <td>A table inside a wrapper</td>
+                      <td>scrolls the same way</td>
+                      <td>with no extra classes</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </Prose>
+          </Case>
+          <Case
+            label="first and last child add no margin"
+            className="w-full max-w-md"
+          >
+            <div className="rounded-lg bg-muted/50 p-4">
+              <Prose>
+                <h2 id="edge-first">A heading first</h2>
+                <p>
+                  The box above and below this text has only its own padding.
+                </p>
+              </Prose>
+            </div>
+          </Case>
+          <Case label="long word" className="w-full max-w-xs">
+            <Prose>
+              <p>
+                See
+                https://example.com/a-very-long-address-without-any-spaces-in-it
+                for the details.
+              </p>
+            </Prose>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

@@ -201,7 +201,7 @@ export default function ChatDemo() {
   }
 
   return (
-    <Demo title="Chat" layout="stack">
+    <Demo title="Example" anchor="chat" preview="wide">
       <div className="flex h-160 w-full flex-col overflow-hidden rounded-xl border bg-background">
         <Conversation controller={controller}>
           <ConversationContent>

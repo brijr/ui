@@ -14,7 +14,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 function Pages({
   label,
@@ -86,28 +86,11 @@ function Pages({
 export default function PaginationDemo() {
   return (
     <>
-      <Demo
-        title="Default content"
-        layout="stack"
-        note="PaginationContent adds Previous, numbered links, gaps and Next. Pass children to choose the order."
-      >
-        <Case label="<PaginationContent />">
-          <Pagination aria-label="Default content" pageCount={10}>
-            <PaginationContent />
-          </Pagination>
-        </Case>
-        <Case label="<PaginationContent /> · getHref · defaultPage={5}">
-          <Pagination
-            aria-label="Default content, links"
-            pageCount={10}
-            defaultPage={5}
-            getHref={(page) => `#pagination-demo-default-${page}`}
-          >
-            <PaginationContent />
-          </Pagination>
-        </Case>
+      <Demo title="Example" preview="wide">
+        <Pagination aria-label="Default content" pageCount={10}>
+          <PaginationContent />
+        </Pagination>
       </Demo>
-
       <Demo
         title="Page count"
         layout="stack"
@@ -123,112 +106,131 @@ export default function PaginationDemo() {
           <Pages label="One page" pageCount={1} />
         </Case>
       </Demo>
-
-      <Demo
-        title="Ends"
-        layout="stack"
-        note="At an end, Previous and First (or Next and Last) are disabled but stay focusable."
-      >
-        <Case label="first page active">
-          <Pages label="First page" pageCount={20} defaultPage={1} ends />
-        </Case>
-        <Case label="last page active">
-          <Pages label="Last page" pageCount={20} defaultPage={20} ends />
-        </Case>
-        <Case label="PaginationFirst · PaginationLast · middle">
-          <Pages label="Middle page" pageCount={20} defaultPage={8} ends />
-        </Case>
-      </Demo>
-
-      <Demo title="Range" layout="stack">
-        <Case label="siblings={2}">
-          <Pages
-            label="Two siblings"
-            pageCount={50}
-            defaultPage={25}
-            siblings={2}
-          />
-        </Case>
-        <Case label="boundaries={2}">
-          <Pages
-            label="Two boundaries"
-            pageCount={50}
-            defaultPage={25}
-            boundaries={2}
-          />
-        </Case>
-        <Case label="pageCount={250} · three-digit pages">
-          <Pages label="Many pages" pageCount={250} defaultPage={124} />
-        </Case>
-        <Case label="pageCount={128400} · six-digit links wrap as whole items">
-          <Pages
-            label="Very many pages"
-            pageCount={128400}
-            defaultPage={64200}
-          />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Parts"
-        layout="stack"
-        note="getHref renders every part as an anchor; without it they are buttons."
-      >
-        <Case label="getHref · links">
-          <Pages label="Linked pages" pageCount={10} defaultPage={3} links />
-        </Case>
-        <Case label="pages only · no steps">
-          <Pages
-            label="Pages only"
-            pageCount={5}
-            defaultPage={3}
-            steps={false}
-          />
-        </Case>
-        <Case label="custom step children">
-          <Pagination aria-label="Custom steps" pageCount={10} defaultPage={4}>
-            <PaginationContent>
-              {({ page, pageCount }) => (
-                <>
-                  <PaginationItem>
-                    <PaginationPrevious>
-                      <ArrowLeftIcon />
-                      Newer
-                    </PaginationPrevious>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <span className="px-2 text-sm text-muted-foreground tabular-nums">
-                      Page {page} of {pageCount}
-                    </span>
-                  </PaginationItem>
-                  <PaginationItem>
-                    <PaginationNext>
-                      Older
-                      <ArrowRightIcon />
-                    </PaginationNext>
-                  </PaginationItem>
-                </>
-              )}
-            </PaginationContent>
-          </Pagination>
-        </Case>
-        <Case label='PaginationLink size="icon-sm"'>
-          <Pagination aria-label="Small links" pageCount={5} defaultPage={2}>
-            <PaginationContent>
-              {({ items }) =>
-                items.map((item) => (
-                  <PaginationItem key={item}>
-                    {typeof item === "number" ? (
-                      <PaginationLink page={item} size="icon-sm" />
-                    ) : (
-                      <PaginationEllipsis />
-                    )}
-                  </PaginationItem>
-                ))
-              }
-            </PaginationContent>
-          </Pagination>
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Default content"
+          layout="stack"
+          note="PaginationContent adds Previous, numbered links, gaps and Next. Pass children to choose the order."
+        >
+          <Case label="<PaginationContent /> · getHref · defaultPage={5}">
+            <Pagination
+              aria-label="Default content, links"
+              pageCount={10}
+              defaultPage={5}
+              getHref={(page) => `#pagination-demo-default-${page}`}
+            >
+              <PaginationContent />
+            </Pagination>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Ends"
+          layout="stack"
+          note="At an end, Previous and First (or Next and Last) are disabled but stay focusable."
+        >
+          <Case label="first page active">
+            <Pages label="First page" pageCount={20} defaultPage={1} ends />
+          </Case>
+          <Case label="last page active">
+            <Pages label="Last page" pageCount={20} defaultPage={20} ends />
+          </Case>
+          <Case label="PaginationFirst · PaginationLast · middle">
+            <Pages label="Middle page" pageCount={20} defaultPage={8} ends />
+          </Case>
+        </Pattern>
+        <Pattern title="Range" layout="stack">
+          <Case label="siblings={2}">
+            <Pages
+              label="Two siblings"
+              pageCount={50}
+              defaultPage={25}
+              siblings={2}
+            />
+          </Case>
+          <Case label="boundaries={2}">
+            <Pages
+              label="Two boundaries"
+              pageCount={50}
+              defaultPage={25}
+              boundaries={2}
+            />
+          </Case>
+          <Case label="pageCount={250} · three-digit pages">
+            <Pages label="Many pages" pageCount={250} defaultPage={124} />
+          </Case>
+          <Case label="pageCount={128400} · six-digit links wrap as whole items">
+            <Pages
+              label="Very many pages"
+              pageCount={128400}
+              defaultPage={64200}
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Parts"
+          layout="stack"
+          note="getHref renders every part as an anchor; without it they are buttons."
+        >
+          <Case label="getHref · links">
+            <Pages label="Linked pages" pageCount={10} defaultPage={3} links />
+          </Case>
+          <Case label="pages only · no steps">
+            <Pages
+              label="Pages only"
+              pageCount={5}
+              defaultPage={3}
+              steps={false}
+            />
+          </Case>
+          <Case label="custom step children">
+            <Pagination
+              aria-label="Custom steps"
+              pageCount={10}
+              defaultPage={4}
+            >
+              <PaginationContent>
+                {({ page, pageCount }) => (
+                  <>
+                    <PaginationItem>
+                      <PaginationPrevious>
+                        <ArrowLeftIcon />
+                        Newer
+                      </PaginationPrevious>
+                    </PaginationItem>
+                    <PaginationItem>
+                      <span className="px-2 text-sm text-muted-foreground tabular-nums">
+                        Page {page} of {pageCount}
+                      </span>
+                    </PaginationItem>
+                    <PaginationItem>
+                      <PaginationNext>
+                        Older
+                        <ArrowRightIcon />
+                      </PaginationNext>
+                    </PaginationItem>
+                  </>
+                )}
+              </PaginationContent>
+            </Pagination>
+          </Case>
+          <Case label='PaginationLink size="icon-sm"'>
+            <Pagination aria-label="Small links" pageCount={5} defaultPage={2}>
+              <PaginationContent>
+                {({ items }) =>
+                  items.map((item) => (
+                    <PaginationItem key={item}>
+                      {typeof item === "number" ? (
+                        <PaginationLink page={item} size="icon-sm" />
+                      ) : (
+                        <PaginationEllipsis />
+                      )}
+                    </PaginationItem>
+                  ))
+                }
+              </PaginationContent>
+            </Pagination>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

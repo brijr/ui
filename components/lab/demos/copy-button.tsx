@@ -9,7 +9,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const key = "acme_live_4f9a"
 
@@ -33,6 +33,11 @@ export default function CopyButtonDemo() {
 
   return (
     <>
+      <Demo title="Example" preview="plain">
+        <CopyButton value={key} variant="secondary" size="default">
+          Copy link
+        </CopyButton>
+      </Demo>
       <Demo
         title="Icon"
         note="Copy needs HTTPS or localhost. Screen readers hear “Copied”. Reduced motion keeps the fade and removes the zoom and blur."
@@ -49,20 +54,6 @@ export default function CopyButtonDemo() {
           <CopyButton value={key} disabled />
         </Case>
       </Demo>
-
-      <Demo title="Text" note="Children make it a text button.">
-        <Case label="sm">
-          <CopyButton value={key} variant="outline">
-            Copy key
-          </CopyButton>
-        </Case>
-        <Case label="default">
-          <CopyButton value={key} variant="secondary" size="default">
-            Copy link
-          </CopyButton>
-        </Case>
-      </Demo>
-
       <Demo
         title="Status labels"
         note="The longest label sets the width. Press twice to restart the confirmation. The most recent press controls the result."
@@ -89,51 +80,60 @@ export default function CopyButtonDemo() {
           </CopyButton>
         </Case>
       </Demo>
-      <Demo title="Behavior">
-        <Case label="value as a function · onCopied">
-          <CopyButton
-            variant="outline"
-            value={() => new Date(0).toISOString()}
-            onCopied={setCopied}
-          >
-            Copy time
-          </CopyButton>
-          <output className="text-sm text-muted-foreground">
-            {copied ? `Copied ${copied}.` : null}
-          </output>
-        </Case>
-        <Case label="failed · onCopyError">
-          <CopyButton
-            variant="outline"
-            value={key}
-            onClick={refuseOnce}
-            onCopyError={(reason) =>
-              setError(reason instanceof Error ? reason.name : "Error")
-            }
-          >
-            Copy key
-          </CopyButton>
-          <output className="text-sm text-muted-foreground">
-            {error ? `Failed: ${error}.` : null}
-          </output>
-        </Case>
-        <Case label="copiedLabel · failedLabel">
-          <CopyButton
-            variant="outline"
-            value={key}
-            label="Copy API key"
-            copiedLabel="API key copied"
-            failedLabel="Couldn’t copy the API key"
-          />
-        </Case>
-        <Case label="in an InputGroup" className="w-64">
-          <InputGroup>
-            <InputGroupInput aria-label="API key" readOnly value={key} />
-            <InputGroupAddon align="inline-end">
-              <CopyButton value={key} size="icon-xs" label="Copy API key" />
-            </InputGroupAddon>
-          </InputGroup>
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Text" note="Children make it a text button.">
+          <Case label="sm">
+            <CopyButton value={key} variant="outline">
+              Copy key
+            </CopyButton>
+          </Case>
+        </Pattern>
+        <Pattern title="Behavior">
+          <Case label="value as a function · onCopied">
+            <CopyButton
+              variant="outline"
+              value={() => new Date(0).toISOString()}
+              onCopied={setCopied}
+            >
+              Copy time
+            </CopyButton>
+            <output className="text-sm text-muted-foreground">
+              {copied ? `Copied ${copied}.` : null}
+            </output>
+          </Case>
+          <Case label="failed · onCopyError">
+            <CopyButton
+              variant="outline"
+              value={key}
+              onClick={refuseOnce}
+              onCopyError={(reason) =>
+                setError(reason instanceof Error ? reason.name : "Error")
+              }
+            >
+              Copy key
+            </CopyButton>
+            <output className="text-sm text-muted-foreground">
+              {error ? `Failed: ${error}.` : null}
+            </output>
+          </Case>
+          <Case label="copiedLabel · failedLabel">
+            <CopyButton
+              variant="outline"
+              value={key}
+              label="Copy API key"
+              copiedLabel="API key copied"
+              failedLabel="Couldn’t copy the API key"
+            />
+          </Case>
+          <Case label="in an InputGroup" className="w-64">
+            <InputGroup>
+              <InputGroupInput aria-label="API key" readOnly value={key} />
+              <InputGroupAddon align="inline-end">
+                <CopyButton value={key} size="icon-xs" label="Copy API key" />
+              </InputGroupAddon>
+            </InputGroup>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { ShareButton } from "@/components/ui/share-button"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const url = "https://ui.bridger.to/lab/share-button"
 
@@ -39,6 +39,11 @@ export default function ShareButtonDemo() {
 
   return (
     <>
+      <Demo title="Example" preview="plain">
+        <ShareButton url={url} variant="secondary" size="default">
+          Share this page
+        </ShareButton>
+      </Demo>
       <Demo
         title="Icon"
         note="On a phone it opens the share sheet. Where there is none, it copies the link and screen readers hear “Link copied”."
@@ -55,61 +60,60 @@ export default function ShareButtonDemo() {
           <ShareButton url={url} disabled />
         </Case>
       </Demo>
-
-      <Demo title="Text" note="Children make it a text button.">
-        <Case label="sm">
-          <ShareButton url={url} variant="outline">
-            Share
-          </ShareButton>
-        </Case>
-        <Case label="default">
-          <ShareButton url={url} variant="secondary" size="default">
-            Share this page
-          </ShareButton>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Behavior"
-        note="The last two skip the share sheet. When copies overlap, the icon follows the latest press."
-      >
-        <Case label="title · text · onShared · onCopied">
-          <ShareButton
-            variant="outline"
-            title="Share Button"
-            text="Opens the share sheet, or copies the link."
-            onShared={(data) => setShared(data.url ?? "")}
-            onCopied={setCopied}
-          >
-            Share this page
-          </ShareButton>
-          <output className="text-sm text-muted-foreground">
-            {shared ? `Shared ${shared}.` : copied ? `Copied ${copied}.` : null}
-          </output>
-        </Case>
-        <Case label="copied">
-          <ShareButton variant="outline" url={url} onClick={skipSheetOnce}>
-            Share
-          </ShareButton>
-        </Case>
-        <Case label="failed · onCopyError">
-          <ShareButton
-            variant="outline"
-            url={url}
-            onClick={() => {
-              skipSheetOnce()
-              refuseOnce()
-            }}
-            onCopyError={(reason) =>
-              setError(reason instanceof Error ? reason.name : "Error")
-            }
-          >
-            Share
-          </ShareButton>
-          <output className="text-sm text-muted-foreground">
-            {error ? `Failed: ${error}.` : null}
-          </output>
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Text" note="Children make it a text button.">
+          <Case label="sm">
+            <ShareButton url={url} variant="outline">
+              Share
+            </ShareButton>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Behavior"
+          note="The last two skip the share sheet. When copies overlap, the icon follows the latest press."
+        >
+          <Case label="title · text · onShared · onCopied">
+            <ShareButton
+              variant="outline"
+              title="Share Button"
+              text="Opens the share sheet, or copies the link."
+              onShared={(data) => setShared(data.url ?? "")}
+              onCopied={setCopied}
+            >
+              Share this page
+            </ShareButton>
+            <output className="text-sm text-muted-foreground">
+              {shared
+                ? `Shared ${shared}.`
+                : copied
+                  ? `Copied ${copied}.`
+                  : null}
+            </output>
+          </Case>
+          <Case label="copied">
+            <ShareButton variant="outline" url={url} onClick={skipSheetOnce}>
+              Share
+            </ShareButton>
+          </Case>
+          <Case label="failed · onCopyError">
+            <ShareButton
+              variant="outline"
+              url={url}
+              onClick={() => {
+                skipSheetOnce()
+                refuseOnce()
+              }}
+              onCopyError={(reason) =>
+                setError(reason instanceof Error ? reason.name : "Error")
+              }
+            >
+              Share
+            </ShareButton>
+            <output className="text-sm text-muted-foreground">
+              {error ? `Failed: ${error}.` : null}
+            </output>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

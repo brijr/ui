@@ -4,13 +4,19 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const sizes = ["sm", "default", "lg"] as const
 
 export default function SpinnerDemo() {
   return (
     <>
+      <Demo title="Example" preview="card">
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Spinner aria-hidden />
+          Loading invoices…
+        </p>
+      </Demo>
       <Demo title="Sizes" note="On its own it announces “Loading”.">
         {sizes.map((size) => (
           <Case key={size} label={size}>
@@ -26,39 +32,33 @@ export default function SpinnerDemo() {
           </span>
         </Case>
       </Demo>
-
-      <Demo
-        title="Beside text"
-        note="aria-hidden makes it decorative, so the words are read once."
-      >
-        <Case label="loading row">
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Spinner aria-hidden />
-            Loading invoices…
-          </p>
-        </Case>
-        <Case label="badge">
-          <Badge variant="info">
-            <Spinner aria-hidden data-icon="inline-start" />
-            Syncing
-          </Badge>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="In a Button"
-        note="The button sizes it. Press one: a pending Button shows the second label and keeps its width."
-      >
-        {(["xs", "sm", "default", "lg"] as const).map((size) => (
-          <Case key={size} label={size}>
-            <PendingButton size={size} />
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Beside text"
+          note="aria-hidden makes it decorative, so the words are read once."
+        >
+          <Case label="badge">
+            <Badge variant="info">
+              <Spinner aria-hidden data-icon="inline-start" />
+              Syncing
+            </Badge>
           </Case>
-        ))}
-        <Case label="icon · disabled">
-          <Button size="icon" variant="outline" disabled aria-label="Saving">
-            <Spinner aria-hidden />
-          </Button>
-        </Case>
+        </Pattern>
+        <Pattern
+          title="In a Button"
+          note="The button sizes it. Press one: a pending Button shows the second label and keeps its width."
+        >
+          {(["xs", "sm", "default", "lg"] as const).map((size) => (
+            <Case key={size} label={size}>
+              <PendingButton size={size} />
+            </Case>
+          ))}
+          <Case label="icon · disabled">
+            <Button size="icon" variant="outline" disabled aria-label="Saving">
+              <Spinner aria-hidden />
+            </Button>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

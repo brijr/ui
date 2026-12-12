@@ -22,7 +22,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const sides = ["right", "left", "top", "bottom"] as const
 
@@ -48,6 +48,46 @@ export default function SheetDemo() {
 
   return (
     <>
+      <Demo title="Example" preview="plain">
+        <Sheet open={editing} onOpenChange={(open) => setEditing(open)}>
+          <SheetTrigger render={<Button variant="outline" />}>
+            Edit profile
+          </SheetTrigger>
+          <SheetContent>
+            <SheetHeader>
+              <SheetTitle>Edit profile</SheetTitle>
+              <SheetDescription>
+                Your name shows on comments and invoices.
+              </SheetDescription>
+            </SheetHeader>
+            <form
+              id="sheet-demo-profile"
+              className="grid gap-4 px-4"
+              onSubmit={(event) => {
+                event.preventDefault()
+                setEditing(false)
+              }}
+            >
+              <div className="grid gap-1.5">
+                <Label htmlFor="sheet-demo-name">Name</Label>
+                <Input id="sheet-demo-name" defaultValue="Ada Lovelace" />
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="sheet-demo-username">Username</Label>
+                <Input id="sheet-demo-username" defaultValue="@ada" />
+              </div>
+            </form>
+            <SheetFooter>
+              <Button type="submit" form="sheet-demo-profile">
+                Save changes
+              </Button>
+              <SheetClose render={<Button variant="outline" />}>
+                Cancel
+              </SheetClose>
+            </SheetFooter>
+          </SheetContent>
+        </Sheet>
+      </Demo>
       <Demo
         title="Sides"
         note="side is a prop on the Sheet root. Sheets are modal, so none of them can be pinned. Open each one."
@@ -73,364 +113,325 @@ export default function SheetDemo() {
           </Case>
         ))}
       </Demo>
-
-      <Demo title="Parts">
-        <Case label="header · form · footer · close">
-          <Sheet open={editing} onOpenChange={(open) => setEditing(open)}>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Edit profile
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Edit profile</SheetTitle>
-                <SheetDescription>
-                  Your name shows on comments and invoices.
-                </SheetDescription>
-              </SheetHeader>
-              <form
-                id="sheet-demo-profile"
-                className="grid gap-4 px-4"
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  setEditing(false)
-                }}
-              >
-                <div className="grid gap-1.5">
-                  <Label htmlFor="sheet-demo-name">Name</Label>
-                  <Input id="sheet-demo-name" defaultValue="Ada Lovelace" />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor="sheet-demo-username">Username</Label>
-                  <Input id="sheet-demo-username" defaultValue="@ada" />
-                </div>
-              </form>
-              <SheetFooter>
-                <Button type="submit" form="sheet-demo-profile">
-                  Save changes
-                </Button>
-                <SheetClose render={<Button variant="outline" />}>
-                  Cancel
-                </SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="showCloseButton false">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              No close button
-            </SheetTrigger>
-            <SheetContent showCloseButton={false}>
-              <SheetHeader>
-                <SheetTitle>Filters</SheetTitle>
-                <SheetDescription>
-                  Close with the footer button.
-                </SheetDescription>
-              </SheetHeader>
-              <SheetFooter>
-                <SheetClose render={<Button />}>Apply</SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="handle · snapPoints 0.5 1">
-          <Sheet side="bottom" snapPoints={[0.5, 1]}>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Handle
-            </SheetTrigger>
-            <SheetContent className="h-5/6">
-              <SheetHandle aria-label="Resize" />
-              <SheetHeader>
-                <SheetTitle>Places nearby</SheetTitle>
-                <SheetDescription>
-                  Drag the sheet, or press the handle, to see more.
-                </SheetDescription>
-              </SheetHeader>
-              <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 pb-4 text-sm">
-                {places.map((place) => (
-                  <li key={place}>{place}</li>
-                ))}
-              </ul>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="title only">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Title only
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Saved</SheetTitle>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-      </Demo>
-
-      <Demo title="Content">
-        <Case label="SheetBody scrolls">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Scrolling body
-            </SheetTrigger>
-            <SheetContent initialFocus="content">
-              <SheetHeader>
-                <SheetTitle>Table of contents</SheetTitle>
-                <SheetDescription>
-                  The body scrolls, the footer stays.
-                </SheetDescription>
-              </SheetHeader>
-              <SheetBody>
-                <ul className="flex flex-col gap-3 text-sm">
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Parts">
+          <Case label="showCloseButton false">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                No close button
+              </SheetTrigger>
+              <SheetContent showCloseButton={false}>
+                <SheetHeader>
+                  <SheetTitle>Filters</SheetTitle>
+                  <SheetDescription>
+                    Close with the footer button.
+                  </SheetDescription>
+                </SheetHeader>
+                <SheetFooter>
+                  <SheetClose render={<Button />}>Apply</SheetClose>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="handle · snapPoints 0.5 1">
+            <Sheet side="bottom" snapPoints={[0.5, 1]}>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Handle
+              </SheetTrigger>
+              <SheetContent className="h-5/6">
+                <SheetHandle aria-label="Resize" />
+                <SheetHeader>
+                  <SheetTitle>Places nearby</SheetTitle>
+                  <SheetDescription>
+                    Drag the sheet, or press the handle, to see more.
+                  </SheetDescription>
+                </SheetHeader>
+                <ul className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 pb-4 text-sm">
+                  {places.map((place) => (
+                    <li key={place}>{place}</li>
+                  ))}
+                </ul>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="title only">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Title only
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Saved</SheetTitle>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+        </Pattern>
+        <Pattern title="Content">
+          <Case label="SheetBody scrolls">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Scrolling body
+              </SheetTrigger>
+              <SheetContent initialFocus="content">
+                <SheetHeader>
+                  <SheetTitle>Table of contents</SheetTitle>
+                  <SheetDescription>
+                    The body scrolls, the footer stays.
+                  </SheetDescription>
+                </SheetHeader>
+                <SheetBody>
+                  <ul className="flex flex-col gap-3 text-sm">
+                    {sections.map((section) => (
+                      <li key={section}>{section}</li>
+                    ))}
+                  </ul>
+                </SheetBody>
+                <SheetFooter>
+                  <SheetClose render={<Button variant="outline" />}>
+                    Close
+                  </SheetClose>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="long · no inner scroll">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                No inner scroll
+              </SheetTrigger>
+              <SheetContent initialFocus="content">
+                <SheetHeader>
+                  <SheetTitle>Table of contents</SheetTitle>
+                  <SheetDescription>
+                    Content taller than the window.
+                  </SheetDescription>
+                </SheetHeader>
+                <ul className="flex flex-col gap-3 px-4 text-sm">
                   {sections.map((section) => (
                     <li key={section}>{section}</li>
                   ))}
                 </ul>
-              </SheetBody>
-              <SheetFooter>
-                <SheetClose render={<Button variant="outline" />}>
-                  Close
-                </SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="long · no inner scroll">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              No inner scroll
-            </SheetTrigger>
-            <SheetContent initialFocus="content">
-              <SheetHeader>
-                <SheetTitle>Table of contents</SheetTitle>
-                <SheetDescription>
-                  Content taller than the window.
-                </SheetDescription>
-              </SheetHeader>
-              <ul className="flex flex-col gap-3 px-4 text-sm">
-                {sections.map((section) => (
-                  <li key={section}>{section}</li>
-                ))}
-              </ul>
-              <SheetFooter>
-                <SheetClose render={<Button variant="outline" />}>
-                  Close
-                </SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="long title">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Long title
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>
-                  Quarterly planning notes for the design and research teams
-                </SheetTitle>
-                <SheetDescription>
-                  Shared with 14 people. Last edited by Grace Hopper on Tuesday
-                  at 4:12 PM, with comments from three reviewers.
-                </SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="className sm:max-w-lg">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Wide
-            </SheetTrigger>
-            <SheetContent className="sm:max-w-lg">
-              <SheetHeader>
-                <SheetTitle>Wider sheet</SheetTitle>
-                <SheetDescription>
-                  Width is a layout class the caller sets.
-                </SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="bottom · little content">
-          <Sheet side="bottom">
-            <SheetTrigger render={<Button variant="outline" />}>
-              Share
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Share</SheetTitle>
-                <SheetDescription>
-                  Send this page to your team.
-                </SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="nested">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Nested
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Project</SheetTitle>
-                <SheetDescription>
-                  A second sheet pushes this one back.
-                </SheetDescription>
-              </SheetHeader>
-              <SheetFooter>
-                <Sheet>
-                  <SheetTrigger render={<Button variant="outline" />}>
-                    Members
+                <SheetFooter>
+                  <SheetClose render={<Button variant="outline" />}>
+                    Close
+                  </SheetClose>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="long title">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Long title
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>
+                    Quarterly planning notes for the design and research teams
+                  </SheetTitle>
+                  <SheetDescription>
+                    Shared with 14 people. Last edited by Grace Hopper on
+                    Tuesday at 4:12 PM, with comments from three reviewers.
+                  </SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="className sm:max-w-lg">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Wide
+              </SheetTrigger>
+              <SheetContent className="sm:max-w-lg">
+                <SheetHeader>
+                  <SheetTitle>Wider sheet</SheetTitle>
+                  <SheetDescription>
+                    Width is a layout class the caller sets.
+                  </SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="bottom · little content">
+            <Sheet side="bottom">
+              <SheetTrigger render={<Button variant="outline" />}>
+                Share
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Share</SheetTitle>
+                  <SheetDescription>
+                    Send this page to your team.
+                  </SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="nested">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Nested
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Project</SheetTitle>
+                  <SheetDescription>
+                    A second sheet pushes this one back.
+                  </SheetDescription>
+                </SheetHeader>
+                <SheetFooter>
+                  <Sheet>
+                    <SheetTrigger render={<Button variant="outline" />}>
+                      Members
+                    </SheetTrigger>
+                    <SheetContent>
+                      <SheetHeader>
+                        <SheetTitle>Members</SheetTitle>
+                        <SheetDescription>
+                          Close this one and the project steps forward again.
+                        </SheetDescription>
+                      </SheetHeader>
+                      <SheetFooter>
+                        <SheetClose render={<Button variant="outline" />}>
+                          Done
+                        </SheetClose>
+                      </SheetFooter>
+                    </SheetContent>
+                  </Sheet>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Outlet"
+          layout="stack"
+          note="An outlet follows the sheet’s progress as it opens and drags."
+        >
+          <Case label="SheetOutlet" className="w-full max-w-sm">
+            <Sheet>
+              <SheetOutlet keyframes={{ scale: [1, 0.94] }} className="w-full">
+                <div className="flex items-center justify-between rounded-xl bg-muted p-4 text-sm">
+                  Inbox
+                  <SheetTrigger render={<Button size="sm" />}>
+                    Filter
                   </SheetTrigger>
-                  <SheetContent>
-                    <SheetHeader>
-                      <SheetTitle>Members</SheetTitle>
-                      <SheetDescription>
-                        Close this one and the project steps forward again.
-                      </SheetDescription>
-                    </SheetHeader>
-                    <SheetFooter>
-                      <SheetClose render={<Button variant="outline" />}>
-                        Done
-                      </SheetClose>
-                    </SheetFooter>
-                  </SheetContent>
-                </Sheet>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Outlet"
-        layout="stack"
-        note="An outlet follows the sheet’s progress as it opens and drags."
-      >
-        <Case label="SheetOutlet" className="w-full max-w-sm">
-          <Sheet>
-            <SheetOutlet keyframes={{ scale: [1, 0.94] }} className="w-full">
-              <div className="flex items-center justify-between rounded-xl bg-muted p-4 text-sm">
-                Inbox
-                <SheetTrigger render={<Button size="sm" />}>
-                  Filter
-                </SheetTrigger>
-              </div>
-            </SheetOutlet>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Filters</SheetTitle>
-                <SheetDescription>Show unread mail only.</SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-      </Demo>
-
-      <Demo title="Triggers">
-        <Case label="icon button · left">
-          <Sheet side="left">
-            <SheetTrigger
-              render={
-                <Button variant="outline" size="icon" aria-label="Open menu" />
-              }
-            >
-              <MenuIcon />
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Menu</SheetTitle>
-                <SheetDescription>Jump to a section.</SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="shortcut mod+b">
-          <Sheet>
-            <SheetTrigger
-              render={<Button variant="outline" />}
-              shortcut="mod+b"
-            >
-              Sidebar
-              <SheetShortcut className="inline-flex min-w-10 justify-end" />
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Sidebar</SheetTitle>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label="disabled">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />} disabled>
-              Disabled
-            </SheetTrigger>
-            <SheetContent>
-              <SheetHeader>
-                <SheetTitle>Never opens</SheetTitle>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Slots"
-        note="SheetContent renders the backdrop through overlay and names its close button with closeLabel. Header and footer take render."
-      >
-        <Case label="overlay={null}">
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              No backdrop
-            </SheetTrigger>
-            <SheetContent overlay={null}>
-              <SheetHeader>
-                <SheetTitle>No backdrop</SheetTitle>
-                <SheetDescription>
-                  Still modal. The page behind is not dimmed.
-                </SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label='overlay={<SheetOverlay className="top-14" />}'>
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Backdrop below the header
-            </SheetTrigger>
-            <SheetContent overlay={<SheetOverlay className="top-14" />}>
-              <SheetHeader>
-                <SheetTitle>Your own backdrop</SheetTitle>
-                <SheetDescription>
-                  One backdrop, starting below the page header.
-                </SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-          </Sheet>
-        </Case>
-        <Case label='closeLabel="Fermer" · render={<header />} · render={<footer />}'>
-          <Sheet>
-            <SheetTrigger render={<Button variant="outline" />}>
-              Paramètres
-            </SheetTrigger>
-            <SheetContent closeLabel="Fermer">
-              <SheetHeader render={<header />}>
-                <SheetTitle>Paramètres</SheetTitle>
-                <SheetDescription>
-                  Le bouton de fermeture s’appelle « Fermer ».
-                </SheetDescription>
-              </SheetHeader>
-              <SheetFooter render={<footer />}>
-                <SheetClose render={<Button />}>Terminé</SheetClose>
-              </SheetFooter>
-            </SheetContent>
-          </Sheet>
-        </Case>
+                </div>
+              </SheetOutlet>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Filters</SheetTitle>
+                  <SheetDescription>Show unread mail only.</SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+        </Pattern>
+        <Pattern title="Triggers">
+          <Case label="icon button · left">
+            <Sheet side="left">
+              <SheetTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    aria-label="Open menu"
+                  />
+                }
+              >
+                <MenuIcon />
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Menu</SheetTitle>
+                  <SheetDescription>Jump to a section.</SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="shortcut mod+b">
+            <Sheet>
+              <SheetTrigger
+                render={<Button variant="outline" />}
+                shortcut="mod+b"
+              >
+                Sidebar
+                <SheetShortcut className="inline-flex min-w-10 justify-end" />
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Sidebar</SheetTitle>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label="disabled">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />} disabled>
+                Disabled
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Never opens</SheetTitle>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Slots"
+          note="SheetContent renders the backdrop through overlay and names its close button with closeLabel. Header and footer take render."
+        >
+          <Case label="overlay={null}">
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                No backdrop
+              </SheetTrigger>
+              <SheetContent overlay={null}>
+                <SheetHeader>
+                  <SheetTitle>No backdrop</SheetTitle>
+                  <SheetDescription>
+                    Still modal. The page behind is not dimmed.
+                  </SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label='overlay={<SheetOverlay className="top-14" />}'>
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Backdrop below the header
+              </SheetTrigger>
+              <SheetContent overlay={<SheetOverlay className="top-14" />}>
+                <SheetHeader>
+                  <SheetTitle>Your own backdrop</SheetTitle>
+                  <SheetDescription>
+                    One backdrop, starting below the page header.
+                  </SheetDescription>
+                </SheetHeader>
+              </SheetContent>
+            </Sheet>
+          </Case>
+          <Case label='closeLabel="Fermer" · render={<header />} · render={<footer />}'>
+            <Sheet>
+              <SheetTrigger render={<Button variant="outline" />}>
+                Paramètres
+              </SheetTrigger>
+              <SheetContent closeLabel="Fermer">
+                <SheetHeader render={<header />}>
+                  <SheetTitle>Paramètres</SheetTitle>
+                  <SheetDescription>
+                    Le bouton de fermeture s’appelle « Fermer ».
+                  </SheetDescription>
+                </SheetHeader>
+                <SheetFooter render={<footer />}>
+                  <SheetClose render={<Button />}>Terminé</SheetClose>
+                </SheetFooter>
+              </SheetContent>
+            </Sheet>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

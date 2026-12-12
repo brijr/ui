@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/input-otp"
 import { Label } from "@/components/ui/label"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 function Slots({ from, count }: { from: number; count: number }) {
   return (
@@ -33,13 +33,32 @@ function SixDigits() {
 export default function InputOtpDemo() {
   return (
     <>
+      <Demo title="Example" preview="plain">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="input-otp-demo-code">Verification code</Label>
+          <InputOTP
+            id="input-otp-demo-code"
+            maxLength={6}
+            aria-describedby="input-otp-demo-code-hint"
+          >
+            <SixDigits />
+          </InputOTP>
+          <p
+            id="input-otp-demo-code-hint"
+            className="text-sm text-muted-foreground"
+          >
+            Enter the 6-digit code we sent to your phone.
+          </p>
+        </div>
+      </Demo>
       <Demo
         title="States"
-        layout="stack"
-        note="The first field has focus on load to show the active slot and caret. Tap any digit to focus the same 44px-tall input on touch screens."
+        resettable
+        layout="compare"
+        note="Tap any digit to focus the input. The active slot shows the caret."
       >
-        <Case label="focused · active slot · fake caret">
-          <InputOTP maxLength={6} aria-label="Focused" autoFocus>
+        <Case label="active slot · focus to preview">
+          <InputOTP maxLength={6} aria-label="Focus to see the caret">
             <SixDigits />
           </InputOTP>
         </Case>
@@ -99,120 +118,107 @@ export default function InputOtpDemo() {
           </InputOTP>
         </Case>
       </Demo>
-
-      <Demo title="Lengths and groups" layout="stack">
-        <Case label="maxLength 4 · one group">
-          <InputOTP maxLength={4} defaultValue="27" aria-label="PIN">
-            <Slots from={0} count={4} />
-          </InputOTP>
-        </Case>
-        <Case label="maxLength 6 · one group">
-          <InputOTP maxLength={6} aria-label="Six digits, one group">
-            <Slots from={0} count={6} />
-          </InputOTP>
-        </Case>
-        <Case label="maxLength 6 · 2 groups · separator">
-          <InputOTP maxLength={6} aria-label="Six digits, two groups">
-            <SixDigits />
-          </InputOTP>
-        </Case>
-        <Case label="maxLength 6 · 3 groups">
-          <InputOTP maxLength={6} defaultValue="1234" aria-label="Three groups">
-            <Slots from={0} count={2} />
-            <InputOTPSeparator />
-            <Slots from={2} count={2} />
-            <InputOTPSeparator />
-            <Slots from={4} count={2} />
-          </InputOTP>
-        </Case>
-        <Case label="maxLength 8 · alphanumeric">
-          <InputOTP
-            maxLength={8}
-            pattern="alphanumeric"
-            defaultValue="ab12cd"
-            aria-label="Recovery code"
-          >
-            <Slots from={0} count={4} />
-            <InputOTPSeparator />
-            <Slots from={4} count={4} />
-          </InputOTP>
-        </Case>
-        <Case label="maxLength 12 · many slots">
-          <InputOTP
-            maxLength={12}
-            pattern="alphanumeric"
-            aria-label="License key"
-          >
-            <Slots from={0} count={4} />
-            <InputOTPSeparator />
-            <Slots from={4} count={4} />
-            <InputOTPSeparator />
-            <Slots from={8} count={4} />
-          </InputOTP>
-        </Case>
-      </Demo>
-
-      <Demo title="Separator">
-        <Case label="default">
-          <InputOTP maxLength={4} aria-label="Default separator">
-            <Slots from={0} count={2} />
-            <InputOTPSeparator />
-            <Slots from={2} count={2} />
-          </InputOTP>
-        </Case>
-        <Case label="icon child">
-          <InputOTP maxLength={4} aria-label="Dot separator">
-            <Slots from={0} count={2} />
-            <InputOTPSeparator>
-              <DotIcon className="size-4" aria-hidden="true" />
-            </InputOTPSeparator>
-            <Slots from={2} count={2} />
-          </InputOTP>
-        </Case>
-        <Case label="text child">
-          <InputOTP maxLength={4} aria-label="Slash separator">
-            <Slots from={0} count={2} />
-            <InputOTPSeparator>/</InputOTPSeparator>
-            <Slots from={2} count={2} />
-          </InputOTP>
-        </Case>
-      </Demo>
-
-      <Demo title="With label" layout="stack">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="input-otp-demo-code">Verification code</Label>
-          <InputOTP
-            id="input-otp-demo-code"
-            maxLength={6}
-            aria-describedby="input-otp-demo-code-hint"
-          >
-            <SixDigits />
-          </InputOTP>
-          <p
-            id="input-otp-demo-code-hint"
-            className="text-sm text-muted-foreground"
-          >
-            Enter the 6-digit code we sent to your phone.
-          </p>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="input-otp-demo-expired">Verification code</Label>
-          <InputOTP
-            id="input-otp-demo-expired"
-            maxLength={6}
-            defaultValue="482913"
-            aria-invalid
-            aria-describedby="input-otp-demo-expired-error"
-          >
-            <SixDigits />
-          </InputOTP>
-          <p
-            id="input-otp-demo-expired-error"
-            className="text-xs text-destructive"
-          >
-            That code has expired. Request a new one.
-          </p>
-        </div>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="Lengths and groups" layout="stack">
+          <Case label="maxLength 4 · one group">
+            <InputOTP maxLength={4} defaultValue="27" aria-label="PIN">
+              <Slots from={0} count={4} />
+            </InputOTP>
+          </Case>
+          <Case label="maxLength 6 · one group">
+            <InputOTP maxLength={6} aria-label="Six digits, one group">
+              <Slots from={0} count={6} />
+            </InputOTP>
+          </Case>
+          <Case label="maxLength 6 · 2 groups · separator">
+            <InputOTP maxLength={6} aria-label="Six digits, two groups">
+              <SixDigits />
+            </InputOTP>
+          </Case>
+          <Case label="maxLength 6 · 3 groups">
+            <InputOTP
+              maxLength={6}
+              defaultValue="1234"
+              aria-label="Three groups"
+            >
+              <Slots from={0} count={2} />
+              <InputOTPSeparator />
+              <Slots from={2} count={2} />
+              <InputOTPSeparator />
+              <Slots from={4} count={2} />
+            </InputOTP>
+          </Case>
+          <Case label="maxLength 8 · alphanumeric">
+            <InputOTP
+              maxLength={8}
+              pattern="alphanumeric"
+              defaultValue="ab12cd"
+              aria-label="Recovery code"
+            >
+              <Slots from={0} count={4} />
+              <InputOTPSeparator />
+              <Slots from={4} count={4} />
+            </InputOTP>
+          </Case>
+          <Case label="maxLength 12 · many slots">
+            <InputOTP
+              maxLength={12}
+              pattern="alphanumeric"
+              aria-label="License key"
+            >
+              <Slots from={0} count={4} />
+              <InputOTPSeparator />
+              <Slots from={4} count={4} />
+              <InputOTPSeparator />
+              <Slots from={8} count={4} />
+            </InputOTP>
+          </Case>
+        </Pattern>
+        <Pattern title="Separator">
+          <Case label="default">
+            <InputOTP maxLength={4} aria-label="Default separator">
+              <Slots from={0} count={2} />
+              <InputOTPSeparator />
+              <Slots from={2} count={2} />
+            </InputOTP>
+          </Case>
+          <Case label="icon child">
+            <InputOTP maxLength={4} aria-label="Dot separator">
+              <Slots from={0} count={2} />
+              <InputOTPSeparator>
+                <DotIcon className="size-4" aria-hidden="true" />
+              </InputOTPSeparator>
+              <Slots from={2} count={2} />
+            </InputOTP>
+          </Case>
+          <Case label="text child">
+            <InputOTP maxLength={4} aria-label="Slash separator">
+              <Slots from={0} count={2} />
+              <InputOTPSeparator>/</InputOTPSeparator>
+              <Slots from={2} count={2} />
+            </InputOTP>
+          </Case>
+        </Pattern>
+        <Pattern title="With label" layout="stack">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="input-otp-demo-expired">Verification code</Label>
+            <InputOTP
+              id="input-otp-demo-expired"
+              maxLength={6}
+              defaultValue="482913"
+              aria-invalid
+              aria-describedby="input-otp-demo-expired-error"
+            >
+              <SixDigits />
+            </InputOTP>
+            <p
+              id="input-otp-demo-expired-error"
+              className="text-xs text-destructive"
+            >
+              That code has expired. Request a new one.
+            </p>
+          </div>
+        </Pattern>
       </Demo>
     </>
   )

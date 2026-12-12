@@ -183,8 +183,9 @@ for (const width of [1280, 390]) {
 test("pending labels, theme changes and modal scroll lock keep targets still", async ({
   page,
 }) => {
+  await page.addInitScript(() => localStorage.setItem("lab-view", "compact"))
   await page.goto("/lab/button")
-  const row = page.locator("#pending")
+  const row = page.locator("#pending-body")
   const save = row.locator("button").first()
   await save.scrollIntoViewIfNeeded()
   const targets = () =>
@@ -206,7 +207,7 @@ test("pending labels, theme changes and modal scroll lock keep targets still", a
   await page.getByRole("button", { name: "Toggle dark mode" }).click()
   await expect(page.locator("html")).toHaveClass(/dark/)
   expect(await geometry(page)).toEqual(first)
-  const trigger = page.locator("#triggers button").first()
+  const trigger = page.locator("#triggers-body button").first()
   await trigger.click()
   await expect(page.getByRole("dialog")).toBeVisible()
   expect(await geometry(page)).toEqual(first)

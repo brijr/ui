@@ -15,11 +15,16 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 export default function KbdDemo() {
   return (
     <>
+      <Demo title="Example" preview="card">
+        <p className="text-sm">
+          Press <Kbd>/</Kbd> to search from anywhere.
+        </p>
+      </Demo>
       <Demo title="Keys">
         <Case label="letter">
           <Kbd>K</Kbd>
@@ -49,67 +54,66 @@ export default function KbdDemo() {
             <Kbd>I</Kbd>
           </KbdGroup>
         </Case>
-        <Case label="in a sentence">
-          <p className="text-sm">
-            Press <Kbd>/</Kbd> to search from anywhere.
-          </p>
-        </Case>
       </Demo>
-
-      <Demo title="In a Button" note="It borrows the button’s own color.">
-        {(["default", "outline", "secondary", "ghost"] as const).map(
-          (variant) => (
-            <Case key={variant} label={variant}>
-              <Button variant={variant}>
-                <SearchIcon />
-                Search
-                <Kbd>⌘K</Kbd>
-              </Button>
-            </Case>
-          )
-        )}
-        <Case label="destructive">
-          <Button variant="destructive">
-            Delete
-            <Kbd>⌫</Kbd>
-          </Button>
-        </Case>
-      </Demo>
-
-      <Demo
-        title="In menus and tooltips"
-        note="Pass it as a shortcut part’s render."
-      >
-        <Case label="DropdownMenuShortcut · render={<Kbd />}">
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="outline" />}>
-              Edit
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-48">
-              <DropdownMenuItem>
-                <CopyIcon />
-                Copy
-                <DropdownMenuShortcut render={<Kbd />}>C</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Duplicate
-                <DropdownMenuShortcut render={<Kbd />}>D</DropdownMenuShortcut>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </Case>
-        <Case label="tooltip">
-          <Tooltip>
-            <TooltipTrigger render={<Button variant="outline" />}>
-              Hover me
-            </TooltipTrigger>
-            <TooltipContent>
-              <span className="flex items-center gap-2">
-                Copy link <Kbd>⌘L</Kbd>
-              </span>
-            </TooltipContent>
-          </Tooltip>
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern title="In a Button" note="It borrows the button’s own color.">
+          {(["default", "outline", "secondary", "ghost"] as const).map(
+            (variant) => (
+              <Case key={variant} label={variant}>
+                <Button variant={variant}>
+                  <SearchIcon />
+                  Search
+                  <Kbd>⌘K</Kbd>
+                </Button>
+              </Case>
+            )
+          )}
+          <Case label="destructive">
+            <Button variant="destructive">
+              Delete
+              <Kbd>⌫</Kbd>
+            </Button>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="In menus and tooltips"
+          note="Pass it as a shortcut part’s render."
+        >
+          <Case label="DropdownMenuShortcut · render={<Kbd />}">
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<Button variant="outline" />}>
+                Edit
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-48">
+                <DropdownMenuItem>
+                  <CopyIcon />
+                  Copy
+                  <DropdownMenuShortcut render={<Kbd />}>
+                    C
+                  </DropdownMenuShortcut>
+                </DropdownMenuItem>
+                <DropdownMenuItem>
+                  Duplicate
+                  <DropdownMenuShortcut render={<Kbd />}>
+                    D
+                  </DropdownMenuShortcut>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </Case>
+          <Case label="tooltip">
+            <Tooltip>
+              <TooltipTrigger render={<Button variant="outline" />}>
+                Hover me
+              </TooltipTrigger>
+              <TooltipContent>
+                <span className="flex items-center gap-2">
+                  Copy link <Kbd>⌘L</Kbd>
+                </span>
+              </TooltipContent>
+            </Tooltip>
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

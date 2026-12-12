@@ -6,7 +6,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ThemedImage } from "@/components/ui/themed-image"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { art } from "../example-image"
 
 const scene = art.themed
@@ -36,21 +36,11 @@ function LateImage() {
 export default function ThemedImageDemo() {
   return (
     <>
-      <Demo
-        title="Photo"
-        note="Switch the theme: the other image downloads then, and fades in. Until then it isn't fetched at all."
-      >
-        <Case label="outline · lazy" className="w-64">
+      <Demo title="Example" preview="wide">
+        <div className="w-64">
           <ThemedImage {...scene} className="h-auto w-full" />
-        </Case>
-        <Case label='loading="eager" · both download' className="w-64">
-          <ThemedImage {...scene} loading="eager" className="h-auto w-full" />
-        </Case>
-        <Case label="arrives late · fades in">
-          <LateImage />
-        </Case>
+        </div>
       </Demo>
-
       <Demo
         title="No outline"
         note="For a logo or anything with its own edge: no outline or rounding."
@@ -62,17 +52,29 @@ export default function ThemedImageDemo() {
           <ThemedImage {...detail} outline={false} className="size-8" />
         </Case>
       </Demo>
-
-      <Demo title="Render" note="Drawn with next/image through render.">
-        <Case label="render={next/image}" className="w-64">
-          <ThemedImage
-            {...scene}
-            className="h-auto w-full"
-            render={(props) => (
-              <Image {...props} src={props.src} alt={props.alt} unoptimized />
-            )}
-          />
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Photo"
+          note="Switch the theme: the other image downloads then, and fades in. Until then it isn't fetched at all."
+        >
+          <Case label='loading="eager" · both download' className="w-64">
+            <ThemedImage {...scene} loading="eager" className="h-auto w-full" />
+          </Case>
+          <Case label="arrives late · fades in">
+            <LateImage />
+          </Case>
+        </Pattern>
+        <Pattern title="Render" note="Drawn with next/image through render.">
+          <Case label="render={next/image}" className="w-64">
+            <ThemedImage
+              {...scene}
+              className="h-auto w-full"
+              render={(props) => (
+                <Image {...props} src={props.src} alt={props.alt} unoptimized />
+              )}
+            />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

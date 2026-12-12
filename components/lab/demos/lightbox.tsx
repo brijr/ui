@@ -6,7 +6,7 @@ import {
   LightboxTrigger,
 } from "@/components/ui/lightbox"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { art } from "../example-image"
 
 type Art = { src: string; alt: string; width: number; height: number }
@@ -52,6 +52,18 @@ export default function LightboxDemo() {
   return (
     <>
       <Demo
+        title="Example"
+        anchor="in-a-row"
+        note="Each thumbnail opens its own view. Thumbnails keep their size from width and height, so nothing shifts as they load."
+        preview="wide"
+      >
+        <div className="flex flex-wrap gap-3">
+          {[art.dusk, art.ice, art.lake, art.hudson].map((image) => (
+            <Picture key={image.src} image={image} thumb="w-40" />
+          ))}
+        </div>
+      </Demo>
+      <Demo
         title="Images"
         note="Press a thumbnail. Escape, the close button, or a press anywhere around the image closes it, and focus goes back to the thumbnail."
       >
@@ -68,30 +80,18 @@ export default function LightboxDemo() {
           />
         </Case>
       </Demo>
-
-      <Demo
-        title="Long caption"
-        note="The caption keeps a readable line under the image."
-      >
-        <Case label="wraps">
-          <Picture
-            image={art.lake}
-            caption="A mountain lake in hazy blue and gold light. The far shore dissolves into the sky, and the water holds the same yellow as the clouds above it."
-          />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="In a row"
-        note="Each thumbnail opens its own view. Thumbnails keep their size from width and height, so nothing shifts as they load."
-      >
-        <Case label="gallery">
-          <div className="flex flex-wrap gap-3">
-            {[art.dusk, art.ice, art.lake, art.hudson].map((image) => (
-              <Picture key={image.src} image={image} thumb="w-40" />
-            ))}
-          </div>
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Long caption"
+          note="The caption keeps a readable line under the image."
+        >
+          <Case label="wraps">
+            <Picture
+              image={art.lake}
+              caption="A mountain lake in hazy blue and gold light. The far shore dissolves into the sky, and the water holds the same yellow as the clouds above it."
+            />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

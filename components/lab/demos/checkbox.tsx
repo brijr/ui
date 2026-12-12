@@ -1,22 +1,13 @@
 "use client"
 
 import * as React from "react"
-import {
-  AtSignIcon,
-  ChevronDownIcon,
-  CircleCheckIcon,
-  MessageSquareIcon,
-  PanelsTopLeftIcon,
-  RotateCcwIcon,
-  Rows3Icon,
-} from "lucide-react"
+import { AtSignIcon, CircleCheckIcon, MessageSquareIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { Checkbox, CheckboxGroup } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 
-import { Demo } from "../demo"
-import s from "./checkbox.module.css"
+import { Demo, Pattern } from "../demo"
+import { StateTable } from "../state-table"
 
 const channels = [
   { name: "Mentions", icon: AtSignIcon },
@@ -28,37 +19,35 @@ const choices = channels.map(({ name }) => name)
 function Preferences() {
   const [selected, setSelected] = React.useState(() => choices.slice(0, 2))
   return (
-    <div className={s.stage}>
-      <div className={s.preferences}>
-        <CheckboxGroup
-          aria-label="Email notifications"
-          allValues={choices}
-          value={selected}
-          onValueChange={setSelected}
-        >
-          <div className="flex items-center justify-between gap-2 border-b pb-4 pointer-coarse:pb-5">
-            <Label>
-              <Checkbox parent />
-              <span className="font-medium">Email notifications</span>
+    <div className="w-full">
+      <CheckboxGroup
+        aria-label="Email notifications"
+        allValues={choices}
+        value={selected}
+        onValueChange={setSelected}
+      >
+        <div className="flex items-center justify-between gap-2 border-b pb-4 pointer-coarse:pb-5">
+          <Label>
+            <Checkbox parent />
+            <span className="font-medium">Email notifications</span>
+          </Label>
+          <span
+            className="font-mono text-xs text-muted-foreground tabular-nums"
+            aria-hidden
+          >
+            {selected.length} / {choices.length}
+          </span>
+        </div>
+        <div className="flex flex-col gap-4 py-1 pointer-coarse:gap-8">
+          {channels.map(({ name, icon: Icon }) => (
+            <Label key={name} className="items-start">
+              <Checkbox value={name} />
+              <span className="flex-1">{name}</span>
+              <Icon aria-hidden className="size-4 text-muted-foreground" />
             </Label>
-            <span
-              className="font-mono text-xs text-muted-foreground tabular-nums"
-              aria-hidden
-            >
-              {selected.length} / {choices.length}
-            </span>
-          </div>
-          <div className="flex flex-col gap-4 py-1 pointer-coarse:gap-8">
-            {channels.map(({ name, icon: Icon }) => (
-              <Label key={name} className="items-start">
-                <Checkbox value={name} />
-                <span className="flex-1">{name}</span>
-                <Icon aria-hidden className="size-4 text-muted-foreground" />
-              </Label>
-            ))}
-          </div>
-        </CheckboxGroup>
-      </div>
+          ))}
+        </div>
+      </CheckboxGroup>
     </div>
   )
 }
@@ -79,37 +68,22 @@ const rows = [
 
 function States() {
   return (
-    <table className={s.states} aria-label="Checkbox states">
-      <thead>
-        <tr>
-          <th scope="col">
-            <span className="sr-only">State</span>
-          </th>
-          {values.map(([label]) => (
-            <th scope="col" key={label}>
-              {label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map(({ name, id, props }) => (
-          <tr key={id} id={id}>
-            <th scope="row">{name}</th>
-            {values.map(([label, value]) => (
-              <td key={label}>
-                <Checkbox
-                  className="mx-auto"
-                  aria-label={name + " " + label.toLowerCase()}
-                  defaultChecked={value}
-                  {...props}
-                />
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <StateTable
+      label="Checkbox states"
+      columns={values.map(([label]) => label)}
+      rows={rows.map(({ id, name, props }) => ({
+        id,
+        name,
+        cells: values.map(([label, value]) => (
+          <Checkbox
+            key={label}
+            aria-label={name + " " + label.toLowerCase()}
+            defaultChecked={value}
+            {...props}
+          />
+        )),
+      }))}
+    />
   )
 }
 
@@ -252,107 +226,23 @@ const patterns = [
   { id: "content", title: "Long labels and lists", View: Content },
 ]
 
-function Pattern({ id, title, View }: (typeof patterns)[number]) {
-  const [open, setOpen] = React.useState(false)
-  React.useEffect(() => {
-    function followLink() {
-      if (location.hash === "#" + id) setOpen(true)
-    }
-    followLink()
-    window.addEventListener("hashchange", followLink)
-    return () => window.removeEventListener("hashchange", followLink)
-  }, [id])
-  return (
-    <div id={id} className={s.pattern} data-open={open || undefined}>
-      <h3 className="text-sm font-medium">
-        <button
-          type="button"
-          className={s.disclosure}
-          data-specimen-action=""
-          aria-expanded={open}
-          aria-controls={id + "-body"}
-          onClick={() => setOpen(!open)}
-        >
-          {title}
-          <ChevronDownIcon
-            aria-hidden
-            className="size-4 text-muted-foreground"
-          />
-        </button>
-        <span className={s.compactTitle}>{title}</span>
-      </h3>
-      <div id={id + "-body"} className={s.panel}>
-        <div className="overflow-hidden">
-          <div className="px-4 pt-3 pb-6">
-            <View />
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function ViewButton() {
-  function changeView() {
-    const compact = document.documentElement.toggleAttribute(
-      "data-compact-specimens"
-    )
-    try {
-      localStorage.setItem("lab-view", compact ? "compact" : "showcase")
-    } catch {
-      // Browsers with blocked storage keep the view for this tab.
-    }
-  }
-  return (
-    <Button
-      size="sm"
-      variant="ghost"
-      data-specimen-action=""
-      onClick={changeView}
-    >
-      <span className={s.toCompact}>
-        <Rows3Icon aria-hidden />
-        Compact view
-      </span>
-      <span className={s.toShowcase}>
-        <PanelsTopLeftIcon aria-hidden />
-        Showcase view
-      </span>
-    </Button>
-  )
-}
-
 export default function CheckboxDemo() {
-  const [revision, reset] = React.useReducer((i: number) => i + 1, 0)
   return (
     <>
-      <Demo title="Example" layout="stack" actions={<ViewButton />}>
+      <Demo title="Example" preview="card">
         <Preferences />
       </Demo>
-      <Demo
-        title="States"
-        layout="stack"
-        actions={
-          <Button
-            variant="ghost"
-            size="sm"
-            aria-label="Reset states"
-            data-specimen-action=""
-            onClick={reset}
-          >
-            <RotateCcwIcon data-icon="inline-start" />
-            Reset
-          </Button>
-        }
-      >
-        <States key={revision} />
+      <Demo title="States" layout="stack" resettable>
+        <States />
       </Demo>
-      <Demo title="Patterns" layout="stack">
-        <div>
-          {patterns.map((pattern) => (
-            <Pattern key={pattern.id} {...pattern} />
-          ))}
-        </div>
+      <Demo title="Patterns" layout="patterns">
+        {patterns.map(({ id, title, View }) => (
+          <Pattern key={id} id={id} title={title} layout="stack">
+            <div className="px-3">
+              <View />
+            </div>
+          </Pattern>
+        ))}
       </Demo>
     </>
   )

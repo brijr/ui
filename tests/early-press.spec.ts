@@ -89,7 +89,7 @@ for (const [name, selector, attribute, value] of [
     "aria-expanded",
     "true",
   ],
-  ["button", "#pending button", "data-pending", ""],
+  ["button", "#example [data-preview] button", "data-pending", ""],
   ["checkbox", "#states [role=checkbox]", "aria-checked", "true"],
   ["radio-group", "#items [role=radio]", "aria-checked", "true"],
   ["theme-toggle", "#states button", "aria-pressed", "true"],
@@ -102,7 +102,7 @@ for (const [name, selector, attribute, value] of [
 }
 
 test("an early dialog press returns focus on dismissal", async ({ page }) => {
-  const opener = page.locator("#parts button").first()
+  const opener = page.locator("#example [aria-haspopup=dialog]").first()
   await coldLoad(page, "dialog", () => opener.click())
   await expect(page.getByRole("dialog")).toBeVisible()
   await page.keyboard.press("Escape")
@@ -247,4 +247,24 @@ test.describe("screen drawers", () => {
       }
     )
   }
+})
+
+test("the view switch and disclosures accept the first press before hydration", async ({
+  page,
+}) => {
+  await coldLoad(page, "input", () =>
+    page.getByRole("button", { name: "Compact view" }).click()
+  )
+  await expect(
+    page.getByRole("button", { name: "Showcase view" })
+  ).toBeVisible()
+  await page.goto("/lab/slider")
+  await waitForDemo(page)
+  await expect(page.locator("#ruler-body")).toBeVisible()
+  await page.getByRole("button", { name: "Showcase view" }).click()
+  await expect(page.locator("#ruler-body")).toBeHidden()
+  await coldLoad(page, "slider", () =>
+    page.getByRole("button", { name: "Ruler", exact: true }).click()
+  )
+  await expect(page.locator("#ruler-body")).toBeVisible()
 })

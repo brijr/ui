@@ -47,11 +47,12 @@ export default function ConversationDemo() {
   return (
     <>
       <Demo
-        title="Follows the end"
-        layout="stack"
+        title="Example"
+        anchor="follows-the-end"
         note="Add messages, then scroll up and add more. The button goes back to the newest."
+        preview="wide"
       >
-        <Case label="growing" className="w-full max-w-xl">
+        <div className="w-full max-w-xl">
           <Frame>
             <Conversation controller={controller}>
               <ConversationContent>
@@ -75,10 +76,9 @@ export default function ConversationDemo() {
               Scroll to end
             </Button>
           </div>
-        </Case>
+        </div>
       </Demo>
-
-      <Demo title="States" layout="stack">
+      <Demo title="States" layout="compare">
         <Case label="empty" className="w-full max-w-xl">
           <Frame>
             <Conversation aria-label="Empty conversation">

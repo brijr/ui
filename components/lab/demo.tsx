@@ -1,8 +1,18 @@
+import * as React from "react"
+import {
+  ChevronDownIcon,
+  PanelsTopLeftIcon,
+  RotateCcwIcon,
+  Rows3Icon,
+} from "lucide-react"
+
+import { Button } from "@/components/ui/button"
 import { resizeText } from "@/lib/layout-motion"
 import { cn } from "@/lib/utils"
 
 import s from "./page.module.css"
-import { LabSection } from "./section"
+import { LabSection, sectionId } from "./section"
+import styles from "./showcase.module.css"
 import { usePressReady } from "./use-press-ready"
 
 function watchOutputs(node: HTMLDivElement | null) {
@@ -11,52 +21,180 @@ function watchOutputs(node: HTMLDivElement | null) {
   return () => cleanups.forEach((stop) => stop?.())
 }
 
-/**
- * Stack wide specimens or let compact ones wrap. Sizes and variants keep
- * related controls in the same columns across rows.
- */
+type Specimen = {
+  title: string
+  note?: React.ReactNode
+  layout?: "row" | "stack" | "sizes" | "variants" | "compare" | "patterns"
+  children: React.ReactNode
+}
+
+function arrange(layout: Specimen["layout"] = "row") {
+  return cn(
+    layout === "row" && "flex flex-wrap items-start gap-6",
+    layout === "stack" && "flex flex-col gap-6",
+    layout === "compare" && styles.compare,
+    layout === "sizes" && "grid grid-cols-2 gap-5 sm:grid-cols-4",
+    layout === "variants" &&
+      "grid grid-cols-2 gap-x-2 gap-y-5 min-[380px]:grid-cols-3 md:grid-cols-6"
+  )
+}
+
+function Note({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      className={cn(
+        s.spanAll,
+        "max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground"
+      )}
+    >
+      {children}
+    </p>
+  )
+}
+
 export function Demo({
   title,
-  actions,
+  resettable,
   note,
-  layout = "row",
+  layout,
   children,
-}: {
-  title: string
-  actions?: React.ReactNode
-  note?: React.ReactNode
-  layout?: "row" | "stack" | "sizes" | "variants"
-  children: React.ReactNode
+  preview,
+  anchor,
+}: Specimen & {
+  resettable?: boolean
+  preview?: "plain" | "card" | "wide" | "paper"
+  anchor?: string
 }) {
   usePressReady("demo")
-
+  const [revision, reset] = React.useReducer((n: number) => n + 1, 0)
   return (
-    <LabSection title={title} actions={actions}>
-      {note ? (
-        <p
-          className={cn(
-            s.spanAll,
-            "max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground"
-          )}
-        >
-          {note}
-        </p>
-      ) : null}
+    <LabSection
+      title={title}
+      actions={
+        preview ? (
+          <ViewButton />
+        ) : resettable ? (
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-label={"Reset " + title.toLowerCase()}
+            data-specimen-action=""
+            onClick={reset}
+          >
+            <RotateCcwIcon data-icon="inline-start" />
+            Reset
+          </Button>
+        ) : null
+      }
+    >
+      {note && <Note>{note}</Note>}
       <div
+        key={revision}
         ref={watchOutputs}
         data-lab-press="demo"
-        className={cn(
-          s.spanAll,
-          layout === "row" && "flex flex-wrap items-start gap-6",
-          layout === "stack" && "flex flex-col gap-6",
-          layout === "sizes" && "grid grid-cols-2 gap-5 sm:grid-cols-4",
-          layout === "variants" &&
-            "grid grid-cols-2 gap-x-2 gap-y-5 min-[380px]:grid-cols-3 md:grid-cols-6"
-        )}
+        className={cn(s.spanAll, preview ? styles.stage : arrange(layout))}
+        data-preview={preview}
+        id={anchor}
       >
-        {children}
+        {preview ? (
+          <div
+            className={cn(
+              styles.sample,
+              (preview === "card" || preview === "paper") && styles.card
+            )}
+          >
+            {children}
+          </div>
+        ) : (
+          children
+        )}
       </div>
     </LabSection>
+  )
+}
+
+export function Pattern({
+  id: anchor,
+  title,
+  children,
+  layout,
+  note,
+}: Specimen & { id?: string }) {
+  const id = anchor ?? sectionId(title)
+  // Before hydration the URL can reveal a panel via :target. An explicit
+  // close takes precedence, even if the fragment stays in the address bar.
+  const [open, setOpen] = React.useState<boolean>()
+  React.useEffect(() => {
+    function followLink() {
+      if (location.hash === "#" + id) setOpen(true)
+    }
+    followLink()
+    window.addEventListener("hashchange", followLink)
+    return () => window.removeEventListener("hashchange", followLink)
+  }, [id])
+  return (
+    <div
+      id={id}
+      className={styles.pattern}
+      data-open={open || undefined}
+      data-closed={open === false || undefined}
+    >
+      <h3 className="text-sm font-medium">
+        <button
+          type="button"
+          className={styles.disclosure}
+          data-specimen-action=""
+          aria-expanded={open ?? false}
+          aria-controls={id + "-body"}
+          onClick={() => setOpen(!open)}
+        >
+          {title}
+          <ChevronDownIcon
+            aria-hidden
+            className="size-4 text-muted-foreground"
+          />
+        </button>
+        <span className={styles.compactTitle}>{title}</span>
+      </h3>
+      <div id={id + "-body"} className={styles.panel}>
+        <div className="overflow-hidden">
+          <div className="grid min-w-0 grid-cols-1 gap-4 px-1 pt-3 pb-6">
+            {note && <Note>{note}</Note>}
+            <div className={arrange(layout)}>{children}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ViewButton() {
+  function changeView() {
+    const compact = document.documentElement.toggleAttribute(
+      "data-compact-specimens"
+    )
+    try {
+      localStorage.setItem("lab-view", compact ? "compact" : "showcase")
+    } catch {
+      // Browsers with blocked storage keep the view for this tab.
+    }
+  }
+  return (
+    <Button
+      size="sm"
+      variant="ghost"
+      data-specimen-action=""
+      onClick={changeView}
+    >
+      <span className={styles.toCompact}>
+        <Rows3Icon aria-hidden />
+        Compact view
+      </span>
+      <span className={styles.toShowcase}>
+        <PanelsTopLeftIcon aria-hidden />
+        Showcase view
+      </span>
+    </Button>
   )
 }
 
@@ -71,7 +209,12 @@ export function Case({
   children: React.ReactNode
 }) {
   return (
-    <div className={cn("flex min-w-0 flex-col items-start gap-2", className)}>
+    <div
+      className={cn(
+        "flex max-w-full min-w-0 flex-col items-start gap-2",
+        className
+      )}
+    >
       {children}
       <code className="font-mono text-xs text-muted-foreground">{label}</code>
     </div>

@@ -8,9 +8,10 @@ export default function AutoHeightDemo() {
   const [count, setCount] = React.useState(2)
   return (
     <Demo
-      title="Changing rows"
-      layout="stack"
+      title="Example"
+      anchor="changing-rows"
       note="Remove a row and add it back before the list settles. The total follows the current height."
+      preview="card"
     >
       <div className="flex max-w-sm flex-col gap-4">
         <div className="flex gap-3">

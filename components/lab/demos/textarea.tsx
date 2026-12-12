@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 
 const longText =
   "Thanks for the detailed report. We reproduced the crash on the latest build and traced it to the image cache, which wasn’t releasing memory after a sync. The fix is in review now and should ship with Thursday’s release. In the meantime, turning off offline mode in Settings avoids the problem. We’ll follow up on this thread once the update is live, and we’d love to hear whether it resolves things on your side."
@@ -12,7 +12,7 @@ const longText =
 export default function TextareaDemo() {
   return (
     <>
-      <Demo title="Example" layout="stack">
+      <Demo title="Example" preview="card">
         <div className="flex w-full max-w-sm flex-col gap-1.5">
           <Label htmlFor="textarea-demo-bio">Bio</Label>
           <Textarea
@@ -28,8 +28,7 @@ export default function TextareaDemo() {
           </p>
         </div>
       </Demo>
-
-      <Demo title="States" layout="stack">
+      <Demo title="States" resettable layout="compare">
         <Case label="empty · placeholder" className="w-full max-w-sm">
           <Textarea aria-label="Empty" placeholder="Write a message" />
         </Case>
@@ -78,128 +77,126 @@ export default function TextareaDemo() {
           <Textarea aria-label="Required" placeholder="Required" required />
         </Case>
       </Demo>
-
-      <Demo
-        title="Sizing"
-        layout="stack"
-        note="Paste several lines, then clear them. The growing fields scroll once they reach their limit."
-      >
-        <Case
-          label="field-sizing-content · long value grows"
-          className="w-full max-w-sm"
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Sizing"
+          layout="stack"
+          note="Paste several lines, then clear them. The growing fields scroll once they reach their limit."
         >
-          <Textarea aria-label="Grows with content" defaultValue={longText} />
-        </Case>
-        <Case
-          label="default max-h-64 · stops growing and scrolls"
-          className="w-full max-w-sm"
-        >
-          <Textarea
-            id="textarea-demo-capped"
-            aria-label="Grows to a maximum"
-            defaultValue={`${longText}\n\n${longText}`}
-          />
-        </Case>
-        <Case
-          label="autoResize · max-h-32 · scrolls"
-          className="w-full max-w-sm"
-        >
-          <Textarea
-            aria-label="Auto resize with maximum"
-            autoResize
-            defaultValue={longText}
-            className="max-h-32"
-          />
-        </Case>
-        <Case label="rows 6" className="w-full max-w-sm">
-          <Textarea aria-label="Six rows" rows={6} placeholder="Six rows" />
-        </Case>
-        <Case label="rows 14 · not capped" className="w-full max-w-sm">
-          <Textarea
-            id="textarea-demo-rows"
-            aria-label="Fourteen rows"
-            rows={14}
-            placeholder="Fourteen rows"
-          />
-        </Case>
-        <Case label="min-h-32 · empty" className="w-full max-w-sm">
-          <Textarea
-            aria-label="Tall empty"
-            placeholder="Taller empty field"
-            className="min-h-32"
-          />
-        </Case>
-      </Demo>
-
-      <Demo
-        title="Native validation"
-        layout="stack"
-        note="No Field and no aria-invalid. Press Send with the field empty: the browser marks it :user-invalid and it turns red."
-      >
-        <form
-          id="textarea-demo-native"
-          className="flex w-full max-w-sm flex-col items-start gap-3"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <Textarea
-            aria-label="Message"
-            name="message"
-            placeholder="Required"
-            required
-          />
-          <Button type="submit">Send</Button>
-        </form>
-      </Demo>
-
-      <Demo title="With label" layout="stack">
-        <div className="flex w-full max-w-sm flex-col gap-1.5">
-          <Label htmlFor="textarea-demo-reason">Reason for refund</Label>
-          <Textarea
-            id="textarea-demo-reason"
-            defaultValue="Broken"
-            aria-invalid
-            required
-            aria-describedby="textarea-demo-reason-error"
-          />
-          <p
-            id="textarea-demo-reason-error"
-            className="text-xs text-destructive"
+          <Case
+            label="field-sizing-content · long value grows"
+            className="w-full max-w-sm"
           >
-            Enter at least 20 characters.
-          </p>
-        </div>
-        <div className="flex w-full max-w-sm flex-col gap-1.5">
-          <Label htmlFor="textarea-demo-locked">Internal notes</Label>
-          <Textarea
-            id="textarea-demo-locked"
-            defaultValue="Only admins can edit notes."
-            disabled
-          />
-        </div>
-      </Demo>
-
-      <Demo title="Content">
-        <Case label="narrow" className="w-32">
-          <Textarea
-            aria-label="Narrow"
-            defaultValue="A narrow field wraps quickly."
-          />
-        </Case>
-        <Case label="unbroken string" className="w-64">
-          <Textarea
-            aria-label="Unbroken string"
-            defaultValue="https://example.com/a/very/long/path/without/any/spaces/to/break/on"
-          />
-        </Case>
-        <Case label="multiline" className="w-64">
-          <Textarea
-            aria-label="Multiline"
-            defaultValue={"Line one\nLine two\nLine three\nLine four"}
-          />
-        </Case>
-        <Case label="full width" className="w-full">
-          <Textarea aria-label="Full width" placeholder="Full width" />
-        </Case>
+            <Textarea aria-label="Grows with content" defaultValue={longText} />
+          </Case>
+          <Case
+            label="default max-h-64 · stops growing and scrolls"
+            className="w-full max-w-sm"
+          >
+            <Textarea
+              id="textarea-demo-capped"
+              aria-label="Grows to a maximum"
+              defaultValue={`${longText}\n\n${longText}`}
+            />
+          </Case>
+          <Case
+            label="autoResize · max-h-32 · scrolls"
+            className="w-full max-w-sm"
+          >
+            <Textarea
+              aria-label="Auto resize with maximum"
+              autoResize
+              defaultValue={longText}
+              className="max-h-32"
+            />
+          </Case>
+          <Case label="rows 6" className="w-full max-w-sm">
+            <Textarea aria-label="Six rows" rows={6} placeholder="Six rows" />
+          </Case>
+          <Case label="rows 14 · not capped" className="w-full max-w-sm">
+            <Textarea
+              id="textarea-demo-rows"
+              aria-label="Fourteen rows"
+              rows={14}
+              placeholder="Fourteen rows"
+            />
+          </Case>
+          <Case label="min-h-32 · empty" className="w-full max-w-sm">
+            <Textarea
+              aria-label="Tall empty"
+              placeholder="Taller empty field"
+              className="min-h-32"
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Native validation"
+          layout="stack"
+          note="No Field and no aria-invalid. Press Send with the field empty: the browser marks it :user-invalid and it turns red."
+        >
+          <form
+            id="textarea-demo-native"
+            className="flex w-full max-w-sm flex-col items-start gap-3"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <Textarea
+              aria-label="Message"
+              name="message"
+              placeholder="Required"
+              required
+            />
+            <Button type="submit">Send</Button>
+          </form>
+        </Pattern>
+        <Pattern title="With label" layout="stack">
+          <div className="flex w-full max-w-sm flex-col gap-1.5">
+            <Label htmlFor="textarea-demo-reason">Reason for refund</Label>
+            <Textarea
+              id="textarea-demo-reason"
+              defaultValue="Broken"
+              aria-invalid
+              required
+              aria-describedby="textarea-demo-reason-error"
+            />
+            <p
+              id="textarea-demo-reason-error"
+              className="text-xs text-destructive"
+            >
+              Enter at least 20 characters.
+            </p>
+          </div>
+          <div className="flex w-full max-w-sm flex-col gap-1.5">
+            <Label htmlFor="textarea-demo-locked">Internal notes</Label>
+            <Textarea
+              id="textarea-demo-locked"
+              defaultValue="Only admins can edit notes."
+              disabled
+            />
+          </div>
+        </Pattern>
+        <Pattern title="Content">
+          <Case label="narrow" className="w-32">
+            <Textarea
+              aria-label="Narrow"
+              defaultValue="A narrow field wraps quickly."
+            />
+          </Case>
+          <Case label="unbroken string" className="w-64">
+            <Textarea
+              aria-label="Unbroken string"
+              defaultValue="https://example.com/a/very/long/path/without/any/spaces/to/break/on"
+            />
+          </Case>
+          <Case label="multiline" className="w-64">
+            <Textarea
+              aria-label="Multiline"
+              defaultValue={"Line one\nLine two\nLine three\nLine four"}
+            />
+          </Case>
+          <Case label="full width" className="w-full">
+            <Textarea aria-label="Full width" placeholder="Full width" />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )

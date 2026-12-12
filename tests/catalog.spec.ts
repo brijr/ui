@@ -84,7 +84,7 @@ test("a pending example has a stable face, and copying uses the actual install c
     })
   )
   await page.goto("/lab/button")
-  const button = page.locator("#example button")
+  const button = page.locator("#example [data-preview] button")
   await expect(
     page.getByRole("navigation", { name: "On this page" })
   ).toBeAttached()

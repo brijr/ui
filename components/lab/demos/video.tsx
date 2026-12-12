@@ -5,7 +5,7 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Video, VideoControl, YouTubeEmbed } from "@/components/ui/video"
 
-import { Case, Demo } from "../demo"
+import { Case, Demo, Pattern } from "../demo"
 import { art } from "../example-image"
 
 const poster = art.clouds.poster
@@ -45,38 +45,13 @@ function Embed() {
 export default function VideoDemo() {
   return (
     <>
-      <Demo
-        title="Autoplay"
-        note="The frame keeps its ratio as the poster gives way to video. Plays muted and inline in view and pauses offscreen. Pause it, scroll away and back: it stays paused."
-      >
-        <Case label="autoPlay loop · control" className="w-80">
+      <Demo title="Example" preview="wide">
+        <div className="w-80">
           <Video autoPlay loop poster={poster} width={960} height={540}>
             <Sources />
           </Video>
-        </Case>
-        <Case label="control={null} · decorative" className="w-80">
-          <Video autoPlay loop poster={poster} control={null}>
-            <Sources />
-          </Video>
-        </Case>
+        </div>
       </Demo>
-
-      <Demo
-        title="Reduced motion"
-        note="With Reduce motion on in the system settings, the autoplay clips above don't start. They wait on the poster with Play in the corner, and play when pressed."
-      >
-        <Case label="poster · no autoplay" className="w-80">
-          <Video poster={poster} ratio={16 / 9}>
-            <Sources />
-          </Video>
-        </Case>
-        <Case label="no poster · first frame" className="w-80">
-          <Video ratio={16 / 9}>
-            <Sources />
-          </Video>
-        </Case>
-      </Demo>
-
       <Demo
         title="Shape"
         note="The box keeps its shape before the file loads. The clip is 16 / 9; other ratios crop it."
@@ -101,14 +76,40 @@ export default function VideoDemo() {
           </Video>
         </Case>
       </Demo>
-
-      <Demo
-        title="YouTube embed"
-        note="Only the thumbnail loads at first. Play loads youtube-nocookie.com and focuses the player. Reset restores the thumbnail."
-      >
-        <Case label="press to load" className="w-full max-w-xl">
-          <Embed />
-        </Case>
+      <Demo title="Patterns" layout="patterns">
+        <Pattern
+          title="Autoplay"
+          note="The frame keeps its ratio as the poster gives way to video. Plays muted and inline in view and pauses offscreen. Pause it, scroll away and back: it stays paused."
+        >
+          <Case label="control={null} · decorative" className="w-80">
+            <Video autoPlay loop poster={poster} control={null}>
+              <Sources />
+            </Video>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Reduced motion"
+          note="With Reduce motion on in the system settings, the autoplay clips above don't start. They wait on the poster with Play in the corner, and play when pressed."
+        >
+          <Case label="poster · no autoplay" className="w-80">
+            <Video poster={poster} ratio={16 / 9}>
+              <Sources />
+            </Video>
+          </Case>
+          <Case label="no poster · first frame" className="w-80">
+            <Video ratio={16 / 9}>
+              <Sources />
+            </Video>
+          </Case>
+        </Pattern>
+        <Pattern
+          title="YouTube embed"
+          note="Only the thumbnail loads at first. Play loads youtube-nocookie.com and focuses the player. Reset restores the thumbnail."
+        >
+          <Case label="press to load" className="w-full max-w-xl">
+            <Embed />
+          </Case>
+        </Pattern>
       </Demo>
     </>
   )
