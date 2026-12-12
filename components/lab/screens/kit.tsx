@@ -168,7 +168,7 @@ export default function Kit() {
           <Link
             href="#examples"
             variant="muted"
-            className="hidden min-h-11 items-center sm:inline-flex"
+            className="inline-flex min-h-11 items-center"
           >
             Examples
           </Link>
@@ -189,7 +189,7 @@ export default function Kit() {
           </Link>
         </nav>
       </header>
-      <div className="grid items-center gap-8 py-10 md:grid-cols-12 md:gap-6 md:py-12 lg:gap-12">
+      <div className="grid items-center gap-6 py-7 md:grid-cols-12 md:gap-6 md:py-12 lg:gap-12">
         <div className="md:col-span-6">
           <p className="mb-4 text-xs text-muted-foreground">
             React 19 &nbsp; / &nbsp; Tailwind CSS v4 &nbsp; / &nbsp; UI SDK
@@ -211,7 +211,7 @@ export default function Kit() {
             </Button>
             <Button
               variant="outline"
-              render={<Link href="/lab/button" variant="muted" />}
+              render={<Link href="/#components" variant="muted" />}
             >
               Browse components
             </Button>

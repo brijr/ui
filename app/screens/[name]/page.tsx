@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
+import s from "@/components/lab/page.module.css"
 import { ExampleActions } from "@/components/lab/example-tile"
 import { screens } from "@/components/lab/screens/catalog"
 import Settings from "@/components/lab/screens/settings"
@@ -82,7 +83,10 @@ export default async function Screen(props: Props) {
     >
       <nav
         aria-label="Screen references"
-        className="flex shrink-0 flex-wrap items-center gap-2 border-b px-2 py-2 text-sm sm:px-6"
+        className={
+          s.referenceBar +
+          " flex shrink-0 flex-wrap items-center gap-2 border-b px-2 pb-2 text-sm sm:px-6"
+        }
       >
         <Button
           size="sm"
@@ -91,7 +95,7 @@ export default async function Screen(props: Props) {
           render={<Link href={`/screens?screen=${name}`} />}
         >
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
-          <span className="hidden sm:inline">Screens</span>
+          <span className="hidden min-[360px]:inline">Screens</span>
         </Button>
         <span className="hidden items-baseline gap-2 sm:flex">
           <span className="text-muted-foreground tabular-nums">

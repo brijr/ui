@@ -32,18 +32,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  // The status bar matches the top of the page: the muted header below lg,
-  // the background above it. The first matching tag wins. ThemeColor in
-  // theme-provider.tsx keeps these in step with the in-page theme toggle.
+  // The lab header and page share the same surface at every width.
   themeColor: [
-    {
-      media: "(prefers-color-scheme: light) and (max-width: 1023.98px)",
-      color: "#f5f5f5",
-    },
-    {
-      media: "(prefers-color-scheme: dark) and (max-width: 1023.98px)",
-      color: "#262626",
-    },
     { media: "(prefers-color-scheme: light)", color: "#f9f9f9" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],

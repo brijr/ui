@@ -46,7 +46,38 @@ function Plates({
 
   return (
     <section id="references" aria-label="Screen studies">
-      <fieldset className="grid min-w-0 grid-cols-5 gap-x-1 gap-y-4 lg:flex">
+      <div className="divide-y md:hidden">
+        {screens.map((item, index) => (
+          <div key={item.name} className="flex items-center gap-3 py-3">
+            <Link
+              href={"/screens/" + item.name}
+              prefetch={false}
+              aria-label={item.title}
+              className="flex min-w-0 flex-1 items-center gap-3 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <ThemedImage
+                light={"/lab/screens/" + item.name + "-light.webp"}
+                dark={"/lab/screens/" + item.name + "-dark.webp"}
+                width={810}
+                height={540}
+                alt=""
+                className="w-24 shrink-0 min-[375px]:w-28 sm:w-40"
+              />
+              <span className="grid gap-1 text-sm">
+                <span className="text-xs text-muted-foreground tabular-nums">
+                  {String(index + 1).padStart(2, "0")} · {item.profile}
+                </span>
+                {item.title}
+              </span>
+            </Link>
+            <CopyButton
+              value={sources[item.name]}
+              label={"Copy the code for " + item.title}
+            />
+          </div>
+        ))}
+      </div>
+      <fieldset className="mt-8 hidden min-w-0 grid-cols-5 gap-x-1 gap-y-4 md:grid xl:flex">
         <legend className="sr-only">Choose a screen to preview</legend>
         {screens.map((item, index) => (
           <label
@@ -62,10 +93,10 @@ function Plates({
               className="sr-only"
               aria-label={item.title}
             />
-            <span className="relative h-24 overflow-hidden bg-muted sm:h-36 lg:h-76">
+            <span className="relative h-24 overflow-hidden bg-muted sm:h-36 xl:h-76">
               <ThemedImage
-                light={`/lab/art/${item.art}.jpg`}
-                dark={`/lab/art/${item.art}.jpg`}
+                light={`/lab/art/${item.art}`}
+                dark={`/lab/art/${item.art}`}
                 width={480}
                 height={320}
                 alt=""
@@ -75,7 +106,7 @@ function Plates({
               />
             </span>
             <span className="flex items-center gap-1.5 text-xs group-has-checked:underline group-has-checked:underline-offset-4 sm:text-sm sm:group-has-checked:no-underline">
-              <span className="hidden tabular-nums md:inline lg:hidden xl:inline">
+              <span className="hidden tabular-nums md:inline">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <span>{item.label}</span>
@@ -91,7 +122,7 @@ function Plates({
         ))}
       </fieldset>
 
-      <div className="mt-8 grid items-start gap-6 sm:mt-12 md:grid-cols-12">
+      <div className="mt-8 hidden items-start gap-6 md:grid md:grid-cols-12">
         <div className="flex flex-col items-start gap-4 md:col-span-5">
           <div
             aria-live="polite"

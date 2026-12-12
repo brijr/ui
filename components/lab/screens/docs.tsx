@@ -13,6 +13,14 @@ import {
   SquareIcon,
   TerminalIcon,
 } from "lucide-react"
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
 import { AutoHeight } from "@/components/ui/auto-height"
 import { Button } from "@/components/ui/button"
 import {
@@ -351,6 +359,8 @@ function Playground() {
 }
 
 export default function Docs() {
+  const [browsing, browse] = React.useState(false)
+  const playground = React.useRef<HTMLDivElement>(null)
   const [query, search] = React.useState("")
   const input = React.useRef<HTMLInputElement>(null)
   const hash = React.useSyncExternalStore(
@@ -389,11 +399,61 @@ export default function Docs() {
       )
         return
       event.preventDefault()
-      input.current?.focus()
+      if (matchMedia("(min-width: 48rem)").matches) input.current?.focus()
+      else browse(true)
     }
     document.addEventListener("keydown", key)
     return () => document.removeEventListener("keydown", key)
   }, [])
+  const chapters = (
+    <nav aria-label="Chapters" className="min-w-0 p-4">
+      <Input
+        ref={input}
+        type="search"
+        value={query}
+        onValueChange={search}
+        placeholder="Search docs  /"
+        aria-label="Search docs"
+      />
+      <AutoHeight>
+        <div className="flex flex-col gap-1 py-1">
+          {matches.map((item, i) => (
+            <React.Fragment key={item.id}>
+              {matches[i - 1]?.group !== item.group && (
+                <h2 className="mt-5 mb-1 flex items-center gap-2 px-2 text-xs text-muted-foreground md:flex">
+                  {item.id === "api" ? (
+                    <CodeXmlIcon className="size-3.5" />
+                  ) : (
+                    <BookOpenIcon className="size-3.5" />
+                  )}
+                  {item.group}
+                </h2>
+              )}
+              <a
+                href={"#" + item.id}
+                aria-current={item === page ? "page" : undefined}
+                className="flex min-h-8 shrink-0 items-center rounded-md px-2 text-muted-foreground transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground pointer-coarse:min-h-11"
+                onClick={() => {
+                  search("")
+                  browse(false)
+                }}
+              >
+                {item.title}
+              </a>
+            </React.Fragment>
+          ))}
+          {!matches.length && (
+            <div className="flex flex-wrap items-center gap-3 py-3">
+              No chapters found.
+              <Button variant="outline" size="sm" onClick={() => search("")}>
+                Clear search
+              </Button>
+            </div>
+          )}
+        </div>
+      </AutoHeight>
+    </nav>
+  )
   return (
     <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col text-sm">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
@@ -434,57 +494,44 @@ export default function Docs() {
         </div>
       </header>
       <div className="grid flex-1 md:grid-cols-12">
-        <nav
-          aria-label="Chapters"
-          className="min-w-0 border-b p-4 md:col-span-3 md:border-e md:border-b-0 xl:col-span-2"
-        >
-          <Input
-            ref={input}
-            type="search"
-            value={query}
-            onValueChange={search}
-            placeholder="Search docs  /"
-            aria-label="Search docs"
-          />
-          <AutoHeight>
-            <div className="mt-3 flex gap-1 overflow-x-auto py-1 md:mt-0 md:flex-col">
-              {matches.map((item, i) => (
-                <React.Fragment key={item.id}>
-                  {matches[i - 1]?.group !== item.group && (
-                    <h2 className="mt-5 mb-1 hidden items-center gap-2 px-2 text-xs text-muted-foreground md:flex">
-                      {item.id === "api" ? (
-                        <CodeXmlIcon className="size-3.5" />
-                      ) : (
-                        <BookOpenIcon className="size-3.5" />
-                      )}
-                      {item.group}
-                    </h2>
-                  )}
-                  <a
-                    href={"#" + item.id}
-                    aria-current={item === page ? "page" : undefined}
-                    className="flex min-h-8 shrink-0 items-center rounded-md px-2 text-muted-foreground transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground pointer-coarse:min-h-11"
-                    onClick={() => search("")}
-                  >
-                    {item.title}
-                  </a>
-                </React.Fragment>
-              ))}
-              {!matches.length && (
-                <div className="flex flex-wrap items-center gap-3 py-3">
-                  No chapters found.
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => search("")}
-                  >
-                    Clear search
-                  </Button>
-                </div>
-              )}
-            </div>
-          </AutoHeight>
-        </nav>
+        <div className="hidden border-e md:col-span-3 md:block xl:col-span-2">
+          {chapters}
+        </div>
+        <div className="flex items-center justify-between gap-3 border-b px-4 py-3 md:hidden">
+          <Drawer open={browsing} onOpenChange={browse}>
+            <DrawerTrigger render={<Button size="sm" variant="outline" />}>
+              <BookOpenIcon data-icon="inline-start" />
+              Chapters
+            </DrawerTrigger>
+            <DrawerContent
+              className="h-dvh"
+              showCloseButton
+              initialFocus="content"
+            >
+              <DrawerHeader>
+                <DrawerTitle>Chapters</DrawerTitle>
+              </DrawerHeader>
+              <DrawerBody>
+                <div className="-mx-4">{chapters}</div>
+              </DrawerBody>
+            </DrawerContent>
+          </Drawer>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              playground.current?.focus({ preventScroll: true })
+              playground.current?.scrollIntoView({
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              })
+            }}
+          >
+            <TerminalIcon data-icon="inline-start" />
+            Playground
+          </Button>
+        </div>
         <div className="min-w-0 md:col-span-9 lg:col-span-6 xl:col-span-7">
           <article className="mx-auto max-w-2xl px-5 py-8 sm:px-8">
             <div className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
@@ -564,7 +611,11 @@ export default function Docs() {
             </nav>
           </article>
         </div>
-        <div className="min-w-0 md:col-span-9 md:col-start-4 lg:col-span-3 lg:col-start-auto lg:border-s">
+        <div
+          tabIndex={-1}
+          ref={playground}
+          className="min-w-0 outline-none md:col-span-9 md:col-start-4 lg:col-span-3 lg:col-start-auto lg:border-s"
+        >
           <Playground />
         </div>
       </div>

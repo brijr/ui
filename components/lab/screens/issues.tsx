@@ -19,6 +19,13 @@ import {
   SignalMediumIcon,
 } from "lucide-react"
 import { ThemedImage } from "@/components/ui/themed-image"
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
 import { AutoHeight } from "@/components/ui/auto-height"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -360,6 +367,8 @@ function Status({ value }: { value: string }) {
 }
 
 export default function Issues() {
+  const searchBox = React.useRef<HTMLInputElement>(null)
+  const [inspecting, inspect] = React.useState(false)
   const [issues, setIssues] = React.useState(initial)
   const [id, pick] = React.useState(initial[0].id)
   const [query, search] = React.useState("")
@@ -380,8 +389,9 @@ export default function Issues() {
     rows.sort(
       (a, b) => priorities.indexOf(a.priority) - priorities.indexOf(b.priority)
     )
-  const current = rows.find((i) => i === selected) ?? rows[0]
-  const panel = React.useRef<HTMLElement>(null)
+  const current = inspecting
+    ? selected
+    : (rows.find((i) => i === selected) ?? rows[0])
   function reset() {
     filter("All issues")
     assign("All agents")
@@ -398,7 +408,7 @@ export default function Issues() {
   }
   function open(issue: Issue) {
     pick(issue.id)
-    if (matchMedia("(max-width: 767px)").matches) panel.current?.focus()
+    if (!matchMedia("(min-width: 48rem)").matches) inspect(true)
   }
   const completed = current?.checks.filter((c) => c.done).length
   const data = rows.map(
@@ -412,6 +422,143 @@ export default function Issues() {
       checks,
       log,
     })
+  )
+  const details = (
+    <AutoHeight>
+      {current && (
+        <div className="grid min-w-0 gap-5 p-5">
+          <div>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <span className="font-mono text-xs text-muted-foreground">
+                {current.id}
+              </span>
+              <div className="flex items-center gap-3">
+                <IssueForm
+                  key={current.id}
+                  issue={current}
+                  save={(patch) => update(patch, "Updated brief")}
+                />
+                <CopyButton
+                  variant="outline"
+                  showStatus
+                  value={handoff(current)}
+                >
+                  Copy brief
+                </CopyButton>
+              </div>
+            </div>
+            <h2 className="text-lg tracking-tight text-balance wrap-anywhere">
+              {current.title}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap text-muted-foreground">
+              {current.body}
+            </p>
+          </div>
+          <div className="grid gap-3 border-y py-4">
+            {(["status", "agent", "priority"] as const).map((key, i) => (
+              <div
+                key={key}
+                className="flex items-center justify-between gap-3"
+              >
+                <span className="capitalize">{key}</span>
+                <div className="w-36">
+                  <Choice
+                    name={"Issue " + key}
+                    value={current[key]}
+                    options={[states, agents, priorities][i]}
+                    change={(value) =>
+                      update(
+                        { [key]: value },
+                        ["Moved to ", "Assigned to ", "Priority changed to "][
+                          i
+                        ] + value
+                      )
+                    }
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+          {current.checks.length > 0 && (
+            <div>
+              <h3 className="flex items-center justify-between">
+                Acceptance criteria
+                <span className="text-xs text-muted-foreground tabular-nums">
+                  {completed} / {current.checks.length}
+                </span>
+              </h3>
+              <div className="mt-2">
+                {current.checks.map((check, i) => (
+                  <label
+                    key={current.id + i}
+                    className="flex min-h-8 cursor-pointer items-center gap-3 py-1 pointer-coarse:min-h-11"
+                  >
+                    <Checkbox
+                      checked={check.done}
+                      onCheckedChange={(done) =>
+                        update(
+                          {
+                            checks: current.checks.map((c) =>
+                              c === check ? { ...c, done: done === true } : c
+                            ),
+                          },
+                          (done ? "Checked “" : "Reopened “") + check.text + "”"
+                        )
+                      }
+                    />
+                    <span
+                      className={
+                        check.done
+                          ? "min-w-0 wrap-anywhere text-muted-foreground line-through"
+                          : "min-w-0 wrap-anywhere"
+                      }
+                    >
+                      {check.text}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="border-t pt-4">
+            <h3>Activity</h3>
+            <ol className="my-3 grid gap-2 text-xs text-muted-foreground">
+              {current.log.map((line, i) => (
+                <li className="flex items-baseline gap-3" key={i}>
+                  <span className="font-mono">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="wrap-anywhere">{line}</span>
+                </li>
+              ))}
+            </ol>
+            <form
+              className="flex items-center gap-2"
+              onSubmit={(e) => {
+                e.preventDefault()
+                if (current.note.trim())
+                  update({ note: "" }, current.note.trim())
+              }}
+            >
+              <Input
+                value={current.note}
+                aria-label="Handoff note"
+                placeholder="Leave a handoff note…"
+                onValueChange={(note) => update({ note })}
+              />
+              <Button
+                size="icon"
+                type="submit"
+                aria-label="Add note"
+                disabled={!current.note.trim()}
+              >
+                <SendIcon />
+              </Button>
+            </form>
+          </div>
+        </div>
+      )}
+    </AutoHeight>
   )
   return (
     <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col text-sm">
@@ -448,7 +595,7 @@ export default function Issues() {
               setIssues([issue, ...issues])
               reset()
               sort("Newest")
-              pick(issue.id)
+              open(issue)
             }}
           />
         </div>
@@ -494,14 +641,15 @@ export default function Issues() {
         </aside>
         <div className="grid min-w-0 flex-1 md:grid-cols-12">
           <div className="min-w-0 md:col-span-7 md:border-e">
-            <div className="grid grid-cols-2 items-center gap-3 border-b p-4 lg:flex">
+            <div className="grid grid-cols-2 items-center gap-3 border-b p-4 min-[400px]:grid-cols-3 lg:flex">
               <Input
+                ref={searchBox}
                 type="search"
                 aria-label="Search issues"
                 value={query}
                 onValueChange={search}
                 placeholder="Search issues…"
-                className="col-span-2 lg:flex-1"
+                className="col-span-full lg:flex-1"
               />
               <div className="lg:hidden">
                 <Choice
@@ -519,7 +667,7 @@ export default function Issues() {
                   change={assign}
                 />
               </div>
-              <div className="w-32">
+              <div className="lg:w-32">
                 <Choice
                   name="Sort issues"
                   value={order}
@@ -527,12 +675,12 @@ export default function Issues() {
                   change={sort}
                 />
               </div>
-              <span className="self-center text-end text-xs text-muted-foreground tabular-nums lg:hidden">
+              <span className="self-center text-end text-xs text-muted-foreground tabular-nums min-[400px]:hidden">
                 {rows.length} issues
               </span>
             </div>
             <AutoHeight>
-              <div className="max-h-76 divide-y overflow-y-auto md:max-h-none">
+              <div className="divide-y">
                 {rows.map((issue) => {
                   const Priority = [
                     SignalHighIcon,
@@ -543,6 +691,7 @@ export default function Issues() {
                     <button
                       type="button"
                       key={issue.id}
+                      id={"row-" + issue.id}
                       aria-pressed={issue === current}
                       onClick={() => open(issue)}
                       className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-start transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-pressed:bg-accent aria-pressed:inset-ring-1 aria-pressed:inset-ring-border"
@@ -583,154 +732,27 @@ export default function Issues() {
           </div>
           <aside
             aria-label="Issue details"
-            ref={panel}
-            tabIndex={-1}
-            className="min-w-0 border-t outline-none md:col-span-5 md:border-t-0"
+            className="hidden min-w-0 md:col-span-5 md:block"
           >
-            <AutoHeight>
-              {current && (
-                <div className="grid min-w-0 gap-5 p-5">
-                  <div>
-                    <div className="mb-2 flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {current.id}
-                      </span>
-                      <div className="flex items-center gap-3">
-                        <IssueForm
-                          key={current.id}
-                          issue={current}
-                          save={(patch) => update(patch, "Updated brief")}
-                        />
-                        <CopyButton
-                          variant="outline"
-                          showStatus
-                          value={handoff(current)}
-                        >
-                          Copy brief
-                        </CopyButton>
-                      </div>
-                    </div>
-                    <h2 className="text-lg tracking-tight text-balance wrap-anywhere">
-                      {current.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap text-muted-foreground">
-                      {current.body}
-                    </p>
-                  </div>
-                  <div className="grid gap-3 border-y py-4">
-                    {(["status", "agent", "priority"] as const).map(
-                      (key, i) => (
-                        <div
-                          key={key}
-                          className="flex items-center justify-between gap-3"
-                        >
-                          <span className="capitalize">{key}</span>
-                          <div className="w-36">
-                            <Choice
-                              name={"Issue " + key}
-                              value={current[key]}
-                              options={[states, agents, priorities][i]}
-                              change={(value) =>
-                                update(
-                                  { [key]: value },
-                                  [
-                                    "Moved to ",
-                                    "Assigned to ",
-                                    "Priority changed to ",
-                                  ][i] + value
-                                )
-                              }
-                            />
-                          </div>
-                        </div>
-                      )
-                    )}
-                  </div>
-                  {current.checks.length > 0 && (
-                    <div>
-                      <h3 className="flex items-center justify-between">
-                        Acceptance criteria
-                        <span className="text-xs text-muted-foreground tabular-nums">
-                          {completed} / {current.checks.length}
-                        </span>
-                      </h3>
-                      <div className="mt-2">
-                        {current.checks.map((check, i) => (
-                          <label
-                            key={current.id + i}
-                            className="flex min-h-8 cursor-pointer items-center gap-3 py-1 pointer-coarse:min-h-11"
-                          >
-                            <Checkbox
-                              checked={check.done}
-                              onCheckedChange={(done) =>
-                                update(
-                                  {
-                                    checks: current.checks.map((c) =>
-                                      c === check
-                                        ? { ...c, done: done === true }
-                                        : c
-                                    ),
-                                  },
-                                  (done ? "Checked “" : "Reopened “") +
-                                    check.text +
-                                    "”"
-                                )
-                              }
-                            />
-                            <span
-                              className={
-                                check.done
-                                  ? "min-w-0 wrap-anywhere text-muted-foreground line-through"
-                                  : "min-w-0 wrap-anywhere"
-                              }
-                            >
-                              {check.text}
-                            </span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  <div className="border-t pt-4">
-                    <h3>Activity</h3>
-                    <ol className="my-3 grid gap-2 text-xs text-muted-foreground">
-                      {current.log.map((line, i) => (
-                        <li className="flex items-baseline gap-3" key={i}>
-                          <span className="font-mono">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span className="wrap-anywhere">{line}</span>
-                        </li>
-                      ))}
-                    </ol>
-                    <form
-                      className="flex items-center gap-2"
-                      onSubmit={(e) => {
-                        e.preventDefault()
-                        if (current.note.trim())
-                          update({ note: "" }, current.note.trim())
-                      }}
-                    >
-                      <Input
-                        value={current.note}
-                        aria-label="Handoff note"
-                        placeholder="Leave a handoff note…"
-                        onValueChange={(note) => update({ note })}
-                      />
-                      <Button
-                        size="icon"
-                        type="submit"
-                        aria-label="Add note"
-                        disabled={!current.note.trim()}
-                      >
-                        <SendIcon />
-                      </Button>
-                    </form>
-                  </div>
-                </div>
-              )}
-            </AutoHeight>
+            {details}
           </aside>
+          <Drawer open={inspecting} onOpenChange={inspect}>
+            <DrawerContent
+              className="h-dvh"
+              initialFocus="content"
+              finalFocus={() =>
+                document.getElementById("row-" + id) ?? searchBox.current
+              }
+              showCloseButton
+            >
+              <DrawerHeader>
+                <DrawerTitle>Issue details</DrawerTitle>
+              </DrawerHeader>
+              <DrawerBody>
+                <div className="-mx-4">{details}</div>
+              </DrawerBody>
+            </DrawerContent>
+          </Drawer>
         </div>
       </div>
     </div>

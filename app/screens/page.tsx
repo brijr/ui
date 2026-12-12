@@ -1,7 +1,6 @@
 import Link from "next/link"
-import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
-import { BrandMark } from "@/components/lab/brand-mark"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 import { TypeSpecimen } from "@/components/lab/type-specimen"
 import { LabSection } from "@/components/lab/section"
 import { screens } from "@/components/lab/screens/catalog"
@@ -22,50 +21,29 @@ export default async function Screens() {
   )
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
-      <nav
-        aria-label="Lab"
-        className="flex items-center gap-3 py-4 text-sm sm:gap-6"
-      >
-        <Link
-          href="/"
-          className="flex min-h-11 items-center gap-2 text-base tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          <BrandMark className="h-6 w-auto" />
-          brijr/ui
-        </Link>
-        <span className="text-muted-foreground">Screens</span>
-        <div className="ms-auto flex items-center gap-4 sm:gap-6">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b py-4">
+        <h1 className="text-xl tracking-tight">Screen studies</h1>
+        <nav aria-label="Studies" className="flex items-center gap-5 text-sm">
           {["Layout", "Density", "Typography"].map((title) => (
             <a
               key={title}
-              href={`#${title.toLowerCase()}`}
-              className="hidden min-h-11 items-center hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex"
+              href={"#" + title.toLowerCase()}
+              className="hidden min-h-11 items-center hover:underline md:flex"
             >
               {title}
             </a>
           ))}
           <a
             href="/DESIGN.md"
-            className="flex min-h-11 items-center gap-1 hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex min-h-11 items-center gap-1 hover:underline"
           >
-            <span className="hidden sm:inline">Design guide</span>
-            <span className="sm:hidden">Guide</span>
-            <ArrowUpRightIcon
-              aria-hidden
-              className="size-4 rtl:-scale-x-100"
-              strokeWidth={1.5}
-            />
+            Design guide
+            <ArrowUpRightIcon className="size-4 rtl:-scale-x-100" aria-hidden />
           </a>
-          <ThemeToggle />
-        </div>
-      </nav>
-      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-6 sm:pt-16 sm:pb-8">
-        <h1 className="text-4xl tracking-tighter sm:text-5xl">
-          Screen studies
-        </h1>
-        <p className="text-base text-muted-foreground sm:text-lg">
-          Ten working examples, from photo editing to agent tools.
-        </p>
+          <div className="hidden lg:flex">
+            <ThemeToggle />
+          </div>
+        </nav>
       </header>
       <Gallery
         sources={

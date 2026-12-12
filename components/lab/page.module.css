@@ -13,7 +13,7 @@
   width: 100%;
   max-width: 68rem;
   margin-inline: auto;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
 }
 
 .page {
@@ -21,11 +21,11 @@
   isolation: isolate;
   min-width: 0;
   max-width: 56rem;
-  padding: 0 1.5rem 2.5rem;
+  padding: 0 1rem calc(2.5rem + env(safe-area-inset-bottom));
 }
 
 .lead {
-  padding-block-start: 2rem;
+  padding-block-start: 1.5rem;
 }
 
 .section {
@@ -33,7 +33,7 @@
   flex-direction: column;
   gap: 0.75rem;
   padding-block: 2rem;
-  scroll-margin-top: 4.25rem;
+  scroll-margin-top: calc(4.25rem + env(safe-area-inset-top));
 }
 
 .section:not(:first-of-type),
@@ -70,6 +70,13 @@
   display: none;
 }
 
+@media (min-width: 640px) {
+  .page,
+  .headerInner {
+    padding-inline: 1.5rem;
+  }
+}
+
 @media (min-width: 768px) {
   .body {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -85,25 +92,12 @@
 }
 
 @media (min-width: 1024px) {
-  /* Its middle lines up with the search button in the sidebar. */
   .header {
     position: sticky;
     top: 0;
-    border-bottom: 0;
   }
-
-  /* A line would run into the sidebar, so the page fades out under it. */
-  .header::after {
-    content: "";
-    position: absolute;
-    inset: 100% 0 auto;
-    height: 1.5rem;
-    background: linear-gradient(var(--background), transparent);
-    pointer-events: none;
-  }
-
   .headerInner {
-    min-height: 4.25rem;
+    min-height: 4rem;
   }
 }
 
@@ -122,7 +116,8 @@
     top: 4.25rem;
     align-self: start;
     max-height: calc(100svh - 4.25rem);
-    padding-block: 2rem;
+    padding-block: 1.5rem;
+    padding-inline-end: 1rem;
     overflow: hidden auto;
   }
 }
@@ -135,7 +130,11 @@
 }
 
 .mobileHeader {
-  padding: calc(0.5rem + env(safe-area-inset-top))
-    calc(1.5rem + env(safe-area-inset-right)) 0.5rem
-    calc(1.5rem + env(safe-area-inset-left));
+  padding: calc(0.25rem + env(safe-area-inset-top))
+    calc(1rem + env(safe-area-inset-right)) 0.25rem
+    calc(1rem + env(safe-area-inset-left));
+}
+
+.referenceBar {
+  padding-top: calc(0.5rem + env(safe-area-inset-top));
 }

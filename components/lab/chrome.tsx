@@ -99,13 +99,20 @@ function Step({
     <Button
       variant="ghost"
       size="icon-sm"
+      className="hidden sm:inline-flex"
       aria-label={`${label}: ${page.title}`}
       render={<Link href={page.href} prefetch={false} />}
     >
       {children}
     </Button>
   ) : (
-    <Button variant="ghost" size="icon-sm" aria-label={label} disabled>
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      className="hidden sm:inline-flex"
+      aria-label={label}
+      disabled
+    >
       {children}
     </Button>
   )
@@ -168,7 +175,7 @@ export function LabPage({
         <>
           {source ? (
             <Button
-              variant="ghost"
+              variant="outline"
               size="sm"
               render={
                 <a href={`${repo}/${source}`} title={`${source} on GitHub`} />
@@ -209,19 +216,27 @@ export function LabPage({
 export function LabIndex() {
   return indexSections.map((group) => (
     <LabSection key={group.title} title={group.title}>
-      {group.items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          prefetch={false}
-          className={cn(
-            s.span3,
-            "text-sm text-muted-foreground decoration-brand underline-offset-4 hover:text-foreground hover:underline active:text-foreground active:underline"
-          )}
-        >
-          {item.title}
-        </Link>
-      ))}
+      <div
+        className={cn(
+          s.spanAll,
+          "-mx-2 grid grid-cols-2 gap-x-2 sm:grid-cols-3 xl:grid-cols-4"
+        )}
+      >
+        {group.items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            prefetch={false}
+            className="group flex min-h-9 min-w-0 items-center justify-between gap-1 rounded-md px-2 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted pointer-coarse:min-h-11"
+          >
+            {item.title}
+            <ChevronRightIcon
+              aria-hidden
+              className="size-3.5 shrink-0 text-muted-foreground rtl:rotate-180 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100"
+            />
+          </Link>
+        ))}
+      </div>
     </LabSection>
   ))
 }

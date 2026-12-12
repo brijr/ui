@@ -36,19 +36,23 @@ export function LabPageFrame({
     <div data-room={pinned || undefined}>
       <header data-lab-press="header" className={s.header}>
         <div className={s.headerInner}>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 className="text-lg tracking-tight">{title}</h1>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 className="min-w-0 text-xl tracking-tight sm:text-lg">
+              {title}
+            </h1>
             {command ? (
-              <div className="order-last flex w-full min-w-0 items-center gap-1 sm:order-none sm:w-auto sm:flex-1">
-                <code className="truncate font-mono text-xs text-muted-foreground">
+              <div className="order-last flex w-full min-w-0 items-center justify-between gap-2 sm:order-none sm:w-auto sm:flex-1 sm:justify-start">
+                <code className="font-mono text-xs leading-relaxed wrap-anywhere text-muted-foreground sm:truncate">
                   {command}
                 </code>
                 <CopyButton value={command} label="Copy install command" />
               </div>
             ) : null}
-            <div className="ms-auto flex flex-wrap items-center gap-1">
+            <div className="ms-auto flex flex-wrap items-center gap-1 pointer-coarse:gap-3">
               {actions}
-              <ThemeToggle />
+              <div className="hidden lg:flex">
+                <ThemeToggle />
+              </div>
             </div>
           </div>
         </div>
@@ -144,9 +148,7 @@ function Contents({
 
   return (
     <nav aria-label="On this page" className={s.contents}>
-      <p className="px-2 pb-1 font-mono text-xs text-muted-foreground">
-        On this page
-      </p>
+      <p className="px-2 pb-2 text-xs text-muted-foreground">On this page</p>
       <ul className="flex flex-col">
         {sections.map((section) => (
           <li key={section.id}>
@@ -161,9 +163,9 @@ function Contents({
               }}
               aria-current={current === section.id ? "location" : undefined}
               className={cn(
-                "block rounded-sm px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                "flex min-h-8 items-center rounded-md px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11",
                 current === section.id
-                  ? "text-foreground"
+                  ? "bg-muted text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >

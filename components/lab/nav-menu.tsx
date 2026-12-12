@@ -3,8 +3,8 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDownIcon, SearchIcon } from "lucide-react"
-
+import { MenuIcon, SearchIcon, ArrowUpRightIcon } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { DialogTrigger } from "@/components/ui/dialog"
 import {
@@ -15,89 +15,162 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer"
-import { cn } from "@/lib/utils"
-
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
 import { BrandMark } from "./brand-mark"
 import type { LabNavGroup, LabNavItem } from "./nav"
 import s from "./page.module.css"
 
-/** Below 1024px: a bar with search and a drawer that lists every page. */
 export function LabNavBar({
   pages,
   groups,
+  studies,
 }: {
   pages: LabNavItem[]
   groups: LabNavGroup[]
+  studies: LabNavItem[]
 }) {
   const pathname = usePathname()
   const [open, setOpen] = React.useState(false)
-  const bodyRef = React.useRef<HTMLDivElement>(null)
-  const sections = [{ title: "Pages", items: pages }, ...groups]
+  const [tab, setTab] = React.useState("Pages")
+  const [headings, setHeadings] = React.useState<LabNavItem[]>([])
+  const body = React.useRef<HTMLDivElement>(null)
+  const target = React.useRef("")
+  const sections = [{ title: "Library", items: pages }, ...groups]
+  const category = groups.find((g) =>
+    g.items.some((item) => item.href === pathname)
+  )
   const current = sections
-    .flatMap((section) => section.items)
+    .flatMap((g) => g.items)
     .find((item) => item.href === pathname)
+  const listing =
+    tab === "Pages"
+      ? sections
+      : tab === "Screens"
+        ? [{ title: "Screen studies", items: studies }]
+        : [{ title: current?.title, items: headings }]
 
-  // Open on the current page. Only the list scrolls, so the drawer stays put.
-  React.useEffect(() => {
-    const body = bodyRef.current
-    const link = body?.querySelector('[aria-current="page"]')
-    if (!open || !body || !link) return
-    const top =
-      link.getBoundingClientRect().top - body.getBoundingClientRect().top
-    body.scrollTop += top - body.clientHeight / 3
-  }, [open])
-
+  React.useLayoutEffect(() => {
+    if (!open || !body.current) return
+    const link = body.current.querySelector<HTMLElement>(
+      '[aria-current="page"]'
+    )
+    const scroll = body.current
+    scroll.scrollTop = link
+      ? scroll.scrollTop +
+        link.getBoundingClientRect().top -
+        scroll.getBoundingClientRect().top -
+        scroll.clientHeight / 3
+      : 0
+  }, [open, tab])
   return (
     <div
       data-lab-press="nav"
-      className={cn(
-        s.mobileHeader,
-        "sticky top-0 z-10 flex items-center gap-2 bg-muted lg:hidden"
-      )}
+      className={
+        s.mobileHeader +
+        " sticky top-0 z-10 flex items-center gap-3 border-b bg-background lg:hidden"
+      }
     >
       <Link
         href="/"
         prefetch={false}
-        className="relative me-auto flex items-center gap-2 rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-3"
+        className="flex min-h-11 shrink-0 items-center gap-2 rounded-sm text-base tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <BrandMark className="h-4 w-auto" />
+        <BrandMark className="h-6 w-auto" />
         brijr/ui
       </Link>
+      <span className="me-auto truncate text-sm text-muted-foreground">
+        {category?.title}
+      </span>
       <DialogTrigger
         aria-label="Search pages"
         render={<Button variant="ghost" size="icon-sm" />}
       >
         <SearchIcon />
       </DialogTrigger>
-      <Drawer open={open} onOpenChange={setOpen}>
-        <DrawerTrigger
-          render={
-            <Button variant="outline" size="sm" className="min-w-0 shrink" />
+      <ThemeToggle />
+      <Drawer
+        open={open}
+        onOpenChange={(next) => {
+          if (next) {
+            target.current = ""
+            setTab("Pages")
+            setHeadings(
+              Array.from(
+                document.querySelectorAll<HTMLElement>("main section[id]"),
+                (node) => ({
+                  title: node.querySelector("h2")?.textContent || node.id,
+                  href: "#" + node.id,
+                })
+              )
+            )
           }
+          setOpen(next)
+        }}
+        onOpenChangeComplete={(visible) => {
+          if (visible || !target.current) return
+          const section = document.getElementById(target.current.slice(1))
+          if (!section) return
+          if (location.hash !== "#pin")
+            history.pushState(null, "", target.current)
+          section.tabIndex = -1
+          section.focus({ preventScroll: true })
+          section.scrollIntoView({
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "instant"
+              : "smooth",
+          })
+          target.current = ""
+        }}
+      >
+        <DrawerTrigger
+          aria-label={"Menu, current page: " + (current?.title ?? "Library")}
+          render={<Button variant="ghost" size="icon-sm" />}
         >
-          <span className="sr-only">Menu, current page: </span>
-          <span className="truncate">{current?.title ?? "Go to page"}</span>
-          <ChevronDownIcon data-icon="inline-end" />
+          <MenuIcon />
         </DrawerTrigger>
-        <DrawerContent initialFocus="content">
+        <DrawerContent initialFocus="content" showCloseButton>
           <DrawerHeader>
-            <DrawerTitle>Go to a page</DrawerTitle>
+            <DrawerTitle>Browse brijr/ui</DrawerTitle>
           </DrawerHeader>
-          <DrawerBody ref={bodyRef}>
-            <nav aria-label="Lab pages" className="flex flex-col gap-4 pb-6">
-              {sections.map((section, index) => (
-                <div key={section.title}>
+          <div className="px-4 pb-3">
+            <SegmentedControl
+              value={tab}
+              aria-label="Navigation"
+              onValueChange={(v) => v && setTab(v)}
+            >
+              {[
+                "Pages",
+                "Screens",
+                ...(headings.length ? ["Sections"] : []),
+              ].map((label) => (
+                <SegmentedControlItem value={label} key={label}>
+                  {label}
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          </div>
+          <DrawerBody ref={body} className="h-96 flex-auto">
+            <nav aria-label="Lab pages" className="flex flex-col gap-4 pb-5">
+              {listing.map((group, index) => (
+                <div key={group.title}>
                   <p
-                    id={`lab-menu-${index}`}
-                    className="sticky top-0 z-1 bg-popover py-2 font-mono text-xs text-muted-foreground"
+                    id={"lab-menu-" + index}
+                    className="sticky top-0 z-1 border-b bg-overlay py-2 text-xs text-muted-foreground"
                   >
-                    {section.title}
+                    {group.title}
                   </p>
                   <ul
-                    aria-labelledby={`lab-menu-${index}`}
-                    className="-mx-2 grid grid-cols-2 gap-x-2"
+                    aria-labelledby={"lab-menu-" + index}
+                    className={
+                      tab === "Screens"
+                        ? "divide-y"
+                        : "-mx-2 grid grid-cols-2 gap-x-2"
+                    }
                   >
-                    {section.items.map((item) => (
+                    {group.items.map((item, i) => (
                       <li key={item.href}>
                         <Link
                           href={item.href}
@@ -105,15 +178,24 @@ export function LabNavBar({
                           aria-current={
                             pathname === item.href ? "page" : undefined
                           }
-                          onClick={() => setOpen(false)}
-                          className={cn(
-                            "flex min-h-11 scroll-mt-10 items-center rounded-md px-2 py-1 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
-                            pathname === item.href
-                              ? "bg-muted"
-                              : "hover:bg-muted/50 active:bg-muted"
-                          )}
+                          onClick={(event) => {
+                            if (tab === "Sections") {
+                              event.preventDefault()
+                              target.current = item.href
+                            }
+                            setOpen(false)
+                          }}
+                          className="flex min-h-11 items-center gap-3 rounded-md px-2 py-1 text-sm outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 active:bg-muted aria-[current=page]:bg-muted"
                         >
+                          {tab === "Screens" && (
+                            <span className="font-mono text-xs text-muted-foreground">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                          )}
                           {item.title}
+                          {tab === "Screens" && (
+                            <ArrowUpRightIcon className="ms-auto size-4 rtl:-scale-x-100" />
+                          )}
                         </Link>
                       </li>
                     ))}

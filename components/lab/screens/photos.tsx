@@ -40,6 +40,14 @@ import {
 } from "@/components/ui/segmented-control"
 import { Slider } from "@/components/ui/slider"
 import { ThemedImage } from "@/components/ui/themed-image"
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
 import { AutoHeight } from "@/components/ui/auto-height"
 
 const initial = {
@@ -308,17 +316,17 @@ function useProof({
   }
   return {
     preview: (
-      <div className="relative flex aspect-3/2 max-h-72 min-h-48 min-w-0 items-center justify-center overflow-hidden bg-muted md:aspect-auto md:max-h-none md:flex-1">
+      <div className="relative flex aspect-3/2 max-h-60 min-h-48 min-w-0 items-center justify-center overflow-hidden bg-muted md:aspect-auto md:max-h-none md:flex-1">
         <canvas
           ref={canvas}
-          className="absolute inset-0 size-full object-contain p-4 sm:p-6"
+          className="absolute inset-0 size-full object-contain p-2 sm:p-6"
           role="img"
           aria-label={name + (compare ? ", original" : ", edited")}
         />
         <canvas
           ref={previous}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 size-full bg-muted object-contain p-4 opacity-0 sm:p-6"
+          className="pointer-events-none absolute inset-0 size-full bg-muted object-contain p-2 opacity-0 sm:p-6"
         />
         {!ready && failed !== source && (
           <span
@@ -453,6 +461,7 @@ function Details({
 }
 
 export default function Photos() {
+  const [browsing, browse] = React.useState(false)
   const [photos, setPhotos] = React.useState(library)
   const [selected, setSelected] = React.useState(library[0].src)
   const [filter, setFilter] = React.useState("All")
@@ -542,10 +551,160 @@ export default function Photos() {
       setFilter("All")
     }
   }
+  const collection = (
+    <aside
+      aria-label="Library"
+      className="flex min-w-0 flex-col gap-3 p-4 md:border-b lg:w-56 lg:shrink-0 lg:border-e lg:border-b-0"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <SegmentedControl
+          aria-label="Collection"
+          size="sm"
+          value={filter}
+          onValueChange={(v) => v && setFilter(v)}
+        >
+          <SegmentedControlItem value="All">All</SegmentedControlItem>
+          <SegmentedControlItem value="Starred">Starred</SegmentedControlItem>
+        </SegmentedControl>
+        <span className="text-xs text-muted-foreground tabular-nums">
+          {visible.length} / {photos.length}
+        </span>
+      </div>
+      <Select
+        value={album || "all"}
+        items={[
+          { value: "all", label: "All albums" },
+          ...albums.map((a) => ({ value: "@" + a, label: a })),
+        ]}
+        onValueChange={(v) => {
+          if (v) setAlbum(v === "all" ? "" : v.slice(1))
+        }}
+      >
+        <SelectTrigger className="w-full" aria-label="Album" size="sm">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="all">All albums</SelectItem>
+          {albums.map((a) => (
+            <SelectItem key={a} value={"@" + a}>
+              {a}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <Input
+        type="search"
+        aria-label="Search photos"
+        placeholder="Search photos"
+        value={query}
+        onValueChange={setQuery}
+      />
+      <div className="relative min-h-18 lg:min-h-96 lg:flex-1">
+        <div
+          className="grid grid-cols-3 gap-2 p-1 md:flex md:h-18 md:overflow-x-auto lg:absolute lg:inset-0 lg:h-auto lg:flex-col lg:overflow-y-auto"
+          onKeyDown={(e) => {
+            const delta = ["ArrowRight", "ArrowDown"].includes(e.key)
+              ? 1
+              : ["ArrowLeft", "ArrowUp"].includes(e.key)
+                ? -1
+                : 0
+            if (!delta) return
+            e.preventDefault()
+            const buttons = e.currentTarget.querySelectorAll("button")
+            const next =
+              buttons[
+                (Array.from(buttons).indexOf(e.target as HTMLButtonElement) +
+                  delta +
+                  buttons.length) %
+                  buttons.length
+              ]
+            next?.focus()
+            if (!browsing) next?.click()
+          }}
+        >
+          {visible.map((p) => (
+            <button
+              type="button"
+              key={p.src}
+              aria-label={p.name}
+              aria-pressed={p === current}
+              className="flex min-w-0 shrink-0 flex-col items-center gap-2 rounded-md p-1 text-start transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-accent aria-pressed:ring-1 aria-pressed:ring-control md:flex-row"
+              onClick={() => {
+                choose(p)
+                browse(false)
+              }}
+            >
+              <ThemedImage
+                light={p.src}
+                dark={p.src}
+                width={72}
+                height={48}
+                alt=""
+                outline={false}
+                className="aspect-square h-auto w-full shrink-0 object-cover md:h-12 md:w-18"
+              />
+              <span className="w-full min-w-0 flex-1 text-xs md:hidden md:text-sm lg:block">
+                <span className="block truncate">{p.name}</span>
+                <span className="mt-1 hidden text-xs text-muted-foreground lg:block">
+                  {p.index
+                    ? "Edited"
+                    : p.src.startsWith("blob:")
+                      ? "Import"
+                      : "Original"}
+                </span>
+              </span>
+              {p.star && (
+                <StarIcon
+                  className="hidden size-3 shrink-0 fill-current lg:block"
+                  aria-label="Starred"
+                />
+              )}
+            </button>
+          ))}
+          {!visible.length && (
+            <div className="col-span-full flex items-center gap-3 lg:flex-col lg:py-4">
+              No matches
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  setQuery("")
+                  setAlbum("")
+                  setFilter("All")
+                }}
+              >
+                Clear filters
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </aside>
+  )
   return (
     <div className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col text-sm">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b p-4">
-        <h1 className="flex items-center gap-2 text-lg tracking-tight">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b px-3 py-3 md:p-4">
+        <div className="md:hidden">
+          <Drawer open={browsing} onOpenChange={browse}>
+            <DrawerTrigger render={<Button size="sm" variant="outline" />}>
+              <ApertureIcon data-icon="inline-start" />
+              Library
+            </DrawerTrigger>
+            <DrawerContent
+              className="h-dvh"
+              showCloseButton
+              initialFocus="content"
+            >
+              <DrawerHeader>
+                <DrawerTitle>Photo library</DrawerTitle>
+              </DrawerHeader>
+              <DrawerBody>
+                <div className="-mx-4">{collection}</div>
+              </DrawerBody>
+            </DrawerContent>
+          </Drawer>
+        </div>
+        <h1 className="flex items-center gap-2 text-lg tracking-tight max-md:sr-only">
           <ApertureIcon className="size-5" />
           Stillroom
           <span className="hidden text-sm text-muted-foreground sm:inline">
@@ -571,7 +730,7 @@ export default function Photos() {
             onClick={() => picker.current?.click()}
           >
             <ArrowUpFromLineIcon data-icon="inline-start" />
-            Import
+            <span className="max-[370px]:sr-only">Import</span>
           </Button>
           {proof.save}
         </div>
@@ -584,135 +743,9 @@ export default function Photos() {
         )}
       </AutoHeight>
       <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
-        <aside
-          aria-label="Library"
-          className="flex min-w-0 flex-col gap-3 border-b p-4 lg:w-56 lg:shrink-0 lg:border-e lg:border-b-0"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <SegmentedControl
-              aria-label="Collection"
-              size="sm"
-              value={filter}
-              onValueChange={(v) => v && setFilter(v)}
-            >
-              <SegmentedControlItem value="All">All</SegmentedControlItem>
-              <SegmentedControlItem value="Starred">
-                Starred
-              </SegmentedControlItem>
-            </SegmentedControl>
-            <span className="text-xs text-muted-foreground tabular-nums">
-              {visible.length} / {photos.length}
-            </span>
-          </div>
-          <Select
-            value={album || "all"}
-            items={[
-              { value: "all", label: "All albums" },
-              ...albums.map((a) => ({ value: "@" + a, label: a })),
-            ]}
-            onValueChange={(v) => {
-              if (v) setAlbum(v === "all" ? "" : v.slice(1))
-            }}
-          >
-            <SelectTrigger className="w-full" aria-label="Album" size="sm">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All albums</SelectItem>
-              {albums.map((a) => (
-                <SelectItem key={a} value={"@" + a}>
-                  {a}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Input
-            type="search"
-            aria-label="Search photos"
-            placeholder="Search photos"
-            value={query}
-            onValueChange={setQuery}
-          />
-          <div className="relative min-h-18 lg:min-h-96 lg:flex-1">
-            <div
-              className="flex h-18 gap-2 overflow-x-auto p-1 lg:absolute lg:inset-0 lg:h-auto lg:flex-col lg:overflow-y-auto"
-              onKeyDown={(e) => {
-                const delta = ["ArrowRight", "ArrowDown"].includes(e.key)
-                  ? 1
-                  : ["ArrowLeft", "ArrowUp"].includes(e.key)
-                    ? -1
-                    : 0
-                if (!delta) return
-                e.preventDefault()
-                const buttons = e.currentTarget.querySelectorAll("button")
-                const next =
-                  buttons[
-                    (Array.from(buttons).indexOf(
-                      e.target as HTMLButtonElement
-                    ) +
-                      delta +
-                      buttons.length) %
-                      buttons.length
-                  ]
-                next?.focus()
-                next?.click()
-              }}
-            >
-              {visible.map((p) => (
-                <button
-                  type="button"
-                  key={p.src}
-                  aria-label={p.name}
-                  aria-pressed={p === current}
-                  className="flex shrink-0 items-center gap-2 rounded-md p-1 text-start transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-accent aria-pressed:ring-1 aria-pressed:ring-control"
-                  onClick={() => choose(p)}
-                >
-                  <ThemedImage
-                    light={p.src}
-                    dark={p.src}
-                    width={72}
-                    height={48}
-                    alt=""
-                    outline={false}
-                    className="h-12 w-18 shrink-0 object-cover"
-                  />
-                  <span className="hidden min-w-0 flex-1 lg:block">
-                    <span className="block truncate">{p.name}</span>
-                    <span className="mt-1 block text-xs text-muted-foreground">
-                      {p.index
-                        ? "Edited"
-                        : p.src.startsWith("blob:")
-                          ? "Import"
-                          : "Original"}
-                    </span>
-                  </span>
-                  {p.star && (
-                    <StarIcon
-                      className="hidden size-3 shrink-0 fill-current lg:block"
-                      aria-label="Starred"
-                    />
-                  )}
-                </button>
-              ))}
-              {!visible.length && (
-                <div className="flex items-center gap-3 lg:flex-col lg:py-4">
-                  No matches
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => {
-                      setQuery("")
-                      setAlbum("")
-                      setFilter("All")
-                    }}
-                  >
-                    Clear filters
-                  </Button>
-                </div>
-              )}
-            </div>
-          </div>
-        </aside>
+        <div className="hidden min-w-0 md:flex md:flex-col lg:shrink-0 lg:flex-row">
+          {collection}
+        </div>
         <div className="flex min-w-0 flex-1 flex-col md:flex-row">
           <div className="top-0 z-10 flex min-w-0 flex-col bg-background md:z-auto md:flex-1 max-md:portrait:sticky">
             <div className="flex items-center gap-2 p-3 pointer-coarse:gap-3">
@@ -832,7 +865,7 @@ export default function Photos() {
                 Reset
               </Button>
             </div>
-            <div>
+            <div className="max-md:order-1">
               {proof.histogram}
               <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
                 <span>Shadows</span>
@@ -882,7 +915,7 @@ export default function Photos() {
                 ))}
               </SegmentedControl>
             </div>
-            <p className="mt-auto text-xs text-pretty text-muted-foreground">
+            <p className="mt-auto text-xs text-pretty text-muted-foreground max-md:order-2">
               Edits stay in this tab. Export a copy to keep your changes.
             </p>
           </aside>

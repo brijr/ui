@@ -1,7 +1,7 @@
 export const screens = [
   {
     name: "product",
-    art: "dusk",
+    art: "dusk.jpg",
     label: "Print",
     title: "Print editor",
     profile: "Editorial",
@@ -23,7 +23,7 @@ export const screens = [
   },
   {
     name: "files",
-    art: "lake",
+    art: "lake.jpg",
     label: "Files",
     title: "File browser",
     profile: "Desktop",
@@ -45,7 +45,7 @@ export const screens = [
   },
   {
     name: "agent",
-    art: "ice",
+    art: "ice.jpg",
     label: "Notes",
     title: "Studio assistant",
     profile: "Application",
@@ -67,7 +67,7 @@ export const screens = [
   },
   {
     name: "settings",
-    art: "sky-light",
+    art: "sky-light.jpg",
     label: "Studio",
     title: "Workspace settings",
     profile: "Application",
@@ -89,7 +89,7 @@ export const screens = [
   },
   {
     name: "records",
-    art: "hudson",
+    art: "hudson.jpg",
     label: "Bills",
     title: "Invoice table",
     profile: "Application",
@@ -111,7 +111,7 @@ export const screens = [
   },
   {
     name: "article",
-    art: "valley-dark",
+    art: "valley-dark.jpg",
     label: "Essay",
     title: "Illustrated essay",
     profile: "Editorial",
@@ -133,7 +133,8 @@ export const screens = [
   },
   {
     name: "photos",
-    art: "thistle",
+    art: "salt-small.webp",
+    featured: true,
     label: "Photos",
     title: "Photo library",
     profile: "Desktop",
@@ -155,7 +156,8 @@ export const screens = [
   },
   {
     name: "issues",
-    art: "haze-light",
+    art: "thistle.jpg",
+    featured: true,
     label: "Issues",
     title: "Agent issues",
     profile: "Application",
@@ -177,7 +179,8 @@ export const screens = [
   },
   {
     name: "kit",
-    art: "forest-dark",
+    art: "dolomite-small.webp",
+    featured: true,
     label: "Kit",
     title: "Kit landing page",
     profile: "Editorial",
@@ -199,7 +202,8 @@ export const screens = [
   },
   {
     name: "docs",
-    art: "marsh-strip",
+    art: "beach-small.webp",
+    featured: true,
     label: "Docs",
     title: "Framework docs",
     profile: "Application",

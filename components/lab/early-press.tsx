@@ -21,7 +21,7 @@ const targets = {
 const capture = `(() => {
   const script = document.currentScript
   const path = location.pathname
-  if (path === "/screens" || path.startsWith("/screens/")) return
+  if (path.startsWith("/screens/")) return
   const demo = JSON.parse(script.dataset.targets)[path]
   const waiting = new Set(["nav", "header"])
   if (demo) waiting.add("demo")
