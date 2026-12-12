@@ -50,7 +50,7 @@ export default function Settings() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-8 px-4 py-8 text-sm sm:px-6 sm:py-12">
+    <div className="relative mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col gap-8 overflow-y-auto overscroll-contain px-4 py-8 text-sm sm:px-6 sm:py-12 [@media(height<50rem)]:gap-4 [@media(height<50rem)]:py-4">
       <header className="flex items-start gap-3">
         <ThemedImage
           light="/lab/art/sky-light.jpg"
@@ -68,7 +68,7 @@ export default function Settings() {
         </div>
       </header>
       <form
-        className="flex flex-col gap-4 border-t pt-6"
+        className="flex flex-col gap-4 border-t pt-6 [@media(height<42rem)]:pt-4"
         onSubmit={(event) => {
           event.preventDefault()
           const next = { ...draft, name: draft.name.trim() }

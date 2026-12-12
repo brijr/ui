@@ -104,7 +104,7 @@ export default function Records() {
   ].join("\r\n")
   const total = batch.reduce((sum, row) => sum + row.amount, 0)
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 text-sm sm:px-6 sm:py-12">
+    <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-8 text-sm sm:px-6 sm:py-12 [@media(height<50rem)]:gap-4 [@media(height<50rem)]:py-4">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-lg tracking-tight">Invoices</h1>
@@ -161,7 +161,7 @@ export default function Records() {
           ))}
         </SegmentedControl>
       </div>
-      <div className="@container min-w-0">
+      <div className="@container min-w-0 shrink-0">
         <Table aria-label="December invoices">
           <TableHeader>
             <TableRow>

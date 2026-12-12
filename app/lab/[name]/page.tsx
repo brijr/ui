@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { loadRegistry } from "shadcn/registry"
@@ -40,6 +41,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: entry.title, description: await getDescription(entry) }
 }
 
+// Demo titles are static strings. Read them once at build time so the outline
+// ships with the HTML without importing the client demo into the server graph.
+// The cold-load suite compares each link with the actual rendered heading.
+async function demoTitles(name: string) {
+  const source = await readFile(`components/lab/demos/${name}.tsx`, "utf8")
+  return Array.from(
+    source.matchAll(/<Demo\s+[^>]*?\btitle="([^"]+)"/g),
+    (match) => match[1]
+  )
+}
+
 export default async function Page({ params }: Props) {
   const { name } = await params
   const entry = getLabEntry(name)
@@ -49,6 +61,7 @@ export default async function Page({ params }: Props) {
     <LabPage
       href={`/lab/${name}`}
       title={entry.title}
+      headings={await demoTitles(entry.name)}
       command={installCommand(entry)}
       lead={await getDescription(entry)}
       pin={entry.pin}

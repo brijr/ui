@@ -19,6 +19,9 @@ const targets = {
 // browser activation for clipboard access or sharing. A dialog needs its
 // trigger focused before opening so WebKit has a focus return target.
 const capture = `(() => {
+  // Match UI SDK before the parser reaches the shortcut in the sidebar.
+  if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent))
+    document.documentElement.dataset.apple = ""
   const script = document.currentScript
   const path = location.pathname
   if (path.startsWith("/screens/")) return

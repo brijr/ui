@@ -36,6 +36,13 @@ Give each page one main task. Put a working example before the comparison grid w
 - Use 6px between icon and label, 8px for pairs, 12px between controls, 16px inside a group, 24px between groups, 32–48px between sections and 64–96px at editorial breaks. Align text edges. Give the leading icon the first line of a wrapped label.
 - Group with space. Use card for a raised face, popover for menus, overlay for dialogs. Keep brand for fills and decoration. Use semantic status colors with words. Keep movement motion-safe, retain short fades and use the host's motion and elevation tokens.
 
+## Check the viewport and the return path
+
+- Name the scroll owner at each breakpoint. Editorial pages use the document. For a workspace, start with a `100dvh` frame, reserve the safe area and floating control clearance, pass `min-h-0` through flexible parents and put `overflow-y-auto overscroll-contain` on the panel. Verify that reaching either end leaves the frame still.
+- At short heights trim gaps before controls. Preserve a useful minimum for the work area and a path to the final action. Check 320px width, phone landscape, 400% zoom and the software keyboard. Keep 44px touch targets clear of neighboring actions.
+- Store drafts and scroll positions by stable item ID for the life of the view. Check selection after sorting, browser Back and Forward, and focus after Escape or a drawer becoming a column.
+- For full-height drawers with text entry use the SDK's `driver="pointer"` as in /screens/photos. Keep the field above changing results. Measure its offset from the drawer through entry and its viewport position after settling. Filter down to zero and clear the field. Repeat with reduced motion and rotate with the keyboard open.
+
 ## Study the details
 
 Find one interaction that could only belong to the product in front of you. In Horizon Press, the cut in the print shapes the mark, gallery and editor. For another project find a detail in its own content. Let ordinary controls stay familiar.

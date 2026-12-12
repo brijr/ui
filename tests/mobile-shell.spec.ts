@@ -99,33 +99,65 @@ test("filtering in a drawer leaves the search field under the finger", async ({
   page,
 }) => {
   await page.goto("/screens/photos")
-  await page.getByRole("button", { name: "Library", exact: true }).tap()
-  const field = page.getByRole("dialog").getByLabel("Search photos")
+  const trigger = page.getByRole("button", { name: "Library", exact: true })
+  const drawer = page.getByRole("dialog")
+  const field = drawer.getByLabel("Search photos")
+  await trigger.tap()
+  // Measure in the panel's coordinate space while it is still entering.
+  const samples = await field.evaluateHandle((el) => {
+    const panel = el.closest("[role=dialog]")!
+    const offsets: number[] = []
+    let frame: number
+    function measure() {
+      // WebKit can advance the compositor between two rect reads. Sum
+      // layout offsets inside the moving sheet and include any inner scroll.
+      let y = 0
+      for (
+        let node: Element | null = el;
+        node instanceof HTMLElement && node !== panel;
+        node = node.offsetParent
+      )
+        y += node.offsetTop
+      for (let node = el.parentElement; node; node = node.parentElement) {
+        y -= node.scrollTop
+        if (node === panel) break
+      }
+      offsets.push(y)
+      frame = requestAnimationFrame(measure)
+    }
+    measure()
+    return () => {
+      cancelAnimationFrame(frame)
+      return offsets
+    }
+  })
   await field.fill("Salt")
   await expect(
     page.getByRole("button", { name: "Oceanside", exact: true })
   ).toHaveCount(0)
-  // Scroll-linked drawer animations stay active for the lifetime of the panel.
-  const fieldTop = () =>
-    field.evaluate(async (el) => {
-      await new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve))
+  await expect
+    .poll(() =>
+      drawer.evaluate((el) =>
+        Math.abs(el.getBoundingClientRect().bottom - innerHeight)
       )
-      const drawer = el.closest("[role=dialog]")!
-      await Promise.allSettled(
-        drawer
-          .getAnimations()
-          .filter((a) => a.timeline === document.timeline)
-          .map((a) => a.finished)
-      )
-      return el.getBoundingClientRect().top
-    })
-  const top = await fieldTop()
+    )
+    .toBeLessThan(0.5)
+  const top = () => field.evaluate((el) => el.getBoundingClientRect().top)
+  const settled = await top()
   await field.fill("No match")
   await expect(
     page.getByRole("button", { name: "Clear filters" })
   ).toBeVisible()
-  expect(await fieldTop()).toBeCloseTo(top, 0)
+  expect(await top()).toBeCloseTo(settled, 0)
+  await field.clear()
+  await expect(
+    page.getByRole("button", { name: "Oceanside", exact: true })
+  ).toBeVisible()
+  expect(await top()).toBeCloseTo(settled, 0)
+  const offsets = await samples.evaluate((stop) => stop())
+  expect(Math.max(...offsets) - Math.min(...offsets)).toBeLessThan(0.5)
+  await page.keyboard.press("Escape")
+  await expect(trigger).toBeFocused()
 })
 
 test("changing a filtered ticket keeps its details until dismissal", async ({

@@ -7,6 +7,7 @@ import s from "@/components/lab/page.module.css"
 import { ExampleActions } from "@/components/lab/example-tile"
 import { screens } from "@/components/lab/screens/catalog"
 import {
+  WorkspaceKeyboard,
   Settings,
   Files,
   Agent,
@@ -73,7 +74,7 @@ export default async function Screen(props: Props) {
   const index = screens.indexOf(screen)
   const next = screens[(index + 1) % screens.length]
   // These workspaces own their scroll areas. Editorial pages use the document.
-  const workspace = ["agent", "docs", "issues", "photos"].includes(name)
+  const workspace = screen.profile !== "Editorial"
   const View = views[name]
   const code = await readScreenSource(name)
 
@@ -105,11 +106,11 @@ export default async function Screen(props: Props) {
             />
             <span className="hidden min-[20rem]:inline">Screens</span>
           </Button>
-          <span className="ms-1 me-3 hidden items-baseline gap-2 border-s ps-3 md:flex">
+          <span className="ms-1 me-3 hidden min-w-0 items-center gap-2 border-s ps-3 md:flex">
             <span className="text-muted-foreground tabular-nums">
               {String(index + 1).padStart(2, "0")}
             </span>
-            {title}
+            <span className="truncate">{title}</span>
           </span>
         </div>
         <div className={s.referencePill}>
@@ -149,6 +150,7 @@ export default async function Screen(props: Props) {
           <div className="hidden sm:flex">
             <ThemeToggle />
           </div>
+          <span aria-hidden className="mx-1 hidden h-4 border-s sm:block" />
           <Tooltip>
             <TooltipTrigger
               render={
@@ -168,6 +170,7 @@ export default async function Screen(props: Props) {
           </Tooltip>
         </div>
       </nav>
+      {workspace && <WorkspaceKeyboard />}
       <View />
     </div>
   )

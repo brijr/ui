@@ -20,6 +20,7 @@ import { CopyButton } from "@/components/ui/copy-button"
 import { cn } from "@/lib/utils"
 
 import s from "./page.module.css"
+import { sectionId } from "./section"
 import { usePinned } from "./pin"
 import { usePressReady } from "./use-press-ready"
 
@@ -31,6 +32,7 @@ export function LabPageFrame({
   overview = false,
   title,
   command,
+  headings,
   lead,
   source,
   actions,
@@ -40,6 +42,7 @@ export function LabPageFrame({
   title: string
   /** The command that installs what the page shows. */
   command?: string
+  headings?: string[]
   lead?: React.ReactNode
   source?: React.ReactNode
   actions?: React.ReactNode
@@ -122,7 +125,9 @@ export function LabPageFrame({
         ) : null}
         {children}
       </div>
-      {!overview && <Contents pageRef={pageRef} />}
+      {headings && headings.length > 1 && (
+        <Contents pageRef={pageRef} headings={headings} />
+      )}
     </div>
   )
 }
@@ -147,54 +152,47 @@ function smoothNextScroll(event: React.MouseEvent) {
 /** Links to each section, with the one being read marked. */
 function Contents({
   pageRef,
+  headings,
 }: {
   pageRef: React.RefObject<HTMLDivElement | null>
+  headings: string[]
 }) {
-  const [sections, setSections] = React.useState<
-    { id: string; title: string }[]
-  >([])
-  const [current, setCurrent] = React.useState("")
+  const sections = headings.map((title) => ({ id: sectionId(title), title }))
+  const [current, setCurrent] = React.useState(sections[0].id)
   const pinned = usePinned()
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const root = pageRef.current
     if (!root) return
     let all: HTMLElement[] = []
 
     const read = () => {
       all = [...root.querySelectorAll<HTMLElement>("section[id]")]
-      setSections(
-        all.map((section) => ({
-          id: section.id,
-          title: section.querySelector("h2")?.textContent ?? "",
-        }))
-      )
       mark()
     }
 
     function mark() {
+      if (!all.length) return
       const end =
+        window.scrollY > 0 &&
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2
+          document.documentElement.scrollHeight - 2
       const passed = all.filter(
         (section) => section.getBoundingClientRect().top < 160
       )
       setCurrent((end ? all.at(-1) : (passed.at(-1) ?? all[0]))?.id ?? "")
     }
 
-    const frame = requestAnimationFrame(read)
+    read()
     // Sections can arrive after the frame, as each page streams in.
     const observer = new MutationObserver(read)
     observer.observe(root, { childList: true })
     window.addEventListener("scroll", mark, { passive: true })
     return () => {
-      cancelAnimationFrame(frame)
       observer.disconnect()
       window.removeEventListener("scroll", mark)
     }
-  }, [pageRef])
-
-  if (sections.length < 2) return null
+  }, [pageRef, headings])
 
   return (
     <nav aria-label="On this page" className={s.contents}>

@@ -102,7 +102,7 @@
 }
 
 @media (min-width: 1280px) {
-  /* Reserve the outline track before its links arrive. */
+  /* Keep a common reading width even on pages with a single section. */
   .columns:not(.overview) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 11rem;
@@ -136,7 +136,11 @@
 
 /* Keep the last row and keyboard focus clear of the floating controls. */
 html:has(.screen) {
-  --reference-clearance: calc(4.75rem + env(safe-area-inset-bottom));
+  --reference-inset: 1rem;
+  --reference-height: 2.5rem;
+  --reference-clearance: calc(
+    var(--reference-height) + 2 * var(--reference-inset) + env(safe-area-inset-bottom)
+  );
   scroll-padding-bottom: var(--reference-clearance);
 }
 
@@ -157,15 +161,21 @@ html:has(.workspace) {
 }
 
 .referenceBar {
-  --inset: 1rem;
+  --inset: var(--reference-inset);
   bottom: calc(var(--inset) + env(safe-area-inset-bottom));
   left: calc(var(--inset) + env(safe-area-inset-left));
   right: calc(var(--inset) + env(safe-area-inset-right));
 }
 
-@media (width < 40rem) {
-  .referenceBar {
-    --inset: 0.75rem;
+@media (width < 40rem), (height < 42rem) {
+  html:has(.screen) {
+    --reference-inset: 0.75rem;
+  }
+}
+
+@media (height < 30rem) {
+  html:has(.screen) {
+    --reference-inset: 0.5rem;
   }
 }
 
@@ -176,12 +186,13 @@ html:has(.workspace) {
   z-index: -1;
   inset: auto 0 0;
   height: calc(var(--reference-clearance) + 1rem);
-  background: linear-gradient(transparent, var(--background) 92%);
+  background: linear-gradient(transparent, var(--background) 96%);
 }
 
 .referencePill {
   pointer-events: auto;
   display: flex;
+  min-width: 0;
   align-items: center;
   padding: 0.25rem;
   border-radius: 9999px;
@@ -190,12 +201,20 @@ html:has(.workspace) {
   box-shadow: var(--elevation-popup);
 }
 
+.referencePill:last-child {
+  flex-shrink: 0;
+}
+
 .referencePill :global(.ui-action) {
   border-radius: 9999px;
   corner-shape: round;
 }
 
 @media (pointer: coarse) {
+  html:has(.screen) {
+    --reference-height: 3.25rem;
+  }
+
   .referencePill :global(.ui-action) {
     min-width: 2.75rem;
     min-height: 2.75rem;

@@ -84,6 +84,14 @@ The first frame should already answer how much room each part needs. Give media 
 
 Load the page cold with fonts, images and JavaScript delayed. Compare the same headings and controls before and after each arrives, including the last section below the fold. Check the width where a column first appears. Repeat with a touch pointer. Check actual ink as well as the declared font family. Then press the control and check its neighbors through success, failure and retry. A zero layout shift score alone misses movement after input and outside the viewport.
 
+### Decide what scrolls
+
+On an editorial page the document scrolls. In a workspace, size the frame to the dynamic viewport. Reserve the safe area and the full height of the floating controls, including both insets, before laying out the work. A wheel gesture at the end of a list should leave the header and adjacent panels where they were. At the narrow breakpoint, let stacked sections share a scroll area.
+
+Test a wide, short window as well as a phone. Compress outer space first, then header padding. Preserve the type scale, 44px touch targets and a usable slice of the conversation. Let the panel scroll to the composer if both no longer fit. Tab to the last action and check its whole focus ring above the controls.
+
+Remember a reading position or unsent note by chapter or issue ID while the screen is open. A new item starts at the top. Returning restores its place. When a drawer becomes a column, dismiss the drawer and return focus to the corresponding control. When stepping through photos, reveal the selected thumbnail without moving focus from the button.
+
 ## Type
 
 The kit uses Inter Regular. The body uses `tracking-ui` (−0.02em). Let each text size set its own tracking. A 12px timestamp needs more air between letters than a 36px headline. Use `tracking-tight` (−0.035em) on titles and `tracking-tighter` (−0.05em) on large display lines. Code keeps its natural spacing. The [type specimen](/screens#typography) shows each setting with a copy action. Preserve the host’s typeface in existing products and check the fit before transferring these values.

@@ -1,10 +1,11 @@
 import { expect, test, type Page } from "@playwright/test"
+import { observeDemo, waitForDemo } from "./demo-ready"
+
+test.beforeEach(async ({ page }) => observeDemo(page))
 
 async function openDemo(page: Page, lab: string) {
   await page.goto("/lab/" + lab)
-  // The lab builds its section links in an effect. Wait for hydration before
-  // measuring a specific interaction, especially on a cold deployment.
-  await expect(page.locator('nav[aria-label="On this page"]')).toBeAttached()
+  await waitForDemo(page)
   await page.evaluate(async () => {
     await document.fonts.ready
   })

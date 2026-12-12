@@ -392,6 +392,29 @@ export default function Issues() {
   const current = inspecting
     ? selected
     : (rows.find((i) => i === selected) ?? rows[0])
+  const queue = React.useRef<HTMLDivElement>(null)
+  const panel = React.useRef<HTMLElement>(null)
+  const offsets = React.useRef(new Map<string, number>())
+  const activeId = current?.id
+  React.useEffect(() => {
+    if (!inspecting) return
+    const desktop = matchMedia("(min-width: 48rem)")
+    function showInspector() {
+      if (desktop.matches) inspect(false)
+    }
+    desktop.addEventListener("change", showInspector)
+    return () => desktop.removeEventListener("change", showInspector)
+  }, [inspecting])
+  React.useLayoutEffect(() => {
+    if (!activeId || !panel.current?.clientHeight) return
+    panel.current.scrollTop = offsets.current.get(activeId) ?? 0
+  }, [activeId])
+  const previousOrder = React.useRef(order)
+  React.useLayoutEffect(() => {
+    if (previousOrder.current === order) return
+    previousOrder.current = order
+    document.getElementById("row-" + id)?.scrollIntoView({ block: "nearest" })
+  }, [id, order])
   function reset() {
     filter("All issues")
     assign("All agents")
@@ -424,7 +447,7 @@ export default function Issues() {
     })
   )
   const details = (
-    <AutoHeight>
+    <AutoHeight key={activeId}>
       {current && (
         <div className="grid min-w-0 gap-5 p-5">
           <div>
@@ -562,7 +585,7 @@ export default function Issues() {
   )
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b p-4">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b p-4 [@media(height<42rem)]:py-2">
         <div className="flex items-center gap-2">
           <Layers3Icon className="size-5" />
           <span className="hidden sm:inline">Relay &nbsp; /</span>
@@ -592,6 +615,7 @@ export default function Issues() {
                 ...seed(209 + issues.length, patch.title, 3, 0, 1, patch.body),
                 ...patch,
               }
+              if (queue.current) queue.current.scrollTop = 0
               setIssues([issue, ...issues])
               reset()
               sort("Newest")
@@ -679,7 +703,10 @@ export default function Issues() {
                 {rows.length} issues
               </span>
             </div>
-            <div className="relative overscroll-contain [@media(height>=28rem)]:overflow-y-auto">
+            <div
+              ref={queue}
+              className="relative overscroll-contain [@media(height>=28rem)]:overflow-y-auto"
+            >
               <AutoHeight>
                 <div className="divide-y">
                   {rows.map((issue) => {
@@ -733,12 +760,17 @@ export default function Issues() {
             </div>
           </div>
           <aside
+            ref={panel}
+            onScroll={(event) => {
+              if (activeId && event.currentTarget.clientHeight)
+                offsets.current.set(activeId, event.currentTarget.scrollTop)
+            }}
             aria-label="Issue details"
             className="relative hidden min-w-0 overflow-y-auto overscroll-contain md:col-span-5 md:block"
           >
             {details}
           </aside>
-          <Drawer open={inspecting} onOpenChange={inspect}>
+          <Drawer driver="pointer" open={inspecting} onOpenChange={inspect}>
             <DrawerContent
               className="h-dvh"
               initialFocus="content"

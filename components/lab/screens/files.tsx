@@ -89,7 +89,7 @@ export default function Files() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 text-sm sm:px-6 sm:py-12">
+    <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-8 text-sm sm:px-6 sm:py-12 [@media(height<50rem)]:gap-4 [@media(height<50rem)]:py-4">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <FolderOpenIcon
@@ -111,7 +111,7 @@ export default function Files() {
       </header>
       <div
         ref={listboxResultsRef}
-        className="grid items-start gap-6 md:grid-cols-5 md:gap-8"
+        className="grid shrink-0 items-start gap-6 md:grid-cols-5 md:gap-8 [@media(height<42rem)]:gap-4"
       >
         <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
           <InputGroup>
@@ -134,7 +134,7 @@ export default function Files() {
                 activation="automatic"
                 value={file.name}
                 onValueChange={(value) => value && setSelection(value)}
-                className="max-h-64 md:max-h-none"
+                className="max-h-64 md:max-h-none md:[@media(height<42rem)]:max-h-64"
               >
                 {visible.map((item) => {
                   const url = `/lab/art/${item.name}-small.webp`

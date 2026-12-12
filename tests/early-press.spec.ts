@@ -1,4 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
+import { observeDemo, waitForDemo } from "./demo-ready"
+
+test.beforeEach(async ({ page }) => observeDemo(page))
 
 // Hold back the framework and the dynamically imported demo. The first
 // press must land on the real server HTML, before React can listen.
@@ -11,7 +14,7 @@ async function coldLoad(page: Page, name: string, press: () => Promise<void>) {
   try {
     await page.goto("/lab/" + name, { waitUntil: "commit" })
     await page.locator("main section").first().waitFor()
-    await expect(page.locator('nav[aria-label="On this page"]')).toHaveCount(0)
+    expect(await page.evaluate(() => window.demoReady)).toBeUndefined()
     await press()
   } finally {
     scripts.resolve()
@@ -73,7 +76,7 @@ test("Escape cancels a pending press before the demo loads", async ({
     await publish.click()
     await page.keyboard.press("Escape")
   })
-  await expect(page.locator('nav[aria-label="On this page"]')).toBeAttached()
+  await waitForDemo(page)
   await expect(page.getByRole("alertdialog")).toHaveCount(0)
   await publish.click()
   await expect(page.getByRole("alertdialog")).toBeVisible()
@@ -156,7 +159,7 @@ test("a stale press cannot open a dialog after a slow load", async ({
     await publish.click()
     await page.clock.fastForward(2100)
   })
-  await expect(page.locator('nav[aria-label="On this page"]')).toBeAttached()
+  await waitForDemo(page)
   await expect(page.getByRole("alertdialog")).toHaveCount(0)
   await publish.click()
   await expect(page.getByRole("alertdialog")).toBeVisible()
@@ -170,3 +173,48 @@ test("mobile search returns focus to the trigger", async ({ page }) => {
   await page.keyboard.press("Escape")
   await expect(search).toBeFocused()
 })
+
+for (const [platform, chord] of [
+  ["MacIntel", "⌘K"],
+  ["Win32", "Ctrl+K"],
+]) {
+  test(
+    "the sidebar shows " +
+      chord +
+      " and the complete outline from the first paint",
+    async ({ page }) => {
+      await page.setViewportSize({ width: 1300, height: 819 })
+      await page.addInitScript(
+        (value) => Object.defineProperty(navigator, "platform", { value }),
+        platform
+      )
+      await page.goto("/lab/checkbox")
+      await waitForDemo(page)
+      const key = page.locator('nav[aria-label="Lab pages"] kbd').first()
+      const outline = page.getByRole("navigation", { name: "On this page" })
+      const read = async () => ({
+        shortcut: await key.innerText(),
+        headings: await outline.getByRole("link").allTextContents(),
+        current: await outline.locator('[aria-current="location"]').innerText(),
+      })
+      const hydrated = await read()
+      expect(hydrated.shortcut).toBe(chord)
+      expect(hydrated.headings).toContain("aria-invalid")
+      expect(hydrated.current).toBe("Example")
+      const scripts = Promise.withResolvers<void>()
+      await page.route("**/*", async (route) => {
+        if (route.request().resourceType() === "script") await scripts.promise
+        await route.continue()
+      })
+      try {
+        await page.reload({ waitUntil: "commit" })
+        await expect(outline).toBeVisible()
+        expect(await read()).toEqual(hydrated)
+      } finally {
+        scripts.resolve()
+      }
+      await waitForDemo(page)
+      expect(await read()).toEqual(hydrated)
+    }
+  )
+}

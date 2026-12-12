@@ -370,20 +370,35 @@ export default function Docs() {
   )
   const page = pages.find((p) => p.id === hash) ?? pages[0]
   const index = pages.indexOf(page)
-  const header = React.useRef<HTMLElement>(null)
+  const viewport = React.useRef<HTMLDivElement>(null)
+  const column = React.useRef<HTMLDivElement>(null)
   const title = React.useRef<HTMLHeadingElement>(null)
+  const positions = React.useRef(new Map<string, number>())
+  const previous = React.useRef(page.id)
   React.useLayoutEffect(() => {
-    const heading = title.current
-    const top = header.current?.getBoundingClientRect().bottom ?? 0
-    if (!heading || heading.getBoundingClientRect().top >= top) return
-    heading.focus({ preventScroll: true })
-    heading.scrollIntoView({
-      block: "start",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    })
+    if (previous.current === page.id) return
+    previous.current = page.id
+    const pane = matchMedia("(min-width: 64rem)").matches
+      ? column.current
+      : viewport.current
+    if (!pane) return
+    // Keep the reader's place in each chapter without scrolling the playground.
+    pane.scrollTop = positions.current.get(page.id) ?? 0
+    const target = pane.scrollTop ? column.current : title.current
+    target?.focus({ preventScroll: true })
   }, [page.id])
+  function remember(event: React.UIEvent<HTMLDivElement>) {
+    positions.current.set(page.id, event.currentTarget.scrollTop)
+  }
+  React.useEffect(() => {
+    if (!browsing) return
+    const desktop = matchMedia("(min-width: 48rem)")
+    function moveSearch() {
+      if (desktop.matches) browse(false)
+    }
+    desktop.addEventListener("change", moveSearch)
+    return () => desktop.removeEventListener("change", moveSearch)
+  }, [browsing])
   const matches = pages.filter((p) =>
     (p.title + " " + p.description)
       .toLowerCase()
@@ -407,10 +422,10 @@ export default function Docs() {
     document.addEventListener("keydown", key)
     return () => document.removeEventListener("keydown", key)
   }, [])
-  const chapters = (
+  const chapters = (inDrawer = false) => (
     <nav aria-label="Chapters" className="min-w-0 p-4">
       <Input
-        ref={input}
+        ref={inDrawer ? undefined : input}
         type="search"
         value={query}
         onValueChange={search}
@@ -458,10 +473,7 @@ export default function Docs() {
   )
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
-      <header
-        ref={header}
-        className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-5 py-4"
-      >
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-5 py-4 [@media(height<42rem)]:py-2">
         <div className="flex items-center gap-2 text-lg tracking-tight">
           <svg
             width="26"
@@ -498,12 +510,16 @@ export default function Docs() {
           </Button>
         </div>
       </header>
-      <div className="relative grid min-h-0 flex-1 overflow-y-auto overscroll-contain md:grid-cols-12 lg:grid-rows-1 lg:overflow-visible">
+      <div
+        ref={viewport}
+        onScroll={remember}
+        className="relative grid min-h-0 flex-1 overflow-y-auto overscroll-contain md:grid-cols-12 lg:grid-rows-1 lg:overflow-visible"
+      >
         <div className="hidden border-e md:col-span-3 md:block lg:overflow-y-auto lg:overscroll-contain xl:col-span-2">
-          {chapters}
+          {chapters()}
         </div>
         <div className="flex items-center justify-between gap-3 border-b px-4 py-3 md:hidden">
-          <Drawer open={browsing} onOpenChange={browse}>
+          <Drawer driver="pointer" open={browsing} onOpenChange={browse}>
             <DrawerTrigger render={<Button size="sm" variant="outline" />}>
               <BookOpenIcon data-icon="inline-start" />
               Chapters
@@ -512,12 +528,15 @@ export default function Docs() {
               className="h-dvh"
               showCloseButton
               initialFocus="content"
+              finalFocus={() =>
+                matchMedia("(min-width: 48rem)").matches ? input.current : null
+              }
             >
               <DrawerHeader>
                 <DrawerTitle>Chapters</DrawerTitle>
               </DrawerHeader>
               <DrawerBody>
-                <div className="-mx-4">{chapters}</div>
+                <div className="-mx-4">{chapters(true)}</div>
               </DrawerBody>
             </DrawerContent>
           </Drawer>
@@ -538,12 +557,17 @@ export default function Docs() {
           </Button>
         </div>
         <div
+          ref={column}
+          onScroll={remember}
           role="region"
           aria-label="Chapter"
           tabIndex={0}
           className="min-w-0 outline-none focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 md:col-span-9 lg:col-span-6 lg:overflow-y-auto lg:overscroll-contain xl:col-span-7"
         >
-          <article className="mx-auto max-w-2xl px-5 py-5 sm:px-8">
+          <article
+            key={page.id}
+            className="mx-auto max-w-2xl px-5 py-5 sm:px-8"
+          >
             <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
               {page.group}
               <ChevronRightIcon className="size-3 rtl:rotate-180" />

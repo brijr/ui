@@ -1,9 +1,12 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { observeDemo, waitForDemo } from "./demo-ready"
+
+test.beforeEach(async ({ page }) => observeDemo(page))
 
 async function open(page: Page, path: string) {
   await page.goto(path)
   if (path.startsWith("/lab/")) {
-    await expect(page.locator('nav[aria-label="On this page"]')).toBeAttached()
+    await waitForDemo(page)
   }
   await page.evaluate(async () => {
     await document.fonts.ready

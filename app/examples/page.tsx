@@ -40,6 +40,7 @@ export default function Page() {
     <LabPage
       href="/examples"
       title="Examples"
+      headings={exampleGroups.map((group) => group.title)}
       lead="Try a working example, then copy its source and connect your data."
     >
       {exampleGroups.map(({ title, columns }) => (

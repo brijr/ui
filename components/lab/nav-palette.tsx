@@ -97,7 +97,10 @@ export function LabNavSearch() {
       <SearchIcon data-icon="inline-start" />
       <span className="font-normal text-muted-foreground">Search</span>
       {shortcut ? (
-        <DialogShortcut render={<Kbd className="ms-auto min-w-12" />} />
+        <DialogShortcut render={<Kbd className="ms-auto min-w-12" dir="ltr" />}>
+          <span className="hidden [[data-apple]_&]:inline">⌘K</span>
+          <span className="[[data-apple]_&]:hidden">Ctrl+K</span>
+        </DialogShortcut>
       ) : null}
     </DialogTrigger>
   )

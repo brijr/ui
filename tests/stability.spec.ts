@@ -39,7 +39,7 @@ async function geometry(page: Page) {
       requestAnimationFrame(() => requestAnimationFrame(done))
     )
     const anchors = document.querySelectorAll(
-      "main, main h1, main section[id], main article > figure, main [data-slot=marquee], main [data-slot=select-value], main [data-slot=token-input-host]"
+      "[data-slot=dialog-shortcut], main nav[aria-label='On this page'] a, main, main h1, main section[id], main article > figure, main [data-slot=marquee], main [data-slot=select-value], main [data-slot=token-input-host]"
     )
     return {
       scroll: [scrollX, scrollY],
@@ -110,6 +110,25 @@ for (const width of [1280, 390]) {
               })
             }
             const first = await geometry(page)
+            if (
+              width === 1280 &&
+              (path.startsWith("/lab/") || path === "/examples")
+            ) {
+              const { sections, links } = await page.evaluate(() => ({
+                sections: Array.from(
+                  document.querySelectorAll("main section[id]"),
+                  (section) => [
+                    "#" + section.id,
+                    section.querySelector("h2")?.textContent,
+                  ]
+                ),
+                links: Array.from(
+                  document.querySelectorAll('nav[aria-label="On this page"] a'),
+                  (link) => [link.getAttribute("href"), link.textContent]
+                ),
+              }))
+              expect(links, path).toEqual(sections.length > 1 ? sections : [])
+            }
             media.resolve()
             if (browserName === "chromium")
               await page.evaluate(async () => {

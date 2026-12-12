@@ -1,7 +1,7 @@
 import s from "./page.module.css"
 
 /** "With icon" becomes "with-icon", for links to a section. */
-function sectionId(title: string) {
+export function sectionId(title: string) {
   return title.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")
 }
 

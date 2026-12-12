@@ -114,6 +114,7 @@ export function LabPage({
   href,
   title,
   command,
+  headings,
   lead,
   pin = false,
   source,
@@ -122,6 +123,7 @@ export function LabPage({
   href: string
   title: string
   command?: string
+  headings?: string[]
   lead?: React.ReactNode
   /** Shows the button that holds the page's popups open. */
   pin?: boolean
@@ -136,6 +138,7 @@ export function LabPage({
       overview={href === "/"}
       title={title}
       command={command}
+      headings={headings}
       lead={lead}
       source={
         source ? (

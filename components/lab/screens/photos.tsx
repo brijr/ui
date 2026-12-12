@@ -530,8 +530,26 @@ export default function Photos() {
     visible.find((p) => p.src === selected) ??
     visible[0] ??
     photos.find((p) => p.src === selected)!
-  const edit = draft ?? current.history[current.index]
   const index = visible.indexOf(current)
+  const rail = React.useRef<HTMLDivElement>(null)
+  React.useLayoutEffect(() => {
+    const strip = rail.current
+    if (!strip?.clientWidth) return
+    const active = strip.querySelector<HTMLElement>(
+      "button[aria-pressed=true][aria-label]"
+    )
+    if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" })
+  }, [current.src, index])
+  React.useEffect(() => {
+    if (!browsing) return
+    const desktop = matchMedia("(min-width: 48rem)")
+    function moveLibrary() {
+      if (desktop.matches) browse(false)
+    }
+    desktop.addEventListener("change", moveLibrary)
+    return () => desktop.removeEventListener("change", moveLibrary)
+  }, [browsing])
+  const edit = draft ?? current.history[current.index]
   const proof = useProof({
     source: current.src,
     original: current.original,
@@ -727,9 +745,9 @@ export default function Photos() {
   )
   return (
     <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-3 py-3 md:p-4">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-3 py-3 md:p-4 [@media(height<42rem)]:py-2">
         <div className="md:hidden">
-          <Drawer open={browsing} onOpenChange={browse}>
+          <Drawer driver="pointer" open={browsing} onOpenChange={browse}>
             <DrawerTrigger render={<Button size="sm" variant="outline" />}>
               <ApertureIcon data-icon="inline-start" />
               Library
@@ -738,6 +756,13 @@ export default function Photos() {
               className="h-dvh"
               showCloseButton
               initialFocus="content"
+              finalFocus={() =>
+                rail.current?.clientWidth
+                  ? rail.current.querySelector<HTMLInputElement>(
+                      "input[type=search]"
+                    )
+                  : null
+              }
             >
               <DrawerHeader>
                 <DrawerTitle>Photo library</DrawerTitle>
@@ -787,7 +812,10 @@ export default function Photos() {
         )}
       </AutoHeight>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:flex-row lg:overflow-visible">
-        <div className="hidden min-w-0 md:flex md:shrink-0 md:flex-col lg:flex-row lg:overflow-y-auto lg:overscroll-contain">
+        <div
+          ref={rail}
+          className="hidden min-w-0 md:flex md:shrink-0 md:flex-col lg:flex-row lg:overflow-y-auto lg:overscroll-contain"
+        >
           {collection}
         </div>
         <div className="flex min-w-0 flex-1 flex-col md:flex-row">

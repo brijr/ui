@@ -84,14 +84,14 @@ export default function Agent() {
   }
 
   return (
-    <div className="mx-auto flex h-144 min-h-0 w-full max-w-2xl flex-1 flex-col">
-      <header className="mx-4 flex items-center justify-between gap-3 border-b py-5">
+    <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col overflow-y-auto overscroll-contain">
+      <header className="mx-4 flex items-center justify-between gap-3 border-b py-5 [@media(height<42rem)]:py-2">
         <h1 className="text-lg tracking-tight">Studio notebook</h1>
         <span className="text-xs text-muted-foreground">
           {notes.length} local files
         </span>
       </header>
-      <Conversation controller={controller}>
+      <Conversation controller={controller} className="min-h-28">
         <ConversationContent>
           {turns.map(({ prompt, results }, index) => {
             const summary = results
@@ -219,7 +219,7 @@ export default function Agent() {
           })}
         </ConversationContent>
       </Conversation>
-      <div className="px-4 pt-2 pb-6">
+      <div className="px-4 pt-2 pb-6 [@media(height<42rem)]:pb-2">
         <PromptInput
           value={draft}
           onValueChange={setDraft}
