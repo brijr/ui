@@ -46,6 +46,8 @@ The shared choice is proportion. At a 1440px viewport, bridger.to gives a name a
 
 **Check the composition without branding.** Cover the name and logo. Point to the object, its current state and the next action. If all three answers come from the headline, show a real example or the effect of the action. If an accent competes with that evidence, take it away. A favorite belongs beside the selection, a total beneath the amounts and a copy action beside the exact content it copies.
 
+**Check what someone can edit.** Fill a field and step back. If it could be mistaken for read-only text, bring the label closer and compare a single contrasting writing surface. Keep a boundary when it explains which changes need saving. Test this independently of family resemblance. See [five worked decisions](https://github.com/brijr/ui/blob/main/skills/brijr-ui/references/judgment.md) for the exceptions.
+
 ### Set the width by content
 
 Try the [layout study](/screens#layout) and copy the responsive grid. Place the grid inside the host's page gutters. With a 1344px canvas and 24px gutters between columns, six columns give text a maximum width of 660px.
@@ -116,6 +118,7 @@ Start with 16px page gutters, grow to 24px or 32px when room allows. Share one s
 - Center a single-line control on its label. Align a leading glyph with the first line of multiline text. Keep actions in a stable end column as names wrap.
 - Use Lucide, typically 16px alongside 14px text and 14px alongside compact metadata. Follow the host icon map. Use the same glyph for the same action across screens. Set `data-icon="inline-start"` or `inline-end` inside Button. Mirror directional chevrons in RTL.
 - Align visible ink. Inspect the first letter beside the icon and the last digit beside the next row. Use the kit's inset and icon sizing before considering a correction to a shared part.
+- The base radius is 7px at the default root size. Buttons and toggles use a continuous curve approximating [Figma’s 60% iOS setting](https://help.figma.com/hc/en-us/articles/360050986854-Adjust-corner-radius-and-smoothing) where supported. Keep the circular fallback, focus ring and shadow visible. Pills and circles retain round ends.
 - Use the existing radius steps. For nested rounded surfaces, choose the inner radius closest to the outer radius minus its inset, down to zero. Crop media at the parent edge when flush.
 - Let long names wrap or expose the full value in a detail view. Keep extensions visible when they distinguish files. Reserve image aspect ratios and action widths during loading.
 - On touch, keep at least 44px per target including hit areas. Check adjacent rows and icon pairs for overlap. Reflow secondary columns into details or a local scroll region before the page overflows.
