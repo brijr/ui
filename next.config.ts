@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       "./registry.json",
       "./components.json",
       "./components/ui/**/*",
+      "./components/lab/screens/*.tsx",
       "./lib/**/*",
       "./hooks/**/*",
       "./lint/**/*",

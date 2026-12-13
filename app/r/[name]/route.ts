@@ -1,3 +1,5 @@
+import { screens } from "@/components/lab/screens/catalog"
+import { screenBlock } from "@/app/screens/source"
 import {
   loadRegistry,
   loadRegistryItem,
@@ -57,9 +59,16 @@ export async function GET(
       return Response.json(
         {
           ...registry,
-          items: registry.items?.map((item) =>
-            withLocalDependencies(item, origin)
-          ),
+          items: [
+            ...(registry.items ?? []).map((item) =>
+              withLocalDependencies(item, origin)
+            ),
+            ...(await Promise.all(
+              screens.map(async (screen) =>
+                withLocalDependencies(await screenBlock(screen, false), origin)
+              )
+            )),
+          ],
         },
         { headers: cached }
       )
@@ -73,6 +82,12 @@ export async function GET(
   }
 
   try {
+    const screen = screens.find((s) => "screen-" + s.name === itemName)
+    if (screen)
+      return Response.json(
+        withLocalDependencies(await screenBlock(screen), origin),
+        { headers: cached }
+      )
     const item = await loadRegistryItem(itemName)
     return Response.json(withLocalDependencies(item, origin), {
       headers: cached,

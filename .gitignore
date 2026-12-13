@@ -37,3 +37,4 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 /public/snippets/
+/public/screen-assets/

@@ -41,6 +41,26 @@ UI SDK keeps its behavior rules in a cascade layer named `ui-sdk`. Put this on t
 @import "@ui-sdk/core/layer.css";
 ```
 
+### Install a screen
+
+After setup, open [Screens](https://ui.bridger.to/screens), choose a reference and open **Code**. Copy **Install screen** and run it from the project root. For example, to install the invoice table in a project configured with `@brijr`:
+
+```bash
+npx shadcn@latest add @brijr/screen-records
+```
+
+```tsx
+import Records from "@/components/screens/records"
+
+export default function Page() {
+  return <Records />
+}
+```
+
+Each `@brijr/screen-<name>` block installs an editable component and its dependencies through the HTTP registry. It leaves your routes alone. Eight screens use sample artwork. Their full command includes a second step with curl and tar to extract original media under `public/brijr/<name>`. Keep existing images on subsequent installs by running only the shadcn step. To use your own media, replace the paths instead. Archives contain images only. The installed kit landing page links back to the public docs.
+
+Workspaces fill the viewport. When embedding one in an existing shell, give its outer container the available height and keep panel scrolling inside. Editorial pages use document scroll. The examples use local state and sample data. Wire up storage and application actions before using them in production.
+
 ### Check a composition
 
 Run ESLint on the page and the global stylesheet. For a Vite app where the installer placed the config under `src`, run `npx eslint --config src/eslint.config.mjs src/App.tsx src/index.css` from the project root. A starter's lint script may run another tool.
@@ -51,7 +71,7 @@ Check the TypeScript versions supported by the installed `@typescript-eslint/par
 
 Read [DESIGN.md](./DESIGN.md) for typography, spacing, alignment, density and interaction standards. The lab and new installs use Inter Regular. UI text is 14/17, section headings are 16/19 and titles are 18/21. The [type specimen](http://localhost:3000/screens#typography) includes copyable classes. Existing Manrope installs can keep using `font-manrope`.
 
-The [ten reference screens](./components/lab/screens) run at [/screens](http://localhost:3000/screens) during development. Open **Details** to see why the layout works and which interaction to test. Use **Code** for the source and component install command. On desktop, choose a plate with the arrow keys. On phones, tap any preview to open it. The lab menu lists pages, screens and the sections on the current page. Copy its file directly from the gallery or fetch plain TSX at `/screens/<name>/source`. The [layout study](http://localhost:3000/screens#layout) shows how reading, media and canvas widths change across breakpoints. Preview edits, generated briefs and downloads run locally. Replace the sample data and any `/lab/art/` paths when copying. Use same-origin images for both editors so the canvas can export a JPEG.
+The [ten reference screens](./components/lab/screens) run at [/screens](http://localhost:3000/screens) during development. Open **Details** to see why the layout works and which interaction to test. Use **Code** for the install command, import and original lab source. On desktop, choose a plate with the arrow keys. On phones, tap any preview to open it. The lab menu lists pages, screens and the sections on the current page. Copy its file directly from the gallery or fetch plain TSX at `/screens/<name>/source`. The [layout study](http://localhost:3000/screens#layout) shows how reading, media and canvas widths change across breakpoints. Preview edits, generated briefs and downloads run locally. Replace the sample data and any `/lab/art/` paths when copying. Use same-origin images for both editors so the canvas can export a JPEG.
 
 The [photo library](http://localhost:3000/screens/photos) keeps imports and edits in memory. Export before reloading. The [issue tracker](http://localhost:3000/screens/issues) produces a brief or JSON for handoff. Assignment stays local. The [kit landing page](http://localhost:3000/screens/kit) pairs each control with its install command. The [Relay docs](http://localhost:3000/screens/docs) include a downloadable TypeScript example and a deterministic playground that runs without a model.
 
@@ -65,7 +85,9 @@ From another project, use `bunx skills add brijr/ui --skill brijr-ui` once the s
 
 Point an agent at [https://ui.bridger.to/llms.txt](https://ui.bridger.to/llms.txt) (also served at `https://ui.bridger.to` when requested with `Accept: text/markdown` or `Accept: text/plain`). It covers install commands, tokens, closed variant sets, Radix-to-UI-SDK differences, and the live component catalog.
 
-Use [composition.json](https://ui.bridger.to/composition.json) to choose parts for a task. Start with the matching rule’s `when`, `do` and `avoid`. Find a recipe whose `parts` include the chosen controls and open its `source`. Each component lists the items to `install`, direct registry `dependencies`, imports in the showcase (`demoParts`) and page section IDs. Chat is a composition, so use its install list directly.
+Use [composition.json](https://ui.bridger.to/composition.json) to choose parts for a task. In `recipes`, filter by `kind: "screen"`. Compare `decision.when` to the task, then check `boundary` and the alternative named in `instead`. Read `compose` and `narrow`, run the full `command` and import the default export from `module`. Try `check` against the reference, then run `decision.verify` against the adaptation. Component `choices` link to rule IDs and `screens` lists direct uses.
+
+Start with the matching rule’s `when`, `do` and `avoid`. Find a recipe whose `parts` include the chosen controls and open its `source`. Each component lists the items to `install`, direct registry `dependencies`, imports in the showcase (`demoParts`) and page section IDs. Chat is a composition, so use its install list directly.
 
 The code icon on each component page opens a picker with the lead example, state comparisons and individual patterns. Copy the installation command and standalone TSX separately. The same data is available at each component’s `snippets` URL, such as [Sheet](https://ui.bridger.to/snippets/sheet.json). The command assumes an initialized kit. Examples using Next.js, theme providers, Markdown or sample art include setup notes.
 
@@ -291,7 +313,7 @@ The Kit checks workflow runs on pull requests and can be dispatched manually. It
 
 - `bun run test:zoom` applies real 200% tab zoom to a temporary Chromium profile and checks all lab pages.
 - `bun run test:ui tests/reliability.spec.ts` exercises long multilingual labels, empty and large values, keyboard focus, forced colors, announcement timing, clipboard recovery and automated WCAG checks on default main content. Test with a screen reader separately.
-- `bun run test:install` creates temporary Next.js and Vite projects, runs shadcn init and add, checks the types and renders a production build of each. It follows the documented manual layer import and checks dependency resolution before adding every component. It compiles all standalone snippets in the Next.js host. The zoom and installation scripts target the public registry when TEST_BASE_URL is unset.
+- `bun run test:install` creates temporary Next.js and Vite projects, installs the ten screens and their media, checks both viewport widths and exercises a primary interaction in each, runs shadcn init and add, checks the types and renders a production build of each. It follows the documented manual layer import and checks dependency resolution before adding every component. It compiles all standalone snippets in the Next.js host. The zoom and installation scripts target the public registry when TEST_BASE_URL is unset.
 
 Run `bun run test:ui tests/performance.spec.ts --browser all` to check gallery requests, deferred image downloads, export retries, document size and source integrity. See [the performance audit](PERFORMANCE.md) for measured production results and how to repeat them.
 

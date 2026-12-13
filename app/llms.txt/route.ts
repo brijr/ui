@@ -1,5 +1,6 @@
 import { loadRegistry } from "shadcn/registry"
 
+import { decisions } from "@/components/lab/screens/decisions"
 import { screens } from "@/components/lab/screens/catalog"
 
 export const dynamic = "force-static"
@@ -29,14 +30,17 @@ Read the [composition index](${SITE_URL}/composition.json) to choose parts. Matc
 
 Read [the design guide](${SITE_URL}/DESIGN.md) for type, density, spacing and optical alignment. Install the agent skill with \`bunx skills add brijr/ui --skill brijr-ui\`. Inspect local components and the host theme before adding parts. Start with the object being edited or the values being compared. Give an edit a generous preview. Align comparisons on a common edge and move secondary details under their owner on small screens. Compose existing controls first. Build new kit parts in components/ui using the docs in node_modules/@ui-sdk/react/docs/.
 
-[Full-width references](${SITE_URL}/screens) include working interactions, source and a Details view with design decisions. Source links serve plain TSX. Replace sample data and /lab/art/ paths in your project. Keep interface controls outside Prose. For mixed-width pages see the [layout study](${SITE_URL}/screens#layout). Reading, wide media and full canvas span 6/8/12 columns from 1280px, 8/10/12 from 768px and the full width below.
+[Full-width references](${SITE_URL}/screens) include working interactions, source and a Details view with design decisions. For each screen, compare decision.when and decision.boundary in composition.json. The decision.instead field points to a nearby alternative by name. Use decision.compose and decision.narrow to adapt the layout, then run decision.verify. Each component’s choices point to rule IDs. Its screens list names only direct uses.
 
-${screens.map(({ name, title, profile, note, details }) => `- [${title}](${SITE_URL}/screens/${name}) (${profile}). ${note} [Source](${SITE_URL}/screens/${name}/source)\n${details.map(([label, text]) => `  - **${label}** — ${text}`).join("\n")}`).join("\n")}
+In a project initialized with @brijr, use the screen recipe’s full command at the project root. It adds the React file and its dependencies. Where assets are listed, the same command uses curl and tar to put local sample media under public/brijr/<name> without overwriting existing images. Import the default export from the recipe’s module and mount it directly. Workspaces own a full viewport. Editorial pages use document scroll. Source links show the lab original with /lab/ paths. Replace the sample content and wire real persistence before shipping. Keep interface controls outside Prose. For mixed-width pages see the [layout study](${SITE_URL}/screens#layout). Reading, wide media and full canvas span 6/8/12 columns from 1280px, 8/10/12 from 768px and the full width below.
+
+${screens.map(({ name, title, profile, note, details }) => `- [${title}](${SITE_URL}/screens/${name}) (${profile}). ${decisions[name].when} ${note} [Source](${SITE_URL}/screens/${name}/source)\n${details.map(([label, text]) => `  - **${label}** — ${text}`).join("\n")}`).join("\n")}
 
 ## Building a working example
 
 Fetch https://ui.bridger.to/snippets/{name}.json for standalone TSX from a component page. Each record has a title, code and the parts to install with @brijr/. Start with Example. Change sample assets and destinations. For a toast mount OverlayHost once, and for next-themes use a ThemeProvider. Next image and link imports need Next.js. Markdown examples use react-markdown and remark-gfm.
 
+- Use a Listbox for one preview controlled by arrow keys. Keep the row label and metadata readable on a selected background. Keep buttons outside options. Persist notes by ID. If the last result leaves, move focus to a surviving action. For batch work use Table and Checkbox. Derive totals, confirmation text and the committed set from the same visible IDs. Check cancellation, sorting, empty results and recovery at phone width.
 - Give kit parts their built-in appearance. Put padding, gaps and type styles on plain layout elements. A multi-line list trigger can use Button variant="ghost" with a full-width inner span for the row layout. Use a grid inside SheetBody for spacing. Leave FieldDescription unstyled. Use named Tailwind scales and grid-cols-2 or flex layouts. Bracketed values such as sm:grid-cols-[1fr_auto] fail the installed lint config. Run it before handing off.
 - For a side editor, set side on Sheet or Drawer. A SheetTrigger can render a Button. Put SheetTitle and SheetDescription in SheetHeader. Use SheetContent initialFocus="content" to avoid opening a phone keyboard immediately. SheetBody scrolls. A SheetClose rendering a Button can commit a synchronous change in onClick. Leave the triggering row mounted to restore focus. For async saves, control open and close only after success. Keep drafts keyed by record ID above the sheet.
 - For two or three options that benefit from visible explanations use RadioGroup. Use Select for compact repeated choices. Wrap a named Input or Textarea in Field and use onValueChange for the string.

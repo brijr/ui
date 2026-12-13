@@ -1,3 +1,4 @@
+import { checkScreens } from "./check-screens.mjs"
 import { chromium, expect } from "@playwright/test"
 import { createServer } from "node:net"
 import { setTimeout as pause } from "node:timers/promises"
@@ -109,6 +110,46 @@ try {
   write(css, '@import "@ui-sdk/core/layer.css";\n' + read(css))
   // Check dependency closure before adding the rest could hide a missing item.
   run("bun", "run", "tsc", "--noEmit")
+  const manifest = await (await fetch(site + "/composition.json")).json()
+  const screens = manifest.recipes.filter((r) => r.kind === "screen")
+  assert.equal(
+    screens.length,
+    index.items.filter((i) => i.type === "registry:block").length
+  )
+  assert(screens.length)
+  run(cli, "add", ...screens.map((s) => s.item), "-y", "-o")
+  for (const { name, assets } of screens) {
+    assert(
+      existsSync(join(cwd, prefix + "components/screens/" + name + ".tsx")),
+      name
+    )
+    if (!assets) continue
+    mkdirSync(join(cwd, assets.directory), { recursive: true })
+    const archive = await fetch(site + new URL(assets.bundle).pathname)
+    assert(archive.ok, name)
+    const data = Buffer.from(await archive.arrayBuffer())
+    const entries = execFileSync("tar", ["-tf", "-"], {
+      input: data,
+      encoding: "utf8",
+    })
+      .trim()
+      .split("\n")
+    assert.deepEqual(entries, assets.files)
+    execFileSync("tar", ["-xk", "-C", assets.directory], { cwd, input: data })
+    for (const file of entries) {
+      const folder =
+        file.endsWith("-light.webp") || file.endsWith("-dark.webp")
+          ? "screens"
+          : "art"
+      assert(
+        readFileSync(join(cwd, assets.directory, file)).equals(
+          readFileSync(join("public/lab", folder, file))
+        ),
+        file
+      )
+    }
+  }
+  run("bun", "run", "tsc", "--noEmit")
   run(cli, "add", ...names.map((n) => "@brijr/" + n), "-y", "-o")
   for (const name of names)
     assert(existsSync(join(cwd, ui + name + ".tsx")), name)
@@ -116,7 +157,14 @@ try {
   const demo = `"use client"
 import {Button} from "@/components/ui/button"
 import {Dialog,DialogContent,DialogTrigger,DialogTitle} from "@/components/ui/dialog"
+import {useState,useEffect} from "react"
+${screens.map((s, i) => "import View" + i + ' from "' + s.module + '"').join("\n")}
+const views: Record<string, React.ComponentType> = {${screens.map((s, i) => JSON.stringify(s.name) + ":View" + i).join(",")}}
 export default function Demo(){
+  const [screen,setScreen] = useState("")
+  useEffect(()=>setScreen(new URLSearchParams(location.search).get("screen") ?? ""),[])
+  const View = views[screen]
+  if (View) return <View/>
   return <Dialog>
     <DialogTrigger render={<Button/>}>Edit</DialogTrigger>
     <DialogContent><DialogTitle>Account</DialogTitle></DialogContent>
@@ -132,7 +180,7 @@ export default function Demo(){
   } else {
     write(
       "index.html",
-      '<html lang="en"><body><main id="app"></main><script type="module" src="/src/main.tsx"></script></body></html>'
+      '<html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><main id="app"></main><script type="module" src="/src/main.tsx"></script></body></html>'
     )
     write(
       "src/main.tsx",
@@ -185,6 +233,7 @@ export default function Demo(){
       await page.keyboard.press("Escape")
       await expect(dialog).toBeHidden()
       await expect(trigger).toBeFocused()
+      await checkScreens(page, url, screens)
       assert.deepEqual(errors, [])
     } finally {
       await browser.close()
@@ -201,7 +250,6 @@ export default function Demo(){
     // Host integrations are separate from the kit's registry dependencies.
     run("bun", "add", "react-markdown", "remark-gfm", "next-themes")
     mkdirSync(join(cwd, "samples"))
-    const manifest = await (await fetch(site + "/composition.json")).json()
     let count = 0
     for (const { name, snippets } of manifest.components) {
       const response = await fetch(

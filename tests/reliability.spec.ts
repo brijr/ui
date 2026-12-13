@@ -212,3 +212,32 @@ test("large prices, missing amounts and bidirectional filenames stay usable", as
   await expect(item).toHaveCount(0)
   await expectNoOverflow(page)
 })
+
+test("listbox metadata follows selection on a tinted row", async ({ page }) => {
+  await page.addInitScript({ content: axe.source })
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme })
+    await visit(page, "listbox")
+    await page
+      .getByRole("button", { name: /^States/ })
+      .first()
+      .click()
+    const choices = page.getByRole("listbox", { name: "Recorded clips" })
+    const options = choices.getByRole("option")
+    for (const i of [0, 1]) {
+      await options.nth(i).click()
+      await expect(options.nth(i)).toHaveAttribute("aria-selected", "true")
+      const result = await choices.evaluate(async (el) => {
+        const report = await (
+          window as typeof window & { axe: typeof axe }
+        ).axe.run(el, {
+          runOnly: ["color-contrast"],
+        })
+        return report.violations.map((violation) =>
+          violation.nodes.map((node) => node.failureSummary)
+        )
+      })
+      expect(result).toEqual([])
+    }
+  }
+})

@@ -6,8 +6,8 @@
   "packageManager": "bun@1.4.2",
   "scripts": {
     "snippets": "node scripts/snippets.mjs",
-    "dev": "node scripts/snippets.mjs && next dev",
-    "build": "node scripts/snippets.mjs && next build",
+    "dev": "node scripts/screen-assets.mjs && node scripts/snippets.mjs && next dev",
+    "build": "node scripts/screen-assets.mjs && node scripts/snippets.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",

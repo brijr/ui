@@ -1,3 +1,4 @@
+import { screenInstall } from "@/components/lab/screens/install"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
@@ -146,7 +147,13 @@ export default async function Screen(props: Props) {
               </DialogBody>
             </DialogContent>
           </Dialog>
-          <ExampleActions name={name} title={title} code={code} inToolbar />
+          <ExampleActions
+            name={name}
+            title={title}
+            code={code}
+            install={screenInstall(name)}
+            inToolbar
+          />
           <div className="hidden sm:flex">
             <ThemeToggle />
           </div>

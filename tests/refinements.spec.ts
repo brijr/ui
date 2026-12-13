@@ -19,6 +19,22 @@ test("agent guidance resolves to the same pages and parts as the lab", async ({
     const item = components[i]
     expect(item.page).toBe("https://ui.bridger.to/lab/" + entry.name)
     expect(item.purpose).toBeTruthy()
+    expect(item.choices.length).toBeGreaterThan(0)
+    for (const id of item.choices)
+      expect(rules).toContainEqual(
+        expect.objectContaining({
+          id,
+          use: expect.arrayContaining([entry.name]),
+        })
+      )
+    for (const slug of item.screens)
+      expect(recipes).toContainEqual(
+        expect.objectContaining({
+          name: slug,
+          kind: "screen",
+          parts: expect.arrayContaining([entry.name]),
+        })
+      )
     expect(item.sections[0]).toBe("example")
     expect(item.install).toEqual(
       (entry.parts ?? [entry.name]).map((n) => "@brijr/" + n)
@@ -37,7 +53,9 @@ test("agent guidance resolves to the same pages and parts as the lab", async ({
     expect(recipe.parts.length).toBeGreaterThan(0)
     for (const part of recipe.parts) expect(known.has(part), part).toBe(true)
   }
-  expect(rules.length).toBeGreaterThan(0)
+  expect(new Set(rules.map((r: { id: string }) => r.id)).size).toBe(
+    rules.length
+  )
   for (const rule of rules) {
     expect(rule.when && rule.do && rule.avoid).toBeTruthy()
     for (const part of rule.use) expect(known.has(part), part).toBe(true)
@@ -176,4 +194,77 @@ test.describe("narrow touch layouts", () => {
     await page.setViewportSize({ width: 320, height: 690 })
     await expect(composer).toHaveValue("Show overdue invoices")
   })
+})
+
+test("screen decisions resolve to portable registry blocks", async ({
+  request,
+}) => {
+  const { recipes } = await (await request.get("/composition.json")).json()
+  const index = await (await request.get("/r/registry.json")).json()
+  const names = screens.map((s) => s.name)
+  const blocks = index.items.filter(
+    (i: { type: string }) => i.type === "registry:block"
+  )
+  expect(blocks).toHaveLength(names.length)
+  for (const name of names) {
+    const recipe = recipes.find(
+      (r: { kind: string; name: string }) =>
+        r.kind === "screen" && r.name === name
+    )
+    const { decision } = recipe
+    expect(names).toContain(decision.instead)
+    expect(decision.instead).not.toBe(name)
+    for (const key of ["when", "boundary", "compose", "narrow", "verify"])
+      expect(decision[key]).toBeTruthy()
+    const response = await request.get(new URL(recipe.registry).pathname)
+    expect(response.ok()).toBe(true)
+    const block = await response.json()
+    expect(blocks).toContainEqual(
+      expect.objectContaining({ name: block.name, meta: block.meta })
+    )
+    expect(block.meta.command).toEqual(recipe.command)
+    expect(block.files[0].target).toBe("@components/screens/" + name + ".tsx")
+    expect(block.files[0].content).not.toMatch(
+      /["'`][/]lab[/]|@[/]components[/]lab/
+    )
+    expect(
+      block.registryDependencies.map((url: string) => new URL(url).pathname)
+    ).toEqual(recipe.parts.map((part: string) => "/r/" + part + ".json"))
+    expect(recipe.command).toContain("@brijr/screen-" + name)
+    if (recipe.assets) expect(recipe.command).toContain(recipe.assets.bundle)
+  }
+})
+
+test("screen install command is readable on a phone", async ({
+  page,
+  context,
+  request,
+  browserName,
+}) => {
+  if (browserName === "chromium")
+    await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto("/screens/photos")
+  await page
+    .getByRole("button", { name: "Show the code for Photo library" })
+    .click()
+  const dialog = page.getByRole("dialog")
+  const command = dialog.locator("pre code").first()
+  await expect(command).toContainText("@brijr/screen-photos")
+  await expect(command).toContainText("/screen-assets/photos.tar")
+  const usage = 'import Screen from "@/components/screens/photos"'
+  await expect(dialog.locator("pre code").nth(1)).toHaveText(usage)
+  if (browserName === "chromium") {
+    const block = await (await request.get("/r/screen-photos.json")).json()
+    for (const [name, text] of [
+      ["Copy install command", block.meta.command],
+      ["Copy import", usage],
+    ]) {
+      await dialog.getByRole("button", { name, exact: true }).click()
+      await expect
+        .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+        .toBe(text)
+    }
+  }
+  expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
 })

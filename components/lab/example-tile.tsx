@@ -1,8 +1,11 @@
+import type { screenInstall } from "./screens/install"
 import { createHash } from "node:crypto"
 import { Button } from "@/components/ui/button"
 import {
   CodeBlock,
   CodeBlockContent,
+  CodeBlockCopy,
+  CodeBlockTitle,
   CodeBlockHeader,
 } from "@/components/ui/code-block"
 import { CopyButton } from "@/components/ui/copy-button"
@@ -32,7 +35,7 @@ function Highlighted({ code, lang }: { code: string; lang: "tsx" | "bash" }) {
   // Each token sets --l and --d; this picks the theme's.
   return (
     <span
-      className="*:text-(--l) dark:*:text-(--d)"
+      className="*:text-(--l) max-sm:text-xs dark:*:text-(--d)"
       dangerouslySetInnerHTML={{ __html: highlight(code, lang) }}
     />
   )
@@ -65,6 +68,7 @@ export function ExampleTile({
 
 export function ExampleActions({
   inToolbar = false,
+  install,
   name,
   title,
   code,
@@ -73,8 +77,10 @@ export function ExampleActions({
   title: string
   code: string
   inToolbar?: boolean
+  install?: ReturnType<typeof screenInstall>
 }) {
-  const command = addCommand(code)
+  const command = install?.command ?? addCommand(code)
+  const usage = install && `import Screen from "${install.module}"`
   // Pin the optional markup to this exact build, even across deployments.
   const digest = createHash("sha256")
     .update(highlight(code, "tsx"))
@@ -97,22 +103,41 @@ export function ExampleActions({
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
             <DialogDescription>
-              Add the components it uses, then copy the file.{" "}
-              {code.includes("/lab/art/")
-                ? "Replace /lab/art/ paths with your own images."
-                : null}
+              {install
+                ? install.assets
+                  ? "Run from your @brijr project root to add the screen and its sample images."
+                  : "Run from your @brijr project root to add the screen and its components."
+                : "Add the components it uses, then copy the file."}
             </DialogDescription>
           </DialogHeader>
           <div className="flex min-w-0 flex-col gap-3">
-            <CodeBlock code={command} language="bash">
-              <CodeBlockHeader />
+            <CodeBlock
+              code={command}
+              language="bash"
+              filename={install ? "Install screen" : undefined}
+            >
+              <CodeBlockHeader>
+                <CodeBlockTitle />
+                <CodeBlockCopy label="Copy install command" />
+              </CodeBlockHeader>
               <CodeBlockContent wrap>
                 <Highlighted code={command} lang="bash" />
               </CodeBlockContent>
             </CodeBlock>
+            {usage && (
+              <CodeBlock code={usage} filename="Import" language="tsx">
+                <CodeBlockHeader>
+                  <CodeBlockTitle />
+                  <CodeBlockCopy label="Copy import" />
+                </CodeBlockHeader>
+                <CodeBlockContent wrap>
+                  <Highlighted code={usage} lang="tsx" />
+                </CodeBlockContent>
+              </CodeBlock>
+            )}
             <CodeBlock
               code={code}
-              filename={`${name}.tsx`}
+              filename={install ? `Lab source · ${name}.tsx` : `${name}.tsx`}
               language="tsx"
               className="max-h-96"
             >

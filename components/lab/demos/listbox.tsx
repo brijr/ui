@@ -255,6 +255,26 @@ export default function ListboxDemo() {
           title="States"
           note="Tab in and use the arrow keys. In a single list selection follows focus. Touch options have a 44px minimum height."
         >
+          <Case label="Selection with metadata" className="w-56">
+            <Listbox defaultValue="latch" aria-label="Recorded clips">
+              <ListboxItem value="latch">
+                <span className="flex flex-col gap-1">
+                  Gate latch
+                  <span className="text-xs text-muted-foreground">
+                    Take 04 · 0:04
+                  </span>
+                </span>
+              </ListboxItem>
+              <ListboxItem value="gravel">
+                <span className="flex flex-col gap-1">
+                  Boots on gravel
+                  <span className="text-xs text-muted-foreground">
+                    Take 02 · 0:08
+                  </span>
+                </span>
+              </ListboxItem>
+            </Listbox>
+          </Case>
           <Case label="no value" className="w-56">
             <Listbox aria-label="Framework, no value">
               <Options />

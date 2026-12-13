@@ -12,6 +12,8 @@ Choose according to what the person is doing. Check local props before writing J
 | Act on an object | DropdownMenu | Command searches actions. A form belongs in a Popover or Dialog. |
 | Edit one record | Dialog | Sheet keeps context beside a larger inspector. Drawer suits a draggable mobile surface. |
 | Remove something | Undo via toast if reversible | AlertDialog for consequential changes that cannot be reversed. |
+| Inspect one item | Listbox | Use automatic selection for a fast preview. Put actions outside the options and key notes by ID. Check selected metadata contrast and focus after the last item leaves. |
+| Act on a batch | Table and Checkbox | Compute totals, confirmation text and committed changes from one visible set of IDs. Keep selections through sort and reset when the scope changes. |
 | Browse records | Table | Tree for hierarchy with arrow navigation. Use a plain list for independent links. |
 | Read generated content | Message inside Conversation | Supply text and status. Keep parsing in the app and let Message announce completion once. |
 | Publish long-form content | Prose | Keep controls and navigation outside the prose wrapper. |
