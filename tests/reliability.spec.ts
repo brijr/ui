@@ -222,6 +222,9 @@ test("listbox metadata follows selection on a tinted row", async ({ page }) => {
       .getByRole("button", { name: /^States/ })
       .first()
       .click()
+    // Axe composites text with every ancestor. Let the States panel finish
+    // its entrance so we measure the selected rows at their actual contrast.
+    await expect(page.locator("#states-body")).toHaveCSS("opacity", "1")
     const choices = page.getByRole("listbox", { name: "Recorded clips" })
     const options = choices.getByRole("option")
     for (const i of [0, 1]) {
