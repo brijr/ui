@@ -3,6 +3,14 @@ import axe from "axe-core"
 import { labEntries } from "../components/lab/entries"
 import { observeDemo, waitForDemo } from "./demo-ready"
 
+async function expectNoOverflow(page: Page) {
+  const overflow = await page.evaluate(() => {
+    const root = document.documentElement
+    return root.scrollWidth - root.clientWidth
+  })
+  expect(overflow).toBe(0)
+}
+
 test.beforeEach(async ({ page }) => observeDemo(page))
 async function visit(page: Page, name: string) {
   await page.goto("/lab/" + name, { waitUntil: "domcontentloaded" })
@@ -103,7 +111,8 @@ test("mixed scripts and unbroken tokens stay inside the phone viewport", async (
         )
         if (text) text.textContent = value
       }
-      return document.documentElement.scrollWidth - innerWidth
+      const root = document.documentElement
+      return root.scrollWidth - root.clientWidth
     })
     expect.soft(result, name).toBeLessThanOrEqual(0)
   }
@@ -150,9 +159,7 @@ test("halving the 1280 by 800 CSS viewport preserves the 200% zoom return path",
     await expect(modal).toHaveAccessibleDescription(/comments/)
     await page.keyboard.press("Escape")
     await expect(edit).toBeFocused()
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
-    ).toBe(640)
+    await expectNoOverflow(page)
   }
 })
 
@@ -189,9 +196,7 @@ test("large prices, missing amounts and bidirectional filenames stay usable", as
   await price.blur()
   // The price commits to the closest $50 step on blur.
   await expect(output).toContainText("3,000,000,000.00")
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    320
-  )
+  await expectNoOverflow(page)
   await visit(page, "file-input")
   await page.evaluate(() => (document.documentElement.dir = "rtl"))
   const name = "مراجعة-" + "الوثائق".repeat(12) + "-最終版.csv"
@@ -205,7 +210,5 @@ test("large prices, missing amounts and bidirectional filenames stay usable", as
   await expect(remove).toHaveAccessibleName(new RegExp(name))
   await remove.click()
   await expect(item).toHaveCount(0)
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
-    320
-  )
+  await expectNoOverflow(page)
 })

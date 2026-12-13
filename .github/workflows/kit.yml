@@ -35,9 +35,13 @@ jobs:
           trap 'kill "$server" || true' EXIT
           curl --fail --retry 12 --retry-connrefused --retry-delay 1 "$TEST_BASE_URL/composition.json" -o /dev/null
           bun run test:zoom
-          bun run test:visual --output=test-results/visual
-          bun run test:ui --output=test-results/ui
-          bun run test:install
+          # Match the overlay scrollbars used to capture the macOS baselines.
+          defaults write -g AppleShowScrollBars -string WhenScrolling
+          failed=0
+          bun run test:visual --output=test-results/visual || failed=1
+          bun run test:ui --output=test-results/ui || failed=1
+          bun run test:install || failed=1
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

@@ -54,9 +54,11 @@ try {
     await page.waitForFunction(() => window.ready)
     const dimensions = await page.evaluate(async () => {
       await document.fonts.ready
-      return [innerWidth, innerHeight, document.documentElement.scrollWidth]
+      // A classic scrollbar reserves part of the viewport for its gutter.
+      const { scrollWidth, clientWidth } = document.documentElement
+      return [innerWidth, innerHeight, scrollWidth - clientWidth]
     })
-    expect(dimensions, name).toEqual([640, 400, 640])
+    expect(dimensions, name).toEqual([640, 400, 0])
   }
   console.log(components.length, "pages fit at 200% browser zoom")
 } finally {
