@@ -1,3 +1,4 @@
+import { workflows } from "@/components/lab/screens/workflows"
 import { decisions } from "@/components/lab/screens/decisions"
 import { importedParts as imports } from "@/app/screens/source"
 import { screenInstall } from "@/components/lab/screens/install"
@@ -87,7 +88,15 @@ const rules = [
     when: "Inspect a collection or apply a batch action.",
     do: "Listbox changes one preview by arrow key. Use Tree for nested selection. Use Table with independent checkboxes for a batch. Define the select-all scope before adding Pagination.",
     avoid:
-      "Interactive controls inside an option, submitting filtered-out IDs or using row indices as keys.",
+      "Interactive controls inside an option, submitting hidden rows in a visible-only batch or using row indices as keys.",
+  },
+  {
+    id: "cart",
+    use: ["table", "number-input", "ledger", "alert-dialog"],
+    when: "Edits belong to an order that spans searches.",
+    do: "Key quantities by ID. Filter the view only. Name hidden lines beside the total and use every nonzero line for review, submission and receipt. Cancel back to the intact filter and quantities.",
+    avoid:
+      "Clearing edits on sort or quietly charging for items absent from the review.",
   },
   {
     id: "filter",
@@ -338,5 +347,6 @@ export async function GET() {
     components,
     recipes,
     rules,
+    workflows,
   })
 }

@@ -1,0 +1,187 @@
+import { expect } from "@playwright/test"
+
+// These accessible names and example values belong to the first cohort.
+// For new implementations, adapt the controls without changing the outcomes.
+export async function exercise(id, page, check) {
+  const role = (role, name) => page.getByRole(role, { name, exact: true })
+  const button = (name) => role("button", name)
+  const field = (name) => role("textbox", name)
+  const select = (name) => role("radio", name).click()
+  const main = page.getByRole("main")
+  await expect(main).toBeVisible()
+  await check("start")
+
+  switch (id) {
+    case "dispatch": {
+      await expect(main).toContainText("3 of 6 spots filled")
+      await select(/^Short shifts/)
+      await expect(role("article", "Harbor shift")).toHaveCount(0)
+      const ridge = button("Assign volunteers to Ridge")
+      await ridge.click()
+      await expect(button("Assign Maya Chen to Ridge")).toHaveCount(0)
+      await button("Assign Dev Patel to Ridge").click()
+      await expect(role("article", "Ridge shift")).toHaveCount(0)
+      await expect(main).toContainText("4 of 6 spots filled")
+      const undo = button("Undo change to Ridge")
+      await check("filled", undo)
+      await button("Assign volunteers to Grove").click()
+      await expect(button("Assign Nora Hill to Grove")).toBeVisible()
+      await expect(button("Assign Dev Patel to Grove")).toHaveCount(0)
+      await undo.press("Enter")
+      await expect(main).toContainText("3 of 6 spots filled")
+      await check("restored", ridge)
+      await select("All shifts")
+      await button("Manage Harbor shift").click()
+      await button("Remove Maya Chen from Harbor").click()
+      await expect(main).toContainText("2 of 6 spots filled")
+      await ridge.click()
+      await expect(button("Assign Maya Chen to Ridge")).toBeVisible()
+      await check("available")
+      break
+    }
+    case "permits": {
+      const email = field("Email address")
+      const review = button("Review application")
+      await field("Stall name").fill("June Press")
+      await email.fill("wrong")
+      await select(/^Weekend/)
+      await review.click()
+      await expect(email).toBeVisible()
+      expect(
+        await email.evaluate((el) => el.matches(":invalid,[aria-invalid=true]"))
+      ).toBe(true)
+      await check("invalid", email)
+      await email.fill("test@example.com")
+      await review.click()
+      await expect(main).toContainText("$65")
+      await button("Edit details").click()
+      await expect(email).toHaveValue("test@example.com")
+      await expect(field("Stall name")).toHaveValue("June Press")
+      await expect(role("radio", /^Weekend/)).toBeChecked()
+      await review.click()
+      await button("Submit application").click()
+      const pending = button(/Submitting/)
+      await expect(pending).toBeDisabled()
+      await expect(button("Edit details")).toBeDisabled()
+      await page.keyboard.press("Enter")
+      const retry = button("Retry submission")
+      await expect(retry).toBeEnabled()
+      await expect(main).toContainText("test@example.com")
+      await check("failed", retry)
+      await retry.click()
+      const receipt = role("heading", "Application receipt")
+      await expect(receipt).toBeVisible()
+      await expect(main).toContainText("June Press")
+      await expect(main).toContainText("$65")
+      await check("receipt", receipt)
+      await button("Start a new application").click()
+      await expect(email).toHaveValue("")
+      await expect(field("Stall name")).toHaveValue("")
+      break
+    }
+    case "proofs": {
+      const name = field("Product name")
+      const grams = field("Net weight in grams")
+      const save = button("Save Mist label")
+      await name.fill("First light")
+      await grams.fill("0")
+      await expect(save).toBeDisabled()
+      await expect(page.getByText(/greater than 0/)).toBeVisible()
+      await check("invalid")
+      await grams.fill("75")
+      await select(/^Moss/)
+      await field("Tasting note").fill("Pine and citrus")
+      await select(/^Mist/)
+      await expect(name).toHaveValue("First light")
+      await expect(grams).toHaveValue("75")
+      await button("Compare saved and draft labels").click()
+      await expect(role("figure", "Saved label for Mist")).toContainText("50 g")
+      await expect(role("figure", "Draft label for Mist")).toContainText("75 g")
+      await check("compare")
+      await save.click()
+      await expect(role("figure", "Saved label for Mist")).toContainText(
+        "First light"
+      )
+      await select(/^Moss/)
+      const note = field("Tasting note")
+      await expect(note).toHaveValue("Pine and citrus")
+      const discard = button("Discard changes to Moss")
+      await discard.click()
+      await button("Keep editing").click()
+      await expect(note).toHaveValue("Pine and citrus")
+      await check("kept", discard)
+      await discard.click()
+      await button("Discard changes").click()
+      await expect(note).not.toHaveValue("Pine and citrus")
+      await expect(discard).toBeDisabled()
+      await check("discarded")
+      break
+    }
+    case "session": {
+      const search = role("searchbox", "Search chapters")
+      await search.fill("volcano")
+      await button("Clear search").click()
+      await expect(search).toHaveValue("")
+      await check("cleared", search)
+      const draft = field("Observation for Dunes")
+      await draft.fill("Wind from the east")
+      const done = role("checkbox", /Dunes/)
+      await done.click()
+      await button(/Next unfinished.*Marsh/).click()
+      const marsh = field("Observation for Marsh")
+      await expect(marsh).toHaveValue("")
+      await check("next", role("heading", "Marsh"))
+      await marsh.fill("Reeds")
+      await button(/^Dunes/).click()
+      await expect(done).toBeChecked()
+      await expect(draft).toHaveValue("Wind from the east")
+      await expect(page.getByRole("status")).toContainText(/1 of 3/)
+      await search.fill("marsh")
+      await expect(button(/^Dunes/)).toHaveCount(0)
+      await button("Marsh").click()
+      await expect(marsh).toHaveValue("Reeds")
+      await check("returned")
+      break
+    }
+    case "stock": {
+      await button("Increase Paper quantity").click()
+      await button("Increase Paper quantity").click()
+      await button("Increase Ink quantity").click()
+      await button("Sort by price, low to high").click()
+      await expect(page.getByRole("rowheader").first()).toContainText("Tape")
+      await expect(field("Paper quantity")).toHaveValue("2")
+      await field("Filter supplies by name").fill("Ink")
+      await expect(field("Paper quantity")).toHaveCount(0)
+      await expect(main).toContainText("Paper × 2")
+      await expect(main).toContainText("$59.00")
+      await check("filtered")
+      const review = button("Review order")
+      await review.click()
+      const dialog = page.getByRole("alertdialog")
+      const lines = async (area) => {
+        for (const text of [
+          "Paper",
+          "Ink",
+          "2 × $12.00",
+          "1 × $35.00",
+          "$59.00",
+        ])
+          await expect(area).toContainText(text)
+      }
+      await lines(dialog)
+      await check("confirm")
+      await page.keyboard.press("Escape")
+      await expect(dialog).toBeHidden()
+      await check("cancelled", review)
+      await review.click()
+      await button("Place order").click()
+      const receipt = role("heading", "Order receipt")
+      await expect(receipt).toBeVisible()
+      await lines(main)
+      await check("receipt", receipt)
+      break
+    }
+    default:
+      throw Error("Unknown brief " + id)
+  }
+}

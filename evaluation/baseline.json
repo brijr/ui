@@ -1,0 +1,55 @@
+{
+  "site": "https://ui.bridger.to",
+  "briefs": "b53f356f7d347224781cc1d28730a94cf6b73d3aa14a6a44301057472e1ebea6",
+  "browser": "160.0.8195.19",
+  "dependencies": "eae6b61026382eeab43e85e713a336c4f10f22d2f805db9308e4008075cca8b1",
+  "kit": "bc28f772bd00d04485655e021e92f78f8ac8ee735efb74f3da4795803817c575",
+  "typeErrors": 0,
+  "tasks": {
+    "dispatch": {
+      "sha256": "4fcfbb701240b7ee174d4a8fcd7056b998fb8a1b75d71fd9573effeb0da8fe51",
+      "lint": 0,
+      "completed": 4,
+      "states": 16,
+      "failures": 8,
+      "axeNodes": 0,
+      "review": 0
+    },
+    "permits": {
+      "sha256": "a987f830d0ea8a6a9eea85b47d443c97aec042acf40adb3ddf52e0c52cd56653",
+      "lint": 0,
+      "completed": 4,
+      "states": 16,
+      "failures": 0,
+      "axeNodes": 0,
+      "review": 0
+    },
+    "proofs": {
+      "sha256": "687c981d932d0eb5f7767f9ce40bce39fa2d4dbbbb88464fa2f96251210da88c",
+      "lint": 0,
+      "completed": 4,
+      "states": 20,
+      "failures": 10,
+      "axeNodes": 0,
+      "review": 0
+    },
+    "session": {
+      "sha256": "47d12fa5d2b5e1785e2013a3a84f3db94a0161471e99a58f4da4462da490ae2d",
+      "lint": 24,
+      "completed": 4,
+      "states": 16,
+      "failures": 0,
+      "axeNodes": 0,
+      "review": 0
+    },
+    "stock": {
+      "sha256": "06e39f9288663287dafde58f2418aeba06df2c31c040d6baad9cb68b5ca9c00c",
+      "lint": 8,
+      "completed": 4,
+      "states": 20,
+      "failures": 0,
+      "axeNodes": 0,
+      "review": 0
+    }
+  }
+}

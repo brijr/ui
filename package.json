@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test:ui": "playwright test",
     "test:zoom": "node scripts/zoom.mjs",
+    "test:agents": "node evaluation/run.mjs",
     "test:install": "node scripts/consumer.mjs next && node scripts/consumer.mjs vite",
     "test:visual": "playwright test --config visual/playwright.config.ts",
     "registry:build": "shadcn build",

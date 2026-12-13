@@ -22,6 +22,22 @@ When working on a different product, look for its own equivalent. For a file bro
 
 Keep the part someone is watching still. In the photo library, reserve the proof area before decoding the image. Let the thumbnails scroll independently and keep the last proof visible until the next one is ready. A search result count can change without moving the search field. When a change must move the next section, put the changing content and its trailing gap inside a mounted AutoHeight.
 
+## Design the change as carefully as the resting view
+
+Sketch the same region immediately before and after its most consequential action. Keep the control, the thing it affects and the consequence close together. The workflows in [the composition index](/composition.json) connect these decisions to working screens.
+
+| Change | What stays | Where attention goes |
+| --- | --- | --- |
+| Filter or sort | Keep the query and sort controls mounted. Store edits by ID above the rows. | Keep focus in search as counts change. Clear a failed search back into that field. |
+| Complete a row | Keep Undo and status outside the collapsing region. Animate the rows and trailing gap together. | Focus the next useful control or Undo when the row leaves. Undo restores the row and its focus. |
+| Submit a step | Keep one button and reserve its pending width. Guard repeated Enter and clicks. | Focus the first invalid field. Show a persistent failure beside Retry. On success focus the receipt heading. Clear only for a new entry. |
+| Switch objects | Save and discard affect only the active draft. Keep the proof mounted. | Compare on demand. Cancel returns to its trigger. After navigation, focus the new heading. |
+| Lose a column | Keep one instance of the editor and retain its state. Give a long label and its count room before sharing spare width. | Keep the first edit reachable. Collapse secondary controls first. Restore focus to a visible equivalent when a drawer closes. |
+
+**Decide what a filter owns.** “Select visible” applies to the rows in view. Clear that selection when the scope changes. An order persists across filters. Show the hidden lines beside the total, review every nonzero quantity and use the same snapshot for the receipt. A quick check is to add two items, hide one, cancel review and sort. Both quantities and the total should survive.
+
+**Keep the controls quiet.** A label may have its own lettering and illustration. Keep its editor on the Inter scale. Use currentColor or theme tokens in inline artwork. A table already supplies its gutters. Align figures inside the cells and move secondary facts under the name on phones. One rule between records is usually enough. Remove nested frames that mark the same boundary twice.
+
 ## What to borrow from the sites
 
 Use the relationship between the elements as the reference. Keep the host’s fonts and colors.

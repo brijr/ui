@@ -28,6 +28,12 @@ In the brijr/ui source repository, register the item and its dependencies in the
 
 For a component page in `components/lab/demos`, start with one working `<Demo title="Example" preview="card">`. Use `plain` for a standalone control, `wide` for a larger composition and `paper` for wide content that needs a solid surface. Keep the most useful comparisons visible with `layout="compare"` or `StateTable`. Use `resettable` only when remounting the samples restores their state. Put supporting examples in `Pattern` rows inside `<Demo title="Patterns" layout="patterns">`. Keep Demo titles literal for the server-rendered outline. Preserve old section links with `anchor` on a preview or `id` on a pattern. Check the default and Compact views on a phone.
 
+## Rehearse the change
+
+Match each region to a workflow in /composition.json. Read its screen and rules, then run its verify step. Keep review and editing in one column for a short transaction. Give a proof the wider column, with comparison on demand. A reader needs a stable measure and compact navigation. Keep custom type inside the artifact and use theme colors for inline art. Use InputGroup for an attached search icon. Let metadata inherit the selected control’s foreground. Check it again on hover and keyboard focus. Align values in a plain inner element without overriding cell padding.
+
+Choose the scope before filtering. Clear visible-only selections on a scope change. For orders keep quantities by ID, name hidden lines near the total and confirm the entire cart. Never drop a draft when changing columns. Rehearse the last row leaving, Undo, a failed submit, retry, and cancellation by keyboard. Focus the surviving action, restored row, first invalid field or new heading as appropriate. Check both label insets on a touch screen with a count beside the longest choice.
+
 ## Compose the screen
 
 Give each page one main task. Put a working example before the comparison grid when the component benefits from context. Keep labels close to controls, align comparable states in columns and give independent sections more space. Reserve rules for rows that need a boundary. On a narrow screen, keep the primary action visible and put related secondary actions together in a named drawer. Test the return path, including Escape, focus and direct links into collapsed sections.

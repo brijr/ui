@@ -279,6 +279,16 @@ export default function SegmentedControlDemo() {
           title="Overflow"
           note="A row too long for its container scrolls, and clips at its edges."
         >
+          <Case label="count">
+            <SegmentedControl aria-label="Shift filter" defaultValue="all">
+              <SegmentedControlItem value="all">
+                All shifts
+              </SegmentedControlItem>
+              <SegmentedControlItem value="short">
+                Short shifts <span className="tabular-nums">2</span>
+              </SegmentedControlItem>
+            </SegmentedControl>
+          </Case>
           <Case label="long labels · narrow" className="w-64">
             <SegmentedControl aria-label="Billing period" defaultValue="year">
               <SegmentedControlItem value="month">

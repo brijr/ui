@@ -1,3 +1,4 @@
+import { workflows } from "@/components/lab/screens/workflows"
 import { loadRegistry } from "shadcn/registry"
 
 import { decisions } from "@/components/lab/screens/decisions"
@@ -36,12 +37,18 @@ In a project initialized with @brijr, use the screen recipe’s full command at 
 
 ${screens.map(({ name, title, profile, note, details }) => `- [${title}](${SITE_URL}/screens/${name}) (${profile}). ${decisions[name].when} ${note} [Source](${SITE_URL}/screens/${name}/source)\n${details.map(([label, text]) => `  - **${label}** — ${text}`).join("\n")}`).join("\n")}
 
+## Choose a workflow
+
+Start with the action that changes the work. The workflows in composition.json link these decisions to rules and screen recipes. Combine them by region. Keep the same state owner when columns collapse.
+
+${workflows.map(({ task, layout, verify }) => `- **${task}** — ${layout} ${verify}`).join("\n")}
+
 ## Building a working example
 
 Fetch https://ui.bridger.to/snippets/{name}.json for standalone TSX from a component page. Each record has a title, code and the parts to install with @brijr/. Start with Example. Change sample assets and destinations. For a toast mount OverlayHost once, and for next-themes use a ThemeProvider. Next image and link imports need Next.js. Markdown examples use react-markdown and remark-gfm.
 
-- Use a Listbox for one preview controlled by arrow keys. Keep the row label and metadata readable on a selected background. Keep buttons outside options. Persist notes by ID. If the last result leaves, move focus to a surviving action. For batch work use Table and Checkbox. Derive totals, confirmation text and the committed set from the same visible IDs. Check cancellation, sorting, empty results and recovery at phone width.
-- Give kit parts their built-in appearance. Put padding, gaps and type styles on plain layout elements. A multi-line list trigger can use Button variant="ghost" with a full-width inner span for the row layout. Use a grid inside SheetBody for spacing. Leave FieldDescription unstyled. Use named Tailwind scales and grid-cols-2 or flex layouts. Bracketed values such as sm:grid-cols-[1fr_auto] fail the installed lint config. Run it before handing off.
+- Use a Listbox for one preview controlled by arrow keys. Keep the row label and metadata readable on a selected background. Keep buttons outside options. Persist notes by ID. If the last result leaves, move focus to a surviving action. For a visible batch use Table and Checkbox. Derive totals, confirmation and committed IDs from the same selected visible rows. For a persistent cart follow the cart rule. Check cancellation, sorting, empty results and recovery at phone width.
+- Give kit parts their built-in appearance. Put padding, gaps and type styles on plain layout elements. A multi-line list trigger can use Button variant="ghost" with a full-width inner span for the row layout. Use a grid inside SheetBody for spacing. Leave FieldDescription and table cell padding alone. Align a plain inner div with text-end tabular-nums. For a search icon use InputGroup with an addon. Keep illustration colors on theme tokens or currentColor. Use named Tailwind scales and grid-cols-2 or flex layouts. Bracketed values such as sm:grid-cols-[1fr_auto] fail the installed lint config. Run it before handing off.
 - For a side editor, set side on Sheet or Drawer. A SheetTrigger can render a Button. Put SheetTitle and SheetDescription in SheetHeader. Use SheetContent initialFocus="content" to avoid opening a phone keyboard immediately. SheetBody scrolls. A SheetClose rendering a Button can commit a synchronous change in onClick. Leave the triggering row mounted to restore focus. For async saves, control open and close only after success. Keep drafts keyed by record ID above the sheet.
 - For two or three options that benefit from visible explanations use RadioGroup. Use Select for compact repeated choices. Wrap a named Input or Textarea in Field and use onValueChange for the string.
 - Button tracks a Promise from onClick. A form submitting via Enter owns its pending state. Guard repeated submits, reset pending in finally, preserve a failed draft and use the same button throughout.

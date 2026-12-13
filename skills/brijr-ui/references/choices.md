@@ -28,6 +28,8 @@ Choose according to what the person is doing. Check local props before writing J
 
 ## Two compositions to test
 
+**An order across filters.** Keep quantities by stable ID outside the filtered rows. List hidden nonzero lines at the total. Derive the confirmation and receipt from one snapshot. Cancel restores the original view, quantities and trigger focus. Use the visible selection behavior below only for an action scoped to the current results.
+
 **A selectable table.** Keep stable row IDs. Put a CheckboxGroup around Table with the visible IDs in `allValues` and the selected IDs in `value`. Give the header Checkbox `parent`, a name such as “Select visible payments” and no value. Give each row Checkbox its ID and an accessible name that identifies the record. Sort numeric amounts before formatting, keep the sort icon before the amount label and put `aria-sort` on TableHead. Leave cell padding to the kit. For an end-aligned column, use a plain `div` with `text-end tabular-nums` inside a cell. Match header and total to that edge. Keep selection while sorting. Clear it when a filter changes the row set. Test the mixed state, zero matches and a result of one.
 
 **An edit with a retry.** Use a controlled Dialog. Keep the header and footer outside DialogBody. Connect a footer action to the form with one ID from `useId()`.
