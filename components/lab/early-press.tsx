@@ -1,6 +1,12 @@
 // Opt in only to discrete actions in known lab examples. Never
 // simulate typing, drag gestures, navigation, form submissions or file picks.
 const targets = {
+  "/screens/settings": "[role=switch]",
+  "/screens/records": "[role=checkbox], [role=radio], th button",
+  "/screens/kit": "[role=radio], [role=switch]",
+  "/screens/files": "[role=radio]",
+  "/screens/product": "[role=radio]",
+  "/screens/issues": "button[id^=row-], [role=checkbox]",
   "/lab/accordion": "[data-slot=accordion-trigger]",
   "/lab/button": "#example button, #pending button",
   "/lab/checkbox": "[role=checkbox]",
@@ -30,12 +36,13 @@ const capture = `(() => {
   const script = document.currentScript
   const path = location.pathname
   const drawer = path === "/screens/docs" || path === "/screens/photos"
-  const settings = path === "/screens/settings"
-  if (path.startsWith("/screens/") && !drawer && !settings) return
+  const target = JSON.parse(script.dataset.targets)[path]
+  const screen = path.startsWith("/screens/") && target
+  if (path.startsWith("/screens/") && !drawer && !screen) return
   const demo = path.startsWith("/lab/")
-    ? [JSON.parse(script.dataset.targets)[path], "[data-specimen-action]"].filter(Boolean).join(", ")
+    ? [target, "[data-specimen-action]"].filter(Boolean).join(", ")
     : null
-  const waiting = new Set(settings ? ["settings"] : drawer ? ["drawer"] : ["nav", "header"])
+  const waiting = new Set(screen ? ["screen"] : drawer ? ["drawer"] : ["nav", "header"])
   if (demo) waiting.add("demo")
   const controller = new AbortController()
   const options = { capture: true, signal: controller.signal }
@@ -55,8 +62,8 @@ const capture = `(() => {
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const button = event.target.closest?.('button[type=button]')
     if (!eligible(button)) return
-    const scope = settings && button.matches('main [role=switch]')
-      ? "settings"
+    const scope = screen && button.matches(screen)
+      ? "screen"
       : button.closest("[data-lab-press]")?.dataset.labPress
     if (!waiting.has(scope) || (scope === "demo" && !button.matches(demo))) return
     event.stopPropagation()

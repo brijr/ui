@@ -5,8 +5,8 @@ import { useEffect, type ComponentType } from "react"
 import { usePressReady } from "@/components/lab/use-press-ready"
 
 // Signal readiness from the lazy chunk itself. The outer page can hydrate
-// while a visible drawer trigger or notification switch is still static HTML.
-function withPressReady(scope: "drawer" | "settings") {
+// while a visible screen control is still static HTML.
+function withPressReady(scope: "drawer" | "screen") {
   return ({ default: View }: { default: ComponentType }) =>
     function InteractiveScreen() {
       usePressReady(scope)
@@ -17,17 +17,27 @@ function withPressReady(scope: "drawer" | "settings") {
 // Split client views at the client boundary. Next still renders the selected
 // screen into the static page, without shipping the other editors with it.
 export const Settings = dynamic(() =>
-  import("@/components/lab/screens/settings").then(withPressReady("settings"))
+  import("@/components/lab/screens/settings").then(withPressReady("screen"))
 )
-export const Files = dynamic(() => import("@/components/lab/screens/files"))
+export const Files = dynamic(() =>
+  import("@/components/lab/screens/files").then(withPressReady("screen"))
+)
 export const Agent = dynamic(() => import("@/components/lab/screens/agent"))
-export const Records = dynamic(() => import("@/components/lab/screens/records"))
-export const Product = dynamic(() => import("@/components/lab/screens/product"))
+export const Records = dynamic(() =>
+  import("@/components/lab/screens/records").then(withPressReady("screen"))
+)
+export const Product = dynamic(() =>
+  import("@/components/lab/screens/product").then(withPressReady("screen"))
+)
 export const Photos = dynamic(() =>
   import("@/components/lab/screens/photos").then(withPressReady("drawer"))
 )
-export const Issues = dynamic(() => import("@/components/lab/screens/issues"))
-export const Kit = dynamic(() => import("@/components/lab/screens/kit"))
+export const Issues = dynamic(() =>
+  import("@/components/lab/screens/issues").then(withPressReady("screen"))
+)
+export const Kit = dynamic(() =>
+  import("@/components/lab/screens/kit").then(withPressReady("screen"))
+)
 export const Docs = dynamic(() =>
   import("@/components/lab/screens/docs").then(withPressReady("drawer"))
 )
