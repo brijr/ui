@@ -45,6 +45,17 @@ for (const width of [375, 1280]) {
                 { timeout: 4000 }
               )
             }
+            if (name === "image-cropper") {
+              // Decoding finishes before the cropper positions the selection.
+              // Wait for the SDK to publish the crop in both visible modes.
+              const croppers = page.locator(
+                "main section [data-slot=image-cropper]:visible"
+              )
+              await expect(croppers).not.toHaveCount(0)
+              await expect(
+                croppers.and(page.locator("[data-loading], [data-error]"))
+              ).toHaveCount(0)
+            }
             // Capture every default section, including the state rows and closed
             // pattern labels. Leave the sticky site chrome outside the crop.
             const clip = await page.evaluate(async () => {
