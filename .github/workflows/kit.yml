@@ -1,5 +1,7 @@
 name: Kit checks
 on:
+  push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -41,6 +43,7 @@ jobs:
           bun run test:visual --output=test-results/visual || failed=1
           bun run test:ui --output=test-results/ui || failed=1
           bun run test:install || failed=1
+          bun run test:agents --replay test-results/agents || failed=1
           exit "$failed"
       - uses: actions/upload-artifact@v4
         if: failure()

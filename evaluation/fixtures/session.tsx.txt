@@ -1,0 +1,294 @@
+"use client"
+
+import * as React from "react"
+import { ArrowRightIcon, ArrowUpIcon, CheckIcon, SearchIcon, WavesIcon } from "lucide-react"
+import { AutoHeight } from "@/components/ui/auto-height"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { Label } from "@/components/ui/label"
+import { Progress } from "@/components/ui/progress"
+import { Prose } from "@/components/ui/prose"
+import { Textarea } from "@/components/ui/textarea"
+
+const chapters = [
+  {
+    name: "Dunes",
+    caption: "Sand gathers in the shelter of beach grass.",
+    opening: "At the back of the beach, look for the first green blade in the sand. A little ridge often trails away from it, as if someone had drawn a finger through flour. The blade slows the air just enough for a few bouncing grains to settle.",
+    heading: "Read the wind",
+    detail: "From the boardwalk, follow a row of these tiny ridges. Many point the same way. Their narrow tails mark the direction the sand was moving when the wind last blew hard enough to lift it.",
+    closing: "Look farther inland. Where the grass grows thickly, the separate tails merge into a low bank. New shoots come up through the fresh sand, catching another layer. A whole dune can grow from a cluster of these small interruptions.",
+    task: "Find two clumps of grass from the path. Compare their sand tails with the way the blades bend today.",
+    prompt: "Which way did the sand travel?",
+  },
+  {
+    name: "Marsh",
+    caption: "A tidal creek winds between banks of salt grass.",
+    opening: "In the middle of a salt marsh, a patch of silver flashes between the stems. Move a few steps along the path and it opens into a creek. The water doubles back so often that two stretches of the same creek can look like separate streams.",
+    heading: "Follow the tide",
+    detail: "Watch a fleck of foam drift past a rooted stem. On a rising tide, water travels up the creek and spills into the grass. As the tide turns, the flooded meadow drains back through the same narrow bends.",
+    closing: "A loose line of broken stems often lies high on the bank. This is wrack, the debris left where a previous tide lost its reach. Even with the creek nearly empty, the line gives you a glimpse of the marsh under water.",
+    task: "Choose a stem at the creek edge. Watch the water beside it for a minute, then find the nearest line of wrack.",
+    prompt: "How far above the water was the wrack?",
+  },
+  {
+    name: "Headland",
+    caption: "A rock shelf steps down from the point into the swell.",
+    opening: "From the overlook, pick out the last dark ledge before the open sea. For a moment it looks like an island. Then the water slides back, and a narrow shelf joins it to the foot of the cliff.",
+    heading: "Trace the seams",
+    detail: "Watch the white water as a wave recedes. Long after the shelf has gone dark again, thin white fingers linger in the cracks. Follow one of those lines inland with your eye. You may see the same angle repeated in the cliff face.",
+    closing: "Water carries loose fragments out of these seams, widening some into channels. The ribs of stone between them stand a little longer. Seen from above, the pattern of foam is a brief map of the rock beneath it.",
+    task: "From the overlook, follow one channel through three waves. Compare where the foam first appears and where it disappears last.",
+    prompt: "Which part of the channel held the foam?",
+  },
+]
+
+function Plate({ name }: { name: string }) {
+  const dunes = name === "Dunes"
+  const marsh = name === "Marsh"
+  const ink = "var(--foreground)"
+  const paper = "var(--card)"
+  const grass = dunes ? [[55, 156], [80, 149], [103, 158], [165, 178], [495, 141], [538, 132], [561, 127]]
+    : marsh ? [[16, 184], [70, 176], [98, 188], [140, 196], [467, 186], [508, 177], [572, 183]]
+    : [[12, 115], [42, 119], [65, 126], [120, 154]]
+
+  return (
+    <svg viewBox="0 0 600 202" aria-hidden="true" className="block w-full rounded-lg">
+      <rect width="600" height="202" fill={marsh ? "var(--muted)" : dunes ? "var(--muted)" : "var(--muted)"} />
+      <circle cx={dunes ? 423 : marsh ? 170 : 445} cy={marsh ? 73 : 58} r="31" fill="var(--brand)" />
+      <path fill="var(--chart-4)" d="M0 87Q82 73 119 82T221 85L244 93H0ZM380 94L476 87 512 82 531 83 600 73V94Z" />
+      <path fill="var(--chart-2)" d="M0 92H600V202H0Z" />
+      <g stroke={paper} strokeLinecap="round">
+        {Array.from({ length: 90 }, (_, i) => {
+          const x = (i * 83) % 611
+          const y = 94 + (i * i * 7 + 13 * i) % 103
+          return <path key={i} opacity={0.35 + (i % 5) / 7} d={`M${x} ${y}h${5 + i % 26}`} />
+        })}
+      </g>
+      <g stroke={ink} strokeWidth="1.7" strokeLinecap="round" fill="none">
+        <path d="M217 44q8 -1 13 6q2 -6 10 -8M251 31q6 0 10 5q3 -5 8 -6M269 53q5 0 8 4q2 -4 7 -5" />
+      </g>
+      {dunes ? (
+        <>
+          <path fill="var(--chart-5)" d="M0 101Q71 86 169 130T356 136T600 103V202H0Z" />
+          <path fill={paper} d="M0 130Q86 94 210 143T499 146L600 130V202H0Z" />
+          <path fill="var(--chart-3)" d="M180 202C325 190 426 103 600 113V202Z" />
+          <path fill="var(--chart-5)" d="M245 202Q403 169 470 144T600 119V202Z" />
+          <path fill="var(--chart-2)" d="M0 147Q76 127 159 169T297 202H0Z" />
+          <path fill={ink} d="M0 167Q64 139 145 181L212 202H0ZM398 202Q517 134 600 128V202Z" />
+          {Array.from({ length: 11 }, (_, i) => (
+            <path key={i} transform={`translate(${i * 8} ${i * 3})`} fill="none" stroke="var(--chart-2)" strokeWidth="1.3" d="M290 200q58 -15 130 -45" />
+          ))}
+        </>
+      ) : marsh ? (
+        <>
+          <path fill="var(--chart-4)" d="M0 90H331L218 102 347 121 121 154 207 202H0ZM600 91H400L311 103 452 115 288 152 523 202H600Z" />
+          <path fill="var(--chart-3)" d="M0 101L282 117 107 151 205 202H0ZM600 102L440 118 302 150 436 138 600 144Z" />
+          <path fill={ink} d="M0 134L126 148 221 202H0ZM600 138L342 151 467 202H600Z" />
+          <path stroke={paper} strokeWidth="2" fill="none" d="M304 105l132 11 -154 35 122 31M351 122l-214 32 91 43" />
+        </>
+      ) : (
+        <>
+          <path fill="var(--chart-3)" d="M0 48L94 55 156 72 230 66 300 75 323 96 375 108H0Z" />
+          <path fill={ink} d="M0 64L95 72 142 94 245 103 260 119 333 129 363 145 278 150 178 143 276 179 273 202H0Z" />
+          <path fill="var(--chart-4)" d="M0 88L116 126 143 152 223 181 235 202H0Z" />
+          <path fill={ink} d="M0 116L82 134 105 174 177 202H0ZM379 138l32 -14 23 2 21 16 -70 3ZM473 175l37 -21 42 5 16 14Z" />
+          <path fill="none" stroke={paper} strokeWidth="2" d="M371 146l34 4 53 -5M466 178l61 2 53 -7M360 151l-102 5 -50 -10 75 32" />
+        </>
+      )}
+      <g fill="none" stroke={ink} strokeWidth="2" strokeLinecap="round">
+        {grass.map(([x, y], i) => (
+          <g key={x} transform={`translate(${x} ${y}) scale(${0.65 + (i % 3) * 0.29})`}>
+            <path d="M0 9Q-2 -15 -22 -25M0 8Q-4 -14 -5 -42M1 7Q2 -22 11 -32M4 9Q8 -13 24 -19M-4 7Q-14 -7 -24 -6" />
+            <path strokeWidth="4" d="M-5 -40l-1 -10M12 -32l4 -9" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+export default function App() {
+  const [active, setActive] = React.useState(0)
+  const [query, setQuery] = React.useState("")
+  const [entries, setEntries] = React.useState(() =>
+    chapters.map(() => ({ observation: "", done: false }))
+  )
+  const search = React.useRef<HTMLInputElement>(null)
+  const title = React.useRef<HTMLHeadingElement>(null)
+  const noteId = React.useId()
+  const chapter = chapters[active]
+  const entry = entries[active]
+  const completed = entries.filter((item) => item.done).length
+  const next = chapters.map((_, offset) => (active + offset + 1) % chapters.length)
+    .find((index) => !entries[index].done)
+  const matches = chapters.map((item, index) => ({ ...item, index })).filter((item) =>
+    [item.name, item.caption, item.opening, item.heading, item.detail, item.closing, item.task]
+      .some((text) => text.toLowerCase().includes(query.trim().toLowerCase()))
+  )
+
+  function update(patch: Partial<typeof entry>) {
+    setEntries((current) => current.map((item, index) =>
+      index === active ? { ...item, ...patch } : item
+    ))
+  }
+
+  function openChapter(index: number) {
+    setQuery("")
+    setActive(index)
+    requestAnimationFrame(() => {
+      title.current?.focus({ preventScroll: true })
+      title.current?.scrollIntoView({ block: "start" })
+    })
+  }
+
+  function goToIndex() {
+    search.current?.focus({ preventScroll: true })
+    search.current?.scrollIntoView({ block: "start" })
+  }
+
+  return (
+    <div className="mx-auto min-h-dvh w-full max-w-5xl bg-background px-4 text-foreground sm:px-6 lg:px-10">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b py-5 sm:py-6">
+        <div className="flex items-center gap-2 text-base tracking-tight sm:text-lg">
+          <WavesIcon aria-hidden className="size-5 sm:size-6" strokeWidth={1.75} />
+          Coastal field guide
+        </div>
+        <div className="grid gap-1.5 sm:w-44">
+          <p role="status" className="text-xs text-muted-foreground tabular-nums">
+            {completed} of {chapters.length} <span className="hidden sm:inline">exercises </span>complete
+          </p>
+          <Progress value={completed * 100 / chapters.length} aria-label="Field exercise progress" />
+        </div>
+      </header>
+
+      <div className="grid items-start gap-6 pt-5 pb-16 md:grid-cols-12 md:gap-12 md:pt-10 lg:gap-20">
+        <nav className="min-w-0 md:sticky md:top-8 md:col-span-4" aria-label="Chapters">
+          <InputGroup>
+            <InputGroupAddon><SearchIcon aria-hidden /></InputGroupAddon>
+            <InputGroupInput
+              ref={search}
+              type="search"
+              className="scroll-mt-6"
+              placeholder="Search chapters"
+              aria-label="Search chapters"
+              value={query}
+              onValueChange={setQuery}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && matches.length === 1 && !event.nativeEvent.isComposing) {
+                  openChapter(matches[0].index)
+                }
+              }}
+            />
+          </InputGroup>
+          <AutoHeight>
+            {matches.length ? (
+              <ol className="flex flex-wrap gap-1 pt-3 text-sm md:flex-col md:pt-5">
+                {matches.map(({ index, name }) => (
+                  <li key={name} className="grow pointer-coarse:py-1.5">
+                    <Button
+                      variant={active === index ? "secondary" : "ghost"}
+                      aria-current={active === index ? "page" : undefined}
+                      className="w-full" size="sm"
+                      onClick={() => openChapter(index)}
+                    >
+                      <span aria-hidden className="hidden text-xs font-normal tabular-nums md:inline">
+                        0{index + 1}
+                      </span>
+                      {name}
+                      {entries[index].done && (
+                        <>
+                          <CheckIcon aria-hidden className="size-3.5 text-success md:ms-auto" />
+                          <span className="sr-only">Exercise complete</span>
+                        </>
+                      )}
+                    </Button>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <div className="flex flex-wrap items-center gap-3 pt-4">
+                <p role="status" className="text-sm">No chapters found.</p>
+                <Button variant="outline" size="sm" onClick={() => {
+                  setQuery("")
+                  search.current?.focus()
+                }}>Clear search</Button>
+              </div>
+            )}
+          </AutoHeight>
+        </nav>
+
+        <main className="w-full min-w-0 max-w-2xl md:col-span-8">
+          <article aria-labelledby="chapter-title" className="grid gap-6 sm:gap-8">
+            <div className="flex items-baseline justify-between gap-3">
+              <h1
+                id="chapter-title"
+                ref={title}
+                tabIndex={-1}
+                className="scroll-mt-8 text-4xl tracking-tighter text-balance outline-none sm:text-5xl"
+              >
+                {chapter.name}
+              </h1>
+              <span className="text-xs text-muted-foreground tabular-nums">Chapter 0{active + 1}</span>
+            </div>
+            <figure>
+              <Plate name={chapter.name} />
+              <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                {chapter.caption}
+              </figcaption>
+            </figure>
+            <Prose className="max-w-132">
+              <p>{chapter.opening}</p>
+              <h2>{chapter.heading}</h2>
+              <p>{chapter.detail}</p>
+              <p>{chapter.closing}</p>
+            </Prose>
+
+            <section aria-labelledby="exercise-heading" className="grid max-w-132 gap-5 border-t pt-6">
+              <div className="grid gap-2">
+                <h2 id="exercise-heading" className="text-lg tracking-tight">Field exercise</h2>
+                <p className="text-base leading-relaxed text-pretty">{chapter.task}</p>
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor={noteId}>Observation for {chapter.name}</Label>
+                <Textarea
+                  key={chapter.name}
+                  id={noteId}
+                  rows={4}
+
+                  value={entry.observation}
+                  placeholder={chapter.prompt}
+                  onValueChange={(observation) => update({ observation })}
+                />
+              </div>
+              <Label className="min-h-9 w-fit pointer-coarse:min-h-11">
+                <Checkbox checked={entry.done} onCheckedChange={(checked) => update({ done: checked === true })} />
+                <span><span className="sr-only">{chapter.name} </span>Exercise complete</span>
+              </Label>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+                <Button variant="ghost" onClick={goToIndex}>
+                  <ArrowUpIcon data-icon="inline-start" aria-hidden />
+                  Chapters
+                </Button>
+                {next === undefined ? (
+                  <p role="status" className="flex items-center gap-1.5 text-sm">
+                    <CheckIcon aria-hidden className="size-4 text-success" />
+                    All exercises complete
+                  </p>
+                ) : next === active ? (
+                  <p className="text-sm text-muted-foreground">Last unfinished exercise</p>
+                ) : (
+                  <Button onClick={() => openChapter(next)}>
+                    Next unfinished · {chapters[next].name}
+                    <ArrowRightIcon data-icon="inline-end" aria-hidden className="rtl:rotate-180" />
+                  </Button>
+                )}
+              </div>
+            </section>
+          </article>
+        </main>
+      </div>
+    </div>
+  )
+}

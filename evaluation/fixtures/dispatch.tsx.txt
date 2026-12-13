@@ -1,0 +1,289 @@
+"use client"
+
+import * as React from "react"
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  CircleDashedIcon,
+  CircleUserRoundIcon,
+  MountainIcon,
+  TreesIcon,
+  Undo2Icon,
+  WavesIcon,
+} from "lucide-react"
+
+import { AutoHeight } from "@/components/ui/auto-height"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
+
+const shifts = [
+  { name: "Harbor", icon: WavesIcon, location: "Ferry landing" },
+  { name: "Ridge", icon: MountainIcon, location: "North trailhead" },
+  { name: "Grove", icon: TreesIcon, location: "Picnic shelter" },
+] as const
+
+type Shift = (typeof shifts)[number]["name"]
+type Roster = Record<string, Shift | null>
+
+const initialRoster: Roster = {
+  "Maya Chen": "Harbor",
+  "Sam Bell": "Harbor",
+  "Jo Rivera": "Ridge",
+  "Dev Patel": null,
+  "Nora Hill": null,
+  "Alex Kim": null,
+}
+
+const capacity = 2
+
+function peopleAt(roster: Roster, shift: Shift | null) {
+  return Object.keys(roster).filter((name) => roster[name] === shift)
+}
+
+type Board = {
+  roster: Roster
+  undo: { previous: Roster; shift: Shift } | null
+  message: string
+}
+
+export default function App() {
+  const [board, setBoard] = React.useState<Board>({
+    roster: initialRoster,
+    undo: null,
+    message: "",
+  })
+  const [filter, setFilter] = React.useState("all")
+  const [expanded, setExpanded] = React.useState<Shift | null>(null)
+  const prefix = React.useId()
+  const triggers = React.useRef<Partial<Record<Shift, HTMLButtonElement | null>>>({})
+  const undoButton = React.useRef<HTMLButtonElement>(null)
+  const focusAfterChange = React.useRef<Shift | null>(null)
+
+  const available = peopleAt(board.roster, null)
+  const rows = shifts.map((shift) => ({
+    ...shift,
+    crew: peopleAt(board.roster, shift.name),
+  }))
+  const short = rows.filter((row) => row.crew.length < capacity)
+  const visible = filter === "short" ? short : rows
+  const total = shifts.length * capacity
+  const filled = rows.reduce((sum, row) => sum + row.crew.length, 0)
+
+  React.useLayoutEffect(() => {
+    const shift = focusAfterChange.current
+    if (!shift) return
+    // A newly full shift may have left the filtered list.
+    const target = triggers.current[shift] ?? undoButton.current
+    target?.focus()
+    focusAfterChange.current = null
+  })
+
+  function change(shift: Shift, name: string, assign: boolean) {
+    focusAfterChange.current = shift
+    setExpanded(null)
+    setBoard((current) => {
+      const { roster } = current
+      const crew = peopleAt(roster, shift)
+      if (assign && (roster[name] !== null || crew.length >= capacity)) return current
+      if (!assign && roster[name] !== shift) return current
+
+      return {
+        roster: { ...roster, [name]: assign ? shift : null },
+        undo: { previous: roster, shift },
+        message: assign
+          ? `${name} assigned to ${shift}.${crew.length + 1 === capacity ? " Shift full." : ""}`
+          : `${name} removed from ${shift}.`,
+      }
+    })
+  }
+
+  function undo() {
+    if (!board.undo) return
+    const { previous, shift } = board.undo
+    focusAfterChange.current = shift
+    setExpanded(null)
+    setBoard({
+      roster: previous,
+      undo: null,
+      message: `Undid the change to ${shift}.`,
+    })
+  }
+
+  return (
+    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 text-sm text-foreground sm:px-6 sm:py-12">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="grid gap-1">
+          <h1 className="text-lg tracking-tight">Volunteer dispatch</h1>
+          <p className="text-muted-foreground">Morning shift · 8–11 am</p>
+        </div>
+        <SegmentedControl
+          aria-label="Filter shifts"
+          value={filter}
+          onValueChange={(value) => {
+            if (!value) return
+            setFilter(value)
+            setExpanded(null)
+          }}
+        >
+          <SegmentedControlItem value="all">All shifts</SegmentedControlItem>
+          <SegmentedControlItem value="short">
+            Short shifts <span className="tabular-nums">{short.length}</span>
+          </SegmentedControlItem>
+        </SegmentedControl>
+      </header>
+
+      <section aria-label="Shift coverage">
+        <div className="flex min-h-12 items-center justify-between gap-3 border-b pb-3">
+          <div className="grid gap-1">
+            <p className="tabular-nums">
+              {filled} of {total} spots filled · {available.length} available
+            </p>
+            <p role="status" className="text-xs text-muted-foreground">
+              {board.message || "Each shift needs two volunteers."}
+            </p>
+          </div>
+          <Button
+            ref={undoButton}
+            variant="ghost"
+            disabled={!board.undo}
+            aria-label={board.undo ? `Undo change to ${board.undo.shift}` : "Undo"}
+            onClick={undo}
+          >
+            <Undo2Icon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+            Undo
+          </Button>
+        </div>
+
+        {visible.length === 0 && (
+          <div className="pt-6">
+            <Empty>
+              <EmptyHeader>
+                <EmptyTitle>All three shifts are full.</EmptyTitle>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    focusAfterChange.current = shifts[0].name
+                    setFilter("all")
+                  }}
+                >
+                  Show all shifts
+                </Button>
+              </EmptyContent>
+            </Empty>
+          </div>
+        )}
+
+        {visible.map(({ name, icon: Icon, location, crew }) => {
+          const open = expanded === name
+          const remaining = capacity - crew.length
+          const panelId = `${prefix}-${name}`
+          const action = open ? "Close" : remaining ? "Assign" : "Manage"
+          const Chevron = open ? ChevronUpIcon : ChevronDownIcon
+
+          return (
+            <article
+              key={name}
+              aria-label={`${name} shift`}
+              className="border-b"
+              onKeyDown={(event) => {
+                if (open && event.key === "Escape") {
+                  setExpanded(null)
+                  triggers.current[name]?.focus()
+                }
+              }}
+            >
+              <div className="grid grid-cols-2 items-center gap-x-3 gap-y-4 py-5 sm:grid-cols-5">
+                <div className="flex items-center gap-3 sm:col-span-2">
+                  <Icon aria-hidden="true" className="hidden size-5 shrink-0 sm:block" />
+                  <div className="grid gap-1">
+                    <h2 className="text-base">{name}</h2>
+                    <p className="text-xs text-muted-foreground">{location}</p>
+                  </div>
+                </div>
+                <div className="justify-self-end sm:col-start-4 sm:row-start-1 sm:justify-self-center">
+                  <Badge variant={remaining ? "warning" : "success"}>
+                    {remaining ? `${remaining} open` : "Full"}
+                  </Badge>
+                </div>
+                <ul aria-label={`${name} volunteer spots`} className="grid gap-2 sm:col-start-3 sm:row-start-1">
+                  {Array.from({ length: capacity }, (_, index) => {
+                    const person = crew[index]
+                    return (
+                      <li key={index} className="flex items-center gap-1.5">
+                        {person ? (
+                          <>
+                            <CircleUserRoundIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                            {person}
+                          </>
+                        ) : (
+                          <>
+                            <CircleDashedIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+                            <span className="text-muted-foreground">Open spot</span>
+                          </>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+                <div className="justify-self-end">
+                  <Button
+                    ref={(node) => {
+                      triggers.current[name] = node
+                    }}
+                    variant={remaining ? "outline" : "ghost"}
+                    aria-controls={panelId}
+                    aria-expanded={open}
+                    aria-label={action === "Assign" ? `Assign volunteers to ${name}` : `${action} ${name} shift`}
+                    onClick={() => setExpanded(open ? null : name)}
+                  >
+                    {action}
+                    <Chevron data-icon="inline-end" aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+
+              <AutoHeight id={panelId}>
+                {open && (
+                  <div className="grid gap-5 pb-5 sm:grid-cols-2 sm:gap-8">
+                    {([true, false] as const).map((assign) => {
+                      const people = assign ? available : crew
+                      if (!people.length || (assign && !remaining)) return null
+                      return (
+                        <div key={assign ? "available" : "assigned"} className="grid content-start gap-2">
+                          <h3 className="text-xs text-muted-foreground">
+                            {assign ? "Available volunteers" : `Assigned to ${name}`}
+                          </h3>
+                          <ul className="grid gap-2">
+                            {people.map((person) => (
+                              <li key={person} className="flex items-center justify-between gap-3 py-1">
+                                {person}
+                                <Button
+                                  variant={assign ? "outline" : "ghost"}
+                                  aria-label={assign ? `Assign ${person} to ${name}` : `Remove ${person} from ${name}`}
+                                  onClick={() => change(name, person, assign)}
+                                >
+                                  {assign ? "Assign" : "Remove"}
+                                </Button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </AutoHeight>
+            </article>
+          )
+        })}
+      </section>
+    </main>
+  )
+}

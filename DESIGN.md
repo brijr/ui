@@ -38,6 +38,14 @@ Sketch the same region immediately before and after its most consequential actio
 
 **Keep the controls quiet.** A label may have its own lettering and illustration. Keep its editor on the Inter scale. Use currentColor or theme tokens in inline artwork. A table already supplies its gutters. Align figures inside the cells and move secondary facts under the name on phones. One rule between records is usually enough. Remove nested frames that mark the same boundary twice.
 
+### Carry a detail across products
+
+Choose one detail from the work itself. In a reorder desk, draw the folded paper and ink bottle beside the names. In a field guide, let the chapter plate explain the observation. Keep these marks on the same ink scale as the surrounding text. Reserve the accent for a change someone can act on. Remove the drawing at small widths if it pushes a price off the comparison edge.
+
+For a dense queue try a twelve-column grid. Give the name three spans, people four, status two and the action three. At phone width let the action stay at the end and move people under the name. Test a long name with a two-digit count. Keep both insets on the selected option.
+
+When adopting the kit, measure one interaction in the original host first. Preserve its type, shortcuts, theme and fallback. For copy feedback, stack the resting and confirmation labels in one grid cell. Keep one accessible name. Verify that the label, following row and keyboard focus stay put. Compare the added script cost before choosing how much of the kit to install.
+
 ## What to borrow from the sites
 
 Use the relationship between the elements as the reference. Keep the host’s fonts and colors.

@@ -1,0 +1,323 @@
+"use client"
+
+import * as React from "react"
+import {
+  ArrowDownIcon,
+  ArrowUpDownIcon,
+  ArrowUpIcon,
+  CircleCheckIcon,
+  DropletIcon,
+  LayersIcon,
+  MailsIcon,
+  PrinterIcon,
+  SearchIcon,
+  DiscIcon,
+  XIcon,
+} from "lucide-react"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogBody,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import { AutoHeight } from "@/components/ui/auto-height"
+import { Button } from "@/components/ui/button"
+import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
+import {
+  Ledger,
+  LedgerItem,
+  LedgerLabel,
+  LedgerList,
+  LedgerValue,
+} from "@/components/ui/ledger"
+import {
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+} from "@/components/ui/number-input"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+
+const supplies = [
+  { name: "Paper", price: 12, icon: LayersIcon },
+  { name: "Ink", price: 35, icon: DropletIcon },
+  { name: "Tape", price: 6, icon: DiscIcon },
+  { name: "Sleeves", price: 8, icon: MailsIcon },
+] as const
+
+const usd = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+})
+const sumOfPrices = supplies.reduce((sum, supply) => sum + supply.price, 0)
+const whole = { maximumFractionDigits: 0, useGrouping: false }
+type Sort = "none" | "ascending" | "descending"
+type Quantities = Partial<Record<(typeof supplies)[number]["name"], number | null>>
+
+export default function App() {
+  const [quantities, setQuantities] = React.useState<Quantities>({})
+  const [query, setQuery] = React.useState("")
+  const [sort, setSort] = React.useState<Sort>("none")
+  const [ordered, setOrdered] = React.useState(false)
+  const search = React.useRef<HTMLInputElement>(null)
+  const title = React.useRef<HTMLHeadingElement>(null)
+  const focusTitle = React.useRef(false)
+
+  React.useEffect(() => {
+    if (focusTitle.current) {
+      title.current?.focus()
+      focusTitle.current = false
+    }
+  }, [ordered])
+
+  function clearFilter() {
+    setQuery("")
+    search.current?.focus()
+  }
+
+  const term = query.trim().toLowerCase()
+  const lines = supplies.map((supply) => {
+    const quantity = quantities[supply.name] ?? 0
+    return {
+      ...supply,
+      quantity,
+      amount: quantity * supply.price,
+      visible: supply.name.toLowerCase().includes(term),
+    }
+  })
+  const rows = lines.filter((line) => line.visible)
+  if (sort !== "none") {
+    rows.sort((a, b) => sort === "ascending" ? a.price - b.price : b.price - a.price)
+  }
+  const SortIcon = sort === "none" ? ArrowUpDownIcon : sort === "ascending" ? ArrowUpIcon : ArrowDownIcon
+  const cart = lines.filter((line) => line.quantity > 0)
+  const units = cart.reduce((sum, line) => sum + line.quantity, 0)
+  const total = usd.format(cart.reduce((sum, line) => sum + line.amount, 0))
+  const hidden = cart.filter((line) => !line.visible)
+  const hiddenNote = hidden.length
+    ? `Included outside this filter: ${hidden.map((line) => `${line.name} × ${line.quantity}`).join(", ")}.`
+    : ""
+
+  const breakdown = (
+    <Ledger>
+      <LedgerList>
+        {cart.map(({ name, price, quantity, amount }) => (
+          <LedgerItem key={name}>
+            <LedgerLabel>
+              <span className="block text-foreground">{name}</span>
+              <span className="text-xs tabular-nums">{quantity} × {usd.format(price)}</span>
+            </LedgerLabel>
+            <LedgerValue>{usd.format(amount)}</LedgerValue>
+          </LedgerItem>
+        ))}
+        <LedgerItem variant="total">
+          <LedgerLabel>Total</LedgerLabel>
+          <LedgerValue>{total}</LedgerValue>
+        </LedgerItem>
+      </LedgerList>
+    </Ledger>
+  )
+
+  return (
+    <main className={`mx-auto flex min-h-dvh w-full flex-col gap-6 bg-background px-4 py-8 text-sm text-foreground sm:px-6 sm:py-12 ${ordered ? "max-w-md" : "max-w-3xl"}`}>
+      <header className="flex flex-col gap-2">
+        <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+          <PrinterIcon aria-hidden className="size-4" strokeWidth={1.5} />
+          Print shop
+        </p>
+        <h1 ref={title} tabIndex={-1} className="text-lg tracking-tight outline-none">
+          {ordered ? "Order receipt" : "Reorder supplies"}
+        </h1>
+      </header>
+      {ordered ? (
+        <>
+          <p role="status" className="flex items-center gap-1.5 text-success">
+            <CircleCheckIcon aria-hidden className="size-4" />
+            Order confirmed
+          </p>
+          {breakdown}
+          <div className="flex justify-end">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setQuantities({})
+                setSort("none")
+                setQuery("")
+                focusTitle.current = true
+                setOrdered(false)
+              }}
+            >
+              Start new order
+            </Button>
+          </div>
+        </>
+      ) : (
+        <section className="@container flex min-w-0 flex-col gap-4" aria-label="Supplies">
+          <div className="flex items-center justify-between gap-3">
+            <InputGroup className="max-w-72">
+              <InputGroupAddon>
+                <SearchIcon aria-hidden />
+              </InputGroupAddon>
+              <InputGroupInput
+                ref={search}
+                aria-label="Filter supplies by name"
+                placeholder="Filter supplies"
+                value={query}
+                onValueChange={setQuery}
+              />
+              {query && (
+                <InputGroupAddon align="inline-end">
+                  <InputGroupButton size="icon-xs" aria-label="Clear filter" onClick={clearFilter}>
+                    <XIcon aria-hidden />
+                  </InputGroupButton>
+                </InputGroupAddon>
+              )}
+            </InputGroup>
+            <Button
+              variant="outline"
+              aria-label={sort === "none" ? "Sort by price, low to high" : sort === "ascending" ? "Sort by price, high to low" : "Clear price sort"}
+              onClick={() => setSort(sort === "none" ? "ascending" : sort === "ascending" ? "descending" : "none")}
+            >
+              <SortIcon aria-hidden data-icon="inline-start" strokeWidth={1.5} />
+              Price
+            </Button>
+          </div>
+          <span className="sr-only" role="status">
+            {rows.length} of {supplies.length} supplies. {sort === "none" ? "Original order" : `Price ${sort}`}.
+          </span>
+          <AutoHeight>
+            {rows.length ? (
+              <Table aria-label="Print shop supplies">
+                <TableHeader>
+                  <TableRow>
+                    <TableHead scope="col">Supply</TableHead>
+                    <TableHead scope="col" aria-sort={sort} className="hidden text-end @lg:table-cell">Unit price</TableHead>
+                    <TableHead scope="col" className="w-40 text-center @lg:w-56">
+                      <span className="ms-auto block w-36 @lg:mx-auto">Quantity</span>
+                    </TableHead>
+                    <TableHead scope="col" className="hidden w-28 text-end @sm:table-cell">Amount</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {rows.map(({ name, icon: Icon, price, quantity, amount }) => (
+                    <TableRow key={name}>
+                      <TableCell render={<th scope="row" />} className="text-start">
+                        <div className="flex items-center gap-3">
+                          <div className="hidden size-9 items-center justify-center rounded-lg bg-muted @md:flex">
+                            <Icon aria-hidden className="size-4" strokeWidth={1.5} />
+                          </div>
+                          <div>
+                            {name}
+                            <p className="mt-1 text-xs text-muted-foreground @lg:hidden">{usd.format(price)} each</p>
+                          </div>
+                        </div>
+                      </TableCell>
+                      <TableCell className="hidden text-end @lg:table-cell">{usd.format(price)}</TableCell>
+                      <TableCell>
+                        <div className="ms-auto w-36 @lg:mx-auto">
+                          <NumberInput
+                            value={quantities[name] === null ? null : quantity}
+                            min={0}
+                            step={1}
+                            format={whole}
+                            onValueChange={(value) => {
+                              const next = value === null ? null : Math.max(0, Math.trunc(value))
+                              if (next !== null && !Number.isSafeInteger(next * sumOfPrices)) return
+                              setQuantities((current) => ({ ...current, [name]: next }))
+                            }}
+                          >
+                            <NumberInputGroup>
+                              <NumberInputDecrement aria-label={`Decrease ${name} quantity`} />
+                              <NumberInputControl aria-label={`${name} quantity`} inputMode="numeric" placeholder="0" />
+                              <NumberInputIncrement aria-label={`Increase ${name} quantity`} />
+                            </NumberInputGroup>
+                          </NumberInput>
+                        </div>
+                        <p className="mt-2 text-end text-xs @sm:hidden">
+                          <span className="text-muted-foreground">Amount </span>{usd.format(amount)}
+                        </p>
+                      </TableCell>
+                      <TableCell className="hidden text-end @sm:table-cell">{usd.format(amount)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            ) : (
+              <div className="py-6">
+                <Empty>
+                  <EmptyHeader>
+                    <EmptyTitle>No supplies match this filter.</EmptyTitle>
+                  </EmptyHeader>
+                  <EmptyContent>
+                    <Button variant="outline" onClick={clearFilter}>Show all supplies</Button>
+                  </EmptyContent>
+                </Empty>
+              </div>
+            )}
+          </AutoHeight>
+          <footer className="flex flex-col gap-4 border-t pt-4">
+            <div role="status" className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 px-2.5 tabular-nums">
+                <p>
+                  Cart total <span className="ms-1 text-muted-foreground">· {units} {units === 1 ? "unit" : "units"}</span>
+                </p>
+                <p className="ms-auto text-base">{total}</p>
+              </div>
+              {hiddenNote && <p className="text-pretty text-muted-foreground">{hiddenNote}</p>}
+            </div>
+            <div className="flex flex-wrap items-center justify-end gap-3">
+              {hidden.length > 0 && rows.length > 0 && (
+                <Button variant="ghost" onClick={clearFilter}>Show all supplies</Button>
+              )}
+              <AlertDialog>
+                <AlertDialogTrigger render={<Button disabled={!cart.length} />}>
+                  Review order
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Confirm order</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      {hiddenNote || "Check the quantities and total before placing your order."}
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogBody>{breakdown}</AlertDialogBody>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => {
+                        focusTitle.current = true
+                        setOrdered(true)
+                      }}
+                    >
+                      Place order
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
+          </footer>
+        </section>
+      )}
+    </main>
+  )
+}

@@ -44,6 +44,18 @@ One kit defect accounted for 18 repeated inset failures across dispatch and proo
 
 In a separate repair pass the guide used theme colors, a twelve-column grid and an input group. The chapter number inherited the selected button’s text color after muted text measured 4.24:1. The order table used its own cell insets. Tighter spacing around the phone proof exposed the complete first field. These copies passed all checks. Only another blind cohort can measure the effect of the written guidance on future first attempts.
 
+### Second blind trial
+
+Five fresh builders used the same briefs after the workflow guidance and touch fix shipped in 4aa5328. Only the test data and locators changed. The reader had two status regions, so the progress assertion targets the one inside the banner. All 20 browser runs finished. Across 88 checkpoints there were no measured geometry, focus or axe violations. The first cohort had 18 repeated geometry failures. Lint findings fell from 32 to two. Both remaining findings came from bracketed column templates in dispatch.
+
+Strict TypeScript caught a new error. The reader stored the entire Checkbox change value in a boolean field. The callback can also return "indeterminate". Three of five first attempts passed both static checks in each cohort. The comparator flagged the type regression and dispatch lint increase. Keep these failures on the record. A separate repair using twelve named columns and an explicit boolean comparison passed the same checks. Five examples per trial cannot isolate the effect of the guide from variation between builders.
+
+### Release replay
+
+Run `bun run test:agents --replay test-results/agents` with a new destination. This uses five reviewed, corrected consumer fixtures in `evaluation/fixtures`. The original blind submissions stay outside the checkout. Fixtures are inert text until copied into the temporary host and excluded from the site stylesheet. Keep fixture changes separate from any change they test. Review the first failing screenshot before changing a checkpoint.
+
+Kit checks run on pull requests, pushes to main and manual dispatch. They exercise layout stability, accessibility, visual comparisons, zoom, both consumer installs and the replay. The replay fails on missing checkpoints, browser errors, static diagnostics, measured layout or focus failures and axe violations. The independent blind trial remains a separate measurement. CI runs alongside the production deployment. Use a green pull request run as the pre-release check.
+
 ## Earlier briefs
 
 **Support inbox**

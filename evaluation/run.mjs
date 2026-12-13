@@ -13,10 +13,17 @@ const output = resolve(destination)
 const briefs = readFileSync(new URL("./briefs.json", import.meta.url), "utf8")
 const ids = Object.keys(JSON.parse(briefs))
 const hash = (text) => createHash("sha256").update(text).digest("hex")
+const replay = input === "--replay"
 const sources = ids.map((id) => [
   id,
-  readFileSync(join(input, id, "App.tsx"), "utf8"),
+  readFileSync(
+    replay
+      ? new URL("./fixtures/" + id + ".tsx.txt", import.meta.url)
+      : join(input, id, "App.tsx"),
+    "utf8"
+  ),
 ])
+mkdirSync(resolve(output, ".."), { recursive: true })
 mkdirSync(output)
 const save = (name, value) =>
   writeFileSync(
@@ -130,6 +137,18 @@ if (load) load().then(({default:App})=>createRoot(document.getElementById("app")
         }
         if (types) process.exitCode = 1
         save("summary", summary)
+        if (replay) {
+          const expected = JSON.parse(
+            readFileSync(new URL("./baseline.json", import.meta.url), "utf8")
+          )
+          for (const id of ids) {
+            assert.equal(
+              summary.tasks[id].states,
+              expected.tasks[id].states,
+              "Incomplete replay for " + id
+            )
+          }
+        }
         console.log("Type errors", summary.typeErrors)
         console.table(
           Object.entries(summary.tasks).map(

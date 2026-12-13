@@ -313,6 +313,7 @@ The Kit checks workflow runs on pull requests and can be dispatched manually. It
 
 - `bun run test:zoom` applies real 200% tab zoom to a temporary Chromium profile and checks all lab pages.
 - `bun run test:ui tests/reliability.spec.ts` exercises long multilingual labels, empty and large values, keyboard focus, forced colors, announcement timing, clipboard recovery and automated WCAG checks on default main content. Test with a screen reader separately.
+- `bun run test:agents --replay test-results/agents` runs the release check with reviewed fixtures. Use a new output directory each time. Set `TEST_BASE_URL` to a production build to check an unpublished change.
 - `bun run test:agents <input> <new-output>` checks five independent applications in a clean registry host. See [the benchmark](AGENT-EVAL.md) for briefs, first attempts, replay and comparison.
 - `bun run test:install` creates temporary Next.js and Vite projects, installs the ten screens and their media, checks both viewport widths and exercises a primary interaction in each, runs shadcn init and add, checks the types and renders a production build of each. It follows the documented manual layer import and checks dependency resolution before adding every component. It compiles all standalone snippets in the Next.js host. The zoom and installation scripts target the public registry when TEST_BASE_URL is unset.
 

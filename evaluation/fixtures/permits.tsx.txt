@@ -1,0 +1,273 @@
+"use client"
+
+import * as React from "react"
+import { ArrowRight, CircleAlert, CircleCheck, Store } from "lucide-react"
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import {
+  Ledger,
+  LedgerItem,
+  LedgerLabel,
+  LedgerList,
+  LedgerValue,
+} from "@/components/ui/ledger"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+const permits = [
+  { id: "day", name: "One day", days: "Saturday or Sunday", fee: "$40" },
+  { id: "weekend", name: "Weekend", days: "Saturday and Sunday", fee: "$65" },
+]
+
+type Application = {
+  stall: string
+  email: string
+  permit: (typeof permits)[number]
+}
+
+export default function App() {
+  const [application, setApplication] = React.useState<Application>()
+  const [editing, setEditing] = React.useState(true)
+  const [pending, setPending] = React.useState(false)
+  const [failed, setFailed] = React.useState(false)
+  const [receipt, setReceipt] = React.useState("")
+  const sending = React.useRef(false)
+  const attempted = React.useRef(false)
+  const heading = React.useRef<HTMLHeadingElement>(null)
+  const stallInput = React.useRef<HTMLInputElement>(null)
+  const stage = editing ? "details" : receipt ? "receipt" : "review"
+  const previousStage = React.useRef(stage)
+
+  React.useEffect(() => {
+    if (previousStage.current === stage) return
+    previousStage.current = stage
+    if (stage === "details") stallInput.current?.focus()
+    else heading.current?.focus()
+  }, [stage])
+
+  function review(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const permit = permits.find((option) => option.id === data.get("permit"))
+    if (!permit) return
+    setApplication({
+      stall: String(data.get("stall")).trim(),
+      email: String(data.get("email")).trim(),
+      permit,
+    })
+    setEditing(false)
+  }
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (sending.current || !application || receipt) return
+    sending.current = true
+    setPending(true)
+    try {
+      await new Promise((resolve) => window.setTimeout(resolve, 1200))
+      if (!attempted.current) {
+        attempted.current = true
+        setFailed(true)
+        return
+      }
+      setFailed(false)
+      setReceipt("SM-" + Date.now().toString(36).toUpperCase())
+    } finally {
+      sending.current = false
+      setPending(false)
+    }
+  }
+
+  function edit() {
+    if (sending.current) return
+    setFailed(false)
+    setEditing(true)
+  }
+
+  function startOver() {
+    attempted.current = false
+    setApplication(undefined)
+    setReceipt("")
+    setEditing(true)
+  }
+
+  return (
+    <main className="min-h-dvh bg-background text-sm text-foreground">
+      <div className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
+        <header className="flex items-center justify-between gap-4 border-b pb-4">
+          <div className="flex items-center gap-2">
+            <Store aria-hidden="true" className="size-5 shrink-0" />
+            Street market permits
+          </div>
+          {receipt ? (
+            <span className="flex items-center gap-1.5 text-success">
+              <CircleCheck aria-hidden="true" className="size-4" />
+              Submitted
+            </span>
+          ) : (
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+              Step {editing ? 1 : 2} of 2
+            </span>
+          )}
+        </header>
+
+        <div className="flex flex-col gap-2">
+          <h1
+            ref={heading}
+            tabIndex={-1}
+            className="text-lg tracking-tight outline-none"
+          >
+            {editing
+              ? "Apply for a stall permit"
+              : receipt
+                ? "Application receipt"
+                : "Review your application"}
+          </h1>
+          <p className="text-pretty text-muted-foreground">
+            {editing
+              ? "Enter your stall details and choose how long you’ll trade."
+              : receipt
+                ? "Your application was submitted locally. No payment was taken."
+                : "Check your contact details and permit fee before submitting."}
+          </p>
+        </div>
+
+        {editing || !application ? (
+          <form key="details" onSubmit={review} className="flex flex-col gap-6">
+            <FieldGroup>
+              <Field name="stall">
+                <FieldLabel>Stall name</FieldLabel>
+                <Input
+                  ref={stallInput}
+                  autoComplete="organization"
+                  required
+                  pattern=".*\S.*"
+                  defaultValue={application?.stall}
+                />
+                <FieldError>Enter your stall name.</FieldError>
+              </Field>
+              <Field name="email">
+                <FieldLabel>Email address</FieldLabel>
+                <Input
+                  type="email"
+                  autoComplete="email"
+                  required
+                  pattern=".+@.+\..+"
+                  defaultValue={application?.email}
+                />
+                <FieldError match="valueMissing">Enter your email address.</FieldError>
+                <FieldError match="typeMismatch">Enter a valid email address.</FieldError>
+                <FieldError match="patternMismatch">
+                  Use a full address like stall@example.com.
+                </FieldError>
+              </Field>
+            </FieldGroup>
+
+            <Field name="permit">
+              <FieldLabel>Permit duration</FieldLabel>
+              <RadioGroup required defaultValue={application?.permit.id}>
+                {permits.map((permit) => (
+                  <FieldLabel key={permit.id}>
+                    <Field orientation="horizontal" className="w-full">
+                      <RadioGroupItem value={permit.id} />
+                      <FieldContent>
+                        <span className="flex items-baseline justify-between gap-3">
+                          {permit.name}
+                          <span className="tabular-nums">{permit.fee}</span>
+                        </span>
+                        <FieldDescription>{permit.days}</FieldDescription>
+                      </FieldContent>
+                    </Field>
+                  </FieldLabel>
+                ))}
+              </RadioGroup>
+              <FieldError>Choose a one-day or weekend permit.</FieldError>
+            </Field>
+
+            <div className="grid sm:flex sm:justify-end">
+              <Button type="submit">
+                Review application
+                <ArrowRight aria-hidden="true" data-icon="inline-end" className="rtl:rotate-180" />
+              </Button>
+            </div>
+          </form>
+        ) : (
+          <>
+            <Ledger>
+              <LedgerList>
+                {receipt && (
+                  <LedgerItem>
+                    <LedgerLabel>Receipt number</LedgerLabel>
+                    <LedgerValue>
+                      <span className="font-mono text-xs">{receipt}</span>
+                    </LedgerValue>
+                  </LedgerItem>
+                )}
+                <LedgerItem>
+                  <LedgerLabel>Stall name</LedgerLabel>
+                  <LedgerValue>{application.stall}</LedgerValue>
+                </LedgerItem>
+                <LedgerItem>
+                  <LedgerLabel>Email address</LedgerLabel>
+                  <LedgerValue>{application.email}</LedgerValue>
+                </LedgerItem>
+                <LedgerItem>
+                  <LedgerLabel>Permit duration</LedgerLabel>
+                  <LedgerValue>{application.permit.name}</LedgerValue>
+                </LedgerItem>
+                <LedgerItem variant="total">
+                  <LedgerLabel>Permit fee</LedgerLabel>
+                  <LedgerValue>{application.permit.fee}</LedgerValue>
+                </LedgerItem>
+              </LedgerList>
+            </Ledger>
+
+            {receipt ? (
+              <div className="grid sm:flex sm:justify-end">
+                <Button onClick={startOver}>Start a new application</Button>
+              </div>
+            ) : (
+              <form key="review" onSubmit={submit} className="flex flex-col gap-4">
+                {failed && !pending && (
+                  <Alert variant="destructive">
+                    <CircleAlert aria-hidden="true" />
+                    <AlertTitle>Application couldn’t be submitted</AlertTitle>
+                    <AlertDescription>
+                      Your details are still here. Try submitting again.
+                    </AlertDescription>
+                  </Alert>
+                )}
+                <span role="status" className="sr-only">
+                  {pending ? "Submitting application…" : ""}
+                </span>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <Button type="button" variant="outline" disabled={pending} onClick={edit}>
+                    Edit details
+                  </Button>
+                  <Button
+                    type="submit"
+                    disabled={pending}
+                    focusableWhenDisabled
+                    data-pending={pending || undefined}
+                  >
+                    <span data-show="idle">{failed ? "Retry submission" : "Submit application"}</span>
+                    <span data-show="pending">Submitting…</span>
+                  </Button>
+                </div>
+              </form>
+            )}
+          </>
+        )}
+      </div>
+    </main>
+  )
+}

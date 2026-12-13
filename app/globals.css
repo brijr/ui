@@ -5,6 +5,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Consumer fixtures build their own CSS in a separate Vite project. */
+@source not "../evaluation";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

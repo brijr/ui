@@ -1,0 +1,304 @@
+"use client"
+
+import * as React from "react"
+import { CheckIcon, Columns2Icon, SquareIcon } from "lucide-react"
+
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import { Button } from "@/components/ui/button"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/input-group"
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
+import { Textarea } from "@/components/ui/textarea"
+
+const blends = ["Mist", "Moss", "Pine"] as const
+type Blend = (typeof blends)[number]
+type Copy = { name: string; weight: string; note: string }
+
+const originals: Record<Blend, Copy> = {
+  Mist: { name: "Mist", weight: "50", note: "White peach, jasmine and a soft honey finish." },
+  Moss: { name: "Moss", weight: "75", note: "Fresh clover, sweet pea and toasted rice." },
+  Pine: { name: "Pine", weight: "100", note: "Cedar smoke, plum and a hint of orange peel." },
+}
+
+const editions = {
+  Mist: { number: "01", tea: "White tea", sun: 204, ridge: "M0 42 C64 16 112 86 172 50 S258 28 320 48" },
+  Moss: { number: "02", tea: "Green tea", sun: 89, ridge: "M0 67 Q60 36 126 46 T236 33 Q278 12 320 44" },
+  Pine: { number: "03", tea: "Black tea", sun: 148, ridge: "M0 32 L52 61 L101 48 L146 72 L246 19 L320 52" },
+}
+
+function changed(a: Copy, b: Copy) {
+  return a.name !== b.name || a.weight !== b.weight || a.note !== b.note
+}
+
+function validWeight(value: string) {
+  return /^(?:\d+|\d*\.\d+)$/.test(value) && Number.isFinite(Number(value)) && Number(value) > 0
+}
+
+function Landscape({ blend }: { blend: Blend }) {
+  const { sun, ridge } = editions[blend]
+  return (
+    <svg aria-hidden="true" viewBox="0 0 320 112" className="block w-full">
+      <circle cx={sun} cy="25" r="18" fill="currentColor" />
+      <g stroke="currentColor" fill="none">
+        {Array.from({ length: 22 }, (_, i) => (
+          <path
+            key={i}
+            d={ridge}
+            transform={`translate(0 ${i * 4.6}) scale(1 ${1 - i * 0.038})`}
+            strokeWidth={1 + i * 0.07}
+          />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+function LabelProof({ blend, copy, version, compare }: {
+  blend: Blend
+  copy: Copy
+  version: "Saved" | "Draft"
+  compare: boolean
+}) {
+  const { number, tea } = editions[blend]
+  const length = copy.name.trim().length
+  const size = length > 16 ? "text-3xl" : length > 8 ? "text-4xl" : "text-6xl @xs:text-7xl"
+
+  return (
+    <figure
+      aria-label={`${version} label for ${blend}`}
+      className="mx-auto flex w-full max-w-80 min-w-0 flex-col gap-3"
+    >
+      {compare && <figcaption className="text-sm">{version}</figcaption>}
+      <div className="@container relative flex flex-1 flex-col bg-card text-card-foreground shadow-(--elevation-control)">
+        <div aria-hidden="true" className="pointer-events-none absolute -inset-2 text-muted-foreground">
+          <span className="absolute start-0 top-0 size-1.5 border-s border-t border-current" />
+          <span className="absolute end-0 top-0 size-1.5 border-e border-t border-current" />
+          <span className="absolute start-0 bottom-0 size-1.5 border-s border-b border-current" />
+          <span className="absolute end-0 bottom-0 size-1.5 border-e border-b border-current" />
+        </div>
+        <div className="flex items-baseline justify-between gap-2 px-5 pt-5 @xs:px-6 @xs:pt-6">
+          <span className="text-xs tracking-widest uppercase">Fell Tea Co.</span>
+          <span className="font-mono text-xs">№ {number}</span>
+        </div>
+        <div className="flex flex-1 flex-col items-center justify-center gap-2 px-4 pt-6 pb-4 text-center @xs:pt-9 @xs:pb-6">
+          <p className={`w-full font-serif leading-none tracking-tighter text-balance wrap-anywhere ${size}`}>
+            {copy.name.trim() || "—"}
+          </p>
+          <p className="text-xs tracking-widest uppercase">{tea}</p>
+        </div>
+        <Landscape blend={blend} />
+        <div className="flex flex-col gap-4 px-5 py-5 @xs:px-6 @xs:py-6">
+          <p className="min-h-10 font-serif text-base/5 text-pretty wrap-anywhere whitespace-pre-wrap italic">
+            {copy.note}
+          </p>
+          <div className="flex justify-between gap-2 border-t border-current pt-2 text-xs">
+            <span>Loose leaf</span>
+            <span className="text-end tabular-nums">
+              Net wt. {validWeight(copy.weight) ? copy.weight : "—"} g
+            </span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  )
+}
+
+export default function App() {
+  const [blend, setBlend] = React.useState<Blend>("Mist")
+  const [saved, setSaved] = React.useState(originals)
+  const [drafts, setDrafts] = React.useState(originals)
+  const [compare, setCompare] = React.useState(false)
+  const [message, setMessage] = React.useState("")
+  const draft = drafts[blend]
+  const dirty = changed(draft, saved[blend])
+  const badName = !draft.name.trim()
+  const badWeight = !validWeight(draft.weight)
+  const canSave = dirty && !badWeight && !badName
+
+  function edit(patch: Partial<Copy>) {
+    setMessage("")
+    setDrafts((prev) => ({ ...prev, [blend]: { ...prev[blend], ...patch } }))
+  }
+
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-6xl flex-col gap-4 bg-background px-4 py-4 text-foreground sm:gap-8 sm:px-6 sm:py-8 lg:px-8 lg:py-12">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <svg aria-hidden="true" viewBox="0 0 28 28" className="size-7">
+            <circle cx="18" cy="7" r="5" fill="currentColor" />
+            <path
+              d="M1 11 Q8 10 14 15 T27 16 M1 15 Q8 14 14 19 T27 20 M1 19 Q8 18 14 23 T27 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+          </svg>
+          <span className="text-lg tracking-tight">Fell Tea Co.</span>
+          <span aria-hidden="true" className="text-muted-foreground">/</span>
+          <h1 className="text-lg tracking-tight">Label proofs</h1>
+        </div>
+        <SegmentedControl<Blend>
+          value={blend}
+          aria-label="Tea blend"
+          onValueChange={(value) => {
+            if (value) {
+              setBlend(value)
+              setMessage("")
+            }
+          }}
+        >
+          {blends.map((item) => {
+            const pending = changed(drafts[item], saved[item])
+            return (
+              <SegmentedControlItem key={item} value={item}>
+                <span className="relative px-2">
+                  {item}
+                  {pending && (
+                    <>
+                      <span aria-hidden="true" className="absolute end-0 top-0 size-1.5 rounded-full bg-brand" />
+                      <span className="sr-only">, unsaved changes</span>
+                    </>
+                  )}
+                </span>
+              </SegmentedControlItem>
+            )
+          })}
+        </SegmentedControl>
+      </header>
+
+      <div className="grid grid-cols-12 items-start gap-4 md:gap-6 lg:gap-8">
+        <section aria-label="Label preview" className="@container col-span-full min-w-0 md:col-span-7 lg:col-span-8">
+          <div className={`grid items-stretch justify-center gap-8 rounded-xl bg-muted p-4 sm:p-6 @lg:min-h-128 @lg:content-center @lg:px-8 @lg:py-10 ${compare ? "grid-cols-1 @lg:grid-cols-2" : "grid-cols-1"}`}>
+            {compare && <LabelProof version="Saved" blend={blend} copy={saved[blend]} compare />}
+            <LabelProof version="Draft" blend={blend} copy={draft} compare={compare} />
+          </div>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-muted-foreground">
+              {compare ? "Saved and draft" : "Draft label"} · {blend}
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              aria-label={compare ? "Show draft label only" : "Compare saved and draft labels"}
+              onClick={() => setCompare((current) => !current)}
+            >
+              {compare ? <SquareIcon data-icon="inline-start" /> : <Columns2Icon data-icon="inline-start" />}
+              {compare ? "Draft only" : "Compare"}
+            </Button>
+          </div>
+        </section>
+
+        <form
+          aria-label={`Edit ${blend} label`}
+          className="col-span-full flex min-w-0 flex-col gap-3 sm:gap-6 md:col-span-5 lg:col-span-4"
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (!canSave) return
+            setSaved((prev) => ({ ...prev, [blend]: draft }))
+            setMessage(`${blend} label saved.`)
+          }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base">{blend} label</h2>
+            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              {!dirty && <CheckIcon aria-hidden="true" className="size-3.5" />}
+              {dirty ? "Unsaved changes" : "Saved"}
+            </span>
+          </div>
+          <div className="grid gap-4" key={blend}>
+            <Field name="product" invalid={badName || undefined}>
+              <FieldLabel>Product name</FieldLabel>
+              <Input
+                required
+                maxLength={48}
+                value={draft.name}
+                onValueChange={(name) => edit({ name })}
+              />
+              <FieldError match={badName}>Enter a product name.</FieldError>
+            </Field>
+            <Field name="weight" invalid={badWeight || undefined}>
+              <FieldLabel>Net weight <span className="sr-only">in grams</span></FieldLabel>
+              <InputGroup>
+                <InputGroupInput
+                  required
+                  inputMode="decimal"
+                  maxLength={12}
+                  value={draft.weight}
+                  onValueChange={(weight) => edit({ weight })}
+                />
+                <InputGroupAddon align="inline-end">
+                  <InputGroupText>g</InputGroupText>
+                </InputGroupAddon>
+              </InputGroup>
+              <FieldError match={badWeight}>Enter a weight greater than 0 in grams.</FieldError>
+            </Field>
+            <Field name="note">
+              <FieldLabel>Tasting note</FieldLabel>
+              <Textarea
+                rows={3}
+                maxLength={160}
+                value={draft.note}
+                onValueChange={(note) => edit({ note })}
+              />
+            </Field>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit" disabled={!canSave} focusableWhenDisabled aria-label={`Save ${blend} label`}>
+              Save label
+            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger
+                disabled={!dirty}
+                render={<Button variant="ghost" focusableWhenDisabled />}
+                aria-label={`Discard changes to ${blend}`}
+              >
+                Discard changes
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Discard changes to {blend}?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This restores the last saved {blend} label. Your edits to other blends will stay in place.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Keep editing</AlertDialogCancel>
+                  <AlertDialogAction
+                    variant="destructive"
+                    onClick={() => {
+                      setDrafts((prev) => ({ ...prev, [blend]: saved[blend] }))
+                      setMessage(`Changes to ${blend} discarded.`)
+                    }}
+                  >
+                    Discard changes
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </div>
+          <p role="status" className="sr-only">{message}</p>
+        </form>
+      </div>
+    </main>
+  )
+}

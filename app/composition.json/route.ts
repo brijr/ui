@@ -36,7 +36,7 @@ const rules = [
     id: "choice",
     use: ["checkbox", "switch", "radio-group"],
     when: "Collect a choice.",
-    do: "Use Checkbox for independent selections, Switch for an immediate setting and RadioGroup for one choice from a short list.",
+    do: "Use Checkbox for independent selections, Switch for an immediate setting and RadioGroup for one choice from a short list. For a boolean Checkbox field store value === true. A mixed parent can also report indeterminate.",
     avoid: "Treating a mixed parent checkbox as a third submitted choice.",
   },
   {
