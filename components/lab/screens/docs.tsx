@@ -221,8 +221,7 @@ function subscribe(notify: () => void) {
 
 function Playground() {
   const [input, write] = React.useState("Urgent payment failure")
-  // Hydration can reset both the server text and a selection made before
-  // the first keystroke. Restore the selection only if focus stayed here.
+  // Adopt an early edit or a selection made before the first keystroke.
   const messageId = React.useId()
   const message = React.useRef<HTMLTextAreaElement>(null)
   const [earlyMessage] = React.useState(() => {
@@ -240,7 +239,13 @@ function Playground() {
   })
   React.useLayoutEffect(() => {
     const field = message.current
-    if (!field || !earlyMessage) return
+    if (!field) return
+    // A keystroke may have landed between the render and this effect.
+    if (field.value !== field.defaultValue) {
+      write(field.value)
+      return
+    }
+    if (!earlyMessage) return
     const { value, start, end, direction } = earlyMessage
     if (field.value !== value) field.value = value
     write(value)

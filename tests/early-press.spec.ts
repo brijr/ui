@@ -295,3 +295,28 @@ for (const [screen, role, name, initial] of [
     }
   )
 }
+
+test("an early keyboard step wraps the filmstrip once and keeps focus", async ({
+  page,
+}) => {
+  const scripts = Promise.withResolvers<void>()
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await scripts.promise
+    await route.continue()
+  })
+  const previous = page.getByRole("button", { name: "Previous photo" })
+  const last = page.getByRole("button", { name: "Sky", exact: true })
+  try {
+    await page.goto("/screens/photos", { waitUntil: "commit" })
+    await previous.press("Enter")
+    await expect(last).toHaveAttribute("aria-pressed", "false")
+  } finally {
+    scripts.resolve()
+  }
+  await expect(last).toHaveAttribute("aria-pressed", "true")
+  await expect(previous).toBeFocused()
+  await page.getByRole("button", { name: "Next photo" }).press("Enter")
+  await expect(
+    page.getByRole("button", { name: "Salt Flats", exact: true })
+  ).toHaveAttribute("aria-pressed", "true")
+})

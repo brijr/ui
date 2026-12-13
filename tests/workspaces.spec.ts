@@ -229,6 +229,14 @@ test("hydration preserves the selection that the first keystroke replaces", asyn
     // A visible search result confirms React has adopted both fields below.
     await page.getByRole("searchbox").fill("xyzzy")
     await message.selectText()
+    // Exercise the gap between React writing the server default and running
+    // layout effects. A first keystroke here must replace the whole selection.
+    const selection = await message.evaluate((field: HTMLTextAreaElement) => {
+      const original = field.defaultValue
+      field.defaultValue = original
+      return field.value.slice(field.selectionStart, field.selectionEnd)
+    })
+    expect(selection).toBe("Urgent payment failure")
   } finally {
     scripts.resolve()
   }
