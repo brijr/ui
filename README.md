@@ -67,6 +67,10 @@ Point an agent at [https://ui.bridger.to/llms.txt](https://ui.bridger.to/llms.tx
 
 Use [composition.json](https://ui.bridger.to/composition.json) to choose parts for a task. Start with the matching rule’s `when`, `do` and `avoid`. Find a recipe whose `parts` include the chosen controls and open its `source`. Each component lists the items to `install`, direct registry `dependencies`, imports in the showcase (`demoParts`) and page section IDs. Chat is a composition, so use its install list directly.
 
+The code icon on each component page opens a picker with the lead example, state comparisons and individual patterns. Copy the installation command and standalone TSX separately. The same data is available at each component’s `snippets` URL, such as [Sheet](https://ui.bridger.to/snippets/sheet.json). The command assumes an initialized kit. Examples using Next.js, theme providers, Markdown or sample art include setup notes.
+
+[Agent evaluation](AGENT-EVAL.md) records two independent product briefs, the checks and which decisions the agents had to guess.
+
 ### Namespace (manual setup)
 
 If you skipped `init`, add the registry to `components.json` manually:
@@ -277,9 +281,17 @@ Run `bunx playwright install chromium` once, then `bun run test:ui`. The suite b
 
 The suite follows the lab and screen catalogs. It checks desktop light and narrow dark layouts, Inter, first-line alignment, touch targets, keyboard focus, copy failure and recovery, and reduced motion. The macOS Chromium run also compares button and toggle pixels. Inspect the actual and diff images in `test-results/` before accepting an intentional change with `bun run test:ui --grep specimens --update-snapshots`. Review the changed PNGs with the component diff.
 
-Run `bun run test:visual` for the full showcase pixel comparison. The macOS Chromium baselines cover every default page from Example through its last section in light and dark at 375px with touch and 1280px with a mouse. Reduced motion keeps the comparisons stable. The crop excludes the site shell, and the test hides Chromium’s native video controls. Run the interaction tests separately for open patterns, animation and focus.
+Run `bun run snippets` after editing a demo while the development server is running. The dev and build scripts generate the files on startup. Keep section and pattern titles static and unique within a page. The generator follows TypeScript references, includes local helpers and removes the lab’s inspection controls.
+
+Run `bun run test:visual` for the full showcase pixel comparison. The macOS Chromium baselines cover every default page from Example through its last section in light and dark at 375px with touch and 1280px with a mouse. Reduced motion keeps the comparisons stable. The crop excludes the site shell, and the test hides Chromium’s native video controls. The states suite adds an open menu, select and dialog, a focused error, a pressed toggle and a mid-resize frame. The resize test seeks the active animation to its midpoint.
 
 Inspect diffs in `test-results/` before updating baselines. Use `bun run test:visual --update-snapshots=changed` for intentional edits or `--update-snapshots=missing` for new pages. Review the PNG changes in `visual/baseline/`, then repeat the comparison without the update flag. Both suites honor `TEST_BASE_URL`.
+
+The Kit checks workflow runs on pull requests and can be dispatched manually. It uses macOS Chromium and retains image diffs and traces on failure. To repeat locally, run `bun run build` and `bun run start --hostname 127.0.0.1 --port 3262`. In a second shell set `export TEST_BASE_URL=http://127.0.0.1:3262`.
+
+- `bun run test:zoom` applies real 200% tab zoom to a temporary Chromium profile and checks all lab pages.
+- `bun run test:ui tests/reliability.spec.ts` exercises long multilingual labels, empty and large values, keyboard focus, forced colors, announcement timing, clipboard recovery and automated WCAG checks on default main content. Test with a screen reader separately.
+- `bun run test:install` creates temporary Next.js and Vite projects, runs shadcn init and add, checks the types and renders a production build of each. It follows the documented manual layer import and checks dependency resolution before adding every component. It compiles all standalone snippets in the Next.js host. The zoom and installation scripts target the public registry when TEST_BASE_URL is unset.
 
 Run `bun run test:ui tests/performance.spec.ts --browser all` to check gallery requests, deferred image downloads, export retries, document size and source integrity. See [the performance audit](PERFORMANCE.md) for measured production results and how to repeat them.
 

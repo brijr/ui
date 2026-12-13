@@ -14,7 +14,7 @@ export default function AutoHeightDemo() {
       preview="card"
     >
       <div className="flex max-w-sm flex-col gap-4">
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button
             size="sm"
             variant="outline"

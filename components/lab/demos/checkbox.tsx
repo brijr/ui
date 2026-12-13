@@ -216,16 +216,6 @@ function Content() {
   )
 }
 
-const patterns = [
-  { id: "with-label", title: "Labels, hints and errors", View: Labels },
-  {
-    id: "group-with-parent",
-    title: "Select all and nested groups",
-    View: Groups,
-  },
-  { id: "content", title: "Long labels and lists", View: Content },
-]
-
 export default function CheckboxDemo() {
   return (
     <>
@@ -236,13 +226,29 @@ export default function CheckboxDemo() {
         <States />
       </Demo>
       <Demo title="Patterns" layout="patterns">
-        {patterns.map(({ id, title, View }) => (
-          <Pattern key={id} id={id} title={title} layout="stack">
-            <div className="px-3">
-              <View />
-            </div>
-          </Pattern>
-        ))}
+        <Pattern
+          id="with-label"
+          title="Labels, hints and errors"
+          layout="stack"
+        >
+          <div className="px-3">
+            <Labels />
+          </div>
+        </Pattern>
+        <Pattern
+          id="group-with-parent"
+          title="Select all and nested groups"
+          layout="stack"
+        >
+          <div className="px-3">
+            <Groups />
+          </div>
+        </Pattern>
+        <Pattern id="content" title="Long labels and lists" layout="stack">
+          <div className="px-3">
+            <Content />
+          </div>
+        </Pattern>
       </Demo>
     </>
   )

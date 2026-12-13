@@ -65,49 +65,51 @@ export default function SheetDemo() {
             <SheetTrigger render={<Button variant="outline" />}>
               Edit profile
             </SheetTrigger>
-            <SheetContent>
+            <SheetContent initialFocus="content">
               <SheetHeader>
                 <SheetTitle>Edit profile</SheetTitle>
                 <SheetDescription>
                   Your name shows on comments and invoices.
                 </SheetDescription>
               </SheetHeader>
-              <form
-                key={formKey}
-                id="sheet-demo-profile"
-                className="grid gap-4 px-4"
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  const data = new FormData(event.currentTarget)
-                  const name = String(data.get("name")).trim()
-                  const handle = String(data.get("handle")).trim()
-                  if (name && handle) {
-                    setProfile({ name, handle })
-                    onOpenChange(false)
-                  }
-                }}
-              >
-                <div className="grid gap-1.5">
-                  <Label htmlFor="sheet-demo-name">Name</Label>
-                  <Input
-                    id="sheet-demo-name"
-                    name="name"
-                    required
-                    pattern=".*\S.*"
-                    defaultValue={profile.name}
-                  />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label htmlFor="sheet-demo-username">Username</Label>
-                  <Input
-                    id="sheet-demo-username"
-                    name="handle"
-                    required
-                    pattern=".*\S.*"
-                    defaultValue={profile.handle}
-                  />
-                </div>
-              </form>
+              <SheetBody>
+                <form
+                  key={formKey}
+                  id="sheet-demo-profile"
+                  className="grid gap-4 py-1"
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    const data = new FormData(event.currentTarget)
+                    const name = String(data.get("name")).trim()
+                    const handle = String(data.get("handle")).trim()
+                    if (name && handle) {
+                      setProfile({ name, handle })
+                      onOpenChange(false)
+                    }
+                  }}
+                >
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="sheet-demo-name">Name</Label>
+                    <Input
+                      id="sheet-demo-name"
+                      name="name"
+                      required
+                      pattern=".*\S.*"
+                      defaultValue={profile.name}
+                    />
+                  </div>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="sheet-demo-username">Username</Label>
+                    <Input
+                      id="sheet-demo-username"
+                      name="handle"
+                      required
+                      pattern=".*\S.*"
+                      defaultValue={profile.handle}
+                    />
+                  </div>
+                </form>
+              </SheetBody>
               <SheetFooter>
                 <Button type="submit" form="sheet-demo-profile">
                   Save changes

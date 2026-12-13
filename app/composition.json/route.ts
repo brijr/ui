@@ -125,6 +125,7 @@ export async function GET() {
         name,
         title,
         page,
+        snippets: site + "/snippets/" + name + ".json",
         category:
           labGroups.find((group) => group.entries.includes(entry))?.title ??
           "Composition",

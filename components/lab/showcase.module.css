@@ -39,6 +39,7 @@
   width: 100%;
   min-width: 0;
   gap: 0.75rem;
+  overflow-wrap: anywhere;
 }
 
 @layer base {

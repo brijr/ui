@@ -190,7 +190,13 @@ export default function ToggleDemo() {
             </Case>
           ))}
         </Pattern>
-        <Pattern title="Content">
+        <Pattern
+          title="Content"
+          note="Hold a toggle for an immediate tint. Release to settle into its new state."
+        >
+          <Case label="long identifier" className="w-48">
+            <Toggle variant="outline">workspace_notifications_billing</Toggle>
+          </Case>
           <Case label="long label">
             <Toggle variant="outline">
               <BookmarkIcon />

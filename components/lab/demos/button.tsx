@@ -236,6 +236,11 @@ export default function ButtonDemo() {
           ))}
         </Pattern>
         <Pattern title="Content" layout="stack">
+          <Case label="unbroken name" className="w-48">
+            <Button variant="outline">
+              Export Veröffentlichungsberechtigungen.csv
+            </Button>
+          </Case>
           <Case label="long label">
             <Button variant="outline">
               Save changes and notify everyone on the team

@@ -180,6 +180,9 @@ export default function LabelDemo() {
           </Case>
         </Pattern>
         <Pattern title="Long text" layout="stack">
+          <Case label="unbroken identifier" className="w-48">
+            <Label>customer_01J872B8W5XPJ1MBKB8QF9NPZJ</Label>
+          </Case>
           <Case label="wraps · max-w-xs" className="max-w-xs">
             <Label>
               Send a copy of every invoice to the billing contact listed on the

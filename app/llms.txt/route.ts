@@ -33,6 +33,21 @@ Read [the design guide](${SITE_URL}/DESIGN.md) for type, density, spacing and op
 
 ${screens.map(({ name, title, profile, note, details }) => `- [${title}](${SITE_URL}/screens/${name}) (${profile}). ${note} [Source](${SITE_URL}/screens/${name}/source)\n${details.map(([label, text]) => `  - **${label}** — ${text}`).join("\n")}`).join("\n")}
 
+## Building a working example
+
+Fetch https://ui.bridger.to/snippets/{name}.json for standalone TSX from a component page. Each record has a title, code and the parts to install with @brijr/. Start with Example. Change sample assets and destinations. For a toast mount OverlayHost once, and for next-themes use a ThemeProvider. Next image and link imports need Next.js. Markdown examples use react-markdown and remark-gfm.
+
+- Give kit parts their built-in appearance. Put padding, gaps and type styles on plain layout elements. A multi-line list trigger can use Button variant="ghost" with a full-width inner span for the row layout. Use a grid inside SheetBody for spacing. Leave FieldDescription unstyled. Use named Tailwind scales and grid-cols-2 or flex layouts. Bracketed values such as sm:grid-cols-[1fr_auto] fail the installed lint config. Run it before handing off.
+- For a side editor, set side on Sheet or Drawer. A SheetTrigger can render a Button. Put SheetTitle and SheetDescription in SheetHeader. Use SheetContent initialFocus="content" to avoid opening a phone keyboard immediately. SheetBody scrolls. A SheetClose rendering a Button can commit a synchronous change in onClick. Leave the triggering row mounted to restore focus. For async saves, control open and close only after success. Keep drafts keyed by record ID above the sheet.
+- For two or three options that benefit from visible explanations use RadioGroup. Use Select for compact repeated choices. Wrap a named Input or Textarea in Field and use onValueChange for the string.
+- Button tracks a Promise from onClick. A form submitting via Enter owns its pending state. Guard repeated submits, reset pending in finally, preserve a failed draft and use the same button throughout.
+\`\`\`tsx
+<Button type="submit" disabled={pending} focusableWhenDisabled data-pending={pending || undefined}>
+  <span data-show="idle">Save</span>
+  <span data-show="pending">Saving…</span>
+</Button>
+\`\`\`
+
 ## Quick start
 
 Requirements: React 19+, \`@types/react\` 19.2.10+, Tailwind CSS v4, and an \`@/*\` import alias.
@@ -184,7 +199,7 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 | \`<Drawer direction="right">\` | \`<Drawer side="right">\` |
 | \`<SelectLabel>\` for the field label | \`<SelectLabel>\` is the group heading; \`<SelectFieldLabel>\` labels the select |
 
-- **Placement props** (\`side\`, \`align\`, \`sideOffset\`) go directly on \`*Content\`.
+- **Anchored popup placement** (\`side\`, \`align\`, \`sideOffset\`) go directly on \`*Content\`. Sheet and Drawer take \`side\` on the root.
 - **Hover delays:** \`Tooltip\` opens after 500ms (\`delay\`); \`NavigationMenu\` opens after 200ms and closes after 150ms (\`delay\`, \`closeDelay\`).
 - **Tall content:** put it in \`DialogBody\`, \`AlertDialogBody\`, \`SheetBody\` or \`DrawerBody\`; the header and footer stay put.
 - **Long lists:** over about 200 options, pass \`items\` and render only the visible rows from the list's \`state.items\` (UI SDK's Virtualized examples). Inside \`ScrollArea\`, \`viewportRef\` is the scroller.

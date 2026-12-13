@@ -624,7 +624,7 @@ export default function FieldDemo() {
           <Case label="required · narrow" className="w-64">
             <Field invalid>
               <FieldLabel>
-                E-Mail-Adresse für Rechnungsbenachrichtigungen
+                E-Mail-Adresse für Rechnungsbenachrichtigungseinstellungen
               </FieldLabel>
               <Input required defaultValue="bartholomew@example.com" />
               <FieldError>

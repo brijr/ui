@@ -76,7 +76,7 @@ function FormExample() {
         <FieldLabel>Disabled, left out</FieldLabel>
         <Rating defaultValue={2} />
       </Field>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button type="submit">Send review</Button>
         <Button type="reset" variant="outline">
           Reset

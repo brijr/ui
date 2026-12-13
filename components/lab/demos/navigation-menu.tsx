@@ -404,7 +404,9 @@ export default function NavigationMenuDemo() {
             <NavigationMenu aria-label="Guides">
               <NavigationMenuList>
                 <NavigationMenuItem value="guides">
-                  <NavigationMenuTrigger>Guides</NavigationMenuTrigger>
+                  <NavigationMenuTrigger>
+                    Veröffentlichungsrichtlinien
+                  </NavigationMenuTrigger>
                   <NavigationMenuContent>
                     <ul className="grid w-56 max-w-full gap-1">
                       {guides.map((guide) => (

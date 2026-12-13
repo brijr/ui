@@ -42,7 +42,7 @@ function NavigationMenu<T extends string = string>({
       closeDelay={closeDelay}
       data-viewport={hasViewport || undefined}
       className={cn(
-        "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
+        "group/navigation-menu relative flex max-w-full min-w-0 flex-1 items-center justify-center",
         className
       )}
       {...props}
@@ -65,7 +65,7 @@ function NavigationMenuList({
   return (
     <NavigationMenuListPrimitive
       className={cn(
-        "group flex flex-1 list-none flex-wrap items-center justify-center gap-1",
+        "group flex min-w-0 flex-1 list-none flex-wrap items-center justify-center gap-1",
         className
       )}
       {...props}
@@ -84,14 +84,14 @@ function NavigationMenuItem({
 }) {
   return (
     <NavigationMenuItemPrimitive
-      className={cn("relative", className)}
+      className={cn("relative max-w-full min-w-0", className)}
       {...props}
     />
   )
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group relative inline-flex h-9 w-max items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 data-open:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50"
+  "group relative inline-flex min-h-9 w-max max-w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm wrap-anywhere transition-colors outline-none select-none hover:bg-muted hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted active:transition-[color] pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 data-open:bg-muted data-disabled:pointer-events-none data-disabled:opacity-50"
 )
 
 function NavigationMenuTrigger({
@@ -116,7 +116,7 @@ function NavigationMenuTrigger({
     >
       {children}
       <ChevronDownIcon
-        className="relative top-px size-3 duration-(--duration-layout) ease-(--easing-move) group-data-[open]/navigation-menu-trigger:rotate-180 motion-safe:transition-[rotate]"
+        className="relative top-px size-3 shrink-0 duration-(--duration-layout) ease-(--easing-move) group-data-[open]/navigation-menu-trigger:rotate-180 motion-safe:transition-[rotate]"
         aria-hidden="true"
       />
     </NavigationMenuTriggerPrimitive>
@@ -186,7 +186,7 @@ function NavigationMenuLink({
   return (
     <NavigationMenuLinkPrimitive
       className={cn(
-        "flex flex-col gap-1 rounded-sm p-2 text-sm wrap-break-word outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[current]:bg-muted/50 data-[current]:text-foreground pointer-coarse:min-h-11 pointer-coarse:justify-center pointer-coarse:py-3 [&_svg:not([class*='size-'])]:size-4",
+        "flex flex-col gap-1 rounded-sm p-2 text-sm wrap-anywhere outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[current]:bg-muted/50 data-[current]:text-foreground pointer-coarse:min-h-11 pointer-coarse:justify-center pointer-coarse:py-3 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

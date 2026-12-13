@@ -10,6 +10,7 @@ import { LabNav } from "./nav"
 import { LabPageFrame } from "./page-frame"
 import s from "./page.module.css"
 import { PinToggle } from "./pin"
+import { SampleCode } from "./sample-code"
 import { ReferenceShelf } from "./reference-shelf"
 
 type PageLink = { href: string; title: string }
@@ -154,7 +155,14 @@ export function LabPage({
           </Button>
         ) : null
       }
-      actions={pin ? <PinToggle /> : null}
+      actions={
+        <>
+          {pin ? <PinToggle /> : null}
+          {href.startsWith("/lab/") && (
+            <SampleCode name={href.slice(5)} title={title} />
+          )}
+        </>
+      }
     >
       {children}
       {href !== "/" && (

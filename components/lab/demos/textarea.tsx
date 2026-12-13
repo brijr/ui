@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Button } from "@/components/ui/button"
+import { Field, FieldLabel } from "@/components/ui/field"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 
@@ -16,13 +17,12 @@ export default function TextareaDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="flex w-full max-w-sm flex-col gap-1.5">
-          <Label htmlFor="textarea-demo-bio">Bio</Label>
+        <Field name="bio" className="w-full max-w-sm">
+          <FieldLabel>Bio</FieldLabel>
           <Textarea
-            id="textarea-demo-bio"
             maxLength={160}
             value={bio}
-            onChange={(event) => setBio(event.currentTarget.value)}
+            onValueChange={setBio}
             placeholder="Tell us a little about yourself"
             aria-describedby="textarea-demo-bio-hint"
           />
@@ -35,7 +35,7 @@ export default function TextareaDemo() {
               {bio.length} / 160
             </span>
           </p>
-        </div>
+        </Field>
       </Demo>
       <Demo title="States" layout="stack" resettable>
         <FieldStates

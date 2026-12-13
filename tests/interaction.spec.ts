@@ -225,3 +225,56 @@ test("answers and theme labels leave the next mobile target in place", async ({
     await expect.poll(snapshot, { message: lab }).toEqual(original)
   }
 })
+
+test("toggle families acknowledge contact immediately and reverse a release in place", async ({
+  page,
+}) => {
+  for (const lab of ["toggle", "toggle-group"]) {
+    await openDemo(page, lab)
+    const button = page.locator("#example [aria-pressed]").first()
+    await page.addStyleTag({ content: "body { --duration-state: 3s }" })
+    await button.hover()
+    const color = () =>
+      button.evaluate((el) => getComputedStyle(el).backgroundColor)
+    await button.evaluate((el) => el.getAnimations().forEach((a) => a.finish()))
+    const hover = await color()
+    const bounds = await button.boundingBox()
+    await page.mouse.down()
+    const press = await color()
+    expect(press).not.toBe(hover)
+    expect(
+      await button.evaluate((el) =>
+        el
+          .getAnimations()
+          .some(
+            (a) =>
+              a instanceof CSSTransition &&
+              a.transitionProperty === "background-color"
+          )
+      )
+    ).toBe(false)
+    // Drag out to cancel without changing the selection, then re-enter.
+    await page.mouse.move(0, 0)
+    await page.mouse.up()
+    await button.hover()
+    await page.mouse.down()
+    expect(await color()).toEqual(press)
+    expect(await button.boundingBox()).toEqual(bounds)
+    await page.mouse.up()
+    await expect
+      .poll(() =>
+        button.evaluate((el) =>
+          el
+            .getAnimations()
+            .some(
+              (a) =>
+                a instanceof CSSTransition &&
+                a.transitionProperty === "background-color"
+            )
+        )
+      )
+      .toBe(true)
+    await button.evaluate((el) => el.getAnimations().forEach((a) => a.finish()))
+    expect(await color()).not.toBe(press)
+  }
+})

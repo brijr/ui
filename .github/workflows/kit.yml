@@ -1,0 +1,46 @@
+name: Kit checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  catalog:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      TEST_BASE_URL: http://127.0.0.1:3262
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install chromium
+      - run: bun run lint && bun run registry:validate && bun run build && bun run typecheck
+      - name: Check catalog pixels, interactions and clean installs
+        run: |
+          bun run start --hostname 127.0.0.1 --port 3262 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --fail --retry 12 --retry-connrefused --retry-delay 1 "$TEST_BASE_URL/composition.json" -o /dev/null
+          bun run test:zoom
+          bun run test:visual --output=test-results/visual
+          bun run test:ui --output=test-results/ui
+          bun run test:install
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: kit-diffs
+          path: test-results/
+          retention-days: 7
