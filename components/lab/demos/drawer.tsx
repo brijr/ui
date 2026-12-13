@@ -69,7 +69,7 @@ export default function DrawerDemo() {
             <DrawerHeader>
               <DrawerTitle>Places nearby</DrawerTitle>
               <DrawerDescription>
-                Browse destinations for your next trip.
+                Swipe down or press Escape to close this list.
               </DrawerDescription>
             </DrawerHeader>
             <DrawerBody>
