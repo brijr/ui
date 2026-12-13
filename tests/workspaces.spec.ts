@@ -214,3 +214,26 @@ test.describe("touch", () => {
     await expect(search).toHaveValue("Trace")
   })
 })
+
+test("hydration preserves the selection that the first keystroke replaces", async ({
+  page,
+}) => {
+  const scripts = Promise.withResolvers<void>()
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await scripts.promise
+    await route.continue()
+  })
+  const message = page.getByRole("textbox", { name: "Message" })
+  try {
+    await page.goto("/screens/docs", { waitUntil: "commit" })
+    // A visible search result confirms React has adopted both fields below.
+    await page.getByRole("searchbox").fill("xyzzy")
+    await message.selectText()
+  } finally {
+    scripts.resolve()
+  }
+  await expect(page.getByText("No chapters found")).toBeVisible()
+  await expect(message).toBeFocused()
+  await page.keyboard.insertText("Draft a reply")
+  await expect(message).toHaveValue("Draft a reply")
+})

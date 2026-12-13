@@ -14,7 +14,11 @@ await withRegistry(process.argv[2] || "next", async (registry) => {
     registry
   // Check dependency closure before adding the rest could hide a missing item.
   run("bun", "run", "tsc", "--noEmit")
-  const manifest = await (await fetch(site + "/composition.json")).json()
+  // Synchronous CLI installs can outlast the server's keep-alive timeout
+  // while Node cannot process socket events. Close before blocking again.
+  const manifest = await (
+    await fetch(site + "/composition.json", { headers: { connection: "close" } })
+  ).json()
   const screens = manifest.recipes.filter((r) => r.kind === "screen")
   assert.equal(
     screens.length,

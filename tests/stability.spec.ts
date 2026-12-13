@@ -218,3 +218,37 @@ test("pending labels, theme changes and modal scroll lock keep targets still", a
   expect(await geometry(page)).toEqual(beforeOpen)
   expect(await page.evaluate(() => window.shifts)).toEqual([])
 })
+
+test.describe("streamed lab header", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 1280, height: 940 } })
+
+  test("a partial action row never paints at the wrong edge", async ({
+    page,
+  }) => {
+    const path = "/lab/prompt-input"
+    await page.route(
+      path,
+      async (route) => {
+        const html = await (await route.fetch()).text()
+        const start = html.indexOf('data-lab-press="header"')
+        const split = html.indexOf("Copy install command", start)
+        expect(start).toBeGreaterThan(0)
+        expect(split).toBeGreaterThan(start)
+        await route.fulfill({
+          contentType: "text/html",
+          body: html.slice(0, split),
+        })
+      },
+      { times: 1 }
+    )
+    await page.goto(path)
+    const first = page.locator("main header button").first()
+    await expect(first).toBeAttached()
+    await expect(first).toBeHidden()
+    await page.reload()
+    await expect(first).toBeVisible()
+    await expect(
+      page.getByText("Copy install command", { exact: true }).first()
+    ).toBeVisible()
+  })
+})

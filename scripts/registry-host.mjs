@@ -93,7 +93,9 @@ export async function withRegistry(host, check) {
     )
     config.registries["@brijr"] = site + "/r/{name}.json"
     write("components.json", JSON.stringify(config))
-    const index = await (await fetch(site + "/r/registry.json")).json()
+    const index = await (
+      await fetch(site + "/r/registry.json", { headers: { connection: "close" } })
+    ).json()
     const names = index.items
       .filter((i) => i.type === "registry:ui")
       .map((i) => i.name)

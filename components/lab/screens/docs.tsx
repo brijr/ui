@@ -221,21 +221,31 @@ function subscribe(notify: () => void) {
 
 function Playground() {
   const [input, write] = React.useState("Urgent payment failure")
-  // React restores a textarea's server text before refs attach. Read a
-  // pending edit once, then adopt it after the matching first render.
+  // Hydration can reset both the server text and a selection made before
+  // the first keystroke. Restore the selection only if focus stayed here.
   const messageId = React.useId()
   const message = React.useRef<HTMLTextAreaElement>(null)
   const [earlyMessage] = React.useState(() => {
     if (typeof document === "undefined") return null
     const field = document.getElementById(messageId)
-    return field instanceof HTMLTextAreaElement &&
-      field.value !== field.defaultValue
-      ? field.value
-      : null
+    if (!(field instanceof HTMLTextAreaElement)) return null
+    if (field.value === field.defaultValue && field !== document.activeElement)
+      return null
+    return {
+      value: field.value,
+      start: field.selectionStart,
+      end: field.selectionEnd,
+      direction: field.selectionDirection,
+    }
   })
   React.useLayoutEffect(() => {
-    if (earlyMessage !== null && message.current?.value !== earlyMessage)
-      write(earlyMessage)
+    const field = message.current
+    if (!field || !earlyMessage) return
+    const { value, start, end, direction } = earlyMessage
+    if (field.value !== value) field.value = value
+    write(value)
+    if (document.activeElement === field)
+      field.setSelectionRange(start, end, direction)
   }, [earlyMessage])
   const [text, run] = React.useState("")
   const [phase, progress] = React.useState(0)

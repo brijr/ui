@@ -117,6 +117,7 @@ export function LabPageFrame({
               </>
             )}
           </div>
+          <span hidden data-header-end="" />
         </header>
         {lead ? (
           <p className="max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground">

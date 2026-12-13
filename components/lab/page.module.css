@@ -14,6 +14,12 @@
   background: var(--background);
 }
 
+/* A response chunk can end mid-button. Paint the right-aligned actions
+   together once the parser reaches the end of the header, even without JS. */
+.header:not(:has(> [data-header-end])) {
+  visibility: hidden;
+}
+
 .page {
   position: relative;
   isolation: isolate;
