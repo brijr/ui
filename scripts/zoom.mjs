@@ -54,9 +54,13 @@ try {
     await page.waitForFunction(() => window.ready)
     const dimensions = await page.evaluate(async () => {
       await document.fonts.ready
-      // A classic scrollbar reserves part of the viewport for its gutter.
-      const { scrollWidth, clientWidth } = document.documentElement
-      return [innerWidth, innerHeight, scrollWidth - clientWidth]
+      // A stable gutter can make scrollWidth smaller than clientWidth.
+      // Test actual horizontal travel instead of assuming a scrollbar width.
+      window.scrollTo({
+        left: document.documentElement.scrollWidth,
+        behavior: "instant",
+      })
+      return [innerWidth, innerHeight, scrollX]
     })
     expect(dimensions, name).toEqual([640, 400, 0])
   }
