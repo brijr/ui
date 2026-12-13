@@ -30,11 +30,12 @@ const capture = `(() => {
   const script = document.currentScript
   const path = location.pathname
   const drawer = path === "/screens/docs" || path === "/screens/photos"
-  if (path.startsWith("/screens/") && !drawer) return
+  const settings = path === "/screens/settings"
+  if (path.startsWith("/screens/") && !drawer && !settings) return
   const demo = path.startsWith("/lab/")
     ? [JSON.parse(script.dataset.targets)[path], "[data-specimen-action]"].filter(Boolean).join(", ")
     : null
-  const waiting = new Set(drawer ? ["drawer"] : ["nav", "header"])
+  const waiting = new Set(settings ? ["settings"] : drawer ? ["drawer"] : ["nav", "header"])
   if (demo) waiting.add("demo")
   const controller = new AbortController()
   const options = { capture: true, signal: controller.signal }
@@ -54,7 +55,9 @@ const capture = `(() => {
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const button = event.target.closest?.('button[type=button]')
     if (!eligible(button)) return
-    const scope = button.closest("[data-lab-press]")?.dataset.labPress
+    const scope = settings && button.matches('main [role=switch]')
+      ? "settings"
+      : button.closest("[data-lab-press]")?.dataset.labPress
     if (!waiting.has(scope) || (scope === "demo" && !button.matches(demo))) return
     event.stopPropagation()
     event.preventDefault()

@@ -83,6 +83,7 @@ test("undoing a save leaves notification switches and focus intact on a phone", 
   const name = page.getByLabel("Workspace name")
   const toggle = page.getByRole("switch").first()
   await toggle.click()
+  await expect(toggle).not.toBeChecked()
   const before = await toggle.boundingBox()
   await name.fill("Print office")
   await expect(page.getByRole("status")).toHaveText("Unsaved changes")

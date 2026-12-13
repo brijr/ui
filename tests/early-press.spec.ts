@@ -268,3 +268,24 @@ test("the view switch and disclosures accept the first press before hydration", 
   )
   await expect(page.locator("#ruler-body")).toBeVisible()
 })
+
+test("a notification switch accepts one press before its screen loads", async ({
+  page,
+}) => {
+  const scripts = Promise.withResolvers<void>()
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script") await scripts.promise
+    await route.continue()
+  })
+  const toggle = page.getByRole("switch", { name: "Comments" })
+  try {
+    await page.goto("/screens/settings", { waitUntil: "commit" })
+    await expect(toggle).toBeChecked()
+    await toggle.click()
+  } finally {
+    scripts.resolve()
+  }
+  await expect(toggle).not.toBeChecked()
+  await toggle.press("Space")
+  await expect(toggle).toBeChecked()
+})

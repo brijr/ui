@@ -5,30 +5,31 @@ import { useEffect, type ComponentType } from "react"
 import { usePressReady } from "@/components/lab/use-press-ready"
 
 // Signal readiness from the lazy chunk itself. The outer page can hydrate
-// while the visible Chapters or Library trigger is still static HTML.
-function withDrawer({ default: View }: { default: ComponentType }) {
-  return function ScreenWithDrawer() {
-    usePressReady("drawer")
-    return <View />
-  }
+// while a visible drawer trigger or notification switch is still static HTML.
+function withPressReady(scope: "drawer" | "settings") {
+  return ({ default: View }: { default: ComponentType }) =>
+    function InteractiveScreen() {
+      usePressReady(scope)
+      return <View />
+    }
 }
 
 // Split client views at the client boundary. Next still renders the selected
 // screen into the static page, without shipping the other editors with it.
-export const Settings = dynamic(
-  () => import("@/components/lab/screens/settings")
+export const Settings = dynamic(() =>
+  import("@/components/lab/screens/settings").then(withPressReady("settings"))
 )
 export const Files = dynamic(() => import("@/components/lab/screens/files"))
 export const Agent = dynamic(() => import("@/components/lab/screens/agent"))
 export const Records = dynamic(() => import("@/components/lab/screens/records"))
 export const Product = dynamic(() => import("@/components/lab/screens/product"))
 export const Photos = dynamic(() =>
-  import("@/components/lab/screens/photos").then(withDrawer)
+  import("@/components/lab/screens/photos").then(withPressReady("drawer"))
 )
 export const Issues = dynamic(() => import("@/components/lab/screens/issues"))
 export const Kit = dynamic(() => import("@/components/lab/screens/kit"))
 export const Docs = dynamic(() =>
-  import("@/components/lab/screens/docs").then(withDrawer)
+  import("@/components/lab/screens/docs").then(withPressReady("drawer"))
 )
 
 // Mobile Safari can report a negative visual height after rotating with
