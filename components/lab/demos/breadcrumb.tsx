@@ -17,14 +17,14 @@ export default function BreadcrumbDemo() {
   return (
     <>
       <Demo title="Example" preview="plain">
-        <Breadcrumb aria-label="Default">
+        <Breadcrumb aria-label="Component path">
           <BreadcrumbList>
             <BreadcrumbItem>
-              <BreadcrumbLink href="#breadcrumb">Home</BreadcrumbLink>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="#breadcrumb">Components</BreadcrumbLink>
+              <BreadcrumbLink href="/#components">Components</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>

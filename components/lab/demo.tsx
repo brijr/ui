@@ -186,13 +186,15 @@ function ViewButton() {
       data-specimen-action=""
       onClick={changeView}
     >
-      <span className={styles.toCompact}>
-        <Rows3Icon aria-hidden />
-        Compact view
-      </span>
-      <span className={styles.toShowcase}>
-        <PanelsTopLeftIcon aria-hidden />
-        Showcase view
+      <span className={styles.viewLabels}>
+        <span className={styles.toCompact}>
+          <Rows3Icon aria-hidden />
+          Compact view
+        </span>
+        <span className={styles.toShowcase}>
+          <PanelsTopLeftIcon aria-hidden />
+          Showcase view
+        </span>
       </span>
     </Button>
   )
@@ -216,7 +218,9 @@ export function Case({
       )}
     >
       {children}
-      <code className="font-mono text-xs text-muted-foreground">{label}</code>
+      <code className="max-w-full font-mono text-xs wrap-anywhere text-muted-foreground">
+        {label}
+      </code>
     </div>
   )
 }

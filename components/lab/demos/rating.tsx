@@ -101,6 +101,7 @@ export default function RatingDemo() {
         <FormExample />
       </Demo>
       <Demo
+        layout="compare"
         title="States"
         resettable
         note="Hover to preview a score. Tab in, then use the arrow keys to see the focus ring."
@@ -117,7 +118,7 @@ export default function RatingDemo() {
         <Case label="disabled">
           <Rating aria-label="Rating, disabled" defaultValue={2} disabled />
         </Case>
-        <Case label="aria-invalid">
+        <Case label="invalid">
           <Rating aria-label="Rating, invalid" aria-invalid />
         </Case>
         <Case label="aria-invalid · value">

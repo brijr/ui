@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -24,15 +25,25 @@ const toolbar = [
 ]
 
 export default function TooltipDemo() {
+  const [saved, setSaved] = React.useState(false)
   return (
     <>
       <Demo title="Example" preview="plain">
         <Tooltip shortcut="mod+s">
-          <TooltipTrigger render={<Button variant="outline" />}>
-            Save
+          <TooltipTrigger
+            render={
+              <Button
+                variant="outline"
+                className="min-w-20"
+                aria-pressed={saved}
+                onClick={() => setSaved((current) => !current)}
+              />
+            }
+          >
+            {saved ? "Saved" : "Save"}
           </TooltipTrigger>
           <TooltipContent>
-            Save changes
+            {saved ? "Remove from saved" : "Save to library"}
             <TooltipShortcut />
           </TooltipContent>
         </Tooltip>

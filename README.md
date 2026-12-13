@@ -65,6 +65,8 @@ From another project, use `bunx skills add brijr/ui --skill brijr-ui` once the s
 
 Point an agent at [https://ui.bridger.to/llms.txt](https://ui.bridger.to/llms.txt) (also served at `https://ui.bridger.to` when requested with `Accept: text/markdown` or `Accept: text/plain`). It covers install commands, tokens, closed variant sets, Radix-to-UI-SDK differences, and the live component catalog.
 
+Use [composition.json](https://ui.bridger.to/composition.json) to choose parts for a task. Start with the matching rule’s `when`, `do` and `avoid`. Find a recipe whose `parts` include the chosen controls and open its `source`. Each component lists the items to `install`, direct registry `dependencies`, imports in the showcase (`demoParts`) and page section IDs. Chat is a composition, so use its install list directly.
+
 ### Namespace (manual setup)
 
 If you skipped `init`, add the registry to `components.json` manually:
@@ -274,6 +276,10 @@ bun run registry:validate   # validate registry.json against the schema
 Run `bunx playwright install chromium` once, then `bun run test:ui`. The suite builds the production app and starts it on port 3220. Set `TEST_BASE_URL` to test an already running build.
 
 The suite follows the lab and screen catalogs. It checks desktop light and narrow dark layouts, Inter, first-line alignment, touch targets, keyboard focus, copy failure and recovery, and reduced motion. The macOS Chromium run also compares button and toggle pixels. Inspect the actual and diff images in `test-results/` before accepting an intentional change with `bun run test:ui --grep specimens --update-snapshots`. Review the changed PNGs with the component diff.
+
+Run `bun run test:visual` for the full showcase pixel comparison. The macOS Chromium baselines cover every default page from Example through its last section in light and dark at 375px with touch and 1280px with a mouse. Reduced motion keeps the comparisons stable. The crop excludes the site shell, and the test hides Chromium’s native video controls. Run the interaction tests separately for open patterns, animation and focus.
+
+Inspect diffs in `test-results/` before updating baselines. Use `bun run test:visual --update-snapshots=changed` for intentional edits or `--update-snapshots=missing` for new pages. Review the PNG changes in `visual/baseline/`, then repeat the comparison without the update flag. Both suites honor `TEST_BASE_URL`.
 
 Run `bun run test:ui tests/performance.spec.ts --browser all` to check gallery requests, deferred image downloads, export retries, document size and source integrity. See [the performance audit](PERFORMANCE.md) for measured production results and how to repeat them.
 

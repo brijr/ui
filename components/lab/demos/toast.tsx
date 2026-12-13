@@ -112,7 +112,7 @@ export default function ToastDemo() {
             })
           }
         >
-          With description
+          Simulate failed payment
         </Button>
       </Demo>
       <Demo

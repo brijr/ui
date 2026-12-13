@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { Trash2Icon } from "lucide-react"
 
 import {
@@ -25,27 +26,41 @@ function wait(ms: number) {
 }
 
 export default function AlertDialogDemo() {
+  const [removed, setRemoved] = React.useState(false)
   return (
     <>
       <Demo title="Example" preview="plain">
-        <AlertDialog>
-          <AlertDialogTrigger render={<Button variant="outline" />}>
-            Delete project
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Delete this project?</AlertDialogTitle>
-              <AlertDialogDescription>
-                This removes the project and its files for everyone. You can’t
-                undo this.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction>Delete</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        {removed ? (
+          <div className="flex items-center gap-4">
+            <span role="status" className="text-sm">
+              Project deleted
+            </span>
+            <Button variant="outline" onClick={() => setRemoved(false)}>
+              Reset demo
+            </Button>
+          </div>
+        ) : (
+          <AlertDialog>
+            <AlertDialogTrigger render={<Button variant="outline" />}>
+              Delete project
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This removes the project and its files for everyone. You can’t
+                  undo this.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => setRemoved(true)}>
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        )}
       </Demo>
       <Demo
         title="Parts"

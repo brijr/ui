@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 import { Case, Demo, Pattern } from "../demo"
+import { FieldStates } from "../state-table"
 
 const types = ["text", "email", "password", "number", "search", "date"] as const
 
@@ -17,42 +18,69 @@ export default function InputDemo() {
           <Input id="input-demo-name" defaultValue="Ada Lovelace" />
         </div>
       </Demo>
-      <Demo
-        title="States"
-        resettable
-        layout="compare"
-        note="On touch screens the field grows to 44px and uses 16px type."
-      >
-        <Case label="empty · placeholder" className="w-full max-w-sm">
-          <Input aria-label="Empty" placeholder="you@example.com" />
-        </Case>
-        <Case label="filled" className="w-full max-w-sm">
-          <Input aria-label="Filled" defaultValue="ada@example.com" />
-        </Case>
-        <Case label="aria-invalid" className="w-full max-w-sm">
-          <Input
-            aria-label="Invalid"
-            defaultValue="not-an-email"
-            aria-invalid
-          />
-        </Case>
-        <Case label="disabled" className="w-full max-w-sm">
-          <Input
-            aria-label="Disabled"
-            defaultValue="Can’t edit this"
-            disabled
-          />
-        </Case>
-        <Case label="disabled · empty" className="w-full max-w-sm">
-          <Input
-            aria-label="Disabled empty"
-            placeholder="Unavailable"
-            disabled
-          />
-        </Case>
-        <Case label="readOnly" className="w-full max-w-sm">
-          <Input aria-label="Read only" defaultValue="sk_live_4f9a" readOnly />
-        </Case>
+      <Demo title="States" layout="stack" resettable>
+        <FieldStates
+          rows={[
+            {
+              name: "Default",
+              empty: <Input aria-label="Empty" placeholder="you@example.com" />,
+              filled: (
+                <Input aria-label="Filled" defaultValue="ada@example.com" />
+              ),
+            },
+            {
+              name: "Invalid",
+              empty: (
+                <Input
+                  aria-label="Invalid empty"
+                  placeholder="Email required"
+                  aria-invalid
+                />
+              ),
+              filled: (
+                <Input
+                  aria-label="Invalid"
+                  defaultValue="not-an-email"
+                  aria-invalid
+                />
+              ),
+            },
+            {
+              name: "Disabled",
+              empty: (
+                <Input
+                  aria-label="Disabled empty"
+                  placeholder="Unavailable"
+                  disabled
+                />
+              ),
+              filled: (
+                <Input
+                  aria-label="Disabled"
+                  defaultValue="Can’t edit this"
+                  disabled
+                />
+              ),
+            },
+            {
+              name: "Read only",
+              empty: (
+                <Input
+                  aria-label="Read only empty"
+                  readOnly
+                  placeholder="No value"
+                />
+              ),
+              filled: (
+                <Input
+                  aria-label="Read only"
+                  defaultValue="sk_live_4f9a"
+                  readOnly
+                />
+              ),
+            },
+          ]}
+        />
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern title="Types">

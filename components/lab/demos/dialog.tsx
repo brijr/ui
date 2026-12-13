@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 
 import { Case, Demo, Pattern } from "../demo"
+import { usePreviewForm } from "../use-preview-form"
 
 const paragraphs = [
   "These terms govern your use of the service. By creating an account, you agree to them and to the privacy policy that explains how we handle your data.",
@@ -50,49 +51,80 @@ function Terms({ items }: { items: string[] }) {
 }
 
 export default function DialogDemo() {
-  const [editing, setEditing] = React.useState(false)
+  const [profile, setProfile] = React.useState({
+    name: "Ada Lovelace",
+    handle: "@ada",
+  })
+  const { open, onOpenChange, formKey } = usePreviewForm()
 
   return (
     <>
-      <Demo title="Example" preview="plain">
-        <Dialog open={editing} onOpenChange={(open) => setEditing(open)}>
-          <DialogTrigger render={<Button variant="outline" />}>
-            Edit profile
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Edit profile</DialogTitle>
-              <DialogDescription>
-                Your name shows on comments and invoices.
-              </DialogDescription>
-            </DialogHeader>
-            <form
-              id="dialog-demo-profile"
-              className="grid gap-4"
-              onSubmit={(event) => {
-                event.preventDefault()
-                setEditing(false)
-              }}
-            >
-              <div className="grid gap-1.5">
-                <Label htmlFor="dialog-demo-name">Name</Label>
-                <Input id="dialog-demo-name" defaultValue="Ada Lovelace" />
-              </div>
-              <div className="grid gap-1.5">
-                <Label htmlFor="dialog-demo-username">Username</Label>
-                <Input id="dialog-demo-username" defaultValue="@ada" />
-              </div>
-            </form>
-            <DialogFooter>
-              <DialogClose render={<Button variant="outline" />}>
-                Cancel
-              </DialogClose>
-              <Button type="submit" form="dialog-demo-profile">
-                Save changes
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+      <Demo title="Example" preview="card">
+        <div className="flex w-full flex-wrap items-center justify-between gap-3">
+          <div className="grid min-w-0 flex-1 gap-1" aria-live="polite">
+            <span className="truncate text-sm">{profile.name}</span>
+            <span className="truncate text-sm text-muted-foreground">
+              {profile.handle}
+            </span>
+          </div>
+          <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogTrigger render={<Button variant="outline" />}>
+              Edit profile
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Edit profile</DialogTitle>
+                <DialogDescription>
+                  Your name shows on comments and invoices.
+                </DialogDescription>
+              </DialogHeader>
+              <form
+                key={formKey}
+                id="dialog-demo-profile"
+                className="grid gap-4"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  const data = new FormData(event.currentTarget)
+                  const name = String(data.get("name")).trim()
+                  const handle = String(data.get("handle")).trim()
+                  if (name && handle) {
+                    setProfile({ name, handle })
+                    onOpenChange(false)
+                  }
+                }}
+              >
+                <div className="grid gap-1.5">
+                  <Label htmlFor="dialog-demo-name">Name</Label>
+                  <Input
+                    id="dialog-demo-name"
+                    name="name"
+                    required
+                    pattern=".*\S.*"
+                    defaultValue={profile.name}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="dialog-demo-username">Username</Label>
+                  <Input
+                    id="dialog-demo-username"
+                    name="handle"
+                    required
+                    pattern=".*\S.*"
+                    defaultValue={profile.handle}
+                  />
+                </div>
+              </form>
+              <DialogFooter>
+                <DialogClose render={<Button variant="outline" />}>
+                  Cancel
+                </DialogClose>
+                <Button type="submit" form="dialog-demo-profile">
+                  Save changes
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </div>
       </Demo>
       <Demo
         title="Parts"

@@ -32,26 +32,26 @@ export default function DateInputDemo() {
           </Field>
         </div>
       </Demo>
-      <Demo layout="compare" title="States">
-        <Case label="disabled" className="w-44">
+      <Demo layout="compare" title="States" resettable>
+        <div className="w-44 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <DateInput defaultValue="2026-11-02" />
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-44">
+        </div>
+        <div className="w-44 max-w-full">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <DateInput readOnly defaultValue="2026-11-02" />
           </Field>
-        </Case>
-        <Case label="invalid" className="w-44">
+        </div>
+        <div className="w-44 max-w-full">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <DateInput defaultValue="2026-11-02" />
             <FieldError>That day is booked.</FieldError>
           </Field>
-        </Case>
+        </div>
         <Case label="min · max, out of range" className="w-44">
           <Field className="w-full">
             <FieldLabel>Check-in</FieldLabel>

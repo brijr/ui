@@ -1,8 +1,10 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import { Columns3Icon, LayoutGridIcon, ListIcon } from "lucide-react"
 
+import { AutoHeight } from "@/components/ui/auto-height"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -35,23 +37,90 @@ function ViewItems() {
   ))
 }
 
-export default function SegmentedControlDemo() {
+const prints = [
+  { title: "Dusk", file: "dusk" },
+  { title: "Hudson", file: "hudson" },
+  { title: "Ice", file: "ice" },
+  { title: "Lake", file: "lake" },
+]
+function Controlled() {
   const [view, setView] = React.useState<View>("grid")
+  return (
+    <>
+      <SegmentedControl<View>
+        aria-label="Controlled"
+        value={view}
+        onValueChange={(next) => next && setView(next)}
+      >
+        <ViewItems />
+      </SegmentedControl>
+      <p className="text-sm text-muted-foreground">Showing {view}.</p>
+    </>
+  )
+}
+export default function SegmentedControlDemo() {
+  const [view, setView] = React.useState<View>("list")
   const [sent, setSent] = React.useState("")
 
   return (
     <>
       <Demo title="Example" preview="plain">
-        <SegmentedControl aria-label="View icons" defaultValue="list">
-          {views.map(({ value, label, Icon }) => (
-            <SegmentedControlItem key={value} value={value}>
-              <Icon />
-              {label}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
+        <div className="grid w-full max-w-md gap-4">
+          <SegmentedControl<View>
+            aria-label="Collection layout"
+            value={view}
+            onValueChange={(next) => next && setView(next)}
+          >
+            {views.map(({ value, label, Icon }) => (
+              <SegmentedControlItem key={value} value={value}>
+                <Icon />
+                {label}
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+          <AutoHeight>
+            <ul
+              aria-label="Landscape studies"
+              key={view}
+              className={
+                view === "list" ? "grid gap-2" : "grid grid-cols-2 gap-3"
+              }
+            >
+              {prints.map(({ title, file }, index) => (
+                <li
+                  key={title}
+                  className={
+                    view === "list"
+                      ? "flex items-center gap-3 rounded-lg border bg-card p-2"
+                      : "grid min-w-0 content-start gap-2"
+                  }
+                >
+                  {view === "board" && index < 2 && (
+                    <span className="text-xs text-muted-foreground">
+                      {index === 0 ? "In review" : "Selected"}
+                    </span>
+                  )}
+                  <div
+                    className={
+                      view === "list" ? "relative h-9 w-14" : "relative h-20"
+                    }
+                  >
+                    <Image
+                      unoptimized
+                      fill
+                      alt=""
+                      src={"/lab/art/" + file + "-small.webp"}
+                      className="rounded-md object-cover"
+                    />
+                  </div>
+                  <span className="text-sm">{title}</span>
+                </li>
+              ))}
+            </ul>
+          </AutoHeight>
+        </div>
       </Demo>
-      <Demo title="States">
+      <Demo title="States" layout="compare" resettable>
         <Case label="nothing checked">
           <SegmentedControl aria-label="Nothing checked">
             <ViewItems />
@@ -86,14 +155,7 @@ export default function SegmentedControlDemo() {
           </Field>
         </Case>
         <Case label="controlled">
-          <SegmentedControl<View>
-            aria-label="Controlled"
-            value={view}
-            onValueChange={(next) => next && setView(next)}
-          >
-            <ViewItems />
-          </SegmentedControl>
-          <p className="text-sm text-muted-foreground">Showing {view}.</p>
+          <Controlled />
         </Case>
       </Demo>
       <Demo title="Patterns" layout="patterns">

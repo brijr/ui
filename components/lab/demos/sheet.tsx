@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/sheet"
 
 import { Case, Demo, Pattern } from "../demo"
+import { usePreviewForm } from "../use-preview-form"
 
 const sides = ["right", "left", "top", "bottom"] as const
 
@@ -44,49 +45,80 @@ const places = [
 ]
 
 export default function SheetDemo() {
-  const [editing, setEditing] = React.useState(false)
+  const [profile, setProfile] = React.useState({
+    name: "Ada Lovelace",
+    handle: "@ada",
+  })
+  const { open, onOpenChange, formKey } = usePreviewForm()
 
   return (
     <>
-      <Demo title="Example" preview="plain">
-        <Sheet open={editing} onOpenChange={(open) => setEditing(open)}>
-          <SheetTrigger render={<Button variant="outline" />}>
-            Edit profile
-          </SheetTrigger>
-          <SheetContent>
-            <SheetHeader>
-              <SheetTitle>Edit profile</SheetTitle>
-              <SheetDescription>
-                Your name shows on comments and invoices.
-              </SheetDescription>
-            </SheetHeader>
-            <form
-              id="sheet-demo-profile"
-              className="grid gap-4 px-4"
-              onSubmit={(event) => {
-                event.preventDefault()
-                setEditing(false)
-              }}
-            >
-              <div className="grid gap-1.5">
-                <Label htmlFor="sheet-demo-name">Name</Label>
-                <Input id="sheet-demo-name" defaultValue="Ada Lovelace" />
-              </div>
-              <div className="grid gap-1.5">
-                <Label htmlFor="sheet-demo-username">Username</Label>
-                <Input id="sheet-demo-username" defaultValue="@ada" />
-              </div>
-            </form>
-            <SheetFooter>
-              <Button type="submit" form="sheet-demo-profile">
-                Save changes
-              </Button>
-              <SheetClose render={<Button variant="outline" />}>
-                Cancel
-              </SheetClose>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+      <Demo title="Example" preview="card">
+        <div className="flex w-full flex-wrap items-center justify-between gap-3">
+          <div className="grid min-w-0 flex-1 gap-1" aria-live="polite">
+            <span className="truncate text-sm">{profile.name}</span>
+            <span className="truncate text-sm text-muted-foreground">
+              {profile.handle}
+            </span>
+          </div>
+          <Sheet open={open} onOpenChange={onOpenChange}>
+            <SheetTrigger render={<Button variant="outline" />}>
+              Edit profile
+            </SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle>Edit profile</SheetTitle>
+                <SheetDescription>
+                  Your name shows on comments and invoices.
+                </SheetDescription>
+              </SheetHeader>
+              <form
+                key={formKey}
+                id="sheet-demo-profile"
+                className="grid gap-4 px-4"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  const data = new FormData(event.currentTarget)
+                  const name = String(data.get("name")).trim()
+                  const handle = String(data.get("handle")).trim()
+                  if (name && handle) {
+                    setProfile({ name, handle })
+                    onOpenChange(false)
+                  }
+                }}
+              >
+                <div className="grid gap-1.5">
+                  <Label htmlFor="sheet-demo-name">Name</Label>
+                  <Input
+                    id="sheet-demo-name"
+                    name="name"
+                    required
+                    pattern=".*\S.*"
+                    defaultValue={profile.name}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label htmlFor="sheet-demo-username">Username</Label>
+                  <Input
+                    id="sheet-demo-username"
+                    name="handle"
+                    required
+                    pattern=".*\S.*"
+                    defaultValue={profile.handle}
+                  />
+                </div>
+              </form>
+              <SheetFooter>
+                <Button type="submit" form="sheet-demo-profile">
+                  Save changes
+                </Button>
+                <SheetClose render={<Button variant="outline" />}>
+                  Cancel
+                </SheetClose>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        </div>
       </Demo>
       <Demo
         title="Sides"

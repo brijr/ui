@@ -23,35 +23,47 @@ import {
 import { Case, Demo, Pattern } from "../demo"
 
 export default function NumberInputDemo() {
+  const [price, setPrice] = React.useState<number | null>(1250)
   const [sent, setSent] = React.useState("")
 
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-40">
+        <div className="w-full max-w-52">
           <Field className="w-full">
             <FieldLabel>Price</FieldLabel>
             <NumberInput
-              defaultValue={1250}
+              value={price}
+              onValueChange={setPrice}
+              min={0}
               step={50}
               format={{ style: "currency", currency: "USD" }}
             />
           </Field>
         </div>
+        <output className="text-sm text-muted-foreground tabular-nums">
+          3 seats ·{" "}
+          {price === null
+            ? "No price"
+            : (price * 3).toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD",
+              })}
+        </output>
       </Demo>
-      <Demo title="States">
-        <Case label="at min" className="w-36">
+      <Demo layout="compare" title="States" resettable>
+        <div className="w-36 max-w-full">
           <Field className="w-full">
             <FieldLabel>At min</FieldLabel>
             <NumberInput defaultValue={0} min={0} />
           </Field>
-        </Case>
-        <Case label="at max" className="w-36">
+        </div>
+        <div className="w-36 max-w-full">
           <Field className="w-full">
             <FieldLabel>At max</FieldLabel>
             <NumberInput defaultValue={10} max={10} />
           </Field>
-        </Case>
+        </div>
         <Case label="placeholder" className="w-36">
           <NumberInput>
             <NumberInputGroup>
@@ -61,25 +73,25 @@ export default function NumberInputDemo() {
             </NumberInputGroup>
           </NumberInput>
         </Case>
-        <Case label="disabled" className="w-36">
+        <div className="w-36 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <NumberInput defaultValue={3} />
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-36">
+        </div>
+        <div className="w-36 max-w-full">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <NumberInput defaultValue={5} readOnly />
           </Field>
-        </Case>
-        <Case label="invalid" className="w-36">
+        </div>
+        <div className="w-36 max-w-full">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <NumberInput defaultValue={99} />
             <FieldError>Only 12 are left.</FieldError>
           </Field>
-        </Case>
+        </div>
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern

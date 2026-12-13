@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 
 import {
   Carousel,
@@ -16,7 +17,9 @@ import {
 } from "@/components/ui/carousel"
 
 import { Case, Demo, Pattern } from "../demo"
+import { art } from "../example-image"
 
+const prints = ["dusk", "lake", "ice", "hudson"] as const
 const photos = ["Dunes", "Forest", "Glacier", "Canyon", "Meadow", "Harbor"]
 
 function Tile({ name, index }: { name: string; index: number }) {
@@ -118,8 +121,24 @@ export default function CarouselDemo() {
       >
         <div className="w-full max-w-md">
           <Carousel aria-label="Photos, looping" loop>
-            <Slides />
-            <Footer />
+            <CarouselViewport>
+              <CarouselContent>
+                {prints.map((name) => (
+                  <CarouselItem key={name}>
+                    <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
+                      <Image
+                        unoptimized
+                        src={"/lab/art/" + name + "-small.webp"}
+                        alt={art[name].alt}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </CarouselViewport>
+            <Footer pages={[...prints]} />
           </Carousel>
         </div>
       </Demo>

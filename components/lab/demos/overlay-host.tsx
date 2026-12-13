@@ -25,11 +25,11 @@ export default function OverlayHostDemo() {
       <Demo
         title="Example"
         anchor="toast"
-        note="The shared toast() shows in the host."
+        note="Create a sample event to see the notification."
         preview="plain"
       >
         <Button variant="outline" onClick={() => toast("Event created")}>
-          Show toast
+          Create event
         </Button>
       </Demo>
       <Demo

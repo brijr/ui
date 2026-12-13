@@ -98,6 +98,32 @@ const suggestions = [
 let nextId = 1
 
 export default function ChatDemo() {
+  // A phone keyboard can shrink only the visual viewport, leaving dvh intact.
+  React.useEffect(() => {
+    const viewport = window.visualViewport
+    if (!viewport) return
+    let frame: number
+    const reveal = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const prompt = document.activeElement?.closest(
+          '#chat [data-slot="prompt-input"]'
+        )
+        if (!prompt || viewport.scale !== 1 || !viewport.height) return
+        const overlap =
+          prompt.getBoundingClientRect().bottom +
+          12 -
+          (viewport.offsetTop + viewport.height)
+        if (overlap > 0) window.scrollBy({ top: overlap, behavior: "instant" })
+      })
+    }
+    viewport.addEventListener("resize", reveal)
+    return () => {
+      cancelAnimationFrame(frame)
+      viewport.removeEventListener("resize", reveal)
+    }
+  }, [])
+
   const [turns, setTurns] = React.useState<Turn[]>([])
   const [editing, setEditing] = React.useState<number | null>(null)
   const [rejected, setRejected] = React.useState("")

@@ -26,6 +26,7 @@
 
 .states td {
   height: 3rem;
+  padding-block: 0.25rem;
 }
 
 @media (pointer: fine) {
@@ -41,5 +42,46 @@
 @media (prefers-reduced-motion: no-preference) {
   .states td {
     transition: height var(--duration-layout) var(--easing-move);
+  }
+}
+
+.fields {
+  container-type: inline-size;
+}
+
+.legend,
+.pair {
+  display: grid;
+  grid-template-columns: 6rem repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.legend {
+  padding-bottom: 0.75rem;
+  font: var(--text-xs)/1.25 var(--font-mono);
+  color: var(--muted-foreground);
+}
+
+.pair {
+  border-top: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+
+.pair > span {
+  padding-block-start: 0.5625rem;
+}
+
+@container (width < 33rem) {
+  .legend {
+    display: none;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    padding-block: 1rem;
+  }
+  .pair > span {
+    padding-block-start: 0;
   }
 }

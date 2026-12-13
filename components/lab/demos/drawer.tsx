@@ -63,12 +63,14 @@ export default function DrawerDemo() {
       <Demo title="Example" preview="plain">
         <Drawer>
           <DrawerTrigger render={<Button variant="outline" />}>
-            Scrolling body
+            Explore nearby places
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Places nearby</DrawerTitle>
-              <DrawerDescription>The footer stays put.</DrawerDescription>
+              <DrawerDescription>
+                Browse destinations for your next trip.
+              </DrawerDescription>
             </DrawerHeader>
             <DrawerBody>
               <Places />

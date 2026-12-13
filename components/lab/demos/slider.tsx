@@ -1,3 +1,8 @@
+"use client"
+
+import * as React from "react"
+import Image from "next/image"
+
 import {
   Field,
   FieldDescription,
@@ -12,14 +17,33 @@ import { Case, Demo, Pattern } from "../demo"
 const values = [0, 40, 100] as const
 
 export default function SliderDemo() {
+  const [opacity, setOpacity] = React.useState(0.65)
   return (
     <>
       <Demo title="Example" preview="card">
         <div className="w-full max-w-sm">
           <div className="flex w-full flex-col gap-1.5">
-            <Slider
+            <div
+              aria-hidden
+              className="relative mb-2 aspect-video overflow-hidden rounded-lg bg-muted"
+            >
+              <div
+                className="absolute inset-0 opacity-(--layer-opacity)"
+                style={{ "--layer-opacity": opacity } as React.CSSProperties}
+              >
+                <Image
+                  fill
+                  unoptimized
+                  src="/lab/art/lake-small.webp"
+                  alt=""
+                  className="object-cover"
+                />
+              </div>
+            </div>
+            <Slider<number>
               id="slider-demo-opacity"
-              defaultValue={0.65}
+              value={opacity}
+              onValueChange={setOpacity}
               min={0}
               max={1}
               step={0.05}
@@ -35,13 +59,14 @@ export default function SliderDemo() {
               id="slider-demo-opacity-hint"
               className="text-sm text-muted-foreground"
             >
-              Applies to every layer in the selection.
+              Adjust the landscape layer.
             </p>
           </div>
         </div>
       </Demo>
       <Demo
         title="Values"
+        resettable
         layout="compare"
         note="Press two places on the track in quick succession. Drag the thumb or use arrow keys for direct movement."
       >

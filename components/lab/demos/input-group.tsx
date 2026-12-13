@@ -38,8 +38,8 @@ export default function InputGroupDemo() {
           </InputGroup>
         </div>
       </Demo>
-      <Demo title="States">
-        <Case label="disabled" className="w-64">
+      <Demo layout="compare" title="States" resettable>
+        <div className="w-64 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <InputGroup>
@@ -49,8 +49,8 @@ export default function InputGroupDemo() {
               <InputGroupInput defaultValue="acme" />
             </InputGroup>
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-64">
+        </div>
+        <div className="w-64 max-w-full">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <InputGroup>
@@ -60,8 +60,8 @@ export default function InputGroupDemo() {
               <InputGroupInput readOnly defaultValue="acme" />
             </InputGroup>
           </Field>
-        </Case>
-        <Case label="invalid" className="w-64">
+        </div>
+        <div className="w-64 max-w-full">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <InputGroup>
@@ -72,7 +72,7 @@ export default function InputGroupDemo() {
             </InputGroup>
             <FieldError>That domain is taken.</FieldError>
           </Field>
-        </Case>
+        </div>
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern

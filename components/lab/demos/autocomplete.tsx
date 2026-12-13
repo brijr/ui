@@ -95,8 +95,8 @@ export default function AutocompleteDemo() {
           </Pinned>
         </div>
       </Demo>
-      <Demo title="States">
-        <Case label="disabled" className="w-48">
+      <Demo layout="compare" title="States" resettable>
+        <div className="w-48 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <Autocomplete defaultValue="Banana">
@@ -104,8 +104,8 @@ export default function AutocompleteDemo() {
               <FruitContent />
             </Autocomplete>
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-48">
+        </div>
+        <div className="w-48 max-w-full">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <Autocomplete readOnly defaultValue="Cherry">
@@ -113,8 +113,8 @@ export default function AutocompleteDemo() {
               <FruitContent />
             </Autocomplete>
           </Field>
-        </Case>
-        <Case label="invalid" className="w-48">
+        </div>
+        <div className="w-48 max-w-full">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <Autocomplete defaultValue="Durian">
@@ -125,7 +125,7 @@ export default function AutocompleteDemo() {
             </Autocomplete>
             <FieldError>We don’t stock that one.</FieldError>
           </Field>
-        </Case>
+        </div>
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern

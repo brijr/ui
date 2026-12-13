@@ -43,7 +43,7 @@ export default function CardDemo() {
             />
             <CardHeader>
               <CardTitle>Dusk</CardTitle>
-              <CardDescription>The card drops its top padding.</CardDescription>
+              <CardDescription>Coastal studies · Print 01</CardDescription>
             </CardHeader>
           </Card>
         </div>

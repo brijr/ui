@@ -38,3 +38,28 @@ export function StateTable({
     </table>
   )
 }
+
+// Pair fields by behavior. On narrow screens each pair keeps its own heading,
+// so an email address or validation message still gets a full line.
+export function FieldStates({
+  rows,
+}: {
+  rows: { name: string; empty: React.ReactNode; filled: React.ReactNode }[]
+}) {
+  return (
+    <div className={s.fields}>
+      <div aria-hidden className={s.legend}>
+        <span>State</span>
+        <span>Empty</span>
+        <span>Filled</span>
+      </div>
+      {rows.map(({ name, empty, filled }) => (
+        <div className={s.pair} key={name} role="group" aria-label={name}>
+          <span className="text-sm">{name}</span>
+          {empty}
+          {filled}
+        </div>
+      ))}
+    </div>
+  )
+}

@@ -26,12 +26,16 @@ export default function SeparatorDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="flex h-8 items-center gap-2">
-          <Button variant="outline" size="sm">
-            Cancel
-          </Button>
+        <div className="flex w-full items-center justify-evenly gap-3">
+          <div className="grid gap-1">
+            <span className="text-xs text-muted-foreground">Edition</span>
+            <span className="text-sm">12 of 25</span>
+          </div>
           <Separator orientation="vertical" />
-          <Button size="sm">Publish</Button>
+          <div className="grid gap-1">
+            <span className="text-xs text-muted-foreground">Format</span>
+            <span className="text-sm">30 × 40 cm</span>
+          </div>
         </div>
       </Demo>
       <Demo title="Orientation">

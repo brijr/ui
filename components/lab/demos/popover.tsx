@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { InfoIcon, SettingsIcon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/popover"
 
 import { Case, Demo, Pattern } from "../demo"
+import { usePreviewForm } from "../use-preview-form"
 import { Pinned } from "../pin"
 
 // Room each side needs so a pinned popover covers neither its neighbors nor
@@ -37,12 +39,14 @@ const fields = [
 ]
 
 export default function PopoverDemo() {
+  const [dimensions, setDimensions] = React.useState(fields.map((f) => f.value))
+  const { open, onOpenChange, formKey } = usePreviewForm()
   return (
     <>
       <Demo title="Example" preview="plain">
-        <Popover>
+        <Popover open={open} onOpenChange={onOpenChange}>
           <PopoverTrigger render={<Button variant="outline" />}>
-            Form
+            Edit dimensions
           </PopoverTrigger>
           <PopoverContent className="w-80">
             <div className="flex flex-col gap-4">
@@ -52,8 +56,17 @@ export default function PopoverDemo() {
                   Set the dimensions for the layer.
                 </PopoverDescription>
               </div>
-              <form className="grid gap-2">
-                {fields.map((field) => (
+              <form
+                key={formKey}
+                className="grid gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  const data = new FormData(event.currentTarget)
+                  setDimensions(fields.map(({ id }) => String(data.get(id))))
+                  onOpenChange(false)
+                }}
+              >
+                {fields.map((field, index) => (
                   <div
                     key={field.id}
                     className="grid grid-cols-3 items-center gap-4"
@@ -63,15 +76,28 @@ export default function PopoverDemo() {
                     </Label>
                     <Input
                       id={`popover-demo-${field.id}`}
-                      defaultValue={field.value}
+                      name={field.id}
+                      required
+                      maxLength={12}
+                      defaultValue={dimensions[index]}
                       className="col-span-2"
                     />
                   </div>
                 ))}
+                <Button
+                  type="submit"
+                  size="sm"
+                  className="mt-2 justify-self-end"
+                >
+                  Apply
+                </Button>
               </form>
             </div>
           </PopoverContent>
         </Popover>
+        <output className="max-w-full truncate text-sm text-muted-foreground tabular-nums">
+          {dimensions[0]} × {dimensions[2]} · Max {dimensions[1]}
+        </output>
       </Demo>
       <Demo
         title="Parts"

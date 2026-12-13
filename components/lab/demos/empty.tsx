@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import { FileTextIcon, InboxIcon, SearchXIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -22,6 +25,7 @@ import { Case, Demo, Pattern } from "../demo"
 const variants = ["default", "outline", "muted"] as const
 
 export default function EmptyDemo() {
+  const [created, setCreated] = React.useState(false)
   return (
     <>
       <Demo title="Example" anchor="in-a-card" preview="plain">
@@ -32,19 +36,43 @@ export default function EmptyDemo() {
               <CardDescription>Keys for your servers.</CardDescription>
             </CardHeader>
             <CardContent>
-              <Empty>
-                <EmptyHeader>
-                  <EmptyTitle>No keys</EmptyTitle>
-                  <EmptyDescription>
-                    Create one to call the API from your server.
-                  </EmptyDescription>
-                </EmptyHeader>
-                <EmptyContent>
-                  <Button size="sm" variant="outline">
-                    Create key
-                  </Button>
-                </EmptyContent>
-              </Empty>
+              <div className="grid min-h-36 content-center">
+                {created ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="grid gap-1">
+                      <span className="text-sm">Development</span>
+                      <span className="text-xs text-muted-foreground">
+                        Sample key · Local only
+                      </span>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setCreated(false)}
+                    >
+                      Revoke
+                    </Button>
+                  </div>
+                ) : (
+                  <Empty>
+                    <EmptyHeader>
+                      <EmptyTitle>No keys</EmptyTitle>
+                      <EmptyDescription>
+                        Create one to call the API from your server.
+                      </EmptyDescription>
+                    </EmptyHeader>
+                    <EmptyContent>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => setCreated(true)}
+                      >
+                        Create sample key
+                      </Button>
+                    </EmptyContent>
+                  </Empty>
+                )}
+              </div>
             </CardContent>
           </Card>
         </div>

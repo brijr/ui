@@ -39,26 +39,26 @@ export default function DatePickerDemo() {
           </Field>
         </div>
       </Demo>
-      <Demo title="States">
-        <Case label="disabled" className="w-48">
+      <Demo layout="compare" title="States" resettable>
+        <div className="w-48 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <DatePicker today={today} defaultValue={today} />
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-48">
+        </div>
+        <div className="w-48 max-w-full">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <DatePicker today={today} readOnly defaultValue={today} />
           </Field>
-        </Case>
-        <Case label="invalid" className="w-48">
+        </div>
+        <div className="w-48 max-w-full">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <DatePicker today={today} defaultValue={today} />
             <FieldError>That day is booked.</FieldError>
           </Field>
-        </Case>
+        </div>
         <Case label="min · max" className="w-48">
           <Field className="w-full">
             <FieldLabel>This week</FieldLabel>

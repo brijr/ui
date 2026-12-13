@@ -49,26 +49,26 @@ export default function PasswordInputDemo() {
           </Field>
         </Case>
       </Demo>
-      <Demo title="States">
-        <Case label="disabled" className="w-56">
+      <Demo layout="compare" title="States" resettable>
+        <div className="w-56 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <PasswordInput defaultValue="secret" />
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-56">
+        </div>
+        <div className="w-56 max-w-full">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <PasswordInput readOnly defaultValue="secret" />
           </Field>
-        </Case>
-        <Case label="invalid" className="w-56">
+        </div>
+        <div className="w-56 max-w-full">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <PasswordInput defaultValue="1234" />
             <FieldError>Use at least 12 characters.</FieldError>
           </Field>
-        </Case>
+        </div>
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern

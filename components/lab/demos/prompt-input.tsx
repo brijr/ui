@@ -52,6 +52,7 @@ const models = [
 const failureMessage = "Not sent. Check your connection and try again."
 
 export default function PromptInputDemo() {
+  const [receipt, setReceipt] = React.useState("")
   const [sent, setSent] = React.useState("")
   const [history, setHistory] = React.useState(["How much am I owed?"])
   const [files, setFiles] = React.useState(sample)
@@ -61,9 +62,23 @@ export default function PromptInputDemo() {
 
   return (
     <>
-      <Demo title="Example" preview="wide">
+      <Demo title="Example" preview="paper">
         <div className="w-full max-w-xl">
-          <PromptInput attachments />
+          <PromptInput
+            attachments
+            onSubmit={({ text, files }) => {
+              setReceipt(
+                [text, ...files.map((file) => file.name)]
+                  .filter(Boolean)
+                  .join(" · ")
+              )
+            }}
+          />
+          <output className="mt-3 block truncate text-sm text-muted-foreground">
+            {receipt
+              ? "Local preview · " + receipt
+              : "Try a prompt. Nothing is sent."}
+          </output>
         </div>
       </Demo>
       <Demo

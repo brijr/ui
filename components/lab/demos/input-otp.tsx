@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import { DotIcon } from "lucide-react"
 
 import {
@@ -31,6 +34,7 @@ function SixDigits() {
 }
 
 export default function InputOtpDemo() {
+  const [code, setCode] = React.useState("")
   return (
     <>
       <Demo title="Example" preview="plain">
@@ -38,6 +42,8 @@ export default function InputOtpDemo() {
           <Label htmlFor="input-otp-demo-code">Verification code</Label>
           <InputOTP
             id="input-otp-demo-code"
+            value={code}
+            onValueChange={setCode}
             maxLength={6}
             aria-describedby="input-otp-demo-code-hint"
           >
@@ -45,9 +51,12 @@ export default function InputOtpDemo() {
           </InputOTP>
           <p
             id="input-otp-demo-code-hint"
+            role="status"
             className="text-sm text-muted-foreground"
           >
-            Enter the 6-digit code we sent to your phone.
+            {code.length === 6
+              ? "All six digits entered."
+              : "Enter a sample six-digit code."}
           </p>
         </div>
       </Demo>

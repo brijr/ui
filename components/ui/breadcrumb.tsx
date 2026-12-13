@@ -24,7 +24,7 @@ function BreadcrumbList({
       "data-slot": "breadcrumb-list",
       className: cn(
         // On touch, wrapped rows sit far enough apart for the links' 44px areas.
-        "flex flex-wrap items-center gap-1.5 text-sm wrap-anywhere text-muted-foreground sm:gap-2.5 pointer-coarse:gap-y-6",
+        "flex flex-wrap items-center gap-1.5 text-sm wrap-anywhere text-muted-foreground sm:gap-2.5 pointer-coarse:gap-y-7",
         className
       ),
       ...props,
@@ -59,7 +59,7 @@ function BreadcrumbLink({
     {
       "data-slot": "breadcrumb-link",
       className: cn(
-        "relative rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:text-foreground pointer-coarse:after:absolute pointer-coarse:after:-inset-x-0.5 pointer-coarse:after:-inset-y-3",
+        "relative rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:text-foreground pointer-coarse:min-w-10 pointer-coarse:after:absolute pointer-coarse:after:-inset-x-0.5 pointer-coarse:after:-inset-y-3.5",
         className
       ),
       ...props,

@@ -33,10 +33,23 @@ export default function CopyButtonDemo() {
 
   return (
     <>
-      <Demo title="Example" preview="plain">
-        <CopyButton value={key} variant="secondary" size="default">
-          Copy link
-        </CopyButton>
+      <Demo title="Example" preview="card">
+        <div className="flex w-full flex-col gap-2">
+          <span className="text-sm">Project link</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <code className="font-mono text-xs text-muted-foreground">
+              ui.bridger.to
+            </code>
+            <CopyButton
+              value="https://ui.bridger.to"
+              variant="outline"
+              showStatus
+              size="sm"
+            >
+              Copy link
+            </CopyButton>
+          </div>
+        </div>
       </Demo>
       <Demo
         title="Icon"

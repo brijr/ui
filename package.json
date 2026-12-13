@@ -12,6 +12,7 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "test:ui": "playwright test",
+    "test:visual": "playwright test --config visual/playwright.config.ts",
     "registry:build": "shadcn build",
     "registry:validate": "shadcn registry validate"
   },

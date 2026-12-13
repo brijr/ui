@@ -136,19 +136,44 @@ function FormExample() {
 }
 
 export default function ToggleGroupDemo() {
+  const [alignment, setAlignment] = React.useState<Alignment[]>(["left"])
   return (
     <>
-      <Demo title="Example" preview="plain">
-        <ToggleGroup defaultValue={["left"]} aria-label="Alignment, single">
-          {alignments.map(({ value, label, Icon }) => (
-            <ToggleGroupItem key={value} value={value} aria-label={label}>
-              <Icon />
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+      <Demo title="Example" preview="card">
+        <div className="grid w-full gap-4">
+          <div className="border-b pb-3">
+            <ToggleGroup<Alignment>
+              value={alignment}
+              onValueChange={setAlignment}
+              aria-label="Text alignment"
+              deselectable={false}
+            >
+              {alignments.map(({ value, label, Icon }) => (
+                <ToggleGroupItem key={value} value={value} aria-label={label}>
+                  <Icon />
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+          <p
+            className={
+              "text-sm leading-relaxed " +
+              {
+                left: "text-left",
+                right: "text-right",
+                center: "text-center",
+                justify: "text-justify",
+              }[alignment[0]]
+            }
+          >
+            The last light fell across the ridge. The water went still.
+          </p>
+        </div>
       </Demo>
       <Demo
         title="Variants"
+        resettable
+        layout="compare"
         note="Tab into a group, then use the arrow keys to move focus."
       >
         {variants.map((variant) => (
@@ -177,6 +202,8 @@ export default function ToggleGroupDemo() {
       </Demo>
       <Demo
         title="Sizes"
+        resettable
+        layout="compare"
         note="Joined toggles grow to at least 44px on touch screens so the full face can be tapped."
       >
         {variants.map((variant) =>

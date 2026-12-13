@@ -94,20 +94,20 @@ export default function TokenInputDemo() {
           </Field>
         </div>
       </Demo>
-      <Demo title="States" layout="compare">
-        <Case label="disabled" className="w-full max-w-md">
+      <Demo title="States" resettable layout="compare">
+        <div className="w-full max-w-full max-w-md">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <TokenInput defaultValue={draft} />
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-full max-w-md">
+        </div>
+        <div className="w-full max-w-full max-w-md">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <TokenInput readOnly defaultValue={draft} />
           </Field>
-        </Case>
-        <Case label="invalid" className="w-full max-w-md">
+        </div>
+        <div className="w-full max-w-full max-w-md">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <TokenInput defaultValue={draft}>
@@ -116,7 +116,7 @@ export default function TokenInputDemo() {
             </TokenInput>
             <FieldError>Mention someone on the team.</FieldError>
           </Field>
-        </Case>
+        </div>
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern

@@ -32,26 +32,26 @@ export default function TimeInputDemo() {
           </Field>
         </div>
       </Demo>
-      <Demo layout="compare" title="States">
-        <Case label="disabled" className="w-36">
+      <Demo layout="compare" title="States" resettable>
+        <div className="w-36 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>
             <TimeInput defaultValue="09:30" />
           </Field>
-        </Case>
-        <Case label="readOnly" className="w-36">
+        </div>
+        <div className="w-36 max-w-full">
           <Field className="w-full">
             <FieldLabel>Read only</FieldLabel>
             <TimeInput readOnly defaultValue="09:30" />
           </Field>
-        </Case>
-        <Case label="invalid" className="w-36">
+        </div>
+        <div className="w-36 max-w-full">
           <Field invalid className="w-full">
             <FieldLabel>Invalid</FieldLabel>
             <TimeInput defaultValue="09:30" />
             <FieldError>That slot is taken.</FieldError>
           </Field>
-        </Case>
+        </div>
         <Case label="min · max, out of range" className="w-36">
           <Field className="w-full">
             <FieldLabel>Pickup</FieldLabel>

@@ -330,7 +330,7 @@ test.describe("touch", () => {
 for (const [name, trigger] of [
   ["dialog", "Terms"],
   ["alert-dialog", "Long list"],
-  ["drawer", "Scrolling body"],
+  ["drawer", "Explore nearby places"],
   ["sheet", "Scrolling body"],
 ]) {
   test(

@@ -1,0 +1,104 @@
+import { test, expect } from "@playwright/test"
+import { labEntries } from "../components/lab/entries"
+import { observeDemo, waitForDemo } from "../tests/demo-ready"
+
+for (const width of [375, 1280]) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test.describe(width + " " + colorScheme, () => {
+      test.use({
+        colorScheme,
+        viewport: { width, height: 900 },
+        isMobile: width === 375,
+        hasTouch: width === 375,
+      })
+      test("catalog", async ({ page }) => {
+        await observeDemo(page)
+        for (const { name } of labEntries) {
+          await test.step(name, async () => {
+            // Chromium can scroll a looping track during a full-page capture.
+            // Give it room before mounting and capture without resizing it.
+            const loop = name === "carousel"
+            if (loop) await page.setViewportSize({ width, height: 2600 })
+            await page.goto("/lab/" + name, { waitUntil: "domcontentloaded" })
+            await waitForDemo(page)
+            if (loop) {
+              // The looping track reorders slides once it measures the viewport.
+              await page.waitForFunction(
+                () => {
+                  const viewport = document.querySelector(
+                    "#example [data-slot=carousel-viewport]"
+                  )!
+                  const first = viewport.querySelector(
+                    "[data-slot=carousel-item]"
+                  )!
+                  return (
+                    Math.abs(
+                      first.getBoundingClientRect().left -
+                        viewport.getBoundingClientRect().left
+                    ) < 1 &&
+                    !!document.querySelector(
+                      "#example [data-slot=carousel-indicator]:first-child[data-selected]"
+                    )
+                  )
+                },
+                null,
+                { timeout: 4000 }
+              )
+            }
+            // Capture every default section, including the state rows and closed
+            // pattern labels. Leave the sticky site chrome outside the crop.
+            const clip = await page.evaluate(async () => {
+              const sections = document.querySelectorAll("main section[id]")
+              const first = sections[0]
+              const last = sections[sections.length - 1]
+              await document.fonts.ready
+              await Promise.all(
+                Array.from(
+                  document.querySelectorAll<HTMLImageElement>(
+                    "main section img"
+                  )
+                )
+                  .filter(
+                    (img) =>
+                      img.getBoundingClientRect().height &&
+                      getComputedStyle(img).visibility === "visible"
+                  )
+                  .map(async (img) => {
+                    img.loading = "eager"
+                    if (img.getAttribute("src") !== "/lab/missing-avatar.png")
+                      await img.decode()
+                  })
+              )
+              await new Promise<void>((done) =>
+                requestAnimationFrame(() => requestAnimationFrame(() => done()))
+              )
+              const { left, top, width } = first.getBoundingClientRect()
+              return {
+                x: left + scrollX,
+                y: top + scrollY,
+                width,
+                height: last.getBoundingClientRect().bottom - top + 6,
+              }
+            })
+            const pixels = await page.screenshot({
+              fullPage: !loop,
+              clip,
+              animations: "disabled",
+              caret: "hide",
+              // Chromium paints a platform-specific loading glyph over native
+              // media controls. The video box and poster still participate.
+              style:
+                "video::-webkit-media-controls { display: none !important }",
+            })
+            if (loop) await page.setViewportSize({ width, height: 900 })
+            expect
+              .soft(pixels, name)
+              .toMatchSnapshot([String(width), colorScheme, name + ".png"], {
+                maxDiffPixels: 4,
+              })
+          })
+        }
+      })
+    })
+  }
+}

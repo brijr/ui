@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import {
   BoldIcon,
   BookmarkIcon,
@@ -9,58 +12,98 @@ import {
 import { Toggle } from "@/components/ui/toggle"
 
 import { Case, Demo, Pattern } from "../demo"
+import { StateTable } from "../state-table"
 
+const styles = [
+  { name: "Bold", Icon: BoldIcon },
+  { name: "Italic", Icon: ItalicIcon },
+  { name: "Underline", Icon: UnderlineIcon },
+]
 const variants = ["default", "outline"] as const
 const sizes = ["sm", "default", "lg"] as const
 
 export default function ToggleDemo() {
+  const [format, setFormat] = React.useState(["Bold", "Underline"])
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="flex items-center gap-1">
-          <Toggle aria-label="Bold" defaultPressed>
-            <BoldIcon />
-          </Toggle>
-          <Toggle aria-label="Italic">
-            <ItalicIcon />
-          </Toggle>
-          <Toggle aria-label="Underline" defaultPressed>
-            <UnderlineIcon />
-          </Toggle>
+        <div className="grid w-full gap-4">
+          <div
+            role="group"
+            aria-label="Text style"
+            className="flex items-center gap-2 border-b pb-3"
+          >
+            {styles.map(({ name, Icon }) => (
+              <Toggle
+                key={name}
+                aria-label={name}
+                pressed={format.includes(name)}
+                onPressedChange={(on) =>
+                  setFormat((current) =>
+                    on ? [...current, name] : current.filter((n) => n !== name)
+                  )
+                }
+              >
+                <Icon />
+              </Toggle>
+            ))}
+          </div>
+          <p
+            className={[
+              "text-base",
+              format.includes("Bold") && "font-bold",
+              format.includes("Italic") && "italic",
+              format.includes("Underline") && "underline",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            Notes from the field
+          </p>
         </div>
       </Demo>
       <Demo
         title="Variants"
-        note="Hover a selected toggle, hold the press, then release. Tab through the row and use Space to toggle."
+        layout="stack"
+        resettable
+        note="Press a toggle to keep it selected. Press again to release it."
       >
-        {variants.map((variant) => (
-          <Case key={variant} label={variant}>
-            <Toggle variant={variant} aria-label="Bold">
-              <BoldIcon />
-            </Toggle>
-          </Case>
-        ))}
-        {variants.map((variant) => (
-          <Case key={`${variant}-pressed`} label={`${variant} · pressed`}>
-            <Toggle variant={variant} aria-label="Bold" defaultPressed>
-              <BoldIcon />
-            </Toggle>
-          </Case>
-        ))}
+        <StateTable
+          label="Toggle variants"
+          columns={["Off", "On"]}
+          rows={variants.map((variant) => ({
+            name: variant === "default" ? "Default" : "Outline",
+            cells: [false, true].map((on) => (
+              <Toggle
+                key={String(on)}
+                variant={variant}
+                aria-label={variant + " bold " + (on ? "on" : "off")}
+                defaultPressed={on}
+              >
+                <BoldIcon />
+              </Toggle>
+            )),
+          }))}
+        />
       </Demo>
-      <Demo
-        title="Sizes"
-        note="An outline and a selected fill follow the same curve as a button."
-      >
-        {variants.map((variant) =>
-          sizes.map((size) => (
-            <Case key={`${variant}-${size}`} label={`${variant} · ${size}`}>
-              <Toggle variant={variant} size={size} aria-label="Italic">
+      <Demo title="Sizes" layout="stack" resettable>
+        <StateTable
+          label="Toggle sizes"
+          columns={["Default", "Outline"]}
+          rows={sizes.map((size, i) => ({
+            name: ["Small", "Default", "Large"][i],
+            cells: variants.map((variant) => (
+              <Toggle
+                key={variant}
+                variant={variant}
+                size={size}
+                aria-label={variant + " italic " + size}
+              >
                 <ItalicIcon />
               </Toggle>
-            </Case>
-          ))
-        )}
+            )),
+          }))}
+        />
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern

@@ -39,10 +39,16 @@ export default function ShareButtonDemo() {
 
   return (
     <>
-      <Demo title="Example" preview="plain">
-        <ShareButton url={url} variant="secondary" size="default">
-          Share this page
-        </ShareButton>
+      <Demo title="Example" preview="card">
+        <div className="flex w-full flex-wrap items-center justify-between gap-3">
+          <div className="grid gap-1">
+            <span className="text-sm">Share Button</span>
+            <span className="text-xs text-muted-foreground">ui.bridger.to</span>
+          </div>
+          <ShareButton url={url} variant="outline" size="sm">
+            Share
+          </ShareButton>
+        </div>
       </Demo>
       <Demo
         title="Icon"
