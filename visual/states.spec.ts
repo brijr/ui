@@ -83,8 +83,12 @@ for (const width of [375, 1280]) {
         const start = await box.evaluate(
           (el) => el.getBoundingClientRect().height
         )
-        await page.getByRole("button", { name: "Remove row" }).click()
+        // Exercise the row collapse without also starting a pointer-release
+        // transition on the button. Press feedback has its own frame above.
         await page.mouse.move(0, 0)
+        await page
+          .getByRole("button", { name: "Remove row" })
+          .evaluate((button: HTMLButtonElement) => button.click())
         await page.waitForFunction(
           () =>
             document

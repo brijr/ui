@@ -1,6 +1,17 @@
+import { platform, release } from "node:os"
 import { test, expect } from "@playwright/test"
 import { labEntries } from "../components/lab/entries"
 import { observeDemo, waitForDemo } from "../tests/demo-ready"
+
+// Darwin 24 rasterizes a few glyph edges differently. Only these eight
+// captures need their own reference, with the same four-pixel limit.
+const macOS15 = platform() === "darwin" && release().startsWith("24.")
+function reference(name: string, width: number) {
+  const alternate =
+    name === "scroll-area" ||
+    (width === 1280 && (name === "listbox" || name === "markdown"))
+  return name + (macOS15 && alternate ? "-macos15.png" : ".png")
+}
 
 for (const width of [375, 1280]) {
   for (const colorScheme of ["light", "dark"] as const) {
@@ -104,9 +115,12 @@ for (const width of [375, 1280]) {
             if (loop) await page.setViewportSize({ width, height: 900 })
             expect
               .soft(pixels, name)
-              .toMatchSnapshot([String(width), colorScheme, name + ".png"], {
-                maxDiffPixels: 4,
-              })
+              .toMatchSnapshot(
+                [String(width), colorScheme, reference(name, width)],
+                {
+                  maxDiffPixels: 4,
+                }
+              )
           })
         }
       })
