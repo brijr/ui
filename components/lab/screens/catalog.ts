@@ -17,7 +17,7 @@ export const screens = [
       ],
       [
         "Try it",
-        "Set Shift to zero and watch the mark flatten. Rename the print, then reset the sliders. The title stays. A long caption wraps under its first letter, clear of the plate number. Save the JPEG and its Markdown note in the same folder.",
+        "Set Shift to zero and watch the mark flatten. Rename the print, then reset the sliders. The title stays. Press the same button to undo the reset. A long caption wraps under its first letter, clear of the plate number. Save the JPEG and its Markdown note in the same folder.",
       ],
     ],
   },
@@ -61,7 +61,7 @@ export const screens = [
       ],
       [
         "Try it",
-        "Search for “cover”, inspect the files and copy the result. Scroll up in the thread to see how to return to the latest message.",
+        "Search for “cover”, inspect the files and copy the result. Stop a search and type a new question. Retry the stopped search and the draft stays in place.",
       ],
     ],
   },
@@ -83,7 +83,7 @@ export const screens = [
       ],
       [
         "Try it",
-        "Edit the name, change a notification, then discard the edit. Focus returns to the name field and the switch keeps its new value.",
+        "Edit the name, change a notification, then discard the edit. Focus returns to the name field and the switch keeps its new value. Save a new name with ⌘ Enter or Ctrl Enter, then undo the save.",
       ],
     ],
   },
@@ -105,7 +105,7 @@ export const screens = [
       ],
       [
         "Try it",
-        "Select a single invoice. Compare the total and export label, then filter to Open. The new set starts with a clean selection.",
+        "Select a single invoice. Compare the total and export label, then filter to Open. The new set starts with a clean selection. Press Amount three times to return to the original order.",
       ],
     ],
   },
@@ -165,7 +165,7 @@ export const screens = [
     details: [
       [
         "Queue",
-        "Keep status and agent assignment visible while scanning the work.",
+        "Keep status and agent assignment visible while scanning the work. Use the arrow keys to move through the queue. On narrow screens, press Enter to open the focused issue.",
       ],
       [
         "Handoff",

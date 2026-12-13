@@ -104,15 +104,14 @@ export default function Records() {
   ].join("\r\n")
   const total = batch.reduce((sum, row) => sum + row.amount, 0)
   return (
-    <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-8 text-sm sm:px-6 sm:py-12 [@media(height<50rem)]:gap-4 [@media(height<50rem)]:py-4">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-lg tracking-tight">Invoices</h1>
-          <p className="mt-1 text-muted-foreground">
-            Horizon Press · December 2026 · USD
-          </p>
-        </div>
+    <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 scroll-pb-16 flex-col gap-6 overflow-y-auto overscroll-contain px-4 pt-8 text-sm sm:px-6 sm:pt-12 [@media(height<50rem)]:gap-4 [@media(height<50rem)]:pt-4">
+      <header className="grid grid-cols-2 items-center gap-x-3 gap-y-1">
+        <h1 className="text-lg tracking-tight">Invoices</h1>
+        <p className="col-span-full row-start-2 text-muted-foreground sm:col-span-1">
+          Horizon Press · December 2026 · USD
+        </p>
         <Button
+          className="col-start-2 row-start-1 min-w-30 justify-self-end sm:row-span-2"
           disabled={!batch.length}
           render={
             <a
@@ -198,7 +197,13 @@ export default function Records() {
                     variant="ghost"
                     size="xs"
                     onClick={() =>
-                      setSort(sort === "ascending" ? "descending" : "ascending")
+                      setSort(
+                        sort === "ascending"
+                          ? "descending"
+                          : sort === "descending"
+                            ? "none"
+                            : "ascending"
+                      )
                     }
                   >
                     <SortIcon data-icon="inline-start" strokeWidth={1.5} />{" "}
@@ -288,7 +293,8 @@ export default function Records() {
         </Table>
         <div
           role="status"
-          className="flex items-baseline justify-between gap-4 border-t px-2.5 pt-4 tabular-nums"
+          data-active={selected.length > 0 || undefined}
+          className="bottom-0 flex min-h-12 items-center justify-between gap-2 border-t bg-background px-2.5 tabular-nums data-[active]:sticky"
         >
           <span className="text-muted-foreground">
             {batch.length}{" "}
@@ -298,6 +304,20 @@ export default function Records() {
                 ? "invoice"
                 : "invoices"}
           </span>
+          {selected.length > 0 && (
+            <Button
+              variant="ghost"
+              size="xs"
+              aria-label="Clear selection"
+              className="me-auto"
+              onClick={() => {
+                setSelected([])
+                input.current?.focus()
+              }}
+            >
+              Clear
+            </Button>
+          )}
           <span>{dollars.format(total)}</span>
         </div>
       </div>

@@ -34,7 +34,9 @@ try {
   const worker =
     context.serviceWorkers()[0] || (await context.waitForEvent("serviceworker"))
   const page = context.pages()[0]
-  const { components } = await (await fetch(site + "/composition.json")).json()
+  const { components, recipes } = await (
+    await fetch(site + "/composition.json")
+  ).json()
   await page.addInitScript(() =>
     document.addEventListener(
       "lab-ready",
@@ -49,9 +51,15 @@ try {
     const [tab] = await chrome.tabs.query({ active: true })
     await chrome.tabs.setZoom(tab.id, 2)
   })
-  for (const { name } of components) {
-    await page.goto(site + "/lab/" + name, { waitUntil: "domcontentloaded" })
-    await page.waitForFunction(() => window.ready)
+  const screens = recipes.filter((item) => item.kind === "screen")
+  const pages = [
+    ...components.map(({ name }) => "/lab/" + name),
+    ...screens.map(({ name }) => "/screens/" + name),
+  ]
+  for (const path of pages) {
+    await page.goto(site + path, { waitUntil: "domcontentloaded" })
+    if (path.startsWith("/lab/")) await page.waitForFunction(() => window.ready)
+    else await expect(page.locator("main h1")).toBeVisible()
     const dimensions = await page.evaluate(async () => {
       await document.fonts.ready
       // A stable gutter can make scrollWidth smaller than clientWidth.
@@ -62,9 +70,9 @@ try {
       })
       return [innerWidth, innerHeight, scrollX]
     })
-    expect(dimensions, name).toEqual([640, 400, 0])
+    expect(dimensions, path).toEqual([640, 400, 0])
   }
-  console.log(components.length, "pages fit at 200% browser zoom")
+  console.log(pages.length, "pages fit at 200% browser zoom")
 } finally {
   await context?.close()
   rmSync(folder, { recursive: true, force: true })

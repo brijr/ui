@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { DownloadIcon, RotateCcwIcon } from "lucide-react"
+import { AutoHeight } from "@/components/ui/auto-height"
 import { Button } from "@/components/ui/button"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -83,7 +84,7 @@ function pullPrint(
 }
 
 export default function Product() {
-  const [error, setError] = React.useState("")
+  const [exportError, setExportError] = React.useState("")
   const [choice, setChoice] = React.useState("Dusk")
   const [drafts, setDrafts] = React.useState(() =>
     prints.map(({ title }) => ({ title, ...defaults }))
@@ -98,20 +99,36 @@ export default function Product() {
   const canvas = React.useRef<HTMLCanvasElement>(null)
   const [source, setSource] = React.useState<{
     file: string
+    attempt: number
     image?: HTMLImageElement
   }>()
-  const ready = source?.file === print.file
+  const [attempt, retry] = React.useReducer((n) => n + 1, 0)
+  const ready = source?.file === print.file && source.attempt === attempt
+  const failed = ready && !source.image
+  const [reset, setReset] = React.useState<typeof defaults>()
+  const figure = React.useRef<HTMLElement>(null)
+
+  React.useEffect(() => {
+    if (!failed) return
+    function reconnect() {
+      if (figure.current?.contains(document.activeElement))
+        figure.current.focus()
+      retry()
+    }
+    window.addEventListener("online", reconnect)
+    return () => window.removeEventListener("online", reconnect)
+  }, [failed])
 
   React.useEffect(() => {
     const image = new Image()
     const file = print.file
-    image.onload = () => setSource({ file, image })
-    image.onerror = () => setSource({ file })
+    image.onload = () => setSource({ file, image, attempt })
+    image.onerror = () => setSource({ file, attempt })
     image.src = `/lab/art/${file}`
     return () => {
       image.onload = image.onerror = null
     }
-  }, [print.file])
+  }, [print.file, attempt])
 
   React.useLayoutEffect(() => {
     if (canvas.current && ready && source.image)
@@ -119,6 +136,7 @@ export default function Product() {
   }, [ready, source, strips, shift])
 
   function edit(patch: Partial<typeof draft>) {
+    if (!("title" in patch)) setReset(undefined)
     setDrafts((items) =>
       items.map((item, i) => (i === index ? { ...item, ...patch } : item))
     )
@@ -127,7 +145,7 @@ export default function Product() {
   async function saveImage() {
     const sheet = canvas.current
     if (!sheet) return
-    setError("")
+    setExportError("")
     try {
       const blob = await new Promise<Blob | null>((resolve) =>
         sheet.toBlob(resolve, "image/jpeg", 0.95)
@@ -139,7 +157,7 @@ export default function Product() {
       link.click()
       setTimeout(() => URL.revokeObjectURL(link.href), 1000)
     } catch {
-      setError(`Couldn’t save ${filename}. Try again or choose another plate.`)
+      setExportError(filename)
     }
   }
 
@@ -169,7 +187,11 @@ export default function Product() {
           horizon.
         </p>
       </header>
-      <figure className="col-span-full flex min-w-0 flex-col gap-3 md:col-span-7 lg:col-span-8">
+      <figure
+        ref={figure}
+        tabIndex={-1}
+        className="col-span-full flex min-w-0 flex-col gap-3 md:col-span-7 lg:col-span-8"
+      >
         <div className="relative aspect-3/2 bg-muted">
           <canvas
             ref={canvas}
@@ -177,33 +199,53 @@ export default function Product() {
             height={height}
             role="img"
             aria-label={`${print.alt}, ${strips} strips with ${shift}% shift`}
-            className={
-              ready && source.image ? "block w-full" : "invisible w-full"
-            }
+            aria-hidden={!ready || failed}
+            aria-busy={!ready}
+            className="block w-full transition-opacity duration-(--duration-state) aria-hidden:opacity-20"
           />
-          {ready && !source.image && (
-            <p
-              role="alert"
-              className="absolute inset-0 grid place-items-center"
+          {!ready && (
+            <span
+              role="status"
+              className={
+                source
+                  ? "absolute inset-0 grid place-items-center text-sm"
+                  : "sr-only"
+              }
             >
-              Couldn’t load {print.file}. Try another plate.
-            </p>
+              Loading {print.name}…
+            </span>
+          )}
+          {failed && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-muted text-sm">
+              <p role="alert">Couldn’t load {print.file}.</p>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  figure.current?.focus({ preventScroll: true })
+                  retry()
+                }}
+              >
+                Try again
+              </Button>
+            </div>
           )}
         </div>
-        <figcaption className="flex items-baseline justify-between gap-4 text-sm">
-          <span className="flex min-w-0 items-baseline gap-2">
-            <span className="shrink-0 text-muted-foreground tabular-nums">
-              0{index + 1}
+        <AutoHeight render={<figcaption />}>
+          <div className="flex items-baseline justify-between gap-4 text-sm">
+            <span className="flex min-w-0 items-baseline gap-2">
+              <span className="shrink-0 text-muted-foreground tabular-nums">
+                0{index + 1}
+              </span>
+              <span className="wrap-anywhere">{caption}</span>
             </span>
-            <span className="wrap-anywhere">{caption}</span>
-          </span>
-          <span
-            className="shrink-0 text-muted-foreground tabular-nums"
-            dir="ltr"
-          >
-            1800 × 1200
-          </span>
-        </figcaption>
+            <span
+              className="shrink-0 text-muted-foreground tabular-nums"
+              dir="ltr"
+            >
+              1800 × 1200
+            </span>
+          </div>
+        </AutoHeight>
       </figure>
       <section className="col-span-full flex min-w-0 flex-col gap-6 md:col-span-5 lg:col-span-4">
         <h2 className="sr-only">Make a print</h2>
@@ -214,7 +256,8 @@ export default function Product() {
             onValueChange={(value) => {
               if (value) {
                 setChoice(value)
-                setError("")
+                setReset(undefined)
+                setExportError("")
               }
             }}
           >
@@ -291,31 +334,40 @@ export default function Product() {
                     variant="ghost"
                     className="ms-auto"
                     size="icon"
-                    aria-label="Reset strips and shift"
+                    aria-label={reset ? "Undo reset" : "Reset strips and shift"}
                     disabled={
-                      strips === defaults.strips && shift === defaults.shift
+                      !reset &&
+                      strips === defaults.strips &&
+                      shift === defaults.shift
                     }
                     focusableWhenDisabled
-                    onClick={() => edit(defaults)}
+                    onClick={() => {
+                      edit(reset ?? defaults)
+                      if (!reset) setReset({ strips, shift })
+                    }}
                   />
                 }
               >
-                <RotateCcwIcon />
+                <RotateCcwIcon className={reset ? "-scale-x-100" : undefined} />
               </TooltipTrigger>
               <TooltipContent>
-                Reset to {defaults.strips} strips and {defaults.shift}% shift
+                {reset
+                  ? "Undo reset"
+                  : `Reset to ${defaults.strips} strips and ${defaults.shift}% shift`}
               </TooltipContent>
             </Tooltip>
           </div>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
+          <AutoHeight>
+            {exportError === filename && (
+              <p role="alert" className="mb-3 text-sm text-destructive">
+                Couldn’t save {filename}. Try again or choose another plate.
+              </p>
+            )}
+            <p className="text-sm text-pretty text-muted-foreground">
+              Keep the JPEG and Markdown note together. The note links to the
+              print and records both settings.
             </p>
-          )}
-          <p className="text-sm text-pretty text-muted-foreground">
-            Keep the JPEG and Markdown note together. The note links to the
-            print and records both settings.
-          </p>
+          </AutoHeight>
         </div>
       </section>
     </div>

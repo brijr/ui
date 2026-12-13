@@ -70,6 +70,9 @@ export default function Files() {
   const [filter, setFilter] = React.useState("All")
   const [stars, setStars] = React.useState(["lake", "ice"])
   const [selection, setSelection] = React.useState("lake")
+  const [failure, setFailure] = React.useState("")
+  const [attempt, retry] = React.useReducer((n) => n + 1, 0)
+  const trigger = React.useRef<HTMLButtonElement>(null)
   const search = React.useRef<HTMLInputElement>(null)
   const visible = files.filter(
     (file) =>
@@ -79,6 +82,7 @@ export default function Files() {
   const file = visible.find((item) => item.name === selection) ?? visible[0]
   const starred = file && stars.includes(file.name)
   const src = file && `/lab/art/${file.name}.jpg`
+  const failed = src === failure
   const image = file && {
     light: src,
     dark: src,
@@ -89,7 +93,7 @@ export default function Files() {
   }
 
   return (
-    <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-4 py-8 text-sm sm:px-6 sm:py-12 [@media(height<50rem)]:gap-4 [@media(height<50rem)]:py-4">
+    <div className="relative mx-auto flex min-h-0 w-full max-w-5xl flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-5 text-sm sm:gap-6 sm:px-6 sm:py-12 [@media(height<50rem)]:gap-4 [@media(height<50rem)]:py-4">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <FolderOpenIcon
@@ -134,7 +138,7 @@ export default function Files() {
                 activation="automatic"
                 value={file.name}
                 onValueChange={(value) => value && setSelection(value)}
-                className="max-h-64 md:max-h-none md:[@media(height<42rem)]:max-h-64"
+                className="max-h-48 md:max-h-none md:[@media(height<42rem)]:max-h-64"
               >
                 {visible.map((item) => {
                   const url = `/lab/art/${item.name}-small.webp`
@@ -192,27 +196,55 @@ export default function Files() {
             aria-label="Inspector"
             className="flex min-w-0 flex-col gap-4 md:col-span-3"
           >
-            <Lightbox>
-              <LightboxTrigger
-                aria-label={`Enlarge ${file.name}.jpg`}
-                className="w-full"
-              >
-                <span className="block aspect-3/2 w-full bg-muted">
-                  <ThemedImage
-                    key={src}
-                    {...image}
-                    className="size-full object-contain"
-                    loading="eager"
-                  />
-                </span>
-              </LightboxTrigger>
-              <LightboxContent title={file.alt}>
-                <ThemedImage {...image} loading="eager" />
-                <LightboxCaption>
-                  {file.name}.jpg · {file.width} × {file.height} px
-                </LightboxCaption>
-              </LightboxContent>
-            </Lightbox>
+            <div className="relative aspect-3/2">
+              <Lightbox>
+                <LightboxTrigger
+                  ref={(button) => {
+                    trigger.current = button
+                    // An eager image may already have failed before hydration.
+                    const image = button?.querySelector("img")
+                    if (image?.complete && !image.naturalWidth) setFailure(src)
+                  }}
+                  inert={failed}
+                  aria-label={`Enlarge ${file.name}.jpg`}
+                  className="w-full"
+                >
+                  <span className="block aspect-3/2 w-full bg-muted">
+                    <ThemedImage
+                      key={src + attempt}
+                      onError={() => setFailure(src)}
+                      onLoad={() => setFailure("")}
+                      {...image}
+                      className="size-full object-contain"
+                      loading="eager"
+                    />
+                  </span>
+                </LightboxTrigger>
+                <LightboxContent title={file.alt}>
+                  <ThemedImage {...image} loading="eager" />
+                  <LightboxCaption>
+                    {file.name}.jpg · {file.width} × {file.height} px
+                  </LightboxCaption>
+                </LightboxContent>
+              </Lightbox>
+              {failed && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg bg-muted">
+                  <span role="alert">Couldn’t load {file.name}.jpg.</span>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setFailure("")
+                      retry()
+                      requestAnimationFrame(() =>
+                        trigger.current?.focus({ preventScroll: true })
+                      )
+                    }}
+                  >
+                    Try again
+                  </Button>
+                </div>
+              )}
+            </div>
             <div className="flex items-center gap-3">
               <div className="me-auto min-w-0 wrap-anywhere">
                 <h2 className="text-base">{file.name}.jpg</h2>
@@ -241,6 +273,7 @@ export default function Files() {
                 variant="outline"
                 size="sm"
                 aria-label="Download"
+                disabled={failed}
                 render={<a href={src} download />}
               >
                 <DownloadIcon data-icon="inline-start" />

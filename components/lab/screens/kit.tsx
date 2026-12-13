@@ -40,51 +40,97 @@ function Press() {
   const [part, select] = React.useState(parts[0])
   const [count, setCount] = React.useState(12)
   const [plate, setPlate] = React.useState(plates[0])
+  const artwork = React.useRef<SVGSVGElement>(null)
+  const [painted, setPainted] = React.useState(plates[0])
+  const [failure, setFailure] = React.useState("")
+  const [attempts, setAttempts] = React.useState<Record<string, number>>({})
+  const attempt = attempts[plate] ?? 0
   const [choosing, setChoosing] = React.useState(false)
   const [mono, setMono] = React.useState(false)
+  // Keep the last print in the press until the requested plate is ready.
+  React.useEffect(() => {
+    const image = new Image()
+    image.onload = () => {
+      setPainted(plate)
+      setFailure("")
+    }
+    image.onerror = () => setFailure(plate)
+    image.src = "/lab/art/" + plate.toLowerCase() + "-print.webp"
+    return () => {
+      image.onload = image.onerror = null
+    }
+  }, [plate, attempt])
+  const failed = failure === plate
   const slug = part.toLowerCase().replace(" ", "-")
   const command = "npx shadcn@latest add @brijr/" + slug
   const uid = React.useId()
   return (
     <div className="min-w-0">
-      <svg
-        className={mono ? "block w-full grayscale" : "block w-full"}
-        viewBox="0 0 600 268"
-        role="img"
-        aria-label={
-          plate + " in " + count + " strips" + (mono ? ", monochrome" : "")
-        }
-      >
-        <defs>
-          <g id={uid}>
-            {(choosing ? plates : [plate]).map((name) => (
-              <image
-                key={name}
-                x="0"
-                y="-66"
-                width="600"
-                height="400"
-                href={"/lab/art/" + name.toLowerCase() + "-print.webp"}
-                preserveAspectRatio="xMidYMid slice"
-                className={
-                  name === plate
-                    ? "opacity-100 transition-opacity duration-(--duration-state)"
-                    : "opacity-0 transition-opacity duration-(--duration-state)"
-                }
-              />
-            ))}
-          </g>
-        </defs>
-        {Array.from({ length: count }, (_, i) => {
-          const w = 600 / count
-          const offset = Math.round(40 * Math.sin((i * 6.28) / count))
-          return (
-            <svg key={i} x={i * w} width={w - 2} height={268} overflow="hidden">
-              <use href={"#" + uid} x={-i * w} y={offset} />
-            </svg>
-          )
-        })}
-      </svg>
+      <div className="relative">
+        <svg
+          ref={artwork}
+          tabIndex={-1}
+          aria-busy={!failed && painted !== plate}
+          className={`block w-full transition duration-(--duration-state) ${mono ? "grayscale" : ""}`}
+          viewBox="0 0 600 268"
+          role="img"
+          aria-label={
+            painted + " in " + count + " strips" + (mono ? ", monochrome" : "")
+          }
+        >
+          <defs>
+            <g id={uid}>
+              {(choosing ? plates : [plate]).map((name) => (
+                <image
+                  key={name + (attempts[name] ?? 0)}
+                  x="0"
+                  y="-66"
+                  width="600"
+                  height="400"
+                  href={"/lab/art/" + name.toLowerCase() + "-print.webp"}
+                  preserveAspectRatio="xMidYMid slice"
+                  className={
+                    name === painted
+                      ? "opacity-100 transition-opacity duration-(--duration-state)"
+                      : "opacity-0 transition-opacity duration-(--duration-state)"
+                  }
+                />
+              ))}
+            </g>
+          </defs>
+          {Array.from({ length: count }, (_, i) => {
+            const w = 600 / count
+            const offset = Math.round(40 * Math.sin((i * 6.28) / count))
+            return (
+              <svg
+                key={i}
+                x={i * w}
+                width={w - 2}
+                height={268}
+                overflow="hidden"
+              >
+                <use href={"#" + uid} x={-i * w} y={offset} />
+              </svg>
+            )
+          })}
+        </svg>
+        {failed && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/90">
+            <span role="alert">Couldn’t load {plate}.</span>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                artwork.current?.focus({ preventScroll: true })
+                setFailure("")
+                setAttempts({ ...attempts, [plate]: attempt + 1 })
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        )}
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-2 py-4">
         <SegmentedControl
           size="sm"
@@ -250,11 +296,11 @@ export default function Kit() {
                   className="w-full"
                 />
               </div>
-              <span className="mt-3 flex items-center justify-between group-hover:underline group-hover:underline-offset-4">
+              <span className="mt-3 flex items-center justify-between underline-offset-4 group-hover:underline group-focus-visible:underline">
                 {title}
                 <ArrowUpRightIcon
                   aria-hidden
-                  className="size-4 rtl:-scale-x-100"
+                  className="size-4 motion-safe:transition-transform motion-safe:duration-(--duration-state) motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:-translate-y-0.5 rtl:-scale-x-100"
                 />
               </span>
               <span className="mt-1 block text-xs text-muted-foreground">

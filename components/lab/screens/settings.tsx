@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { AutoHeight } from "@/components/ui/auto-height"
 import { Button } from "@/components/ui/button"
 import {
   Field,
@@ -40,6 +41,7 @@ export default function Settings() {
     name: "Horizon Press",
     email: "proofs@example.com",
   })
+  const [previous, setPrevious] = React.useState<typeof saved>()
   const [draft, setDraft] = React.useState(saved)
   const [notice, setNotice] = React.useState("")
   const dirty = saved.name !== draft.name || saved.email !== draft.email
@@ -62,22 +64,45 @@ export default function Settings() {
         />
         <div className="min-w-0">
           <h1 className="text-lg tracking-tight">Workspace settings</h1>
-          <p className="mt-1 wrap-anywhere text-muted-foreground">
-            {saved.name}
-          </p>
+          <AutoHeight>
+            <p className="mt-1 wrap-anywhere text-muted-foreground">
+              {saved.name}
+            </p>
+          </AutoHeight>
         </div>
       </header>
       <form
         className="flex flex-col gap-4 border-t pt-6 [@media(height<42rem)]:pt-4"
+        onKeyDown={(event) => {
+          if (
+            dirty &&
+            (event.metaKey || event.ctrlKey) &&
+            event.key === "Enter" &&
+            !event.nativeEvent.isComposing
+          ) {
+            event.preventDefault()
+            event.currentTarget.requestSubmit()
+          }
+        }}
         onSubmit={(event) => {
           event.preventDefault()
+          if (!dirty) return
           const next = { ...draft, name: draft.name.trim() }
+          setPrevious(saved)
           setSaved(next)
           setDraft(next)
           setNotice("Saved in this preview.")
         }}
       >
-        <h2 className="text-base">Studio imprint</h2>
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="shrink-0 text-base">Studio imprint</h2>
+          <span
+            role="status"
+            className="text-end text-xs text-muted-foreground"
+          >
+            {dirty ? "Unsaved changes" : notice}
+          </span>
+        </div>
         <Field name="workspace">
           <FieldLabel>Workspace name</FieldLabel>
           <Input
@@ -107,21 +132,25 @@ export default function Settings() {
           <Button type="submit" disabled={!dirty} focusableWhenDisabled>
             Save changes
           </Button>
-          {dirty && (
+          {(dirty || previous) && (
             <Button
               variant="ghost"
               onClick={() => {
-                setDraft(saved)
-                setNotice("Changes discarded.")
+                if (!dirty && previous) {
+                  setSaved(previous)
+                  setDraft(previous)
+                  setPrevious(undefined)
+                  setNotice("Save undone.")
+                } else {
+                  setDraft(saved)
+                  setNotice("Changes discarded.")
+                }
                 nameInput.current?.focus()
               }}
             >
-              Discard
+              {dirty ? "Discard" : "Undo save"}
             </Button>
           )}
-          <span role="status" className="text-muted-foreground">
-            {notice}
-          </span>
         </div>
       </form>
       <section className="flex flex-col gap-4 border-t pt-6">

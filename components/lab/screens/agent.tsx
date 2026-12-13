@@ -62,7 +62,7 @@ function search(prompt: string) {
   )
 }
 
-type Turn = { prompt: string; results: typeof notes | null }
+type Turn = { prompt: string; results: typeof notes | null; stopped?: boolean }
 const start = "What do I need to send the printer for the Horizon Press cover?"
 
 export default function Agent() {
@@ -71,11 +71,13 @@ export default function Agent() {
     { prompt: start, results: search(start) },
   ])
   const [draft, setDraft] = React.useState("")
+  const composer = React.useRef<HTMLTextAreaElement>(null)
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   React.useEffect(() => () => clearTimeout(timer.current), [])
   const busy = turns.at(-1)?.results === null
 
   function send(prompt: string) {
+    if (busy) return
     setTurns([...turns, { prompt, results: null }])
     controller.scrollToEnd()
     timer.current = setTimeout(() => {
@@ -87,13 +89,13 @@ export default function Agent() {
     <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col overflow-y-auto overscroll-contain">
       <header className="mx-4 flex items-center justify-between gap-3 border-b py-5 [@media(height<42rem)]:py-2">
         <h1 className="text-lg tracking-tight">Studio notebook</h1>
-        <span className="text-xs text-muted-foreground">
+        <span className="shrink-0 font-mono text-xs text-muted-foreground">
           {notes.length} local files
         </span>
       </header>
       <Conversation controller={controller} className="min-h-28">
         <ConversationContent>
-          {turns.map(({ prompt, results }, index) => {
+          {turns.map(({ prompt, results, stopped }, index) => {
             const summary = results
               ?.map((note) => `## ${note.title}\n\n${note.text}`)
               .join("\n\n")
@@ -107,15 +109,37 @@ export default function Agent() {
                   from="assistant"
                   status={results ? "done" : "pending"}
                   announcement={
-                    results?.length
-                      ? results
-                          .map((note) => note.title + ". " + note.text)
-                          .join(" ")
-                      : undefined
+                    stopped
+                      ? "Search stopped."
+                      : results?.length
+                        ? results
+                            .map((note) => note.title + ". " + note.text)
+                            .join(" ")
+                        : undefined
                   }
                 >
                   <MessageHeader>Assistant</MessageHeader>
-                  {!results ? (
+                  {stopped ? (
+                    <MessageContent>
+                      <div className="flex items-center gap-3">
+                        <span className="text-muted-foreground">
+                          Search stopped.
+                        </span>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={busy}
+                          onClick={() => {
+                            send(prompt)
+                            if (draft === prompt) setDraft("")
+                            composer.current?.focus()
+                          }}
+                        >
+                          Retry
+                        </Button>
+                      </div>
+                    </MessageContent>
+                  ) : !results ? (
                     <MessagePending />
                   ) : (
                     <MessageContent>
@@ -206,9 +230,20 @@ export default function Agent() {
                             </div>
                           </>
                         ) : (
-                          <p>
-                            No matching notes. Try “cover”, “print” or “all”.
-                          </p>
+                          <div className="flex flex-wrap items-center gap-3">
+                            <p>No matching notes.</p>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              disabled={busy}
+                              onClick={() => {
+                                send("Show all notes")
+                                composer.current?.focus()
+                              }}
+                            >
+                              Show all notes
+                            </Button>
+                          </div>
                         )}
                       </div>
                     </MessageContent>
@@ -228,11 +263,19 @@ export default function Agent() {
           onSubmit={({ text }) => send(text)}
           onStop={() => {
             clearTimeout(timer.current)
-            if (!draft) setDraft(turns[turns.length - 1].prompt)
-            setTurns(turns.slice(0, -1))
+            const prompt = turns[turns.length - 1].prompt
+            if (!draft) setDraft(prompt)
+            setTurns([
+              ...turns.slice(0, -1),
+              { prompt, results: [], stopped: true },
+            ])
+            composer.current?.focus()
           }}
         >
-          <PromptInputTextarea placeholder="Search your notes…" />
+          <PromptInputTextarea
+            ref={composer}
+            placeholder="Search your notes…"
+          />
           <PromptInputFooter>
             <span className="ps-2 text-xs text-muted-foreground">
               Try “cover” or “all”

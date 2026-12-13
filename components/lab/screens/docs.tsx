@@ -223,8 +223,10 @@ function Playground() {
   const [input, write] = React.useState("Urgent payment failure")
   const [text, run] = React.useState("")
   const [phase, progress] = React.useState(0)
+  const [stopped, setStopped] = React.useState(false)
+  const stale = phase === 3 && input.trim() !== text
   const [view, setView] = React.useState("Trace")
-  const busy = phase === 1 || phase === 2
+  const busy = !stopped && (phase === 1 || phase === 2)
   const urgent = /\burgent\b/i.test(text)
   const tool = urgent ? "page" : "queue"
   const result = (urgent ? "Escalated · " : "Queued · ") + text
@@ -235,7 +237,7 @@ function Playground() {
   }, [phase, busy])
   return (
     <aside
-      className="min-w-0 border-t p-5 lg:border-t-0"
+      className="min-w-0 border-t p-4 sm:p-5 lg:border-t-0"
       aria-label="Playground"
     >
       <div className="flex items-center justify-between gap-2">
@@ -253,9 +255,10 @@ function Playground() {
         onSubmit={(e) => {
           e.preventDefault()
           if (busy) {
-            progress(0)
+            setStopped(true)
             return
           }
+          setStopped(false)
           run(input.trim())
           progress(1)
           setView("Trace")
@@ -315,7 +318,11 @@ function Playground() {
                   {label}
                   <p className="mt-1 text-xs text-muted-foreground">
                     {phase <= i
-                      ? "Waiting"
+                      ? stopped
+                        ? "Not run"
+                        : busy && phase === i
+                          ? "Running…"
+                          : "Waiting"
                       : i === 0
                         ? text.length + " characters"
                         : i === 1
@@ -330,6 +337,7 @@ function Playground() {
           <div className="mt-4">
             {phase === 3 ? (
               <CodeBlock
+                filename={stale ? "Previous run" : "Output"}
                 code={JSON.stringify({ tool, result }, null, 2)}
                 language="json"
               >
@@ -338,7 +346,9 @@ function Playground() {
               </CodeBlock>
             ) : (
               <p className="text-muted-foreground">
-                Finish a run to inspect its output.
+                {busy
+                  ? "Waiting for the tool…"
+                  : "Finish a run to inspect its output."}
               </p>
             )}
           </div>
@@ -347,11 +357,15 @@ function Playground() {
           role="status"
           className="mt-3 border-t pt-3 text-xs leading-relaxed wrap-anywhere"
         >
-          {busy
-            ? "Running…"
-            : phase === 3
-              ? result
-              : "Run the example to see each step. No messages are sent."}
+          {stopped
+            ? "Run stopped. Edit the message or run it again."
+            : stale
+              ? "Message changed. Run again to update the output."
+              : busy
+                ? "Running…"
+                : phase === 3
+                  ? result
+                  : "Run the example to see each step. No messages are sent."}
         </div>
       </AutoHeight>
     </aside>
@@ -412,6 +426,11 @@ export default function Docs() {
     function key(event: KeyboardEvent) {
       if (
         event.key !== "/" ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        (event.target instanceof HTMLElement &&
+          event.target.isContentEditable) ||
+        document.querySelector('[aria-modal="true"]') ||
         event.ctrlKey ||
         event.metaKey ||
         event.altKey ||
@@ -434,6 +453,7 @@ export default function Docs() {
         value={query}
         onValueChange={search}
         placeholder="Search docs  /"
+        aria-keyshortcuts="/"
         aria-label="Search docs"
       />
       <AutoHeight>
@@ -453,7 +473,7 @@ export default function Docs() {
               <a
                 href={"#" + item.id}
                 aria-current={item === page ? "page" : undefined}
-                className="flex min-h-8 shrink-0 items-center rounded-md px-2 text-muted-foreground transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:text-foreground pointer-coarse:min-h-11"
+                className="flex min-h-8 shrink-0 items-center rounded-md px-2 text-muted-foreground transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground pointer-coarse:min-h-11"
                 onClick={() => {
                   search("")
                   browse(false)
@@ -465,8 +485,18 @@ export default function Docs() {
           ))}
           {!matches.length && (
             <div className="flex flex-wrap items-center gap-3 py-3">
-              No chapters found.
-              <Button variant="outline" size="sm" onClick={() => search("")}>
+              <span role="status">No chapters found.</span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={(event) => {
+                  event.currentTarget
+                    .closest("nav")
+                    ?.querySelector("input")
+                    ?.focus()
+                  search("")
+                }}
+              >
                 Clear search
               </Button>
             </div>

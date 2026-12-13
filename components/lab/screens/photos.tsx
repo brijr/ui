@@ -230,6 +230,18 @@ function useProof({
   const [exportError, setExportError] = React.useState("")
   const [failed, setFailed] = React.useState("")
   const [retry, setRetry] = React.useState(0)
+  const retryButton = React.useRef<HTMLButtonElement>(null)
+  function reload() {
+    if (retryButton.current === document.activeElement)
+      canvas.current?.focus({ preventScroll: true })
+    setFailed("")
+    setRetry((n) => n + 1)
+  }
+  React.useEffect(() => {
+    if (failed !== source) return
+    window.addEventListener("online", reload)
+    return () => window.removeEventListener("online", reload)
+  }, [failed, source])
   const ready = image?.src === source ? image.bitmap : undefined
   React.useEffect(() => {
     const recent = cache.current
@@ -352,6 +364,7 @@ function useProof({
       <div className="relative flex aspect-3/2 max-h-60 min-h-48 min-w-0 items-center justify-center overflow-hidden bg-muted md:aspect-auto md:max-h-none md:flex-1">
         <canvas
           ref={canvas}
+          tabIndex={-1}
           className="absolute inset-0 size-full object-contain p-2 sm:p-6"
           role="img"
           aria-label={name + (compare ? ", original" : ", edited")}
@@ -386,10 +399,8 @@ function useProof({
             <Button
               size="sm"
               variant="outline"
-              onClick={() => {
-                setFailed("")
-                setRetry((n) => n + 1)
-              }}
+              ref={retryButton}
+              onClick={reload}
             >
               Try again
             </Button>
@@ -513,12 +524,18 @@ export default function Photos() {
   const [query, setQuery] = React.useState("")
   const [compare, setCompare] = React.useState(false)
   const [draft, setDraft] = React.useState<Edit | null>(null)
+  const [importing, setImporting] = React.useState(false)
   const [problem, setProblem] = React.useState("")
+  const importButton = React.useRef<HTMLButtonElement>(null)
+  const selectionVersion = React.useRef(0)
   const picker = React.useRef<HTMLInputElement>(null)
   const urls = React.useRef(new Set<string>())
   React.useEffect(() => {
     const owned = urls.current
-    return () => owned.forEach((url) => URL.revokeObjectURL(url))
+    return () => {
+      owned.forEach((url) => URL.revokeObjectURL(url))
+      owned.clear()
+    }
   }, [])
   const visible = photos.filter(
     (p) =>
@@ -578,7 +595,15 @@ export default function Photos() {
     ].slice(-50)
     update({ history, index: history.length - 1 })
   }
+  function historyStep(step: number) {
+    const index = current.index + step
+    if (!current.history[index]) return
+    setDraft(null)
+    setCompare(false)
+    update({ index })
+  }
   function choose(p: Photo) {
+    selectionVersion.current++
     setSelected(p.src)
     setCompare(false)
     setDraft(null)
@@ -590,22 +615,32 @@ export default function Photos() {
       )
   }
   async function add(files: File[]) {
+    if (!files.length || importing) return
+    setProblem("")
+    setImporting(true)
+    const version = selectionVersion.current
     const added: Photo[] = []
     for (const file of files) {
+      if (!picker.current) return
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) continue
-      const url = URL.createObjectURL(file)
-      urls.current.add(url)
-      const img = new Image()
-      img.src = url
+      let url: string | undefined
       try {
+        url = URL.createObjectURL(file)
+        urls.current.add(url)
+        const img = new Image()
+        img.src = url
         await img.decode()
+        if (!urls.current.has(url)) return
         if (img.naturalHeight * img.naturalWidth > 32000000) throw new Error()
         added.push(photo(file.name, url))
       } catch {
-        URL.revokeObjectURL(url)
-        urls.current.delete(url)
+        if (url) {
+          URL.revokeObjectURL(url)
+          urls.current.delete(url)
+        }
       }
     }
+    setImporting(false)
     setProblem(
       added.length === files.length
         ? ""
@@ -613,6 +648,8 @@ export default function Photos() {
     )
     if (added.length) {
       setPhotos((rows) => [...added, ...rows])
+      // A slow import must not pull the editor away from a later choice.
+      if (version !== selectionVersion.current) return
       choose(added[0])
       setQuery("")
       setAlbum("")
@@ -731,11 +768,15 @@ export default function Photos() {
           ))}
           {!visible.length && (
             <div className="col-span-full flex items-center gap-3 lg:flex-col lg:py-4">
-              No matches
+              <span role="status">No matches</span>
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => {
+                onClick={(event) => {
+                  event.currentTarget
+                    .closest("aside")
+                    ?.querySelector<HTMLInputElement>('input[type="search"]')
+                    ?.focus()
                   setQuery("")
                   setAlbum("")
                   setFilter("All")
@@ -750,7 +791,25 @@ export default function Photos() {
     </aside>
   )
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm">
+    <div
+      className="mx-auto flex min-h-0 w-full max-w-screen-2xl flex-1 flex-col text-sm"
+      onKeyDown={(event) => {
+        if (
+          event.defaultPrevented ||
+          event.nativeEvent.isComposing ||
+          event.altKey ||
+          !(event.metaKey || event.ctrlKey) ||
+          event.key.toLowerCase() !== "z" ||
+          !(event.target instanceof HTMLElement) ||
+          event.target.closest(
+            "input:not([type=range]), textarea, [contenteditable], [role=dialog]"
+          )
+        )
+          return
+        event.preventDefault()
+        historyStep(event.shiftKey ? 1 : -1)
+      }}
+    >
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-3 py-3 md:p-4 [@media(height<42rem)]:py-2">
         <div className="md:hidden">
           <Drawer
@@ -811,6 +870,11 @@ export default function Photos() {
           <Button
             variant="outline"
             size="sm"
+            ref={importButton}
+            disabled={importing}
+            focusableWhenDisabled
+            aria-busy={importing}
+            data-pending={importing || undefined}
             onClick={() => picker.current?.click()}
           >
             <ArrowUpFromLineIcon data-icon="inline-start" />
@@ -819,11 +883,26 @@ export default function Photos() {
           {proof.save}
         </div>
       </header>
+      <span role="status" className="sr-only">
+        {importing ? "Reading photos…" : ""}
+      </span>
       <AutoHeight>
         {problem && (
-          <p role="alert" className="border-b p-3 text-destructive">
-            {problem}
-          </p>
+          <div className="flex items-center gap-3 border-b px-4 py-2">
+            <span role="alert" className="flex-1 text-destructive">
+              {problem}
+            </span>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                importButton.current?.focus()
+                setProblem("")
+              }}
+            >
+              Dismiss
+            </Button>
+          </div>
         )}
       </AutoHeight>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:flex-row lg:overflow-visible">
@@ -849,7 +928,9 @@ export default function Photos() {
                 <StarIcon className={current.star ? "fill-current" : ""} />
               </Button>
               <div className="min-w-0 flex-1">
-                <h2 className="truncate">{current.name}</h2>
+                <h2 className="truncate" title={current.name}>
+                  {current.name}
+                </h2>
                 <p className="text-xs text-muted-foreground tabular-nums">
                   {proof.pixels}
                 </p>
@@ -911,11 +992,10 @@ export default function Photos() {
                   size="icon-sm"
                   variant="ghost"
                   aria-label="Undo adjustment"
+                  focusableWhenDisabled
+                  aria-keyshortcuts="Meta+Z Control+Z"
                   disabled={!current.index}
-                  onClick={() => {
-                    setCompare(false)
-                    update({ index: current.index - 1 })
-                  }}
+                  onClick={() => historyStep(-1)}
                 >
                   <Undo2Icon />
                 </Button>
@@ -923,11 +1003,10 @@ export default function Photos() {
                   size="icon-sm"
                   variant="ghost"
                   aria-label="Redo adjustment"
+                  focusableWhenDisabled
+                  aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z"
                   disabled={current.index === current.history.length - 1}
-                  onClick={() => {
-                    setCompare(false)
-                    update({ index: current.index + 1 })
-                  }}
+                  onClick={() => historyStep(1)}
                 >
                   <Redo2Icon />
                 </Button>
@@ -947,6 +1026,7 @@ export default function Photos() {
                 size="xs"
                 variant="ghost"
                 disabled={edit === initial}
+                focusableWhenDisabled
                 onClick={() => change(initial)}
               >
                 Reset

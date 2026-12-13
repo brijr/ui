@@ -1,3 +1,8 @@
+"use client"
+
+import * as React from "react"
+import { ExpandIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { ShareButton } from "@/components/ui/share-button"
 import { Prose } from "@/components/ui/prose"
 import { ThemedImage } from "@/components/ui/themed-image"
@@ -23,25 +28,67 @@ function Plate({
   width: number
   height: number
 }) {
+  const [failed, setFailed] = React.useState(false)
+  const [attempt, retry] = React.useReducer((n) => n + 1, 0)
+  const trigger = React.useRef<HTMLButtonElement>(null)
   const image = { light: src, dark: src, alt, width, height, outline: false }
   return (
     <figure>
-      <Lightbox>
-        <LightboxTrigger
-          className="w-full"
-          aria-label={`Enlarge plate ${number}, ${alt}`}
-        >
-          <ThemedImage
-            {...image}
-            loading={number === "01" ? "eager" : "lazy"}
-            className="w-full"
-          />
-        </LightboxTrigger>
-        <LightboxContent title={alt}>
-          <ThemedImage {...image} loading="eager" />
-          <LightboxCaption>{caption}</LightboxCaption>
-        </LightboxContent>
-      </Lightbox>
+      <div
+        className="relative aspect-(--plate) rounded-lg bg-muted"
+        style={{ "--plate": width / height } as React.CSSProperties}
+      >
+        <Lightbox>
+          <LightboxTrigger
+            ref={(button) => {
+              trigger.current = button
+              // An eager image may already have failed before hydration.
+              const image = button?.querySelector("img")
+              if (image?.complete && !image.naturalWidth) setFailed(true)
+            }}
+            className="group size-full"
+            inert={failed}
+            aria-label={`Enlarge plate ${number}, ${alt}`}
+          >
+            <ThemedImage
+              {...image}
+              loading={number === "01" ? "eager" : "lazy"}
+              key={attempt}
+              onError={() => setFailed(true)}
+              className="w-full"
+            />
+            <span
+              aria-hidden
+              className="absolute end-3 bottom-3 rounded-full bg-card p-2 text-foreground opacity-0 shadow-(--elevation-popup) transition-opacity duration-(--duration-state) group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              <ExpandIcon strokeWidth={1.5} className="size-4" />
+            </span>
+          </LightboxTrigger>
+          <LightboxContent title={alt}>
+            <ThemedImage {...image} loading="eager" />
+            <LightboxCaption>{caption}</LightboxCaption>
+          </LightboxContent>
+        </Lightbox>
+        {failed && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg bg-muted px-4 text-center text-sm">
+            <span role="alert">
+              Plate {number} unavailable. {alt}.
+            </span>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setFailed(false)
+                retry()
+                requestAnimationFrame(() =>
+                  trigger.current?.focus({ preventScroll: true })
+                )
+              }}
+            >
+              Try again
+            </Button>
+          </div>
+        )}
+      </div>
       <figcaption className="mt-2 flex items-baseline justify-between gap-4 text-sm text-muted-foreground">
         <span className="text-pretty">{caption}</span>
         <span className="shrink-0 tabular-nums">Plate {number}</span>
@@ -55,7 +102,12 @@ export default function Article() {
     <article className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-12">
       <header className="mx-auto flex w-full max-w-132 flex-col gap-6">
         <div className="flex items-center justify-between gap-4 text-sm">
-          <p>
+          <p className="flex flex-wrap items-center gap-1.5">
+            <svg aria-hidden viewBox="0 0 24 20" className="w-5 fill-current">
+              {[5, 3, 1, 0, 1, 3, 5, 7, 8, 7, 5, 3].map((y, i) => (
+                <rect key={i} x={i * 2} y={y} width="1.6" height="12" />
+              ))}
+            </svg>
             Horizon Press{" "}
             <span className="ms-1 text-muted-foreground tabular-nums">
               Essay 07

@@ -514,6 +514,18 @@ export default function Issues() {
                   {completed} / {current.checks.length}
                 </span>
               </h3>
+              <div aria-hidden="true" className="mt-2 flex gap-1">
+                {current.checks.map((check, i) => (
+                  <span
+                    key={i}
+                    className={
+                      check.done
+                        ? "h-1 flex-1 rounded-full bg-brand transition-colors duration-(--duration-state)"
+                        : "h-1 flex-1 rounded-full bg-accent transition-colors duration-(--duration-state)"
+                    }
+                  />
+                ))}
+              </div>
               <div className="mt-2">
                 {current.checks.map((check, i) => (
                   <label
@@ -549,7 +561,12 @@ export default function Issues() {
           )}
           <div className="border-t pt-4">
             <h3>Activity</h3>
-            <ol className="my-3 grid gap-2 text-xs text-muted-foreground">
+            <ol
+              aria-label="Issue activity"
+              aria-live="polite"
+              aria-relevant="additions"
+              className="my-3 grid gap-2 text-xs text-muted-foreground"
+            >
               {current.log.map((line, i) => (
                 <li className="flex items-baseline gap-3" key={i}>
                   <span className="font-mono">
@@ -563,14 +580,16 @@ export default function Issues() {
               className="flex items-center gap-2"
               onSubmit={(e) => {
                 e.preventDefault()
-                if (current.note.trim())
-                  update({ note: "" }, current.note.trim())
+                if (!current.note.trim()) return
+                update({ note: "" }, current.note.trim())
+                e.currentTarget.querySelector("input")?.focus()
               }}
             >
               <Input
                 value={current.note}
                 aria-label="Handoff note"
                 placeholder="Leave a handoff note…"
+                enterKeyHint="send"
                 onValueChange={(note) => update({ note })}
               />
               <Button
@@ -669,7 +688,7 @@ export default function Issues() {
         </aside>
         <div className="grid min-h-0 min-w-0 flex-1 grid-rows-1 md:grid-cols-12">
           <div className="relative flex min-w-0 flex-col overflow-y-auto overscroll-contain md:col-span-7 md:border-e">
-            <div className="grid shrink-0 grid-cols-2 items-center gap-3 border-b p-4 min-[400px]:grid-cols-3 lg:flex">
+            <div className="grid shrink-0 grid-cols-2 items-center gap-3 border-b p-3 min-[400px]:grid-cols-3 sm:p-4 lg:flex">
               <Input
                 ref={searchBox}
                 type="search"
@@ -725,13 +744,38 @@ export default function Issues() {
                         key={issue.id}
                         id={"row-" + issue.id}
                         aria-pressed={issue === current}
+                        onKeyDown={(event) => {
+                          if (
+                            event.altKey ||
+                            event.ctrlKey ||
+                            event.metaKey ||
+                            event.shiftKey
+                          )
+                            return
+                          const index = rows.indexOf(issue)
+                          const next =
+                            event.key === "ArrowDown"
+                              ? rows[index + 1]
+                              : event.key === "ArrowUp"
+                                ? rows[index - 1]
+                                : event.key === "Home"
+                                  ? rows[0]
+                                  : event.key === "End"
+                                    ? rows.at(-1)
+                                    : undefined
+                          if (!next) return
+                          event.preventDefault()
+                          document.getElementById("row-" + next.id)?.focus()
+                          if (matchMedia("(min-width: 48rem)").matches)
+                            pick(next.id)
+                        }}
                         onClick={() => open(issue)}
                         className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-start transition-colors outline-none hover:bg-muted focus-visible:inset-ring-3 focus-visible:inset-ring-ring/50 aria-pressed:bg-accent aria-pressed:inset-ring-1 aria-pressed:inset-ring-border"
                       >
                         <Status value={issue.status} />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate">{issue.title}</span>
-                          <span className="mt-1 flex gap-2 text-xs text-muted-foreground">
+                          <span className="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-xs text-muted-foreground">
                             <span className="font-mono">{issue.id}</span>
                             {issue.status}
                             <span className="sm:hidden">{issue.agent}</span>
@@ -751,8 +795,14 @@ export default function Issues() {
                 </div>
                 {!current && (
                   <div className="flex flex-col items-center gap-3 p-8">
-                    <p>No issues match these filters.</p>
-                    <Button variant="outline" onClick={reset}>
+                    <p role="status">No issues match these filters.</p>
+                    <Button
+                      variant="outline"
+                      onClick={() => {
+                        reset()
+                        searchBox.current?.focus()
+                      }}
+                    >
                       Clear filters
                     </Button>
                   </div>
