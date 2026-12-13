@@ -82,6 +82,11 @@ export default function Records() {
         ? ArrowDownIcon
         : ArrowUpDownIcon
   const input = React.useRef<HTMLInputElement>(null)
+  // Keep text entered in the server HTML before this screen hydrated.
+  React.useLayoutEffect(() => {
+    const field = input.current
+    if (field?.value) setQuery(field.value)
+  }, [])
   const rows = invoices.filter(
     (row) =>
       (status === "All" || row.status === status) &&

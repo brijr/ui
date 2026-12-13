@@ -43,6 +43,17 @@ export default function Settings() {
   })
   const [previous, setPrevious] = React.useState<typeof saved>()
   const [draft, setDraft] = React.useState(saved)
+  const emailInput = React.useRef<HTMLInputElement>(null)
+  React.useLayoutEffect(() => {
+    const name = nameInput.current
+    const email = emailInput.current
+    if (
+      name &&
+      email &&
+      (name.value !== name.defaultValue || email.value !== email.defaultValue)
+    )
+      setDraft({ name: name.value, email: email.value })
+  }, [])
   const [notice, setNotice] = React.useState("")
   const dirty = saved.name !== draft.name || saved.email !== draft.email
 
@@ -119,6 +130,7 @@ export default function Settings() {
           <FieldLabel>Contact email</FieldLabel>
           <Input
             required
+            ref={emailInput}
             type="email"
             value={draft.email}
             onValueChange={(value) => change("email", value)}

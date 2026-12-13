@@ -221,6 +221,22 @@ function subscribe(notify: () => void) {
 
 function Playground() {
   const [input, write] = React.useState("Urgent payment failure")
+  // React restores a textarea's server text before refs attach. Read a
+  // pending edit once, then adopt it after the matching first render.
+  const messageId = React.useId()
+  const message = React.useRef<HTMLTextAreaElement>(null)
+  const [earlyMessage] = React.useState(() => {
+    if (typeof document === "undefined") return null
+    const field = document.getElementById(messageId)
+    return field instanceof HTMLTextAreaElement &&
+      field.value !== field.defaultValue
+      ? field.value
+      : null
+  })
+  React.useLayoutEffect(() => {
+    if (earlyMessage !== null && message.current?.value !== earlyMessage)
+      write(earlyMessage)
+  }, [earlyMessage])
   const [text, run] = React.useState("")
   const [phase, progress] = React.useState(0)
   const [stopped, setStopped] = React.useState(false)
@@ -267,6 +283,8 @@ function Playground() {
         <label className="grid gap-2 text-xs text-muted-foreground">
           Message
           <Textarea
+            id={messageId}
+            ref={message}
             rows={3}
             maxLength={500}
             value={input}
@@ -377,6 +395,11 @@ export default function Docs() {
   const playground = React.useRef<HTMLDivElement>(null)
   const [query, search] = React.useState("")
   const input = React.useRef<HTMLInputElement>(null)
+  // Keep text entered in the server HTML before this screen hydrated.
+  React.useLayoutEffect(() => {
+    const field = input.current
+    if (field?.value) search(field.value)
+  }, [])
   const hash = React.useSyncExternalStore(
     subscribe,
     () => location.hash.slice(1),

@@ -72,6 +72,11 @@ export default function Agent() {
   ])
   const [draft, setDraft] = React.useState("")
   const composer = React.useRef<HTMLTextAreaElement>(null)
+  // Keep text entered in the server HTML before this screen hydrated.
+  React.useLayoutEffect(() => {
+    const field = composer.current
+    if (field?.value) setDraft(field.value)
+  }, [])
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   React.useEffect(() => () => clearTimeout(timer.current), [])
   const busy = turns.at(-1)?.results === null

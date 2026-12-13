@@ -74,6 +74,11 @@ export default function Files() {
   const [attempt, retry] = React.useReducer((n) => n + 1, 0)
   const trigger = React.useRef<HTMLButtonElement>(null)
   const search = React.useRef<HTMLInputElement>(null)
+  // Keep text entered in the server HTML before this screen hydrated.
+  React.useLayoutEffect(() => {
+    const field = search.current
+    if (field?.value) setQuery(field.value)
+  }, [])
   const visible = files.filter(
     (file) =>
       (filter === "All" || stars.includes(file.name)) &&

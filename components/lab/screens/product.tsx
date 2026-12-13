@@ -89,6 +89,32 @@ export default function Product() {
   const [drafts, setDrafts] = React.useState(() =>
     prints.map(({ title }) => ({ title, ...defaults }))
   )
+  // The heading mounts before the slider thumbs bind and sync their inputs.
+  // Preserve native keyboard edits made while this screen was downloading.
+  const readInitialDraft = React.useCallback(
+    (heading: HTMLHeadingElement | null) => {
+      const section = heading?.closest("section")
+      if (!section) return
+      const [cuts, offset] = section.querySelectorAll<HTMLInputElement>(
+        'input[type="range"]'
+      )
+      const field = section.querySelector<HTMLInputElement>(
+        'input:not([type]), input[type="text"]'
+      )
+      if (!cuts || !offset || !field) return
+      const title = field.value
+      const strips = cuts.valueAsNumber
+      const shift = offset.valueAsNumber
+      if (
+        strips === defaults.strips &&
+        shift === defaults.shift &&
+        title === prints[0].title
+      )
+        return
+      setDrafts(([, ...others]) => [{ title, strips, shift }, ...others])
+    },
+    []
+  )
   const index = prints.findIndex((item) => item.name === choice)
   const print = prints[index]
   const draft = drafts[index]
@@ -248,7 +274,9 @@ export default function Product() {
         </AutoHeight>
       </figure>
       <section className="col-span-full flex min-w-0 flex-col gap-6 md:col-span-5 lg:col-span-4">
-        <h2 className="sr-only">Make a print</h2>
+        <h2 ref={readInitialDraft} className="sr-only">
+          Make a print
+        </h2>
         <Field name="print">
           <FieldLabel>Original plate</FieldLabel>
           <SegmentedControl

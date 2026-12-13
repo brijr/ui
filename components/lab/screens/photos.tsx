@@ -549,6 +549,13 @@ export default function Photos() {
     photos.find((p) => p.src === selected)!
   const index = visible.indexOf(current)
   const rail = React.useRef<HTMLDivElement>(null)
+  // Keep text entered in the server HTML before this screen hydrated.
+  React.useLayoutEffect(() => {
+    const field = rail.current?.querySelector<HTMLInputElement>(
+      'input[type="search"]'
+    )
+    if (field?.value) setQuery(field.value)
+  }, [])
   React.useLayoutEffect(() => {
     const strip = rail.current
     if (!strip?.clientWidth) return

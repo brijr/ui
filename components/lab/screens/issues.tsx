@@ -367,11 +367,19 @@ function Status({ value }: { value: string }) {
 }
 
 export default function Issues() {
-  const searchBox = React.useRef<HTMLInputElement>(null)
-  const [inspecting, inspect] = React.useState(false)
-  const [issues, setIssues] = React.useState(initial)
-  const [id, pick] = React.useState(initial[0].id)
   const [query, search] = React.useState("")
+  const [issues, setIssues] = React.useState(initial)
+  const handoffInput = React.useRef<HTMLInputElement>(null)
+  const searchBox = React.useRef<HTMLInputElement>(null)
+  // Keep text entered in the server HTML before this screen hydrated.
+  React.useLayoutEffect(() => {
+    const field = searchBox.current
+    if (field?.value) search(field.value)
+    const note = handoffInput.current?.value
+    if (note) setIssues(([first, ...rest]) => [{ ...first, note }, ...rest])
+  }, [])
+  const [inspecting, inspect] = React.useState(false)
+  const [id, pick] = React.useState(initial[0].id)
   const [status, filter] = React.useState("All issues")
   const [owner, assign] = React.useState("All agents")
   const [order, sort] = React.useState("Newest")
@@ -586,6 +594,7 @@ export default function Issues() {
               }}
             >
               <Input
+                ref={handoffInput}
                 value={current.note}
                 aria-label="Handoff note"
                 placeholder="Leave a handoff note…"

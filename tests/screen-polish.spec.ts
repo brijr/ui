@@ -40,6 +40,7 @@ test("a stopped search, retry and no results leave the next draft alone", async 
   await page.goto("/screens/agent")
   const composer = page.getByPlaceholder("Search your notes…")
   await composer.fill("xyzzy")
+  await expect(button(page, "Send")).toBeEnabled()
   await composer.press("Enter")
   await composer.fill("next note")
   await button(page, "Stop").click()
@@ -144,6 +145,7 @@ test("undo reset restores the cut and a reconnect restores only the requested pr
   context,
 }) => {
   await page.goto("/screens/product")
+  await expect(button(page, "Save image")).toBeEnabled()
   const slider = page.getByRole("slider").first()
   await slider.press("ArrowRight")
   await expect(slider).toHaveValue("19")
@@ -206,4 +208,69 @@ test("the live kit names the visible image until a failed replacement loads", as
   await page.unroute(path)
   await button(page, "Try again").click()
   await expect(art).toHaveAccessibleName(/Dusk/)
+})
+
+test("native edits made before the screen loads become the initial draft", async ({
+  page,
+}) => {
+  for (const screen of [
+    "agent",
+    "files",
+    "records",
+    "settings",
+    "product",
+    "issues",
+    "docs",
+    "photos",
+  ]) {
+    await test.step(screen, async () => {
+      const scripts = Promise.withResolvers<void>()
+      await page.route("**/*", async (route) => {
+        if (route.request().resourceType() === "script") await scripts.promise
+        await route.continue()
+      })
+      const search = page.getByRole("searchbox").first()
+      const field =
+        screen === "agent"
+          ? page.getByPlaceholder("Search your notes…")
+          : screen === "settings"
+            ? page.getByLabel("Workspace name")
+            : screen === "product"
+              ? page.getByLabel("Print title")
+              : search
+      try {
+        await page.goto("/screens/" + screen, { waitUntil: "commit" })
+        await field.fill("xyzzy")
+        if (screen === "docs")
+          await page
+            .getByRole("textbox", { name: "Message", exact: true })
+            .fill("Review draft")
+        if (screen === "product")
+          await page.getByRole("slider").first().press("ArrowRight")
+      } finally {
+        scripts.resolve()
+      }
+      await page.waitForLoadState("load")
+      await page.unroute("**/*")
+      if (screen === "agent") await expect(button(page, "Send")).toBeEnabled()
+      else if (screen === "settings")
+        await expect(button(page, "Save changes")).toBeEnabled()
+      else if (screen === "product") {
+        await expect(page.locator("figcaption")).toContainText("xyzzy")
+        await expect(page.locator("canvas")).toHaveAccessibleName(/19 strips/)
+      } else
+        await expect(
+          page
+            .getByText(
+              /^No (matching files|invoices match|issues match|chapters found|matches)/
+            )
+            .first()
+        ).toBeVisible()
+      await expect(field).toHaveValue("xyzzy")
+      if (screen === "docs")
+        await expect(
+          page.getByRole("textbox", { name: "Message", exact: true })
+        ).toHaveValue("Review draft")
+    })
+  }
 })
