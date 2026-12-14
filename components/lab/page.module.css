@@ -10,7 +10,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-block: 1.25rem 0.75rem;
+  padding-block: 1.25rem 0.25rem;
   background: var(--background);
 }
 
@@ -76,7 +76,7 @@
   }
 
   .header {
-    padding-block: 2rem 0.75rem;
+    padding-block: 2rem 0.25rem;
   }
 
   .section + .section {
@@ -103,7 +103,6 @@
     position: sticky;
     top: 0;
     z-index: 5;
-    padding-bottom: 1rem;
   }
 }
 

@@ -65,10 +65,10 @@ function Plates({
                 className="w-24 shrink-0 min-[375px]:w-28 sm:w-40"
               />
               <span className="grid gap-1 text-sm">
-                <span className="text-xs text-muted-foreground tabular-nums">
+                <span>{item.title}</span>
+                <span className="text-muted-foreground tabular-nums">
                   {String(index + 1).padStart(2, "0")} · {item.profile}
                 </span>
-                {item.title}
               </span>
             </Link>
             <CopyButton
@@ -127,12 +127,10 @@ function Plates({
           <div
             aria-live="polite"
             aria-atomic="true"
-            className="flex max-w-84 flex-col gap-2"
+            className="flex max-w-84 flex-col gap-1 text-lg leading-6"
           >
-            <h2 className="text-2xl tracking-tight">{active.title}</h2>
-            <p className="text-base text-pretty text-muted-foreground">
-              {active.note}
-            </p>
+            <h2>{active.title}</h2>
+            <p className="text-pretty text-muted-foreground">{active.note}</p>
           </div>
           <div className="flex items-center gap-4">
             <Link

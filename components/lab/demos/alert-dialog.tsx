@@ -48,8 +48,8 @@ export default function AlertDialogDemo() {
               <AlertDialogHeader>
                 <AlertDialogTitle>Delete this project?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This removes the project and its files for everyone. You can’t
-                  undo this.
+                  This permanently deletes the project and its files for
+                  everyone.
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>

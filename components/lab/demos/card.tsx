@@ -43,7 +43,7 @@ export default function CardDemo() {
             />
             <CardHeader>
               <CardTitle>Dusk</CardTitle>
-              <CardDescription>Coastal studies · Print 01</CardDescription>
+              <CardDescription>Coastal studies, print 01 of 12</CardDescription>
             </CardHeader>
           </Card>
         </div>

@@ -120,7 +120,7 @@ function SheetHeader({
     "div",
     {
       "data-slot": "sheet-header",
-      className: cn("flex flex-col gap-1.5 p-4 pe-12", className),
+      className: cn("flex flex-col gap-1 p-4 pe-12", className),
       ...props,
     },
     render
@@ -172,7 +172,7 @@ function SheetTitle({
   return (
     <DrawerTitlePrimitive
       className={cn(
-        "text-base leading-snug text-balance text-foreground",
+        "text-sm leading-snug text-balance text-foreground",
         className
       )}
       {...props}
@@ -191,7 +191,10 @@ function SheetDescription({
 }) {
   return (
     <DrawerDescriptionPrimitive
-      className={cn("text-sm text-pretty text-muted-foreground", className)}
+      className={cn(
+        "text-sm leading-snug text-pretty text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

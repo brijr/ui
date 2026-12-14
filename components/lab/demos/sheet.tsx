@@ -69,7 +69,7 @@ export default function SheetDemo() {
               <SheetHeader>
                 <SheetTitle>Edit profile</SheetTitle>
                 <SheetDescription>
-                  Your name shows on comments and invoices.
+                  Your name appears on comments and invoices.
                 </SheetDescription>
               </SheetHeader>
               <SheetBody>

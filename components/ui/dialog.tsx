@@ -95,7 +95,7 @@ function DialogHeader({
     "div",
     {
       "data-slot": "dialog-header",
-      className: cn("flex flex-col gap-1.5 pe-6 text-start", className),
+      className: cn("flex flex-col gap-1 pe-6 text-start", className),
       ...props,
     },
     render
@@ -149,7 +149,7 @@ function DialogTitle({
 }) {
   return (
     <DialogTitlePrimitive
-      className={cn("text-base leading-snug text-balance", className)}
+      className={cn("text-sm leading-snug text-balance", className)}
       {...props}
     />
   )
@@ -166,7 +166,10 @@ function DialogDescription({
 }) {
   return (
     <DialogDescriptionPrimitive
-      className={cn("text-sm text-pretty text-muted-foreground", className)}
+      className={cn(
+        "text-sm leading-snug text-pretty text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

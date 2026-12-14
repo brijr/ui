@@ -24,6 +24,9 @@ import { sectionId } from "./section"
 import { usePinned } from "./pin"
 import { usePressReady } from "./use-press-ready"
 
+// The title stays pinned while the rest of the introduction scrolls away.
+const introType = "text-lg leading-6"
+
 /**
  * Every page: a header that stays in view, a lead, sections in one column, and
  * links to each section beside them.
@@ -59,9 +62,7 @@ export function LabPageFrame({
     >
       <div ref={pageRef} className={s.page}>
         <header data-lab-press="header" className={s.header}>
-          <h1 className="min-w-0 text-xl font-medium tracking-tight sm:text-2xl">
-            {title}
-          </h1>
+          <h1 className={cn(introType, "min-w-0 text-foreground")}>{title}</h1>
           <div className="ms-auto flex items-center gap-1 pointer-coarse:gap-2">
             {actions}
             {command && (
@@ -120,7 +121,12 @@ export function LabPageFrame({
           <span hidden data-header-end="" />
         </header>
         {lead ? (
-          <p className="max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground">
+          <p
+            className={cn(
+              introType,
+              "max-w-2xl text-pretty text-muted-foreground"
+            )}
+          >
             {lead}
           </p>
         ) : null}
@@ -197,7 +203,7 @@ function Contents({
 
   return (
     <nav aria-label="On this page" className={s.contents}>
-      <p className="pb-3 text-xs text-muted-foreground">On this page</p>
+      <p className="pb-3 text-sm text-muted-foreground">On this page</p>
       <ul className="flex flex-col border-s">
         {sections.map((section) => (
           <li key={section.id}>

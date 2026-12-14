@@ -225,9 +225,17 @@ const rules = [
   },
   {
     id: "paired-type",
-    use: ["prose", "card", "field"],
+    use: [
+      "prose",
+      "card",
+      "field",
+      "dialog",
+      "alert-dialog",
+      "sheet",
+      "drawer",
+    ],
     when: "A second line supports a heading, name or field label.",
-    do: "Set type once on the parent. Keep size, weight, tracking and line height equal. Use text-foreground first and text-muted-foreground for the supporting line. Check 4.5:1 in both themes.",
+    do: "Use the supplied title and description parts in cards and overlays. For custom pairs, set one size, weight, tracking and line height on the parent. Use text-foreground first and text-muted-foreground for context. Check 4.5:1 in both themes.",
     avoid:
       "Dimming a whole group with opacity or relying on color alone to communicate state.",
   },

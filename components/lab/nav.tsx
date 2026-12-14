@@ -132,7 +132,7 @@ export function LabNav({
               ))}
             </ul>
             <div className="px-3 pb-2">
-              <p className="px-2 pb-2 text-xs text-muted-foreground">
+              <p className="px-2 pb-2 text-sm text-muted-foreground">
                 Components
               </p>
               <ComponentGroups groups={groups} pathname={pathname} />

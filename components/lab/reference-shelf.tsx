@@ -60,7 +60,7 @@ export function ReferenceShelf({
       >
         {action ? (
           <div className="flex items-center justify-between gap-2 pb-2">
-            <h2 className="text-base font-medium">{title}</h2>
+            <h2 className="text-sm leading-relaxed">{title}</h2>
             <CollapsibleTrigger
               render={
                 <Button

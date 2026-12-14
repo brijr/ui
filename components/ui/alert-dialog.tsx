@@ -71,7 +71,7 @@ function AlertDialogHeader({
     "div",
     {
       "data-slot": "alert-dialog-header",
-      className: cn("flex flex-col gap-1.5 text-start", className),
+      className: cn("flex flex-col gap-1 text-start", className),
       ...props,
     },
     render
@@ -125,7 +125,7 @@ function AlertDialogTitle({
 }) {
   return (
     <AlertDialogTitlePrimitive
-      className={cn("text-base leading-snug text-balance", className)}
+      className={cn("text-sm leading-snug text-balance", className)}
       {...props}
     />
   )
@@ -142,7 +142,10 @@ function AlertDialogDescription({
 }) {
   return (
     <AlertDialogDescriptionPrimitive
-      className={cn("text-sm text-pretty text-muted-foreground", className)}
+      className={cn(
+        "text-sm leading-snug text-pretty text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

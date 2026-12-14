@@ -102,7 +102,7 @@ function PagerLink({
         className
       )}
     >
-      <span className="font-mono text-xs text-muted-foreground">{label}</span>
+      <span className="text-muted-foreground">{label}</span>
       <span className="decoration-brand underline-offset-4 group-hover:underline group-active:underline">
         {page.title}
       </span>

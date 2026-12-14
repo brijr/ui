@@ -75,7 +75,7 @@ export default function DialogDemo() {
               <DialogHeader>
                 <DialogTitle>Edit profile</DialogTitle>
                 <DialogDescription>
-                  Your name shows on comments and invoices.
+                  Your name appears on comments and invoices.
                 </DialogDescription>
               </DialogHeader>
               <form

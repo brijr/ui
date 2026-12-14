@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import axe from "axe-core"
 import { labEntries } from "../components/lab/entries"
 import { screens } from "../components/lab/screens/catalog"
@@ -387,6 +387,70 @@ test("type specimens preserve Inter metrics and natural code spacing", async ({
   ])
 })
 
+async function typeMetrics(lines: Locator) {
+  return lines.evaluateAll((nodes) =>
+    nodes.map((el) => {
+      const s = getComputedStyle(el)
+      return {
+        metrics: [
+          s.fontFamily,
+          s.fontSize,
+          s.fontWeight,
+          s.letterSpacing,
+          s.lineHeight,
+        ],
+        color: s.color,
+      }
+    })
+  )
+}
+
+async function expectPair(lines: Locator) {
+  await expect(lines).toHaveCount(2)
+  const [main, support] = await typeMetrics(lines)
+  expect(main.metrics[2]).toBe("400")
+  expect(support.metrics).toEqual(main.metrics)
+  expect(support.color).not.toEqual(main.color)
+}
+
+test("page introductions, cards and overlays distinguish context with color", async ({
+  page,
+}) => {
+  await visit(page, "/lab/card")
+  await expectPair(
+    page.locator(
+      "main header[data-lab-press=header] h1, main header[data-lab-press=header] + p"
+    )
+  )
+  for (const card of [
+    "#example",
+    "#sizes [data-size=default]",
+    "#sizes [data-size=sm]",
+  ]) {
+    await expectPair(
+      page
+        .locator(card)
+        .locator("[data-slot=card-title], [data-slot=card-description]")
+    )
+  }
+  for (const [name, trigger] of [
+    ["dialog", "Edit profile"],
+    ["alert-dialog", "Delete project"],
+    ["sheet", "Edit profile"],
+    ["drawer", "Explore nearby places"],
+  ]) {
+    await visit(page, "/lab/" + name)
+    const button = page
+      .locator("#example")
+      .getByRole("button", { name: trigger })
+    await button.click()
+    const header = page.locator(`[data-slot="${name}-header"]:visible`)
+    await expectPair(header.locator("h2, p"))
+    await page.keyboard.press("Escape")
+    await expect(button).toBeFocused()
+  }
+})
+
 for (const theme of ["light", "dark"] as const) {
   test(`paired lines share type and retain readable contrast in ${theme}`, async ({
     page,
@@ -403,23 +467,9 @@ for (const theme of ["light", "dark"] as const) {
       .filter({ has: page.getByRole("heading", { name: "Process" }) })
     await expect(specimen).toBeVisible()
     await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`))
-    const [label, statement, support] = await specimen
-      .locator("h3, p")
-      .evaluateAll((nodes) =>
-        nodes.map((el) => {
-          const s = getComputedStyle(el)
-          return {
-            metrics: [
-              s.fontFamily,
-              s.fontSize,
-              s.fontWeight,
-              s.letterSpacing,
-              s.lineHeight,
-            ],
-            color: s.color,
-          }
-        })
-      )
+    const [label, statement, support] = await typeMetrics(
+      specimen.locator("h3, p")
+    )
     expect(label).toEqual(statement)
     expect(support.metrics).toEqual(statement.metrics)
     expect(support.color).not.toEqual(statement.color)

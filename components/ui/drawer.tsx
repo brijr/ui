@@ -153,7 +153,7 @@ function DrawerHeader({
       "data-slot": "drawer-header",
       className: cn(
         // A bar above it already makes the room at the top.
-        "flex flex-col gap-1.5 p-4 group-data-close-button/drawer:pe-12 group-data-[side=bottom]/drawer:[[data-slot=drawer-grip]+&]:pt-1 group-data-[side=bottom]/drawer:[[data-slot=drawer-handle]+&]:pt-1",
+        "flex flex-col gap-1 p-4 group-data-close-button/drawer:pe-12 group-data-[side=bottom]/drawer:[[data-slot=drawer-grip]+&]:pt-1 group-data-[side=bottom]/drawer:[[data-slot=drawer-handle]+&]:pt-1",
         className
       ),
       ...props,
@@ -207,7 +207,7 @@ function DrawerTitle({
   return (
     <DrawerTitlePrimitive
       className={cn(
-        "text-base leading-snug text-balance text-foreground",
+        "text-sm leading-snug text-balance text-foreground",
         className
       )}
       {...props}
@@ -226,7 +226,10 @@ function DrawerDescription({
 }) {
   return (
     <DrawerDescriptionPrimitive
-      className={cn("text-sm text-pretty text-muted-foreground", className)}
+      className={cn(
+        "text-sm leading-snug text-pretty text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

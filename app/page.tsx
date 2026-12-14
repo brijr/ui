@@ -43,7 +43,7 @@ export default async function Page() {
       <div className="flex flex-col gap-8 pt-7 sm:gap-12 sm:pt-10">
         <section id="studies" className="scroll-mt-16">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-base font-medium">Screen studies</h2>
+            <h2 className="text-sm leading-relaxed">Screen studies</h2>
             <Link
               href="/screens"
               prefetch={false}
@@ -86,7 +86,7 @@ export default async function Page() {
         </section>
         <LabIndex />
         <div>
-          <p className="mb-3 text-base font-medium">Reference</p>
+          <p className="mb-3 text-sm leading-relaxed">Reference</p>
           <div className="-mx-3 divide-y">
             <ReferenceShelf id="foundations" title="Color, type and motion">
               <Foundations />

@@ -120,7 +120,7 @@ Remember a reading position or unsent note by chapter or issue ID while the scre
 
 The kit uses Inter Regular. The body uses `tracking-ui` (−0.02em). Let each text size set its own tracking. A 12px timestamp needs more air between letters than a 36px headline. Use `tracking-tight` (−0.035em) on titles and `tracking-tighter` (−0.05em) on large display lines. Code keeps its natural spacing. The [type specimen](/screens#typography) shows each setting with a copy action. Preserve the host’s typeface in existing products and check the fit before transferring these values.
 
-Rank content with space first, then ink and size. Reserve bold for meaningful emphasis in prose. Keep the reading order and heading levels semantic even when neighboring headings look alike.
+Choose one size for the task and begin with regular weight. Put the main thought in the foreground and supporting context in muted foreground. Align their first letters and leave more space between ideas than within a pair. Change scale when the task changes, such as moving from a list to an article. Keep heading levels semantic. Reserve bold for meaningful emphasis in prose.
 
 ### Give two lines the same type
 
@@ -136,6 +136,12 @@ When a second line completes the first, set the type once on their parent. Keep 
 In [the type specimen](/screens#typography), the section label and first line start on the same baseline. Both lines keep their size when the columns stack. Leave a larger gap before supporting paragraphs. In a compact row, give the name and explanation the same `text-sm` and a small gap. Keep essential instructions, editable values and the main reading column in the foreground.
 
 Use the muted text token directly. Check 4.5:1 on the actual surface in both themes. In forced colors, the words and their order should still make sense when both lines have the same color.
+
+### How the pattern carries through
+
+- **Page introductions** use `text-lg leading-6` for both the page name and the sentence beneath it. In [the lab](/lab/checkbox), the name stays in view when the sentence scrolls away.
+- **Cards and overlays** use `text-sm leading-snug` for both title and description with a 4px gap. Use the supplied parts together. A compact card changes the padding and keeps the same type.
+- **Lists** keep a name and its context at the row’s size. Keep comparable numbers aligned. If the name wraps, move context below it before reducing the font size.
 
 ### Type scale
 

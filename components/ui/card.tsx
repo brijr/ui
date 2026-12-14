@@ -54,7 +54,7 @@ function CardTitle({
     {
       "data-slot": "card-title",
       className: cn(
-        "font-heading text-base leading-snug text-balance wrap-anywhere group-data-[size=sm]/card:text-sm",
+        "text-sm leading-snug text-balance wrap-anywhere",
         className
       ),
       ...props,
@@ -73,7 +73,7 @@ function CardDescription({
     {
       "data-slot": "card-description",
       className: cn(
-        "text-sm text-pretty wrap-anywhere text-muted-foreground",
+        "text-sm leading-snug text-pretty wrap-anywhere text-muted-foreground",
         className
       ),
       ...props,
