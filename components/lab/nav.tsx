@@ -110,9 +110,9 @@ export function LabNav({
             <Link
               href="/"
               prefetch={false}
-              className="mx-3 flex h-16 items-center gap-2 rounded-sm px-2 text-lg tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="mx-3 flex h-16 items-center gap-2 rounded-sm px-2 text-base tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
-              <BrandMark className="h-7 w-auto" />
+              <BrandMark className="h-5 w-auto" />
               brijr/ui
             </Link>
             <div className="px-3">
