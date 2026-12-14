@@ -6,6 +6,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Design and composition
 
+Build exactly what was requested. Reuse existing parts and preserve current behavior. Before adding a control, label, explanation or decoration, identify the task it serves. Leave out speculative features and redundant UI. Spend polish on type, spacing, alignment, feedback and accessibility.
+
 For UI work, read [DESIGN.md](./DESIGN.md) and [the brijr-ui skill](./skills/brijr-ui/SKILL.md). Full-width references live in `components/lab/screens`. Keep each screen self-contained with the same import limits as small examples. Register it in `screens/catalog.ts` and the view map in `app/screens/[name]/page.tsx`. Refresh the light and dark previews in `public/lab/screens` from the production page at 1080 × 769, excluding the reference bar. Save the 1080 × 720 area below it as an 810 × 540 WebP.
 
 <!-- BEGIN:ui-sdk-agent-rules -->

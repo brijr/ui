@@ -172,9 +172,8 @@ export function Foundations() {
         <p
           className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
         >
-          Semantic tokens from{" "}
-          <code className="font-mono text-xs">app/globals.css</code>. Change the
-          variables; these swatches follow.
+          Edit these tokens in{" "}
+          <code className="font-mono text-xs">app/globals.css</code>.
         </p>
         <div className={cn(s.span4, "flex flex-col gap-3")}>
           {surfaces.map(([name, className]) => (
@@ -216,8 +215,8 @@ export function Foundations() {
         <p
           className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
         >
-          Three levels. Popups and overlays carry their own 1px edge, and each
-          level becomes a ring in dark mode.
+          Popups and overlays include a 1px edge. In dark mode, each level uses
+          a ring.
         </p>
         {elevations.map(([name, className]) => (
           <div key={name} className={cn(s.span4, "flex flex-col gap-3")}>
@@ -230,11 +229,6 @@ export function Foundations() {
       </LabSection>
 
       <LabSection title="Motion">
-        <p
-          className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
-        >
-          Durations are named for what moves. Press Move to compare them.
-        </p>
         <div className={cn(s.spanAll, "group/motion flex flex-col gap-3")}>
           <Toggle variant="outline" size="sm" className="self-start">
             Move

@@ -5,9 +5,11 @@ description: Build, compose, extend and visually check brijr/ui components and s
 
 # brijr/ui
 
+Build exactly what was requested. Reuse existing parts. Skip speculative features, ornamental details and copy that repeats a control. Add a heading, hint, badge or card only when it helps someone understand or complete the task. Preserve existing behavior and accessibility.
+
 ## Read the host first
 
-Check local agent instructions, components.json, package versions, global tokens and the nearest working screen. Inspect the actual local component props. Copied files can differ from the registry. Prefer the host's aliases, icon meanings, layout helpers and density. Keep changes scoped to the requested surface.
+Check local agent instructions, components.json, package versions, global tokens and the nearest working screen. Inspect the actual local component props. Copied files can differ from the registry. Prefer the host's aliases, icon meanings, layout helpers and density.
 
 For a style request in another stack, transfer the spacing, hierarchy and interaction principles. Keep native controls or the host's existing wrappers there. A request for a screen does not imply a framework migration.
 
@@ -56,7 +58,7 @@ Give each page one main task. Put a working example before the comparison grid w
 
 ## Study the details
 
-Find one interaction that could only belong to the product in front of you. In Horizon Press, the cut in the print shapes the mark, gallery and editor. For another project find a detail in its own content. Let ordinary controls stay familiar.
+When the task calls for a custom interaction, draw it from the product itself. In Horizon Press, the cut in the print shapes the mark, gallery and editor. For another project find a detail in its own content. Let ordinary controls stay familiar.
 
 Use the narrow writing column and 3:2 inset image from bridger.to for an essay. For an index, use WIP’s aligned name and value pairs. For a product page, follow Gui’s compact introduction with the working product. Preserve the host’s visual identity. Use a single directional cue on a link, paired with keyboard focus and a still reduced-motion state.
 
@@ -72,7 +74,7 @@ For visual work, render the implementation, critique it, refine it and render it
 
 1. Capture the real task at phone and desktop widths. Use matching content, theme, zoom and viewport for each comparison. Hide identifying marks during review. Name the object, its current state and the next action from the pixels alone.
 2. Find the most generic decision. Try removing one competing boundary or repeated label. Check the first and last ink edges, the longest wrap, the editable area and the action after a state change. Ask whether an image or graphic could belong to a different product without changing its meaning.
-3. Change one decision in the source or a temporary comparison. Repeat the actual action. Capture the same frames again. Keep an improvement only when the work reads more clearly and stays as easy to operate. Restore the original if the experiment hurts either. Avoid adding a motif to meet a quota.
+3. Compare the result with the request. Cut additions that serve no requirement. Try one refinement to typography, spacing, alignment, feedback or accessibility in the source or a temporary comparison. Repeat the actual action. Capture the same frames again. Keep an improvement only when the work reads more clearly and stays as easy to operate. Restore the original if the experiment hurts either. Avoid adding a motif to meet a quota.
 4. Report the most consequential observation and its result. Distinguish what was seen, what was tested and any remaining uncertainty. If rendering is unavailable, mark visual review incomplete.
 
 On a production build, measure what reaches the browser and when the user can act. Record compressed transfer and decoded document size separately. Time the first drawn frame of an editor because LCP can select a toolbar icon and miss the canvas. Check the network log on a narrow phone in each theme. Let hidden ThemedImage variants load lazily, size thumbnails to the display and fetch originals for export. Verify the saved pixels and a failed download followed by a retry. Keep copyable text available when optional syntax colors are slow or missing. Compare click feedback with the later work the click starts.

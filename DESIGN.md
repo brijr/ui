@@ -1,6 +1,8 @@
 # brijr/ui
 
-Make the task obvious and the surroundings quiet. A person should recognize the next action, the thing it affects and what changed after pressing it. Start with real content. Fit the composition around its longest plausible label and its smallest useful width.
+Build exactly what was requested. Start with real content and the action someone needs to take. Reuse existing parts. Fit the composition around its longest plausible label and its smallest useful width.
+
+Read the screen once without each extra heading, hint, badge, card or ornament. If the task, its consequences and the way back are still clear, leave it out. Keep accessible names, recovery paths and existing functionality. Spend the remaining effort on typography, spacing, alignment and feedback.
 
 ## Choose the surface
 

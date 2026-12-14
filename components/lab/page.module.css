@@ -121,7 +121,7 @@
     top: 0;
     align-self: start;
     max-height: 100svh;
-    padding-block: 2.5rem;
+    padding-block: 2rem;
     overflow: hidden auto;
   }
 }

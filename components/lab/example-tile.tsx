@@ -102,19 +102,18 @@ export function ExampleActions({
         <DialogContent className="sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>
-            <DialogDescription>
-              {install
-                ? install.assets
-                  ? "Run from your @brijr project root to add the screen and its sample images."
-                  : "Run from your @brijr project root to add the screen and its components."
-                : "Add the components it uses, then copy the file."}
-            </DialogDescription>
+            {install && (
+              <DialogDescription>
+                Run from your @brijr project root.
+                {install.assets && " Includes sample images."}
+              </DialogDescription>
+            )}
           </DialogHeader>
           <div className="flex min-w-0 flex-col gap-3">
             <CodeBlock
               code={command}
               language="bash"
-              filename={install ? "Install screen" : undefined}
+              filename={install ? "Install screen" : "Install"}
             >
               <CodeBlockHeader>
                 <CodeBlockTitle />

@@ -8,7 +8,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
   DialogTrigger,
 } from "@/components/ui/dialog"
 
@@ -32,9 +31,6 @@ export function SampleCode({ name, title }: { name: string; title: string }) {
       <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>{title} code</DialogTitle>
-          <DialogDescription>
-            Choose a demonstration and copy its standalone file.
-          </DialogDescription>
         </DialogHeader>
         <React.Suspense fallback={<p role="status">Loading code…</p>}>
           <Source key={name} name={name} />

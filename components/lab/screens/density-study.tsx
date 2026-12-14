@@ -81,8 +81,8 @@ export function DensityStudy() {
     >
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
         <p className="max-w-132 text-pretty text-muted-foreground">
-          Each button copies its size prop. The lines follow the face and its
-          center. The shaded band marks 44px of touch space.
+          Lines mark the button edges and center. Shading shows the 44px touch
+          target.
         </p>
         <label className="flex min-h-11 items-center gap-3">
           Show guides

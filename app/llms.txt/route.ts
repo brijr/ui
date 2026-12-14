@@ -27,6 +27,8 @@ export async function GET() {
 
 ## Design and composition
 
+Build exactly what was requested. Reuse existing parts and preserve behavior. Omit speculative features and decoration. Keep labels and guidance that clarify a choice, consequence or recovery. Spend polish on typography, spacing, alignment, feedback and accessibility.
+
 Read the [composition index](${SITE_URL}/composition.json) to choose parts. Match the task to a rule, then find a recipe by its parts. Use each component’s install list for registry names. Its dependencies are direct registry requirements and demoParts are the imports used across its demonstrations. Append a section ID to the page URL as a fragment. The Chat entry is a composition with several install names.
 
 Read [the design guide](${SITE_URL}/DESIGN.md) for type, density, spacing and optical alignment. Install the agent skill with \`bunx skills add brijr/ui --skill brijr-ui\`. Inspect local components and the host theme before adding parts. Start with the object being edited or the values being compared. Give an edit a generous preview. Align comparisons on a common edge and move secondary details under their owner on small screens. Compose existing controls first. Build new kit parts in components/ui using the docs in node_modules/@ui-sdk/react/docs/.

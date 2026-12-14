@@ -27,10 +27,8 @@ export async function TypeSpecimen() {
         <PairedType />
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-132 text-sm leading-relaxed text-pretty text-muted-foreground">
-            <span className="block text-foreground">
-              Same size, same weight.
-            </span>
-            Let color distinguish the supporting line.
+            <span className="text-foreground">Same size and weight.</span> Only
+            the color changes.
           </p>
           <CopyButton value={source} showStatus variant="outline" size="sm">
             Copy type pairing
@@ -73,9 +71,8 @@ export async function TypeSpecimen() {
         ))}
       </dl>
       <p className="max-w-132 text-sm text-pretty text-muted-foreground">
-        Small labels have more room between letters. Use tight tracking for
-        titles and tighter tracking for display lines. Geist Mono keeps its
-        natural spacing.
+        Tighten tracking as type gets larger. Keep Geist Mono at its natural
+        spacing.
       </p>
     </div>
   )

@@ -203,7 +203,6 @@ function Contents({
 
   return (
     <nav aria-label="On this page" className={s.contents}>
-      <p className="pb-3 text-sm text-muted-foreground">On this page</p>
       <ul className="flex flex-col border-s">
         {sections.map((section) => (
           <li key={section.id}>

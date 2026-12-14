@@ -85,21 +85,18 @@ export default async function Page() {
           </div>
         </section>
         <LabIndex />
-        <div>
-          <p className="mb-3 text-sm leading-relaxed">Reference</p>
-          <div className="-mx-3 divide-y">
-            <ReferenceShelf id="foundations" title="Color, type and motion">
-              <Foundations />
-            </ReferenceShelf>
-            <ReferenceShelf id="examples" title="Component gallery">
-              <StyleLab />
-            </ReferenceShelf>
-            <ReferenceShelf id="install" title="Installation and registry">
-              <div className="pt-3">
-                <LabInstall items={items} />
-              </div>
-            </ReferenceShelf>
-          </div>
+        <div className="-mx-3 divide-y">
+          <ReferenceShelf id="foundations" title="Color, type and motion">
+            <Foundations />
+          </ReferenceShelf>
+          <ReferenceShelf id="examples" title="Component gallery">
+            <StyleLab />
+          </ReferenceShelf>
+          <ReferenceShelf id="install" title="Installation and registry">
+            <div className="pt-3">
+              <LabInstall items={items} />
+            </div>
+          </ReferenceShelf>
         </div>
       </div>
     </LabPage>

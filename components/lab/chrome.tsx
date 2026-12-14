@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ChevronRightIcon, FileCodeIcon } from "lucide-react"
+import { ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -150,7 +150,6 @@ export function LabPage({
               <a href={`${repo}/${source}`} title={`${source} on GitHub`} />
             }
           >
-            <FileCodeIcon data-icon="inline-start" />
             Source
           </Button>
         ) : null
