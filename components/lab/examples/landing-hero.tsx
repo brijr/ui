@@ -30,7 +30,8 @@ export default function LandingHero({
     <section className="flex flex-col gap-8 overflow-hidden rounded-xl border bg-background py-8">
       <div className="flex flex-col items-start gap-4 px-5 sm:px-6">
         <h3 className="max-w-md text-3xl leading-tight tracking-tight text-balance">
-          Weather data you can build on.
+          Weather data{" "}
+          <span className="block text-muted-foreground">you can build on.</span>
         </h3>
         <p className="max-w-md text-pretty text-muted-foreground">
           Forecasts for any point on Earth, every 15 minutes, from one simple

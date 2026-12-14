@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
+import axe from "axe-core"
 import { labEntries } from "../components/lab/entries"
 import { screens } from "../components/lab/screens/catalog"
 
@@ -385,6 +386,52 @@ test("type specimens preserve Inter metrics and natural code spacing", async ({
     ["Geist Mono", "12px", "15px", "normal"],
   ])
 })
+
+for (const theme of ["light", "dark"] as const) {
+  test(`paired lines share type and retain readable contrast in ${theme}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    await page.addInitScript({ content: axe.source })
+    await page.setViewportSize({
+      width: theme === "dark" ? 320 : 1280,
+      height: 760,
+    })
+    await visit(page, "/screens#typography")
+    const specimen = page
+      .locator("#typography section")
+      .filter({ has: page.getByRole("heading", { name: "Process" }) })
+    await expect(specimen).toBeVisible()
+    await expect(page.locator("html")).toHaveClass(new RegExp(`\\b${theme}\\b`))
+    const [label, statement, support] = await specimen
+      .locator("h3, p")
+      .evaluateAll((nodes) =>
+        nodes.map((el) => {
+          const s = getComputedStyle(el)
+          return {
+            metrics: [
+              s.fontFamily,
+              s.fontSize,
+              s.fontWeight,
+              s.letterSpacing,
+              s.lineHeight,
+            ],
+            color: s.color,
+          }
+        })
+      )
+    expect(label).toEqual(statement)
+    expect(support.metrics).toEqual(statement.metrics)
+    expect(support.color).not.toEqual(statement.color)
+    const violations = await specimen.evaluate(async (el) => {
+      const result = await (
+        window as typeof window & { axe: typeof axe }
+      ).axe.run(el, { runOnly: ["color-contrast"] })
+      return result.violations.map((v) => v.nodes.map((n) => n.failureSummary))
+    })
+    expect(violations).toEqual([])
+  })
+}
 
 test.describe("narrow layouts", () => {
   test.use(phone)

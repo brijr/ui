@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+import { PairedType } from "./paired-type"
 import { CopyButton } from "@/components/ui/copy-button"
 
 import {
@@ -16,9 +18,25 @@ const samples = [
   ["Code", "12/15", "font-mono text-xs", "horizon-dusk.jpg"],
 ] as const
 
-export function TypeSpecimen() {
+export async function TypeSpecimen() {
+  const source = await readFile("components/lab/paired-type.tsx", "utf8")
+
   return (
     <div className="flex flex-col gap-3">
+      <div className="mb-6 flex flex-col gap-8 border-b pt-5 pb-5">
+        <PairedType />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="max-w-132 text-sm leading-relaxed text-pretty text-muted-foreground">
+            <span className="block text-foreground">
+              Same size, same weight.
+            </span>
+            Let color distinguish the supporting line.
+          </p>
+          <CopyButton value={source} showStatus variant="outline" size="sm">
+            Copy type pairing
+          </CopyButton>
+        </div>
+      </div>
       <p className="text-sm text-muted-foreground">
         Inter Regular · Size / line height in pixels
       </p>

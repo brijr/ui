@@ -192,7 +192,7 @@ export const screens = [
       ],
       [
         "Density",
-        "Keep the header compact and the working example within reach of the first headline.",
+        "Keep both headline lines at the same size and weight. Mute the second line and keep the working example within reach.",
       ],
       [
         "Try it",

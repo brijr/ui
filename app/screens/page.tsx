@@ -74,9 +74,9 @@ export default async function Screens() {
                   Interface · 12–18px
                 </p>
                 <h3 className="text-lg tracking-tight">Workspace settings</h3>
-                <div className="flex flex-col gap-2">
-                  <p className="text-base">Notifications</p>
-                  <p className="text-sm">
+                <div className="flex flex-col gap-1 text-sm leading-snug">
+                  <p>Notifications</p>
+                  <p className="text-pretty text-muted-foreground">
                     Send a Friday summary of new prints to the studio.
                   </p>
                 </div>

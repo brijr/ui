@@ -224,6 +224,14 @@ const rules = [
       "Cropping an inspection view or using Marquee for information someone must read.",
   },
   {
+    id: "paired-type",
+    use: ["prose", "card", "field"],
+    when: "A second line supports a heading, name or field label.",
+    do: "Set type once on the parent. Keep size, weight, tracking and line height equal. Use text-foreground first and text-muted-foreground for the supporting line. Check 4.5:1 in both themes.",
+    avoid:
+      "Dimming a whole group with opacity or relying on color alone to communicate state.",
+  },
+  {
     id: "article",
     use: ["prose", "code-block", "share-button", "link", "copy-button"],
     when: "Publish a document with reusable code.",

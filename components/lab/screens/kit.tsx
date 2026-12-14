@@ -245,7 +245,10 @@ export default function Kit() {
             React 19 &nbsp; / &nbsp; Tailwind CSS v4 &nbsp; / &nbsp; UI SDK
           </p>
           <h1 className="max-w-lg text-4xl tracking-tighter text-balance lg:text-5xl">
-            One UI kit for you and your agents.
+            One UI kit for you{" "}
+            <span className="block text-muted-foreground">
+              and your agents.
+            </span>
           </h1>
           <p className="mt-4 max-w-96 text-base leading-relaxed text-pretty text-muted-foreground">
             Copy accessible React components into your project. Give your coding
@@ -303,7 +306,7 @@ export default function Kit() {
                   className="size-4 motion-safe:transition-transform motion-safe:duration-(--duration-state) motion-safe:group-hover:-translate-y-0.5 motion-safe:group-focus-visible:-translate-y-0.5 rtl:-scale-x-100"
                 />
               </span>
-              <span className="mt-1 block text-xs text-muted-foreground">
+              <span className="mt-1 block text-muted-foreground">
                 {description}
               </span>
             </a>

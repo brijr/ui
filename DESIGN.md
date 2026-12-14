@@ -122,6 +122,23 @@ The kit uses Inter Regular. The body uses `tracking-ui` (−0.02em). Let each te
 
 Rank content with space first, then ink and size. Reserve bold for meaningful emphasis in prose. Keep the reading order and heading levels semantic even when neighboring headings look alike.
 
+### Give two lines the same type
+
+When a second line completes the first, set the type once on their parent. Keep the family, size, weight, tracking and line height identical. Use `text-foreground` for the statement and `text-muted-foreground` for its continuation. Separate the two thoughts where you would pause when speaking.
+
+```tsx
+<h1 className="text-4xl tracking-tighter text-foreground sm:text-5xl">
+  One UI kit for you{" "}
+  <span className="block text-muted-foreground">and your agents.</span>
+</h1>
+```
+
+In [the type specimen](/screens#typography), the section label and first line start on the same baseline. Both lines keep their size when the columns stack. Leave a larger gap before supporting paragraphs. In a compact row, give the name and explanation the same `text-sm` and a small gap. Keep essential instructions, editable values and the main reading column in the foreground.
+
+Use the muted text token directly. Check 4.5:1 on the actual surface in both themes. In forced colors, the words and their order should still make sense when both lines have the same color.
+
+### Type scale
+
 | Role | Tailwind | Use |
 | --- | --- | --- |
 | Technical | `font-mono text-xs` | Filenames in tool output, IDs, short commands |
@@ -167,7 +184,7 @@ Start with 16px page gutters, grow to 24px or 32px when room allows. Share one s
 
 Use the page as the lowest plane. Raised faces use `bg-card`, menus use `bg-popover`, dialogs, sheets and drawers use `bg-overlay`. Match the elevation to the surface. The shadow already draws the edge of cards, popups and overlays. Save the lit, grainy face for the primary button.
 
-Use foreground for content, muted foreground for secondary information. Brand marks selection, links and charts through fills and underlines. Keep text on foreground or a status token. Pair status color with a word or an icon. Check both themes, including muted text on muted surfaces. Aim for at least 4.5:1 for text and 3:1 for control edges and focus.
+Use foreground for the main thought and muted foreground for context at the same size. Brand marks selection, links and charts through fills and underlines. Pair status color with a word or an icon. Check both themes, including muted text on muted surfaces. Aim for at least 4.5:1 for text and 3:1 for control edges and focus.
 
 Use state timing for hover and press, popup timing for floating controls, overlay timing for modal surfaces and layout timing for resizing. Keep focus immediate. Name transitioned properties, put movement behind `motion-safe:` and retain short fades. A state should survive forced colors without depending on a shadow.
 
