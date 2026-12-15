@@ -73,7 +73,12 @@ export function LabPageFrame({
                     <TooltipTrigger
                       render={
                         <CopyButton value={command} variant="outline" size="sm">
-                          Copy install command
+                          <span className={s.fullLabel}>
+                            Copy install command
+                          </span>
+                          <span aria-hidden="true" className={s.shortLabel}>
+                            Install
+                          </span>
                         </CopyButton>
                       }
                     />

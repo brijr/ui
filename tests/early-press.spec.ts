@@ -183,7 +183,7 @@ for (const [platform, chord] of [
       chord +
       " and the complete outline from the first paint",
     async ({ page }) => {
-      await page.setViewportSize({ width: 1300, height: 819 })
+      await page.setViewportSize({ width: 1360, height: 819 })
       await page.addInitScript(
         (value) => Object.defineProperty(navigator, "platform", { value }),
         platform

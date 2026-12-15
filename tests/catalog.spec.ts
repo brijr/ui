@@ -71,7 +71,7 @@ test("sidebar disclosures follow cross-group navigation and keyboard focus", asy
 test("a pending example has a stable face, and copying uses the actual install command", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1340, height: 850 })
+  await page.setViewportSize({ width: 1360, height: 850 })
   const copies: string[] = []
   await page.exposeFunction("captureCommand", (s: string) => copies.push(s))
   await page.addInitScript(() =>

@@ -66,7 +66,7 @@ const routes = [
   ...labEntries.map(({ name }) => "/lab/" + name),
 ]
 
-for (const width of [1280, 390]) {
+for (const width of [1360, 390]) {
   test.describe(`cold load at ${width}px`, () => {
     test.use({
       viewport: { width, height: 940 },
@@ -111,7 +111,7 @@ for (const width of [1280, 390]) {
             }
             const first = await geometry(page)
             if (
-              width === 1280 &&
+              width === 1360 &&
               (path.startsWith("/lab/") || path === "/examples")
             ) {
               const { sections, links } = await page.evaluate(() => ({

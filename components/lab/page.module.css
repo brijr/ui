@@ -10,7 +10,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-  padding-block: 1.25rem 0.25rem;
+  /* The lead starts 12px below the action row, so it never runs into the
+     outlined install button. */
+  padding-block: 1.25rem 0.75rem;
   background: var(--background);
 }
 
@@ -76,7 +78,7 @@
   }
 
   .header {
-    padding-block: 2rem 0.25rem;
+    padding-block: 2rem 0.75rem;
   }
 
   .section + .section {
@@ -104,9 +106,17 @@
     top: 0;
     z-index: 5;
   }
+
+  /* Clear the sticky header by the same margin as before it grew. */
+  .section {
+    scroll-margin-top: calc(3.5rem + env(safe-area-inset-top));
+  }
 }
 
-@media (min-width: 1280px) {
+/* Below 85rem the column is capped at 52rem (56rem less its padding). The
+   outline appears only once it fits beside a column at least that wide
+   (52.5rem at 85rem), so the column never narrows when the outline arrives. */
+@media (min-width: 85rem) {
   /* Keep a common reading width even on pages with a single section. */
   .columns:not(.overview) {
     display: grid;
@@ -115,14 +125,42 @@
     max-width: 71rem;
   }
 
+  /* The first link sits level with the first section's heading row: the
+     header's 2rem and 0.75rem padding around its 2rem action row, a one-line
+     lead (1.5rem) and the section's 2rem top padding. A lead that wraps
+     starts its heading a line lower. */
   .contents {
     display: block;
     position: sticky;
     top: 0;
     align-self: start;
     max-height: 100svh;
-    padding-block: 2rem;
+    padding-block: 8.25rem 2rem;
     overflow: hidden auto;
+  }
+}
+
+/* Below that width the install button shows one word and keeps its full
+   name for assistive technology. */
+.shortLabel {
+  display: none;
+}
+
+@media (width < 85rem) {
+  .fullLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .shortLabel {
+    display: inline;
   }
 }
 
