@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   // No title or description here: Next fills og:title and og:description
   // from each page's own, and setting them would pin every page to the root's.
   openGraph: { siteName: "brijr/ui", type: "website", locale: "en_US" },
-  twitter: { card: "summary_large_image", creator: "@bridgertower" },
+  twitter: { card: "summary_large_image", creator: "@bridgerto" },
   alternates: {
     canonical: "./",
     types: {
