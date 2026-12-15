@@ -4,11 +4,10 @@ import type { Metadata } from "next"
 
 import { LabPage } from "@/components/lab/chrome"
 import { ExampleTile } from "@/components/lab/example-tile"
-import { exampleGroups, type Example } from "@/components/lab/examples"
-import s from "@/components/lab/page.module.css"
-import { LabSection } from "@/components/lab/section"
+import { exampleWall, type Example } from "@/components/lab/examples"
 import { OverlayHost } from "@/components/ui/overlay-host"
-import { cn } from "@/lib/utils"
+
+import s from "./wall.module.css"
 
 export const metadata: Metadata = {
   title: "Examples",
@@ -35,31 +34,34 @@ async function Tile({ example }: { example: Example }) {
   )
 }
 
-export default function Page() {
+function Lane({ examples }: { examples: Example[] }) {
   return (
-    <LabPage
-      href="/examples"
-      title="Examples"
-      headings={exampleGroups.map((group) => group.title)}
-    >
-      {exampleGroups.map(({ title, columns }) => (
-        <LabSection key={title} title={title}>
-          <div
-            className={cn(
-              s.spanAll,
-              "grid items-start gap-x-8 gap-y-10 lg:grid-cols-2"
-            )}
-          >
-            {columns.map((column, index) => (
-              <div key={index} className="flex min-w-0 flex-col gap-8">
-                {column.map((example) => (
-                  <Tile key={example.name} example={example} />
-                ))}
-              </div>
+    <div className={s.lane}>
+      {examples.map((example) => (
+        <Tile key={example.name} example={example} />
+      ))}
+    </div>
+  )
+}
+
+export default function Page() {
+  const [first, second] = exampleWall.columns
+
+  return (
+    <LabPage href="/examples" title="Examples" wide>
+      {/* Each example titles its own card one level down. */}
+      <h2 className="sr-only">All examples</h2>
+      <div className={s.wall}>
+        <div className={s.lanes}>
+          <Lane examples={first} />
+          <Lane examples={second} />
+          <div className={s.last}>
+            {exampleWall.last.map((examples, index) => (
+              <Lane key={index} examples={examples} />
             ))}
           </div>
-        </LabSection>
-      ))}
+        </div>
+      </div>
       <OverlayHost />
     </LabPage>
   )

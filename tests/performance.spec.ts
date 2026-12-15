@@ -66,8 +66,10 @@ test("editor defers originals and keeps edits usable after an export failure", a
   await expect(page.getByText(/couldn’t save the jpeg/i)).toHaveCount(0)
 })
 
+// Decoded bytes. /examples holds 54 pieces at about 38 KB each, every file's
+// source included once so Copy works without a request.
 for (const [path, folder, name, title, budget] of [
-  ["/examples", "examples", "sign-in", "Sign in", 1500000],
+  ["/examples", "examples", "sign-in", "Sign in", 2300000],
   ["/screens/photos", "screens", "photos", "Photo library", 350000],
 ] as const) {
   test(`${path} defers highlighting and keeps exact source`, async ({

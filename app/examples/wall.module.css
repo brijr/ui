@@ -1,0 +1,42 @@
+/* Masonry from runs that never trade tiles: a tile that grows or shrinks only
+   moves the tiles under it, never across to another column. */
+.wall {
+  container-type: inline-size;
+  padding-block-start: 2rem;
+  --tile-gap: 2.5rem;
+  --column-gap: 2rem;
+}
+
+.lanes,
+.lane,
+.last {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tile-gap);
+  min-width: 0;
+}
+
+/* Two columns, with the halves of the third side by side beneath them. */
+@container (width >= 40rem) {
+  .lanes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tile-gap) var(--column-gap);
+    align-items: start;
+  }
+
+  .last {
+    display: contents;
+  }
+}
+
+/* Three columns, the halves stacked in the third. */
+@container (width >= 62rem) {
+  .lanes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .last {
+    display: flex;
+  }
+}

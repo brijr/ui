@@ -119,6 +119,7 @@ export function LabPage({
   lead,
   pin = false,
   source,
+  wide = false,
   children,
 }: {
   href: string
@@ -130,6 +131,8 @@ export function LabPage({
   pin?: boolean
   /** The file the page shows, from the root of the repo. */
   source?: string
+  /** A wall of tiles: the full width beside the nav, with no outline. */
+  wide?: boolean
   children: React.ReactNode
 }) {
   const { previous, next } = getNeighbours(href)
@@ -137,6 +140,7 @@ export function LabPage({
   return (
     <LabPageFrame
       overview={href === "/"}
+      wide={wide}
       title={title}
       command={command}
       headings={headings}

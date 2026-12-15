@@ -3,10 +3,19 @@ import { loadRegistry } from "shadcn/registry"
 
 import { decisions } from "@/components/lab/screens/decisions"
 import { screens } from "@/components/lab/screens/catalog"
+import { examples } from "@/components/lab/examples"
 
 export const dynamic = "force-static"
 
 const SITE_URL = "https://ui.bridger.to"
+
+// Titles as running text: "Sign in" reads "sign in", "API keys" keeps its caps.
+const exampleNames = examples
+  .map(({ title }) =>
+    /^[A-Z][a-z]/.test(title) ? title[0].toLowerCase() + title.slice(1) : title
+  )
+  .sort((a, b) => a.localeCompare(b))
+const exampleList = `${exampleNames.slice(0, -1).join(", ")} and ${exampleNames.at(-1)}`
 
 export async function GET() {
   const registry = await loadRegistry()
@@ -236,7 +245,7 @@ This kit is built on **UI SDK**, not Radix. Do not write Radix patterns.
 
 ## Examples
 
-Working pieces to copy, with source, at ${SITE_URL}/examples: sign in, verify code, account menu, feedback, team members, invite people, share link, comments, plan picker, usage, invoices, order, tasks, filtered list, upload, schedule, AI rewrite, notifications, delete confirmation, bulk actions, API keys, setup checklist, receipt, site header, article, landing hero, changelog, assistant and code answer.
+Working pieces to copy, with source, at ${SITE_URL}/examples: ${exampleList}.
 
 ## AI chat
 

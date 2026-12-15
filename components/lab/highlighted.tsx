@@ -1,19 +1,49 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
+
+import { CodeBlock } from "@/components/ui/code-block"
+import { CopyButton } from "@/components/ui/copy-button"
+
+// The page sends each file once. Its code block, the color markup and the
+// copy button beside the example all read it from here.
+const SourceContext = createContext("")
+
+export function Source({
+  code,
+  children,
+}: {
+  code: string
+  children: React.ReactNode
+}) {
+  return (
+    <SourceContext.Provider value={code}>{children}</SourceContext.Provider>
+  )
+}
+
+export function SourceCodeBlock(
+  props: Omit<React.ComponentProps<typeof CodeBlock>, "code">
+) {
+  return <CodeBlock {...props} code={useContext(SourceContext)} />
+}
+
+export function SourceCopyButton(
+  props: Omit<React.ComponentProps<typeof CopyButton>, "value">
+) {
+  return <CopyButton {...props} value={useContext(SourceContext)} />
+}
 
 // The raw file and Copy work immediately, including offline. Only the open
 // dialog requests color markup. Never replace a selection or inject a
 // response that doesn't match the server's SHA-256 digest.
 export function HighlightedSource({
-  code,
   url,
   integrity,
 }: {
-  code: string
   url: string
   integrity: string
 }) {
+  const code = useContext(SourceContext)
   const [html, setHtml] = useState("")
   useEffect(() => {
     const controller = new AbortController()

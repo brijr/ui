@@ -33,6 +33,7 @@ const introType = "text-lg leading-6"
  */
 export function LabPageFrame({
   overview = false,
+  wide = false,
   title,
   command,
   headings,
@@ -42,6 +43,8 @@ export function LabPageFrame({
   children,
 }: {
   overview?: boolean
+  /** Lets a wall of tiles use the width beside the nav, with no outline. */
+  wide?: boolean
   title: string
   /** The command that installs what the page shows. */
   command?: string
@@ -58,7 +61,7 @@ export function LabPageFrame({
   return (
     <div
       data-room={pinned || undefined}
-      className={cn(s.columns, overview && s.overview)}
+      className={cn(s.columns, overview && s.overview, wide && s.wide)}
     >
       <div ref={pageRef} className={s.page}>
         <header data-lab-press="header" className={s.header}>
@@ -137,7 +140,7 @@ export function LabPageFrame({
         ) : null}
         {children}
       </div>
-      {headings && headings.length > 1 && (
+      {!wide && headings && headings.length > 1 && (
         <Contents pageRef={pageRef} headings={headings} />
       )}
     </div>

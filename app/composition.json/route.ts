@@ -5,7 +5,7 @@ import { screenInstall } from "@/components/lab/screens/install"
 import { readFile } from "node:fs/promises"
 import { loadRegistry } from "shadcn/registry"
 import { labEntries, labGroups } from "@/components/lab/entries"
-import { exampleGroups } from "@/components/lab/examples"
+import { examples } from "@/components/lab/examples"
 import { screens } from "@/components/lab/screens/catalog"
 import { sectionId } from "@/components/lab/section"
 
@@ -311,9 +311,7 @@ async function recipe(
 export async function GET() {
   const { items = [] } = await loadRegistry()
   const recipes = await Promise.all([
-    ...exampleGroups
-      .flatMap((group) => group.columns.flat())
-      .map(({ name, title }) => recipe("examples", name, title)),
+    ...examples.map(({ name, title }) => recipe("examples", name, title)),
     ...screens.map(({ name, title }) => recipe("screens", name, title)),
   ])
   const components = await Promise.all(

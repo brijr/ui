@@ -8,7 +8,6 @@ import {
   CodeBlockTitle,
   CodeBlockHeader,
 } from "@/components/ui/code-block"
-import { CopyButton } from "@/components/ui/copy-button"
 import {
   Dialog,
   DialogContent,
@@ -19,7 +18,12 @@ import {
 } from "@/components/ui/dialog"
 
 import { highlight } from "./highlight"
-import { HighlightedSource } from "./highlighted"
+import {
+  HighlightedSource,
+  Source,
+  SourceCodeBlock,
+  SourceCopyButton,
+} from "./highlighted"
 
 /** The command that installs every kit component a file imports. */
 function addCommand(code: string) {
@@ -54,7 +58,10 @@ export function ExampleTile({
   children: React.ReactNode
 }) {
   return (
-    <div id={name} className="flex min-w-0 scroll-mt-16 flex-col gap-2">
+    <div
+      id={name}
+      className="flex min-w-0 scroll-mt-16 flex-col gap-2 lg:scroll-mt-24"
+    >
       {children}
       <div className="flex items-center gap-1 pointer-coarse:gap-3">
         <span className="min-w-0 flex-1 text-xs text-muted-foreground">
@@ -86,7 +93,7 @@ export function ExampleActions({
     .update(highlight(code, "tsx"))
     .digest("base64")
   return (
-    <>
+    <Source code={code}>
       <Dialog>
         <DialogTrigger
           render={
@@ -134,8 +141,7 @@ export function ExampleActions({
                 </CodeBlockContent>
               </CodeBlock>
             )}
-            <CodeBlock
-              code={code}
+            <SourceCodeBlock
               filename={install ? `Lab source · ${name}.tsx` : `${name}.tsx`}
               language="tsx"
               className="max-h-96"
@@ -143,22 +149,20 @@ export function ExampleActions({
               <CodeBlockHeader />
               <CodeBlockContent>
                 <HighlightedSource
-                  code={code}
                   url={`/highlights/${inToolbar ? "screens" : "examples"}-${name}`}
                   integrity={`sha256-${digest}`}
                 />
               </CodeBlockContent>
-            </CodeBlock>
+            </SourceCodeBlock>
           </div>
         </DialogContent>
       </Dialog>
       <div className={inToolbar ? "hidden sm:flex" : "flex"}>
-        <CopyButton
-          value={code}
+        <SourceCopyButton
           size={inToolbar ? "icon-sm" : "icon-xs"}
           label={`Copy the code for ${title}`}
         />
       </div>
-    </>
+    </Source>
   )
 }

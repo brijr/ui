@@ -1,14 +1,13 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 
-import { exampleGroups } from "@/components/lab/examples"
+import { examples } from "@/components/lab/examples"
 import { highlight } from "@/components/lab/highlight"
 import { screens } from "@/components/lab/screens/catalog"
 
 export const dynamic = "force-static"
 export const dynamicParams = false
 
-const examples = exampleGroups.flatMap(({ columns }) => columns.flat())
 const files = new Map<string, string>([
   ...screens.map(
     ({ name }) => [`screens-${name}`, `screens/${name}.tsx`] as const
