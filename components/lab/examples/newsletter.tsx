@@ -15,7 +15,7 @@ export default function Newsletter() {
   const status = React.useRef<HTMLParagraphElement>(null)
 
   return (
-    <section className="flex flex-col gap-5 rounded-xl border bg-background p-5">
+    <section className="flex flex-col gap-5 rounded-xl border bg-card p-5 text-card-foreground">
       <div className="text-lg leading-6">
         <h3>The Acme newsletter</h3>
         <p className="text-pretty text-muted-foreground">

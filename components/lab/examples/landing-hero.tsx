@@ -27,7 +27,7 @@ export default function LandingHero({
   logos?: string[]
 }) {
   return (
-    <section className="flex flex-col gap-8 overflow-hidden rounded-xl border bg-background py-8">
+    <section className="flex flex-col gap-8 overflow-hidden rounded-xl border bg-card py-8 text-card-foreground">
       <div className="flex flex-col items-start gap-4 px-5 sm:px-6">
         <h3 className="max-w-md text-3xl leading-tight tracking-tight text-balance">
           Weather data{" "}

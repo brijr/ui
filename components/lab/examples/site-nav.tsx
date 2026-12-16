@@ -42,7 +42,7 @@ export default function SiteNav({
   const [localTheme, setLocalTheme] = React.useState("system")
 
   return (
-    <div className="@container overflow-hidden rounded-xl border bg-background">
+    <div className="@container overflow-hidden rounded-xl border bg-card text-card-foreground">
       <SiteHeader>
         <div className="flex min-h-14 items-center gap-6 px-4 py-2">
           <a

@@ -66,7 +66,7 @@ export default function Gallery({
   paintings?: Painting[]
 }) {
   return (
-    <div className="rounded-xl border bg-background p-5">
+    <div className="rounded-xl border bg-card p-5 text-card-foreground">
       <Carousel aria-label="Paintings">
         <CarouselViewport>
           <CarouselContent>

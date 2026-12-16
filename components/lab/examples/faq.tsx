@@ -46,7 +46,7 @@ export default function Faq({
   questions?: Question[]
 }) {
   return (
-    <section className="flex flex-col gap-3 rounded-xl border bg-background px-5 pt-5 pb-1.5">
+    <section className="flex flex-col gap-3 rounded-xl border bg-card px-5 pt-5 pb-1.5 text-card-foreground">
       <h3 className="text-2xl leading-tight tracking-tight text-balance">
         Common questions
       </h3>

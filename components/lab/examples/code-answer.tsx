@@ -26,7 +26,7 @@ Add limit=100 to get more than 20 at a time.`
 
 export default function CodeAnswer() {
   return (
-    <div className="flex flex-col gap-6 rounded-xl border bg-background p-4">
+    <div className="flex flex-col gap-6 rounded-xl border bg-card p-4 text-card-foreground">
       <Message from="user">
         <MessageContent>{question}</MessageContent>
       </Message>

@@ -96,7 +96,7 @@ export default function Assistant({
   }
 
   return (
-    <div className="flex h-112 flex-col overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-112 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground">
       <Conversation controller={controller}>
         <ConversationContent>
           {turns.map((turn) =>

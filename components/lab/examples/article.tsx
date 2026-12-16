@@ -24,7 +24,7 @@ export default function Article({
   image?: { light: string; dark: string }
 }) {
   return (
-    <article className="flex flex-col gap-6 rounded-xl border bg-background p-5 sm:p-6">
+    <article className="flex flex-col gap-6 rounded-xl border bg-card p-5 text-card-foreground sm:p-6">
       <header className="flex flex-col gap-3">
         <h3 className="text-2xl leading-tight tracking-tight text-balance wrap-break-word">
           {title}
