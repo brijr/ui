@@ -58,7 +58,7 @@ function getNeighbours(href: string): { previous?: PageLink; next?: PageLink } {
 /** Wraps every page with the lab navigation. */
 export function LabShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="lg:flex">
+    <div className={cn(s.shell, "lg:flex")}>
       <EarlyPress />
       <a
         href="#main"
@@ -121,6 +121,7 @@ export function LabPage({
   pin = false,
   source,
   wide = false,
+  fill = false,
   children,
 }: {
   href: string
@@ -134,6 +135,8 @@ export function LabPage({
   source?: string
   /** A wall of tiles: the full width beside the nav, with no outline. */
   wide?: boolean
+  /** An app that fills the window under a slim title bar, with no pager. */
+  fill?: boolean
   children: React.ReactNode
 }) {
   const { previous, next } = getNeighbours(href)
@@ -142,6 +145,7 @@ export function LabPage({
     <LabPageFrame
       overview={href === "/"}
       wide={wide}
+      fill={fill}
       title={title}
       command={command}
       headings={headings}
@@ -169,7 +173,7 @@ export function LabPage({
       }
     >
       {children}
-      {href !== "/" && (
+      {href !== "/" && !fill && (
         <nav aria-label="Previous and next page" className={s.pager}>
           <div className="flex justify-between gap-4">
             {previous ? <PagerLink label="Previous" page={previous} /> : null}

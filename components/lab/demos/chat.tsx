@@ -11,13 +11,6 @@ import {
 } from "@/components/ui/conversation"
 import { CopyButton } from "@/components/ui/copy-button"
 import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyTitle,
-} from "@/components/ui/empty"
-import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
@@ -41,8 +34,8 @@ import {
   type PromptInputStatus,
 } from "@/components/ui/prompt-input"
 
-import { Demo } from "../demo"
 import { LabMarkdown } from "../lab-markdown"
+import { usePressReady } from "../use-press-ready"
 
 type UserTurn = { id: number; from: "user"; text: string; files: string[] }
 type AssistantTurn = {
@@ -135,6 +128,7 @@ function chunk(answer: string) {
 let nextId = 1
 
 export default function ChatDemo() {
+  usePressReady("demo")
   // A phone keyboard can shrink only the visual viewport, leaving dvh intact.
   React.useEffect(() => {
     const viewport = window.visualViewport
@@ -249,7 +243,8 @@ export default function ChatDemo() {
       status: "pending",
     }
     setTurns([...before, { id: nextId++, from: "user", text, files }, reply])
-    controller.scrollToEnd()
+    // From the empty state the conversation mounts with this message in it.
+    if (turns.length > 0) controller.scrollToEnd()
     stream(reply.id, text)
   }
 
@@ -290,34 +285,31 @@ export default function ChatDemo() {
     }
   }
 
+  // Empty, the greeting and the field sit together in the middle, as in a
+  // chat app. The first message sends the field to the bottom, and the
+  // conversation fills the space above it.
+  const empty = turns.length === 0
+
   return (
-    <Demo title="Example" anchor="chat" preview="wide">
-      <div className="flex h-160 w-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground">
+    <div
+      id="chat"
+      data-lab-press="demo"
+      data-empty={empty || undefined}
+      className="flex min-h-0 flex-1 flex-col data-empty:justify-center data-empty:pb-16"
+    >
+      {empty ? (
+        <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-2 px-4 pb-6 text-center">
+          <h2 className="text-2xl text-balance">Ask about your invoices</h2>
+          <p className="text-muted-foreground">
+            Answers come from your own workspace.
+          </p>
+        </div>
+      ) : null}
+      {/* Mounted while empty too, so the first message arrives after it and
+          fades in like every later one. */}
+      <div hidden={empty} className="flex min-h-0 flex-1 flex-col">
         <Conversation controller={controller}>
           <ConversationContent>
-            {turns.length === 0 ? (
-              <Empty>
-                <EmptyHeader>
-                  <EmptyTitle>Ask about your invoices</EmptyTitle>
-                  <EmptyDescription>
-                    Answers come from your own workspace.
-                  </EmptyDescription>
-                </EmptyHeader>
-                <EmptyContent className="flex-wrap">
-                  {suggestions.map((text) => (
-                    <Button
-                      key={text}
-                      size="sm"
-                      variant="outline"
-                      onClick={() => send(text)}
-                    >
-                      {text}
-                    </Button>
-                  ))}
-                </EmptyContent>
-              </Empty>
-            ) : null}
-
             {turns.map((turn, index) =>
               turn.from === "user" ? (
                 <Message key={turn.id} from="user">
@@ -365,7 +357,9 @@ export default function ChatDemo() {
                   ) : (
                     <MessageContent>
                       <Markdown streaming={turn.status === "streaming"}>
-                        <LabMarkdown>{turn.replies[turn.shown]}</LabMarkdown>
+                        <LabMarkdown words={turn.status === "streaming"}>
+                          {turn.replies[turn.shown]}
+                        </LabMarkdown>
                       </Markdown>
                     </MessageContent>
                   )}
@@ -412,38 +406,52 @@ export default function ChatDemo() {
             )}
           </ConversationContent>
         </Conversation>
-        <div className="mx-auto w-full max-w-3xl px-4 pb-4">
-          {rejected ? (
-            <p className="pb-2 text-sm wrap-anywhere text-destructive">
-              {rejected}
-            </p>
-          ) : null}
-          <PromptInput
-            attachments={{
-              maxFiles: 4,
-              maxSize: 5_000_000,
-              onReject: (list) =>
-                setRejected(
-                  `${list.map(({ file }) => file.name).join(", ")} can’t be added. Attach up to 4 files under 5 MB each.`
-                ),
-            }}
-            onFilesChange={() => setRejected("")}
-            status={status}
-            onStop={stop}
-            history={turns.flatMap((turn) =>
-              turn.from === "user" && turn.text ? [turn.text] : []
-            )}
-            onSubmit={({ text, files }) => {
-              setRejected("")
-              send(
-                text,
-                files.map((file) => file.name)
-              )
-            }}
-          />
-        </div>
       </div>
-    </Demo>
+      <div className="mx-auto w-full max-w-3xl px-4 pb-4">
+        {rejected ? (
+          <p className="pb-2 text-sm wrap-anywhere text-destructive">
+            {rejected}
+          </p>
+        ) : null}
+        <PromptInput
+          attachments={{
+            maxFiles: 4,
+            maxSize: 5_000_000,
+            onReject: (list) =>
+              setRejected(
+                `${list.map(({ file }) => file.name).join(", ")} can’t be added. Attach up to 4 files under 5 MB each.`
+              ),
+          }}
+          onFilesChange={() => setRejected("")}
+          status={status}
+          onStop={stop}
+          history={turns.flatMap((turn) =>
+            turn.from === "user" && turn.text ? [turn.text] : []
+          )}
+          onSubmit={({ text, files }) => {
+            setRejected("")
+            send(
+              text,
+              files.map((file) => file.name)
+            )
+          }}
+        />
+      </div>
+      {empty ? (
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap justify-center gap-2 px-4">
+          {suggestions.map((text) => (
+            <Button
+              key={text}
+              size="sm"
+              variant="outline"
+              onClick={() => send(text)}
+            >
+              {text}
+            </Button>
+          ))}
+        </div>
+      ) : null}
+    </div>
   )
 }
 

@@ -151,7 +151,7 @@
    (52.5rem at 85rem), so the column never narrows when the outline arrives. */
 @media (min-width: 85rem) {
   /* Keep a common reading width even on pages with a single section. */
-  .columns:not(.overview, .wide) {
+  .columns:not(.overview, .wide, .fill) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 11rem;
     gap: 3.5rem;
@@ -170,6 +170,53 @@
     max-height: 100svh;
     padding-block: 7.75rem 2rem;
     overflow: hidden auto;
+  }
+}
+
+/* An app page, like the chat, fills the window under the navigation and
+   scrolls inside itself, with a slim title bar over it. */
+.shell:has(.fill) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.shell:has(.fill) > main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.columns.fill {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  max-width: none;
+  padding-inline: 0;
+}
+
+.fill > .page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.fill .header {
+  padding: 0.75rem 1rem;
+}
+
+@media (min-width: 1024px) {
+  .shell:has(.fill) {
+    flex-direction: row;
+  }
+
+  .fill .header {
+    padding-inline: 1.5rem;
   }
 }
 

@@ -61,10 +61,11 @@ export default async function Page({ params }: Props) {
     <LabPage
       href={`/lab/${name}`}
       title={entry.title}
-      headings={await demoTitles(entry.name)}
+      headings={entry.fill ? undefined : await demoTitles(entry.name)}
       command={installCommand(entry)}
       lead={await getDescription(entry)}
       pin={entry.pin}
+      fill={entry.fill}
       source={await getSource(entry)}
     >
       <LabDemo name={name} />

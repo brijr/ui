@@ -7,6 +7,8 @@ export type LabEntry = {
   description?: string
   /** For an example built from several components: the ones to install. */
   parts?: string[]
+  /** Fills the window like the app it shows, under a slim title bar. */
+  fill?: boolean
 }
 
 export type LabGroup = { title: string; entries: LabEntry[] }
@@ -162,6 +164,7 @@ export const labExamples: LabEntry[] = [
   {
     name: "chat",
     title: "Chat",
+    fill: true,
     description:
       "Try a simulated conversation. Stop a reply, edit a message or attach a file.",
     parts: [
