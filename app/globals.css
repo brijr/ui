@@ -60,6 +60,8 @@
     --color-overlay: var(--overlay);
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
+    --color-card-footer: var(--card-footer);
+    --color-card-edge: var(--card-edge);
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
@@ -113,6 +115,12 @@
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
+    /*
+     * A card's footer sits a step lighter than muted, under a line in the
+     * card's edge color. --elevation-card draws its 1px ring in it too.
+     */
+    --card-footer: oklch(0.985 0 0);
+    --card-edge: oklch(0 0 0 / 7%);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
     --overlay: oklch(1 0 0);
@@ -209,7 +217,7 @@
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
         linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 50%, rgb(0 0 0 / 0.07));
     --elevation-card:
-        0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.04),
+        0 0 0 1px var(--card-edge), 0 1px 2px rgb(0 0 0 / 0.04),
         0 2px 8px -2px rgb(0 0 0 / 0.05);
     --elevation-popup:
         0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.06),
@@ -225,6 +233,8 @@
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.185 0 0);
     --card-foreground: oklch(0.985 0 0);
+    --card-footer: oklch(0.3 0 0);
+    --card-edge: oklch(1 0 0 / 7%);
     --popover: oklch(0.225 0 0);
     --popover-foreground: oklch(0.985 0 0);
     --overlay: oklch(0.245 0 0);
@@ -273,7 +283,7 @@
         0 2px 4px -1px rgb(0 0 0 / 0.3), 0 4px 8px -3px rgb(0 0 0 / 0.3);
     --elevation-thumb: 0 1px 2px rgb(0 0 0 / 0.4);
     --elevation-card:
-        inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.07);
+        inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px var(--card-edge);
     --elevation-popup:
         inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(255 255 255 / 0.1),
         0 8px 24px -6px rgb(0 0 0 / 0.6);

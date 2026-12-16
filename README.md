@@ -267,7 +267,7 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 | `--elevation-primary` | The solid button: a lit top edge over a soft, layered shadow |
 | `--gradient-primary` | The solid button's face: a fine dithering grain over a light-to-dark sweep. Set it to `none` for a flat fill. |
 | `--elevation-thumb` | The knob of a switch |
-| `--elevation-card` | Cards |
+| `--elevation-card` | Cards. Its 1px ring is `--card-edge`, which also draws the line above a card's footer. The footer fills with `--card-footer`, a step lighter than `muted`. |
 | `--elevation-popup` | Menus, popovers, tooltips |
 | `--elevation-overlay` | Dialogs, alert dialogs, sheets and drawers |
 

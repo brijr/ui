@@ -89,6 +89,8 @@
           "foreground": "oklch(0.145 0 0)",
           "card": "oklch(1 0 0)",
           "card-foreground": "oklch(0.145 0 0)",
+          "card-footer": "oklch(0.985 0 0)",
+          "card-edge": "oklch(0 0 0 / 7%)",
           "popover": "oklch(1 0 0)",
           "popover-foreground": "oklch(0.145 0 0)",
           "overlay": "oklch(1 0 0)",
@@ -140,7 +142,7 @@
           "elevation-primary": "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 1px rgb(0 0 0 / 0.05), 0 2px 4px -1px rgb(0 0 0 / 0.07), 0 4px 8px -3px rgb(0 0 0 / 0.06)",
           "elevation-thumb": "0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.2)",
           "gradient-primary": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\"), linear-gradient(rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 50%, rgb(0 0 0 / 0.07))",
-          "elevation-card": "0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px -2px rgb(0 0 0 / 0.05)",
+          "elevation-card": "0 0 0 1px var(--card-edge), 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px -2px rgb(0 0 0 / 0.05)",
           "elevation-popup": "0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.06), 0 8px 20px -6px rgb(0 0 0 / 0.12)",
           "elevation-overlay": "0 0 0 1px rgb(0 0 0 / 0.06), 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 48px -12px rgb(0 0 0 / 0.2)"
         },
@@ -149,6 +151,8 @@
           "foreground": "oklch(0.985 0 0)",
           "card": "oklch(0.185 0 0)",
           "card-foreground": "oklch(0.985 0 0)",
+          "card-footer": "oklch(0.3 0 0)",
+          "card-edge": "oklch(1 0 0 / 7%)",
           "popover": "oklch(0.225 0 0)",
           "popover-foreground": "oklch(0.985 0 0)",
           "overlay": "oklch(0.245 0 0)",
@@ -187,7 +191,7 @@
           "elevation-control": "0 0 #0000",
           "elevation-primary": "inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 1px rgb(0 0 0 / 0.2), 0 2px 4px -1px rgb(0 0 0 / 0.3), 0 4px 8px -3px rgb(0 0 0 / 0.3)",
           "elevation-thumb": "0 1px 2px rgb(0 0 0 / 0.4)",
-          "elevation-card": "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px rgb(255 255 255 / 0.07)",
+          "elevation-card": "inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0 0 1px var(--card-edge)",
           "elevation-popup": "inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(255 255 255 / 0.1), 0 8px 24px -6px rgb(0 0 0 / 0.6)",
           "elevation-overlay": "inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(255 255 255 / 0.1), 0 24px 48px -12px rgb(0 0 0 / 0.7)"
         }

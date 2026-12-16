@@ -117,6 +117,7 @@ function CardContent({
   )
 }
 
+// The footer is a lighter tray under a hairline in the card's own edge color.
 function CardFooter({
   className,
   render,
@@ -127,7 +128,7 @@ function CardFooter({
     {
       "data-slot": "card-footer",
       className: cn(
-        "flex items-center rounded-b-xl bg-muted p-(--card-spacing)",
+        "flex items-center rounded-b-xl border-t border-card-edge bg-card-footer p-(--card-spacing)",
         className
       ),
       ...props,
