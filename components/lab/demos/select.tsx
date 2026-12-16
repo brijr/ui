@@ -24,6 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
   SelectValueIcon,
+  type ListData,
 } from "@/components/ui/select"
 
 import { Case, Demo, Pattern } from "../demo"
@@ -54,6 +55,28 @@ const devices = [
       { value: "browser", label: "Web browser", Icon: GlobeIcon },
     ],
   },
+]
+
+// Data on the root gives the trigger its label in the server HTML, before
+// the items render.
+const deviceItems: ListData = [
+  ...devices.map((group) => ({
+    type: "group" as const,
+    label: group.label,
+    items: group.items.map(({ value, label }) => ({
+      value,
+      label,
+      disabled: value === "tablet",
+    })),
+  })),
+  { type: "separator" },
+  { value: "watch", label: "Watch (coming soon)", disabled: true },
+]
+
+const months = [
+  { value: "jan", label: "January" },
+  { value: "feb", label: "February" },
+  { value: "mar", label: "March" },
 ]
 
 const timezones = [
@@ -117,7 +140,7 @@ function FruitSelect({
   required?: boolean
 }) {
   return (
-    <Select placeholder="Choose a fruit" {...props}>
+    <Select items={fruits} placeholder="Choose a fruit" {...props}>
       <SelectTrigger size={size} aria-label={label} className="w-40">
         <SelectValue />
       </SelectTrigger>
@@ -140,7 +163,7 @@ export default function SelectDemo() {
         <div className="in-data-room:mb-80">
           <Pinned>
             {(pin) => (
-              <Select defaultValue="laptop" {...pin}>
+              <Select items={deviceItems} defaultValue="laptop" {...pin}>
                 <div className="flex flex-col gap-1.5">
                   <SelectFieldLabel>Preview device</SelectFieldLabel>
                   <SelectTrigger className="w-56">
@@ -222,7 +245,7 @@ export default function SelectDemo() {
           </Select>
         </Case>
         <Case label="aria-invalid · filled">
-          <Select defaultValue="apple">
+          <Select items={fruits} defaultValue="apple">
             <SelectTrigger
               aria-label="Invalid filled"
               aria-invalid
@@ -236,7 +259,13 @@ export default function SelectDemo() {
           </Select>
         </Case>
         <Case label="with value icon">
-          <Select defaultValue="dark">
+          <Select
+            items={[
+              { value: "light", label: "Light" },
+              { value: "dark", label: "Dark" },
+            ]}
+            defaultValue="dark"
+          >
             <SelectTrigger aria-label="Theme" className="w-40">
               <span className="size-4 shrink-0">
                 <SelectValueIcon />
@@ -273,7 +302,7 @@ export default function SelectDemo() {
             >
               <Pinned>
                 {(pin) => (
-                  <Select defaultValue="banana" {...pin}>
+                  <Select items={fruits} defaultValue="banana" {...pin}>
                     <SelectTrigger aria-label={`Side ${side}`} className="w-32">
                       <SelectValue />
                     </SelectTrigger>
@@ -298,7 +327,14 @@ export default function SelectDemo() {
             >
               <Pinned>
                 {(pin) => (
-                  <Select defaultValue="pt" {...pin}>
+                  <Select
+                    items={languages.slice(3).map(({ value, label }) => ({
+                      value,
+                      label: label.slice(0, 2),
+                    }))}
+                    defaultValue="pt"
+                    {...pin}
+                  >
                     <SelectTrigger
                       aria-label={`Align ${align}`}
                       className="w-24"
@@ -328,6 +364,7 @@ export default function SelectDemo() {
         >
           <Case label="multiple · 2 selected">
             <Select
+              items={languages}
               multiple
               defaultValue={["en", "ja"]}
               placeholder="Languages"
@@ -346,6 +383,7 @@ export default function SelectDemo() {
           </Case>
           <Case label="multiple · maxLabels 2">
             <Select
+              items={languages}
               multiple
               defaultValue={["en", "fr", "de", "es"]}
               placeholder="Languages"
@@ -382,7 +420,7 @@ export default function SelectDemo() {
         </Pattern>
         <Pattern title="Content">
           <Case label="long list · scrolls · max-h-64">
-            <Select defaultValue="Europe/London">
+            <Select items={timezones} defaultValue="Europe/London">
               <SelectTrigger aria-label="Time zone" className="w-56">
                 <SelectValue />
               </SelectTrigger>
@@ -396,7 +434,7 @@ export default function SelectDemo() {
             </Select>
           </Case>
           <Case label="long list · available height">
-            <Select defaultValue="Asia/Tokyo">
+            <Select items={timezones} defaultValue="Asia/Tokyo">
               <SelectTrigger
                 aria-label="Time zone, full height"
                 className="w-56"
@@ -413,7 +451,7 @@ export default function SelectDemo() {
             </Select>
           </Case>
           <Case label="alignItemWithTrigger">
-            <Select defaultValue="cherry">
+            <Select items={fruits} defaultValue="cherry">
               <SelectTrigger aria-label="Aligned with trigger" className="w-40">
                 <SelectValue />
               </SelectTrigger>
@@ -423,7 +461,13 @@ export default function SelectDemo() {
             </Select>
           </Case>
           <Case label="long value · narrow trigger">
-            <Select defaultValue="long">
+            <Select
+              items={[
+                { value: "long", label: "Western European Summer Time" },
+                { value: "short", label: "UTC" },
+              ]}
+              defaultValue="long"
+            >
               <SelectTrigger aria-label="Long value" className="w-36">
                 <SelectValue />
               </SelectTrigger>
@@ -485,7 +529,7 @@ export default function SelectDemo() {
         </Pattern>
         <Pattern title="In a form" layout="stack">
           <Case label="SelectFieldLabel · helper text">
-            <Select defaultValue="en">
+            <Select items={languages} defaultValue="en">
               <div className="flex w-64 flex-col gap-1.5">
                 <SelectFieldLabel>Language</SelectFieldLabel>
                 <SelectTrigger
@@ -536,7 +580,14 @@ export default function SelectDemo() {
             </Select>
           </Case>
           <Case label="SelectFieldLabel · disabled">
-            <Select defaultValue="fr" disabled>
+            <Select
+              items={[
+                { value: "ca", label: "Canada" },
+                { value: "fr", label: "France" },
+              ]}
+              defaultValue="fr"
+              disabled
+            >
               <div className="flex w-64 flex-col gap-1.5">
                 <SelectFieldLabel>Billing country</SelectFieldLabel>
                 <SelectTrigger className="w-full">
@@ -563,14 +614,16 @@ export default function SelectDemo() {
                   ))}
                 </SelectContent>
               </Select>
-              <Select defaultValue="mar">
+              <Select items={months} defaultValue="mar">
                 <SelectTrigger size="sm" aria-label="Month" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="jan">January</SelectItem>
-                  <SelectItem value="feb">February</SelectItem>
-                  <SelectItem value="mar">March</SelectItem>
+                  {months.map((month) => (
+                    <SelectItem key={month.value} value={month.value}>
+                      {month.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <Select placeholder="Year">
@@ -590,14 +643,16 @@ export default function SelectDemo() {
           note={'presentation="auto" does this on small touch screens.'}
         >
           <Case label='presentation="sheet"'>
-            <Select presentation="sheet" defaultValue="mar">
+            <Select items={months} presentation="sheet" defaultValue="mar">
               <SelectTrigger aria-label="Month as a sheet" className="w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="jan">January</SelectItem>
-                <SelectItem value="feb">February</SelectItem>
-                <SelectItem value="mar">March</SelectItem>
+                {months.map((month) => (
+                  <SelectItem key={month.value} value={month.value}>
+                    {month.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </Case>
@@ -608,7 +663,16 @@ export default function SelectDemo() {
         >
           <Case label="beside a button · narrow" className="w-64 max-w-full">
             <div className="flex w-full gap-2">
-              <Select defaultValue="billing">
+              <Select
+                items={[
+                  { value: "member", label: "Member" },
+                  {
+                    value: "billing",
+                    label: "Billing administrator (read-only)",
+                  },
+                ]}
+                defaultValue="billing"
+              >
                 <SelectTrigger aria-label="Role" size="sm">
                   <SelectValue />
                 </SelectTrigger>

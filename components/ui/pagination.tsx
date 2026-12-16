@@ -114,31 +114,47 @@ function PaginationContent({
       {...props}
     >
       {children ??
-        (({ items, page, pageCount }) => (
-          <>
-            <PaginationItem>
-              <PaginationPrevious />
-            </PaginationItem>
-            {phoneRange(items, page, pageCount).map(({ item, only }) => (
-              <PaginationItem
-                key={item}
-                className={cn(
-                  only === "wide" && "max-sm:hidden",
-                  only === "phone" && "sm:hidden"
-                )}
-              >
-                {typeof item === "number" ? (
-                  <PaginationLink page={item} />
-                ) : (
-                  <PaginationEllipsis />
-                )}
+        (({ items, page, pageCount }) => {
+          const range = phoneRange(items, page, pageCount)
+          // Nothing presses a gap, so on a phone it gives its width to the
+          // links. The phone row shows a link and a gap, or two gaps, as the
+          // page changes: two gaps split that width, so Next stays put.
+          const paired =
+            range.filter(
+              ({ item, only }) => only !== "wide" && typeof item !== "number"
+            ).length > 1
+          return (
+            <>
+              <PaginationItem>
+                <PaginationPrevious />
               </PaginationItem>
-            ))}
-            <PaginationItem>
-              <PaginationNext />
-            </PaginationItem>
-          </>
-        ))}
+              {range.map(({ item, only }) => (
+                <PaginationItem
+                  key={item}
+                  className={cn(
+                    only === "wide" && "max-sm:hidden",
+                    only === "phone" && "sm:hidden"
+                  )}
+                >
+                  {typeof item === "number" ? (
+                    <PaginationLink page={item} />
+                  ) : (
+                    <PaginationEllipsis
+                      className={
+                        paired
+                          ? "max-sm:w-7.5 max-sm:pointer-coarse:w-8.5"
+                          : "max-sm:w-6 max-sm:pointer-coarse:w-6"
+                      }
+                    />
+                  )}
+                </PaginationItem>
+              ))}
+              <PaginationItem>
+                <PaginationNext />
+              </PaginationItem>
+            </>
+          )
+        })}
     </PaginationListPrimitive>
   )
 }
@@ -283,9 +299,9 @@ function PaginationEllipsis({
 }) {
   return (
     <PaginationEllipsisPrimitive
-      // Nothing presses it, so on a phone it gives its width to the links.
+      // As wide as a link, so a row keeps its width as gaps come and go.
       className={cn(
-        "flex size-9 items-center justify-center max-sm:w-6",
+        "flex size-9 items-center justify-center pointer-coarse:w-11",
         className
       )}
       {...props}

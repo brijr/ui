@@ -59,7 +59,7 @@ export default function TabsDemo() {
   return (
     <>
       <Demo title="Example" preview="plain">
-        <Tabs defaultValue="general">
+        <Tabs defaultValue="general" className="w-full max-w-96">
           <TabsList aria-label="Preferences">
             {sections.map((section) => (
               <TabsTrigger key={section.value} value={section.value}>
