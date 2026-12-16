@@ -35,7 +35,8 @@ test("agent guidance resolves to the same pages and parts as the lab", async ({
           parts: expect.arrayContaining([entry.name]),
         })
       )
-    expect(item.sections[0]).toBe("example")
+    // A page that fills the window, like chat, has no specimen sections.
+    expect(item.sections[0]).toBe(entry.fill ? undefined : "example")
     expect(item.install).toEqual(
       (entry.parts ?? [entry.name]).map((n) => "@brijr/" + n)
     )

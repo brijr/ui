@@ -33,12 +33,17 @@ for (const theme of ["light", "dark"] as const) {
         ...screens.map((screen) => "/screens/" + screen.name),
         "/foundations",
       ]
+      // A page that fills the window, like chat, has no specimen sections.
+      const filled = new Set(
+        labEntries.filter((entry) => entry.fill).map((e) => "/lab/" + e.name)
+      )
       for (const path of paths) {
         await test.step(path, async () => {
           await visit(page, path)
-          const content = path.startsWith("/lab/") ? "main section[id]" : "main"
+          const sectioned = path.startsWith("/lab/") && !filled.has(path)
+          const content = sectioned ? "main section[id]" : "main"
           await expect(page.locator(content).first()).toBeVisible()
-          if (path.startsWith("/lab/")) {
+          if (sectioned) {
             const sections = page.locator(content)
             await expect(sections.first()).toHaveAttribute("id", "example")
             expect(await sections.count(), path).toBeLessThanOrEqual(4)

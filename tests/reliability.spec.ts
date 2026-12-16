@@ -96,7 +96,9 @@ test("mixed scripts and unbroken tokens stay inside the phone viewport", async (
   test.setTimeout(120_000)
   await page.setViewportSize({ width: 320, height: 690 })
   await page.emulateMedia({ reducedMotion: "reduce" })
-  for (const { name } of labEntries) {
+  for (const { name, fill } of labEntries) {
+    // A page that fills the window, like chat, has no example preview.
+    if (fill) continue
     await visit(page, name)
     const result = await page.evaluate(() => {
       const preview = document.querySelector("#example [data-preview]")!
