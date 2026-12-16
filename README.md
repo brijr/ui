@@ -256,11 +256,13 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 
 | Token | Used for |
 | --- | --- |
-| `--duration-state`, `--easing-state` | Hover, press and checked changes: 150ms on a soft ease-out. Focus rings appear at once. Every bare `transition-*` utility uses these by default. |
+| `--duration-state`, `--easing-state` | Hover, press and checked changes: 150ms on a soft ease-out. Every bare `transition-*` utility uses these by default. |
 | `--duration-popup`, `--duration-popup-exit` | Menus, popovers, tooltips, selects: 150ms in, 120ms out. A menu or list opened from the keyboard skips it. |
 | `--duration-overlay`, `--duration-overlay-exit` | Dialogs, alert dialogs, toasts and their backdrops: 200ms in, 150ms out |
 | `--duration-layout`, `--duration-layout-exit` | Things already on screen that resize or travel: accordion panels, the tabs indicator. 200ms in. A panel closes faster, in 150ms. A panel taller than 1000px takes longer so it glides instead of jumping: `duration-panel-(--accordion-panel-height)` adds 1ms per 5px, up to 400ms, and `duration-panel-exit-(…)` takes three quarters of that. |
 | `--duration-loop` | One cycle of an indeterminate loader, like the progress sweep, at constant speed. 1500ms. |
+| `--duration-focus` | A focus ring fading in: 250ms on the state ease-out (150ms under reduced motion). It animates `--ring`, which is registered as a color, from the field border's color, so the ring, the focused border and the box around a focused field all fade together. |
+| `--duration-stream` | Text arriving in a streamed reply. Each new block, row and word fades in over 300ms (150ms under reduced motion) through `animate-stream-in`, while what is already on screen stays put. |
 | `--easing-enter` | Anything entering or leaving. Exits use it too, made quieter by their shorter duration. |
 | `--easing-move` | Anything moving or resizing in place, like the tabs indicator, a switch thumb or an accordion or collapsible panel's height: a strong ease-in-out |
 | `--elevation-control` | Bordered controls resting on the page |

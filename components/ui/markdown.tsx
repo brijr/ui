@@ -21,7 +21,7 @@ function Markdown({
   ...props
 }: Omit<PartProps<"div">, "className"> & {
   className?: string
-  /** Shows a blinking caret at the end while more is on its way. */
+  /** Shows a blinking caret at the end while more is on its way, and fades in what arrives. */
   streaming?: boolean
 }) {
   return renderElement(
@@ -36,6 +36,10 @@ function Markdown({
         "[&_img:not([data-slot])]:max-h-[min(70svh,40rem)] [&_img:not([data-slot])]:object-contain [&>:is(h1,h2,h3,h4,h5,h6)]:font-medium [&>:is(p,ol,ul,blockquote)]:max-w-[36em]",
         // A link a parser renders without MarkdownLink.
         "[&_a:not([data-slot])]:underline [&_a:not([data-slot])]:underline-offset-4",
+        // While streaming, each block, row and word fades in as it arrives;
+        // what is already on screen stays put. Parsers that wrap words in
+        // spans get a word-by-word fade.
+        "data-streaming:[&_*]:animate-stream-in",
         // The caret, after the last line of text. It blinks, and holds still under reduced motion.
         "data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:ms-1 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:inline-block data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:h-[1em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:w-0.5 data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:translate-y-[0.15em] data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:bg-current motion-safe:data-streaming:[&_:is(p,h1,h2,h3,h4,h5,h6,li:not(:has(>:is(p,ul,ol,pre,figure,blockquote,div)))):last-child:not(&_:not(:last-child)_*)]:after:animate-caret-blink",
         className
