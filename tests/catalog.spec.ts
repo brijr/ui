@@ -28,7 +28,7 @@ test("the overview fits the full directory behind one control", async ({
 test("a reference fragment opens the correct group even on the first visit", async ({
   page,
 }) => {
-  for (const id of ["motion", "form", "install"]) {
+  for (const id of ["form", "install"]) {
     await page.goto("about:blank")
     await page.goto("/#" + id)
     const section = page.locator("#" + id)

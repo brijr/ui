@@ -20,60 +20,11 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
-import { Toggle } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
 
 import { LabGallery } from "./lab-gallery"
 import s from "./lab/page.module.css"
-import { TypeSpecimen } from "./lab/type-specimen"
 import { LabSection } from "./lab/section"
-
-const surfaces = [
-  ["background", "bg-background"],
-  ["card", "bg-card"],
-  ["popover", "bg-popover"],
-  ["muted", "bg-muted"],
-  ["secondary", "bg-secondary"],
-  ["accent", "bg-accent"],
-] as const
-
-const ink = [
-  ["foreground", "bg-foreground"],
-  ["muted-foreground", "bg-muted-foreground"],
-  ["primary", "bg-primary"],
-  ["primary-foreground", "bg-primary-foreground"],
-  ["destructive", "bg-destructive"],
-  ["success", "bg-success"],
-  ["warning", "bg-warning"],
-  ["info", "bg-info"],
-] as const
-
-const chrome = [
-  ["border", "bg-border"],
-  ["input", "bg-input"],
-  ["control", "bg-control"],
-  ["ring", "bg-ring"],
-] as const
-
-const radii = [
-  ["sm", "rounded-sm"],
-  ["md", "rounded-md"],
-  ["lg", "rounded-lg"],
-  ["xl", "rounded-xl"],
-] as const
-
-const elevations = [
-  ["control", "shadow-(--elevation-control)"],
-  ["popup", "shadow-(--elevation-popup)"],
-  ["overlay", "shadow-(--elevation-overlay)"],
-] as const
-
-const motions = [
-  ["state", "duration-(--duration-state) ease-(--easing-state)"],
-  ["popup", "duration-(--duration-popup) ease-(--easing-enter)"],
-  ["overlay", "duration-(--duration-overlay) ease-(--easing-enter)"],
-  ["layout", "duration-(--duration-layout) ease-(--easing-move)"],
-] as const
 
 const buttonVariants = [
   "default",
@@ -97,20 +48,6 @@ const badgeVariants = [
   "warning",
   "info",
 ] as const
-
-function Swatch({ name, className }: { name: string; className: string }) {
-  return (
-    <div className="flex items-center gap-3">
-      <div
-        className={cn(
-          "size-8 shrink-0 rounded-md border border-border",
-          className
-        )}
-      />
-      <code className="font-mono text-xs text-muted-foreground">{name}</code>
-    </div>
-  )
-}
 
 export function LabInstall({
   items,
@@ -162,97 +99,6 @@ export function LabInstall({
         ))}
       </div>
     </div>
-  )
-}
-
-export function Foundations() {
-  return (
-    <>
-      <LabSection title="Color">
-        <p
-          className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
-        >
-          Edit these tokens in{" "}
-          <code className="font-mono text-xs">app/globals.css</code>.
-        </p>
-        <div className={cn(s.span4, "flex flex-col gap-3")}>
-          {surfaces.map(([name, className]) => (
-            <Swatch key={name} name={name} className={className} />
-          ))}
-        </div>
-        <div className={cn(s.span4, "flex flex-col gap-3")}>
-          {ink.map(([name, className]) => (
-            <Swatch key={name} name={name} className={className} />
-          ))}
-        </div>
-        <div className={cn(s.span4, "flex flex-col gap-3")}>
-          {chrome.map(([name, className]) => (
-            <Swatch key={name} name={name} className={className} />
-          ))}
-        </div>
-      </LabSection>
-
-      <LabSection title="Type">
-        <div className={s.spanAll}>
-          <TypeSpecimen />
-        </div>
-      </LabSection>
-
-      <LabSection title="Radius">
-        {radii.map(([name, className]) => (
-          <div key={name} className={cn(s.span2, "flex flex-col gap-2")}>
-            <div
-              className={cn("size-12 border border-border bg-muted", className)}
-            />
-            <code className="font-mono text-xs text-muted-foreground">
-              {name}
-            </code>
-          </div>
-        ))}
-      </LabSection>
-
-      <LabSection title="Elevation">
-        <p
-          className={cn(s.spanAll, "text-sm text-pretty text-muted-foreground")}
-        >
-          Popups and overlays include a 1px edge. In dark mode, each level uses
-          a ring.
-        </p>
-        {elevations.map(([name, className]) => (
-          <div key={name} className={cn(s.span4, "flex flex-col gap-3")}>
-            <div className={cn("h-16 rounded-xl bg-popover", className)} />
-            <code className="font-mono text-xs text-muted-foreground">
-              --elevation-{name}
-            </code>
-          </div>
-        ))}
-      </LabSection>
-
-      <LabSection title="Motion">
-        <div className={cn(s.spanAll, "group/motion flex flex-col gap-3")}>
-          <Toggle variant="outline" size="sm" className="self-start">
-            Move
-          </Toggle>
-          {motions.map(([name, className]) => (
-            <div key={name} className="flex items-center gap-3">
-              <code className="w-40 shrink-0 font-mono text-xs text-muted-foreground">
-                --duration-{name}
-              </code>
-              <div className="h-2 flex-1 rounded-full bg-muted pr-2">
-                <div
-                  className={cn(
-                    "size-full group-has-data-pressed/motion:translate-x-full motion-safe:transition-transform",
-                    className
-                  )}
-                >
-                  <div className="size-2 rounded-full bg-foreground" />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </LabSection>
-    </>
   )
 }
 

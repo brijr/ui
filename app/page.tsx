@@ -5,7 +5,7 @@ import { loadRegistry } from "shadcn/registry"
 import { LabIndex, LabPage } from "@/components/lab/chrome"
 import { ReferenceShelf } from "@/components/lab/reference-shelf"
 import { screens } from "@/components/lab/screens/catalog"
-import { Foundations, LabInstall, StyleLab } from "@/components/style-lab"
+import { LabInstall, StyleLab } from "@/components/style-lab"
 import { ThemedImage } from "@/components/ui/themed-image"
 
 export default async function Page() {
@@ -86,9 +86,6 @@ export default async function Page() {
         </section>
         <LabIndex />
         <div className="-mx-3 divide-y">
-          <ReferenceShelf id="foundations" title="Color, type and motion">
-            <Foundations />
-          </ReferenceShelf>
           <ReferenceShelf id="examples" title="Component gallery">
             <StyleLab />
           </ReferenceShelf>

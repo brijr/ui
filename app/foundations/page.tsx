@@ -3,6 +3,14 @@ import type { Metadata } from "next"
 import { ArrowRightIcon } from "lucide-react"
 
 import { LabPage } from "@/components/lab/chrome"
+import {
+  ColorTokens,
+  ElevationLevels,
+  FocusRings,
+  IconSizes,
+  MotionTokens,
+  RadiusScale,
+} from "@/components/lab/foundations"
 import { LabSection } from "@/components/lab/section"
 import { DensityStudy } from "@/components/lab/screens/density-study"
 import { LayoutStudy } from "@/components/lab/screens/layout-study"
@@ -13,10 +21,21 @@ import { Prose } from "@/components/ui/prose"
 export const metadata: Metadata = {
   title: "Foundations",
   description:
-    "The grid, control sizes, type and spacing every screen is built on.",
+    "The grid, control sizes, type, spacing, color, depth and motion every screen is built on.",
 }
 
-const headings = ["Layout", "Density", "Typography", "Spacing"]
+const headings = [
+  "Layout",
+  "Density",
+  "Typography",
+  "Icons",
+  "Spacing",
+  "Color",
+  "Radius",
+  "Elevation",
+  "Motion",
+  "Focus",
+]
 
 const spacing = [
   ["Icon and label", 6, "w-1.5"],
@@ -50,8 +69,8 @@ export default function Foundations() {
       headings={headings}
       lead={
         <>
-          The grid, control sizes, type and spacing every screen is built on.
-          The{" "}
+          The grid, control sizes, type, spacing, color, depth and motion every
+          screen is built on. The{" "}
           <a
             href="/DESIGN.md"
             className="text-foreground underline decoration-brand underline-offset-4"
@@ -104,6 +123,11 @@ export default function Foundations() {
           </div>
         </div>
       </LabSection>
+      <LabSection title="Icons">
+        <div className={s.spanAll}>
+          <IconSizes />
+        </div>
+      </LabSection>
       <LabSection title="Spacing">
         <div className={s.spanAll}>
           <dl className="flex flex-col gap-3 text-sm">
@@ -123,6 +147,31 @@ export default function Foundations() {
               </div>
             ))}
           </dl>
+        </div>
+      </LabSection>
+      <LabSection title="Color">
+        <div className={s.spanAll}>
+          <ColorTokens />
+        </div>
+      </LabSection>
+      <LabSection title="Radius">
+        <div className={s.spanAll}>
+          <RadiusScale />
+        </div>
+      </LabSection>
+      <LabSection title="Elevation">
+        <div className={s.spanAll}>
+          <ElevationLevels />
+        </div>
+      </LabSection>
+      <LabSection title="Motion">
+        <div className={s.spanAll}>
+          <MotionTokens />
+        </div>
+      </LabSection>
+      <LabSection title="Focus">
+        <div className={s.spanAll}>
+          <FocusRings />
         </div>
       </LabSection>
     </LabPage>
