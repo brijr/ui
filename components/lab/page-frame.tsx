@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { ArrowUpIcon } from "lucide-react"
 
 import {
   Tooltip,
@@ -24,12 +25,12 @@ import { sectionId } from "./section"
 import { usePinned } from "./pin"
 import { usePressReady } from "./use-press-ready"
 
-// The title stays pinned while the rest of the introduction scrolls away.
+// The title and lead share a size, so the introduction reads as one block.
 const introType = "text-lg leading-6"
 
 /**
- * Every page: a header that stays in view, a lead, sections in one column, and
- * links to each section beside them.
+ * Every page: a header, a lead, sections in one column, links to each section
+ * beside them, and a way back to the top.
  */
 export function LabPageFrame({
   overview = false,
@@ -135,10 +136,49 @@ export function LabPageFrame({
           </p>
         ) : null}
         {children}
+        <BackToTop />
       </div>
       {!wide && headings && headings.length > 1 && (
         <Contents pageRef={pageRef} headings={headings} />
       )}
+    </div>
+  )
+}
+
+/**
+ * A way back up once the page has scrolled 300px, well past its title. It rides the bottom edge
+ * from a slot of its own at the end of the page, so where the page ends it
+ * covers nothing, and while hidden it takes no clicks.
+ */
+function BackToTop() {
+  const [shown, setShown] = React.useState(false)
+
+  React.useEffect(() => {
+    const read = () => setShown(window.scrollY > 300)
+    read()
+    window.addEventListener("scroll", read, { passive: true })
+    return () => window.removeEventListener("scroll", read)
+  }, [])
+
+  return (
+    <div className={s.toTop} data-shown={shown || undefined} inert={!shown}>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label="Back to top"
+        onClick={(event) => {
+          const reduce = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches
+          window.scrollTo({ top: 0, behavior: reduce ? "instant" : "smooth" })
+          // From the keyboard, reading starts again at the top too.
+          if (event.detail === 0) {
+            document.getElementById("main")?.focus({ preventScroll: true })
+          }
+        }}
+      >
+        <ArrowUpIcon />
+      </Button>
     </div>
   )
 }

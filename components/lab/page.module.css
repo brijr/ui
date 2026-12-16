@@ -18,7 +18,6 @@
   /* The lead sits close under the title but 4px clear of the action row,
      so it never touches the outlined install button. */
   padding-block: 1.25rem 0.25rem;
-  background: var(--background);
 }
 
 /* A response chunk can end mid-button. Paint the right-aligned actions
@@ -31,7 +30,7 @@
   position: relative;
   isolation: isolate;
   min-width: 0;
-  padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 .section {
@@ -44,6 +43,48 @@
 
 .section + .section {
   padding-block-start: 2.5rem;
+}
+
+/* Back to top. Its slot sits under the pager and sticks to the bottom edge
+   while the page's end is further down, so at the end it covers nothing. */
+.toTop {
+  position: sticky;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 10;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  border-radius: 9999px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--elevation-popup);
+  opacity: 0;
+  pointer-events: none;
+  transition-property: opacity, translate;
+  transition-duration: var(--duration-popup-exit);
+  transition-timing-function: var(--easing-enter);
+}
+
+.toTop[data-shown] {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: var(--duration-popup);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toTop:not([data-shown]) {
+    translate: 0 0.5rem;
+  }
+}
+
+.toTop :global(.ui-action) {
+  border-radius: 9999px;
+  corner-shape: round;
+}
+
+@media (forced-colors: active) {
+  .toTop {
+    outline: 1px solid CanvasText;
+  }
 }
 
 .pager {
@@ -102,25 +143,6 @@
 
   .span4 {
     grid-column: span 4;
-  }
-}
-
-@media (min-width: 1024px) {
-  .header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-  }
-
-  /* A wall of tiles has no actions to keep in reach, and its white tiles
-     would show the header's fill as a band as they pass under it. */
-  .wide .header {
-    position: static;
-  }
-
-  /* Clear the sticky header by the same margin as before it grew. */
-  .section {
-    scroll-margin-top: calc(3.5rem + env(safe-area-inset-top));
   }
 }
 
