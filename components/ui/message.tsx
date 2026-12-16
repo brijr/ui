@@ -40,8 +40,9 @@ function enterOnce(element: HTMLElement | null) {
 }
 
 /**
- * One turn. When an assistant message goes from `streaming` to `done`, screen
- * readers hear its content once. Added to a `Conversation` that is already on
+ * One turn. The person's own messages sit at the end of the line, the
+ * assistant's at the start. When an assistant message goes from `streaming` to
+ * `done`, screen readers hear its content once. Added to a `Conversation` that is already on
  * the page, it fades and rises in; the ones it mounted with stay still.
  */
 function Message({
@@ -88,7 +89,7 @@ function Message({
             "aria-busy":
               status === "pending" || status === "streaming" || undefined,
             className: cn(
-              "group/message flex w-full min-w-0 flex-col items-start gap-2 data-enter:animate-in data-enter:duration-(--duration-overlay) data-enter:ease-(--easing-enter) data-enter:fade-in motion-safe:data-enter:slide-in-from-bottom-2",
+              "group/message flex w-full min-w-0 flex-col items-start gap-2 data-enter:animate-in data-enter:duration-(--duration-overlay) data-enter:ease-(--easing-enter) data-enter:fade-in data-[from=user]:items-end motion-safe:data-enter:slide-in-from-bottom-2",
               className
             ),
           },
@@ -336,7 +337,7 @@ function MessageAttachments({
       role: "list",
       "aria-label": label,
       className: cn(
-        "flex max-w-full flex-wrap gap-1 pointer-coarse:has-[a]:gap-y-3",
+        "flex max-w-full flex-wrap gap-1 group-data-[from=user]/message:justify-end pointer-coarse:has-[a]:gap-y-3",
         className
       ),
       ...props,

@@ -60,7 +60,7 @@ export default function MessageDemo() {
       <Demo
         title="From"
         layout="compare"
-        note="Both start on the same edge. The user’s turn sits on a muted surface."
+        note="The user’s turn sits at the end of the line on a muted surface. The assistant’s starts on the content edge."
       >
         <Case label="user" className="w-full max-w-xl">
           <Message from="user">

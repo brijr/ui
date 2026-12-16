@@ -43,6 +43,8 @@ type PromptInputContextValue = {
   busy: boolean
   empty: boolean
   onStop?: () => void
+  /** Set by the text area. Runs as a message is sent, before the field clears. */
+  onSendRef: React.RefObject<(() => void) | null>
 }
 
 const PromptInputContext = React.createContext<PromptInputContextValue | null>(
@@ -138,6 +140,7 @@ function PromptInput({
   }
 
   const lastSend = React.useRef(0)
+  const onSendRef = React.useRef<(() => void) | null>(null)
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -145,6 +148,7 @@ function PromptInput({
     const send = ++lastSend.current
     const sent = { text: value.trim(), files }
     const result = onSubmit?.(sent)
+    if (sent.text) onSendRef.current?.()
     setValue("")
     if (files.length > 0) setFiles([])
     pastRef.current?.reset()
@@ -181,6 +185,7 @@ function PromptInput({
     busy,
     empty,
     onStop,
+    onSendRef,
   }
 
   const content = children ?? (
@@ -283,33 +288,115 @@ function PromptInputTextarea({
 > & {
   className?: string
 }) {
-  const { value, setValue, controller, onHistoryKey, disabled } =
+  const { value, setValue, controller, onHistoryKey, disabled, onSendRef } =
     usePromptInput()
   const touch = useTouch()
+  const [field, setField] = React.useState<HTMLTextAreaElement | null>(null)
+  const [sent, setSent] = React.useState<SentText | null>(null)
+
+  // The sent words stay where they were for a moment and fade, while the
+  // field under them is already empty and ready for the next message.
+  React.useLayoutEffect(() => {
+    if (!field) return
+    onSendRef.current = () => {
+      setSent((last) => ({
+        id: (last?.id ?? 0) + 1,
+        text: field.value,
+        scroll: field.scrollTop,
+        top: field.offsetTop,
+        left: field.offsetLeft,
+        width: field.offsetWidth,
+        height: field.offsetHeight,
+      }))
+    }
+    return () => {
+      onSendRef.current = null
+    }
+  }, [field, onSendRef])
 
   return (
-    <TextareaPrimitive
-      autoResize
-      rows={1}
-      aria-label={label}
-      placeholder={placeholder}
-      disabled={disabled}
-      value={value}
-      onValueChange={(next) => setValue(next)}
-      controller={controller}
-      submitShortcut={touch ? "mod+enter" : "enter"}
-      // The return key on a touch keyboard says Send only when it sends.
-      enterKeyHint={touch ? undefined : "send"}
-      onKeyDown={(event) => {
-        onKeyDown?.(event)
-        if (!event.defaultPrevented) onHistoryKey(event)
-      }}
-      className={cn(
-        "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-fine:text-sm",
-        className
-      )}
-      {...mergeProps({ ref: resizeText }, props)}
-    />
+    <>
+      <TextareaPrimitive
+        autoResize
+        rows={1}
+        aria-label={label}
+        placeholder={placeholder}
+        disabled={disabled}
+        value={value}
+        onValueChange={(next) => setValue(next)}
+        controller={controller}
+        submitShortcut={touch ? "mod+enter" : "enter"}
+        // The return key on a touch keyboard says Send only when it sends.
+        enterKeyHint={touch ? undefined : "send"}
+        // The placeholder waits for the sent words to fade.
+        data-sent={sent ? "" : undefined}
+        onKeyDown={(event) => {
+          onKeyDown?.(event)
+          if (!event.defaultPrevented) onHistoryKey(event)
+        }}
+        className={cn(
+          "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground placeholder:transition-colors disabled:cursor-not-allowed data-sent:placeholder:text-transparent pointer-fine:text-sm",
+          className
+        )}
+        {...mergeProps({ ref: resizeText }, { ref: setField }, props)}
+      />
+      {sent ? <SentGhost key={sent.id} sent={sent} onDone={setSent} /> : null}
+    </>
+  )
+}
+
+type SentText = {
+  id: number
+  text: string
+  scroll: number
+  top: number
+  left: number
+  width: number
+  height: number
+}
+
+/** A copy of the words just sent, laid over the field as they fade out. */
+function SentGhost({
+  sent,
+  onDone,
+}: {
+  sent: SentText
+  onDone: (next: null) => void
+}) {
+  const ref = React.useRef<HTMLDivElement>(null)
+
+  React.useLayoutEffect(() => {
+    const ghost = ref.current
+    if (!ghost) return
+    ghost.scrollTop = sent.scroll
+    // Gone when the fade ends, or at once if nothing fades.
+    let live = true
+    Promise.all(ghost.getAnimations().map((fade) => fade.finished)).then(
+      () => live && onDone(null),
+      () => {}
+    )
+    return () => {
+      live = false
+    }
+  }, [sent, onDone])
+
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      data-slot="prompt-input-sent"
+      style={
+        {
+          "--sent-top": `${sent.top}px`,
+          "--sent-left": `${sent.left}px`,
+          "--sent-width": `${sent.width}px`,
+          "--sent-height": `${sent.height}px`,
+        } as React.CSSProperties
+      }
+      className="pointer-events-none absolute top-(--sent-top) left-(--sent-left) h-(--sent-height) w-(--sent-width) overflow-hidden px-4 pt-3 pb-1 text-base leading-relaxed wrap-break-word whitespace-pre-wrap opacity-0 transition-opacity duration-(--duration-popup-exit) ease-(--easing-enter) [unicode-bidi:plaintext] starting:opacity-100 pointer-fine:text-sm"
+    >
+      {sent.text}
+    </div>
   )
 }
 
