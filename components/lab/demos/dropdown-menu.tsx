@@ -122,7 +122,7 @@ export default function DropdownMenuDemo() {
       >
         <Case
           label="icons · shortcuts · disabled · destructive"
-          className="w-60"
+          className="min-w-60"
         >
           <div className="in-data-room:pb-96">
             <Pinned>

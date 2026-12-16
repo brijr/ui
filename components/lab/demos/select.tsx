@@ -158,15 +158,15 @@ export default function SelectDemo() {
         title="Example"
         anchor="parts"
         note="Choose a preview device. Pin the list open to compare groups, icons and disabled options."
-        preview="plain"
+        preview="card"
       >
-        <div className="in-data-room:mb-80">
+        <div className="w-full in-data-room:mb-80">
           <Pinned>
             {(pin) => (
               <Select items={deviceItems} defaultValue="laptop" {...pin}>
                 <div className="flex flex-col gap-1.5">
                   <SelectFieldLabel>Preview device</SelectFieldLabel>
-                  <SelectTrigger className="w-56">
+                  <SelectTrigger className="w-full">
                     <span className="size-4 shrink-0">
                       <SelectValueIcon />
                     </span>
@@ -209,12 +209,20 @@ export default function SelectDemo() {
       </Demo>
       <Demo title="Trigger states" resettable>
         {sizes.map((size) => (
-          <Case key={`${size}-placeholder`} label={`${size} · placeholder`}>
+          <Case
+            key={`${size}-placeholder`}
+            label={`${size} · placeholder`}
+            className="self-end"
+          >
             <FruitSelect label={`${size} placeholder`} size={size} />
           </Case>
         ))}
         {sizes.map((size) => (
-          <Case key={`${size}-filled`} label={`${size} · filled`}>
+          <Case
+            key={`${size}-filled`}
+            label={`${size} · filled`}
+            className="self-end"
+          >
             <FruitSelect
               label={`${size} filled`}
               size={size}

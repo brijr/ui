@@ -38,6 +38,7 @@ function Pages({
   return (
     <Pagination
       aria-label={label}
+      className="justify-start"
       pageCount={pageCount}
       defaultPage={defaultPage}
       siblings={siblings}
@@ -115,6 +116,7 @@ export default function PaginationDemo() {
           <Case label="<PaginationContent /> · getHref · defaultPage={5}">
             <Pagination
               aria-label="Default content, links"
+              className="justify-start"
               pageCount={10}
               defaultPage={5}
               getHref={(page) => `#pagination-demo-default-${page}`}
@@ -185,6 +187,7 @@ export default function PaginationDemo() {
           <Case label="custom step children">
             <Pagination
               aria-label="Custom steps"
+              className="justify-start"
               pageCount={10}
               defaultPage={4}
             >
@@ -214,7 +217,12 @@ export default function PaginationDemo() {
             </Pagination>
           </Case>
           <Case label='PaginationLink size="icon-sm"'>
-            <Pagination aria-label="Small links" pageCount={5} defaultPage={2}>
+            <Pagination
+              aria-label="Small links"
+              className="justify-start"
+              pageCount={5}
+              defaultPage={2}
+            >
               <PaginationContent>
                 {({ items }) =>
                   items.map((item) => (

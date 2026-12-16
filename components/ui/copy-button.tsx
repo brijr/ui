@@ -87,7 +87,7 @@ function CopyButton({
         data-icon={iconOnly ? undefined : "inline-start"}
       />
       {iconOnly ? null : showStatus ? (
-        <span className="grid min-w-0 place-items-center">
+        <span className="grid min-w-0 items-center justify-items-start">
           {(["idle", "copied", "failed"] as const).map((state) => (
             <span
               key={state}

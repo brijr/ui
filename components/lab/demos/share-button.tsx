@@ -55,14 +55,14 @@ export default function ShareButtonDemo() {
         note="On a phone it opens the share sheet. Where there is none, it copies the link and screen readers hear “Link copied”."
       >
         {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
-          <Case key={size} label={size}>
+          <Case key={size} label={size} className="self-end">
             <ShareButton url={url} size={size} />
           </Case>
         ))}
-        <Case label="outline">
+        <Case label="outline" className="self-end">
           <ShareButton url={url} variant="outline" />
         </Case>
-        <Case label="disabled">
+        <Case label="disabled" className="self-end">
           <ShareButton url={url} disabled />
         </Case>
       </Demo>

@@ -29,7 +29,7 @@ export default function InputGroupDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-64">
+        <div className="w-full">
           <InputGroup>
             <InputGroupInput aria-label="Find" placeholder="Find" />
             <InputGroupAddon align="inline-end">

@@ -230,9 +230,9 @@ export default function ComboboxDemo() {
         title="Example"
         anchor="parts"
         note="Use Pin open in the header to hold this list open. Type “an” to see matches marked. Filtered options keep their 44px minimum on touch."
-        preview="plain"
+        preview="card"
       >
-        <div className="w-64 in-data-room:mb-80">
+        <div className="w-full in-data-room:mb-80">
           <Pinned>
             {(pin) => (
               <Combobox defaultValue="fr" itemToLabel={toLabel} {...pin}>

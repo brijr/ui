@@ -320,7 +320,7 @@ export default function TreeDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-64">
+        <div className="w-full">
           <Tree
             aria-label="Project, with icons"
             items={files}

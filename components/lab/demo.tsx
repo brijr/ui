@@ -218,7 +218,7 @@ export function Case({
       )}
     >
       {children}
-      <code className="max-w-full font-mono text-xs wrap-anywhere text-muted-foreground">
+      <code className="max-w-full font-mono text-xs text-balance wrap-anywhere text-muted-foreground">
         {label}
       </code>
     </div>

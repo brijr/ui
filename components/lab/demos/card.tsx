@@ -50,7 +50,7 @@ export default function CardDemo() {
       </Demo>
       <Demo title="Sizes">
         {sizes.map((size) => (
-          <Case key={size} label={size} className="w-80">
+          <Case key={size} label={size} className="w-80 self-end">
             <Card size={size} className="w-full">
               <CardHeader>
                 <CardTitle>Storage</CardTitle>

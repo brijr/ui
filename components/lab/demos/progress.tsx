@@ -52,7 +52,7 @@ export default function ProgressDemo() {
         note="The fill moves over --duration-layout. Reduced motion snaps to the new value and pulses in place for an unknown total."
         preview="card"
       >
-        <div className="w-full max-w-sm">
+        <div className="flex w-full max-w-sm flex-col gap-4">
           <Changing />
         </div>
       </Demo>

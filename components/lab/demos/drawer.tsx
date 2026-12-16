@@ -91,7 +91,7 @@ export default function DrawerDemo() {
           <Case key={side} label={side}>
             <Drawer side={side}>
               <DrawerTrigger render={<Button variant="outline" />}>
-                {side}
+                {side[0].toUpperCase() + side.slice(1)}
               </DrawerTrigger>
               <DrawerContent>
                 <DrawerHeader>

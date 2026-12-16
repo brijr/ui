@@ -11,6 +11,7 @@
 
 .states thead th {
   font: var(--text-xs)/1.25 var(--font-mono);
+  letter-spacing: normal;
   color: var(--muted-foreground);
   padding-bottom: 0.75rem;
 }
@@ -60,6 +61,7 @@
 .legend {
   padding-bottom: 0.75rem;
   font: var(--text-xs)/1.25 var(--font-mono);
+  letter-spacing: normal;
   color: var(--muted-foreground);
 }
 

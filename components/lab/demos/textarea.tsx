@@ -28,10 +28,10 @@ export default function TextareaDemo() {
           />
           <p
             id="textarea-demo-bio-hint"
-            className="flex justify-between gap-3 text-xs text-muted-foreground"
+            className="flex items-baseline justify-between gap-3 text-sm text-muted-foreground"
           >
             Shown on your profile.
-            <span className="shrink-0 font-mono tabular-nums">
+            <span className="shrink-0 font-mono text-xs tabular-nums">
               {bio.length} / 160
             </span>
           </p>

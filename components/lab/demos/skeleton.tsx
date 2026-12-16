@@ -7,7 +7,7 @@ export default function SkeletonDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="flex items-center gap-3">
+        <div className="flex w-full items-center gap-3">
           <div className="size-10 shrink-0 overflow-hidden rounded-full">
             <Skeleton className="size-full" />
           </div>
@@ -21,21 +21,21 @@ export default function SkeletonDemo() {
         title="Shapes"
         note="Skeleton sets rounded-md, bg-foreground/10 and a pulse. Size comes from layout classes; the circle is clipped by its parent."
       >
-        <Case label="text line · h-4 w-48">
+        <Case label="text line · h-4 w-48" className="self-end">
           <Skeleton className="h-4 w-48" />
         </Case>
-        <Case label="block · h-20 w-32">
+        <Case label="block · h-20 w-32" className="self-end">
           <Skeleton className="h-20 w-32" />
         </Case>
-        <Case label="circle · size-10">
+        <Case label="circle · size-10" className="self-end">
           <div className="size-10 overflow-hidden rounded-full">
             <Skeleton className="size-full" />
           </div>
         </Case>
-        <Case label="square · size-10">
+        <Case label="square · size-10" className="self-end">
           <Skeleton className="size-10" />
         </Case>
-        <Case label="button · h-9 w-24">
+        <Case label="button · h-9 w-24" className="self-end">
           <Skeleton className="h-9 w-24" />
         </Case>
       </Demo>

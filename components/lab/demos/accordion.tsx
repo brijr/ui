@@ -231,24 +231,26 @@ export default function AccordionDemo() {
               <AccordionItem value="account">
                 <AccordionTrigger>Account</AccordionTrigger>
                 <AccordionContent>
-                  <Accordion defaultValue={["profile"]}>
-                    <AccordionItem value="profile">
-                      <AccordionTrigger header={<h4 />}>
-                        Profile
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        Name, photo and the email people see.
-                      </AccordionContent>
-                    </AccordionItem>
-                    <AccordionItem value="security">
-                      <AccordionTrigger header={<h4 />}>
-                        Security
-                      </AccordionTrigger>
-                      <AccordionContent>
-                        Passkeys, sessions and recovery codes.
-                      </AccordionContent>
-                    </AccordionItem>
-                  </Accordion>
+                  <div className="ps-4">
+                    <Accordion defaultValue={["profile"]}>
+                      <AccordionItem value="profile">
+                        <AccordionTrigger header={<h4 />}>
+                          Profile
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          Name, photo and the email people see.
+                        </AccordionContent>
+                      </AccordionItem>
+                      <AccordionItem value="security">
+                        <AccordionTrigger header={<h4 />}>
+                          Security
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          Passkeys, sessions and recovery codes.
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  </div>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="billing">

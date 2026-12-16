@@ -108,9 +108,17 @@ function Palette() {
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger shortcut="mod+k" render={<Button variant="outline" />}>
+        <DialogTrigger
+          shortcut="mod+k"
+          render={
+            <Button
+              variant="outline"
+              className="w-72 max-w-full justify-start"
+            />
+          }
+        >
           Search…
-          <DialogShortcut render={<Kbd className="min-w-12" />} />
+          <DialogShortcut render={<Kbd className="ms-auto min-w-12" />} />
         </DialogTrigger>
         <CommandDialogContent description="Search for a command to run.">
           <Command

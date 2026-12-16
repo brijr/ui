@@ -29,7 +29,7 @@ export default function NumberInputDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-full max-w-52">
+        <div className="w-full">
           <Field className="w-full">
             <FieldLabel>Price</FieldLabel>
             <NumberInput
@@ -41,7 +41,7 @@ export default function NumberInputDemo() {
             />
           </Field>
         </div>
-        <output className="text-sm text-muted-foreground tabular-nums">
+        <output className="self-start text-sm text-muted-foreground tabular-nums">
           3 seats ·{" "}
           {price === null
             ? "No price"
@@ -64,15 +64,18 @@ export default function NumberInputDemo() {
             <NumberInput defaultValue={10} max={10} />
           </Field>
         </div>
-        <Case label="placeholder" className="w-36">
-          <NumberInput>
-            <NumberInputGroup>
-              <NumberInputDecrement />
-              <NumberInputControl aria-label="Empty" placeholder="0" />
-              <NumberInputIncrement />
-            </NumberInputGroup>
-          </NumberInput>
-        </Case>
+        <div className="w-36 max-w-full">
+          <Field className="w-full">
+            <FieldLabel>Empty</FieldLabel>
+            <NumberInput>
+              <NumberInputGroup>
+                <NumberInputDecrement />
+                <NumberInputControl placeholder="0" />
+                <NumberInputIncrement />
+              </NumberInputGroup>
+            </NumberInput>
+          </Field>
+        </div>
         <div className="w-36 max-w-full">
           <Field disabled className="w-full">
             <FieldLabel>Disabled</FieldLabel>

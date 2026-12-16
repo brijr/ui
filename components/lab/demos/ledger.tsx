@@ -55,6 +55,10 @@ export default function LedgerDemo() {
                       <LedgerLabel>Extra seats × 2</LedgerLabel>
                       <LedgerValue>$16.00</LedgerValue>
                     </LedgerItem>
+                    <LedgerItem variant="total">
+                      <LedgerLabel>Total</LedgerLabel>
+                      <LedgerValue>$36.00</LedgerValue>
+                    </LedgerItem>
                   </LedgerList>
                 </Ledger>
               </div>

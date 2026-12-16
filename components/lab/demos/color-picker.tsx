@@ -42,7 +42,7 @@ export default function ColorPickerDemo() {
 
   return (
     <>
-      <Demo title="Example" preview="plain">
+      <Demo title="Example" preview="card">
         <ColorPicker aria-label="Brand" defaultValue="#0ea5e980">
           <ColorPickerArea />
           <div className="flex items-center gap-3">

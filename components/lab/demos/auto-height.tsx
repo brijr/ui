@@ -13,7 +13,7 @@ export default function AutoHeightDemo() {
       note="Remove a row and add it back before the list settles. The total follows the current height."
       preview="card"
     >
-      <div className="flex max-w-sm flex-col gap-4">
+      <div className="flex w-full max-w-sm flex-col gap-4">
         <div className="flex flex-wrap gap-3">
           <Button
             size="sm"
@@ -31,20 +31,25 @@ export default function AutoHeightDemo() {
             Add row
           </Button>
         </div>
-        <AutoHeight>
-          <ul className="divide-y text-sm">
-            {["Salt flats", "Dolomites", "Oceanside"]
-              .slice(0, count)
-              .map((name) => (
-                <li key={name} className="py-3">
-                  {name}
-                </li>
-              ))}
-          </ul>
-        </AutoHeight>
-        <p role="status" className="border-t pt-3 text-sm tabular-nums">
-          {count} {count === 1 ? "photo" : "photos"}
-        </p>
+        <div>
+          <AutoHeight>
+            <ul className="divide-y text-sm">
+              {["Salt flats", "Dolomites", "Oceanside"]
+                .slice(0, count)
+                .map((name) => (
+                  <li key={name} className="py-3">
+                    {name}
+                  </li>
+                ))}
+            </ul>
+          </AutoHeight>
+          <p
+            role="status"
+            className="border-t pt-3 text-sm text-muted-foreground tabular-nums"
+          >
+            {count} {count === 1 ? "photo" : "photos"}
+          </p>
+        </div>
       </div>
     </Demo>
   )

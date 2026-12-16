@@ -139,7 +139,7 @@ export default function ToolbarDemo() {
         note="Tab enters the toolbar once; the arrow keys move between its buttons, toggles and the toggle group. Moving never presses a toggle: Space or Enter does."
       >
         {variants.map((variant) => (
-          <Case key={variant} label={variant}>
+          <Case key={variant} label={variant} className="self-end">
             <Formatting label={`Formatting, ${variant}`} variant={variant} />
           </Case>
         ))}

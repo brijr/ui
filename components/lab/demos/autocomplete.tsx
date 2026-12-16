@@ -76,8 +76,8 @@ export default function AutocompleteDemo() {
 
   return (
     <>
-      <Demo title="Example" preview="plain">
-        <div className="w-64 in-data-room:mb-80">
+      <Demo title="Example" preview="card">
+        <div className="w-full in-data-room:mb-80">
           <Pinned>
             {(pin) => (
               <Autocomplete defaultValue="Pe" {...pin}>

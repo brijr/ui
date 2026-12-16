@@ -56,14 +56,14 @@ export default function CopyButtonDemo() {
         note="Copy needs HTTPS or localhost. Screen readers hear “Copied”. Reduced motion keeps the fade and removes the zoom and blur."
       >
         {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
-          <Case key={size} label={size}>
+          <Case key={size} label={size} className="self-end">
             <CopyButton value={key} size={size} />
           </Case>
         ))}
-        <Case label="outline">
+        <Case label="outline" className="self-end">
           <CopyButton value={key} variant="outline" />
         </Case>
-        <Case label="disabled">
+        <Case label="disabled" className="self-end">
           <CopyButton value={key} disabled />
         </Case>
       </Demo>

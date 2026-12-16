@@ -204,8 +204,8 @@ function FormExample() {
 export default function ListboxDemo() {
   return (
     <>
-      <Demo title="Example" preview="plain">
-        <div className="w-56">
+      <Demo title="Example" preview="card">
+        <div className="w-full">
           <Listbox defaultValue="astro" aria-label="Framework">
             <Options />
           </Listbox>

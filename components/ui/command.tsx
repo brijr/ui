@@ -251,7 +251,8 @@ function CommandShortcut({
   return (
     <CommandShortcutPrimitive
       className={cn(
-        "ms-auto text-xs/5 whitespace-nowrap text-muted-foreground",
+        // 1lh is the label's line, so a shortcut never makes its row taller.
+        "ms-auto text-xs/[1lh] whitespace-nowrap text-muted-foreground",
         className
       )}
       {...props}

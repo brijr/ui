@@ -86,8 +86,10 @@ export default function MenubarDemo() {
                       <FolderOpenIcon />
                       Open…
                     </MenubarItem>
-                    <MenubarItem shortcut="mod+s">Save</MenubarItem>
-                    <MenubarItem disabled>
+                    <MenubarItem inset shortcut="mod+s">
+                      Save
+                    </MenubarItem>
+                    <MenubarItem inset disabled>
                       Revert
                       <MenubarShortcut>F5</MenubarShortcut>
                     </MenubarItem>

@@ -37,7 +37,7 @@ export default function InputOtpDemo() {
   const [code, setCode] = React.useState("")
   return (
     <>
-      <Demo title="Example" preview="plain">
+      <Demo title="Example" preview="paper">
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="input-otp-demo-code">Verification code</Label>
           <InputOTP

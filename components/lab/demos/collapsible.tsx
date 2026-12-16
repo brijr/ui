@@ -96,7 +96,9 @@ export default function CollapsibleDemo() {
               defaultOpen
               className="flex w-full flex-col items-start"
             >
-              <CollapsibleTrigger render={<Button variant="link" />}>
+              <CollapsibleTrigger
+                render={<Button variant="link" className="-ms-3" />}
+              >
                 Advanced options
               </CollapsibleTrigger>
               <CollapsibleContent>

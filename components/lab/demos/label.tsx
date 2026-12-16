@@ -44,7 +44,10 @@ export default function LabelDemo() {
         <Case label="required marker">
           <Label>
             Full name
-            <span className="text-destructive" aria-hidden="true">
+            <span
+              className="-ms-1.5 self-start text-destructive"
+              aria-hidden="true"
+            >
               *
             </span>
           </Label>

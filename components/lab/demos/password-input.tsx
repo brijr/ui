@@ -23,7 +23,7 @@ export default function PasswordInputDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-64">
+        <div className="w-full">
           <Field className="w-full">
             <FieldLabel>New password</FieldLabel>
             <PasswordInput autoComplete="new-password" />

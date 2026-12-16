@@ -105,11 +105,11 @@ export default function ThemeToggleDemo() {
       <Demo title="Patterns" layout="patterns">
         <Pattern title="Sizes and variants">
           {(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
-            <Case key={size} label={size}>
+            <Case key={size} label={size} className="self-end">
               <LocalToggle size={size} />
             </Case>
           ))}
-          <Case label="outline">
+          <Case label="outline" className="self-end">
             <LocalToggle variant="outline" />
           </Case>
         </Pattern>

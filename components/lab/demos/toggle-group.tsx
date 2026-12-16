@@ -208,7 +208,11 @@ export default function ToggleGroupDemo() {
       >
         {variants.map((variant) =>
           sizes.map((size) => (
-            <Case key={`${variant}-${size}`} label={`${variant} · ${size}`}>
+            <Case
+              key={`${variant}-${size}`}
+              label={`${variant} · ${size}`}
+              className="self-end"
+            >
               <ToggleGroup
                 variant={variant}
                 size={size}

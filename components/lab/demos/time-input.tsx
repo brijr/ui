@@ -25,7 +25,7 @@ export default function TimeInputDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-36">
+        <div className="w-full">
           <Field className="w-full">
             <FieldLabel>Meeting time</FieldLabel>
             <TimeInput defaultValue="09:30" />
@@ -52,8 +52,8 @@ export default function TimeInputDemo() {
             <FieldError>That slot is taken.</FieldError>
           </Field>
         </div>
-        <Case label="min · max, out of range" className="w-36">
-          <Field className="w-full">
+        <Case label="min · max, out of range">
+          <Field className="w-36 max-w-full">
             <FieldLabel>Pickup</FieldLabel>
             <TimeInput min="09:00" max="17:30" defaultValue="18:15" />
             <FieldDescription>9:00 AM to 5:30 PM.</FieldDescription>

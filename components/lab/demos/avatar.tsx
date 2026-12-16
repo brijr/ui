@@ -41,7 +41,7 @@ export default function AvatarDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="flex items-center gap-3">
+        <div className="flex w-full items-center gap-3">
           <Avatar className="size-10">
             <AvatarImage loading="lazy" src={ada.src} alt="" />
             <AvatarFallback aria-hidden>{ada.initials}</AvatarFallback>
@@ -106,47 +106,47 @@ export default function AvatarDemo() {
         title="Sizes"
         note="Avatar has no size prop; size-9 is the default and other sizes come from layout classes."
       >
-        <Case label="size-6">
+        <Case label="size-6" className="self-end">
           <Avatar className="size-6">
             <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
-        <Case label="size-9">
+        <Case label="size-9" className="self-end">
           <Avatar className="size-9">
             <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
-        <Case label="size-10">
+        <Case label="size-10" className="self-end">
           <Avatar className="size-10">
             <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
-        <Case label="size-12">
+        <Case label="size-12" className="self-end">
           <Avatar className="size-12">
             <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
-        <Case label="size-16">
+        <Case label="size-16" className="self-end">
           <Avatar className="size-16">
             <AvatarImage loading="lazy" src={ada.src} alt={ada.name} />
             <AvatarFallback>{ada.initials}</AvatarFallback>
           </Avatar>
         </Case>
-        <Case label="size-6 · fallback">
+        <Case label="size-6 · fallback" className="self-end">
           <Avatar className="size-6">
             <AvatarFallback>{grace.initials}</AvatarFallback>
           </Avatar>
         </Case>
-        <Case label="size-10 · fallback">
+        <Case label="size-10 · fallback" className="self-end">
           <Avatar className="size-10">
             <AvatarFallback>{grace.initials}</AvatarFallback>
           </Avatar>
         </Case>
-        <Case label="size-16 · fallback">
+        <Case label="size-16 · fallback" className="self-end">
           <Avatar className="size-16">
             <AvatarFallback>{grace.initials}</AvatarFallback>
           </Avatar>

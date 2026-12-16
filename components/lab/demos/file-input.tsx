@@ -47,21 +47,7 @@ export default function FileInputDemo() {
         <div className="w-full max-w-md">
           <FileInput multiple defaultValue={sample}>
             <FileInputTrigger />
-            <FileInputList>
-              <FileInputItem>
-                {({ file }) => (
-                  <>
-                    <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                    <span className="text-xs text-muted-foreground tabular-nums">
-                      {formatFileSize(file.size)}
-                    </span>
-                    <FileInputItemRemove>
-                      <Trash2Icon />
-                    </FileInputItemRemove>
-                  </>
-                )}
-              </FileInputItem>
-            </FileInputList>
+            <FileInputList />
           </FileInput>
         </div>
       </Demo>
@@ -106,7 +92,28 @@ export default function FileInputDemo() {
               <FileInputList aria-label="Photos" />
             </FileInput>
           </Case>
-
+          <Case label="custom item" className="w-full max-w-md">
+            <FileInput multiple defaultValue={sample}>
+              <FileInputTrigger />
+              <FileInputList>
+                <FileInputItem>
+                  {({ file }) => (
+                    <>
+                      <span className="min-w-0 flex-1 wrap-anywhere">
+                        {file.name}
+                      </span>
+                      <span className="text-xs text-muted-foreground tabular-nums">
+                        {formatFileSize(file.size)}
+                      </span>
+                      <FileInputItemRemove>
+                        <Trash2Icon />
+                      </FileInputItemRemove>
+                    </>
+                  )}
+                </FileInputItem>
+              </FileInputList>
+            </FileInput>
+          </Case>
           <Case label="disabled" className="w-full max-w-md">
             <FileInput disabled defaultValue={sample.slice(0, 1)} />
           </Case>

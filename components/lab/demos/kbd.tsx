@@ -1,4 +1,4 @@
-import { CommandIcon, CopyIcon, SearchIcon } from "lucide-react"
+import { CommandIcon, CopyIcon, CopyPlusIcon, SearchIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -93,6 +93,7 @@ export default function KbdDemo() {
                   </DropdownMenuShortcut>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
+                  <CopyPlusIcon />
                   Duplicate
                   <DropdownMenuShortcut render={<Kbd />}>
                     D

@@ -32,10 +32,17 @@ export default function DatePickerDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-56">
+        <div className="w-full">
           <Field className="w-full">
             <FieldLabel>Due date</FieldLabel>
-            <DatePicker today={today} />
+            <DatePicker today={today}>
+              <DatePickerGroup>
+                <DatePickerInput />
+                <DatePickerTrigger />
+              </DatePickerGroup>
+              <DatePickerHint />
+              <DatePickerContent />
+            </DatePicker>
           </Field>
         </div>
       </Demo>

@@ -14,7 +14,7 @@ const ratios = [
 
 function Block({ label }: { label: string }) {
   return (
-    <div className="flex size-full items-center justify-center rounded-lg bg-muted font-mono text-xs text-muted-foreground">
+    <div className="flex size-full items-center justify-center rounded-lg border bg-muted font-mono text-xs text-muted-foreground">
       {label}
     </div>
   )

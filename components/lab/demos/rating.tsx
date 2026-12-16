@@ -52,7 +52,7 @@ function FormExample() {
 
   return (
     <form
-      className="flex flex-col items-start gap-4"
+      className="flex w-full flex-col items-start gap-4"
       onSubmit={(event) => {
         event.preventDefault()
         const entries = [...new FormData(event.currentTarget)].map(

@@ -130,7 +130,7 @@ export default function SheetDemo() {
           <Case key={side} label={side}>
             <Sheet side={side}>
               <SheetTrigger render={<Button variant="outline" />}>
-                {side}
+                {side[0].toUpperCase() + side.slice(1)}
               </SheetTrigger>
               <SheetContent>
                 <SheetHeader>

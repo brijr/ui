@@ -137,7 +137,12 @@ export default function ChartDemo() {
                 axisLine={false}
                 tickMargin={8}
               />
-              <YAxis tickLine={false} axisLine={false} width={40} />
+              <YAxis
+                tickLine={false}
+                axisLine={false}
+                width={40}
+                niceTicks="snap125"
+              />
               <ChartTooltip
                 cursor={false}
                 content={<ChartTooltipContent hideLabel />}

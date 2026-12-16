@@ -130,7 +130,7 @@ export default function ToastDemo() {
               variant="outline"
               onClick={() => toast[type](messages[type])}
             >
-              {type}
+              {type[0].toUpperCase() + type.slice(1)}
             </Button>
           </Case>
         ))}

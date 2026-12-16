@@ -16,7 +16,7 @@ import { inputGroupClassName } from "@/components/ui/input"
  */
 const segmentedInputClassName = cn(
   inputGroupClassName,
-  "gap-px px-2.5 tabular-nums aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:has-[input:focus-visible]:border-destructive aria-invalid:has-[input:focus-visible]:ring-destructive/60 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 data-invalid:has-[input:focus-visible]:border-destructive data-invalid:has-[input:focus-visible]:ring-destructive/60 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:has-[input:focus-visible]:ring-destructive/70 dark:data-invalid:ring-destructive/40 dark:data-invalid:has-[input:focus-visible]:ring-destructive/70"
+  "gap-px px-2 tabular-nums aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:has-[input:focus-visible]:border-destructive aria-invalid:has-[input:focus-visible]:ring-destructive/60 data-invalid:border-destructive data-invalid:ring-3 data-invalid:ring-destructive/20 data-invalid:has-[input:focus-visible]:border-destructive data-invalid:has-[input:focus-visible]:ring-destructive/60 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:has-[input:focus-visible]:ring-destructive/70 dark:data-invalid:ring-destructive/40 dark:data-invalid:has-[input:focus-visible]:ring-destructive/70"
 )
 
 /**

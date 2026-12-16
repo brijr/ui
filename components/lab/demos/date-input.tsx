@@ -25,7 +25,7 @@ export default function DateInputDemo() {
   return (
     <>
       <Demo title="Example" preview="card">
-        <div className="w-44">
+        <div className="w-full">
           <Field className="w-full">
             <FieldLabel>Start date</FieldLabel>
             <DateInput defaultValue="2026-11-02" />

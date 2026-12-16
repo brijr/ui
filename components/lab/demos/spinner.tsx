@@ -19,14 +19,14 @@ export default function SpinnerDemo() {
       </Demo>
       <Demo title="Sizes" note="On its own it announces “Loading”.">
         {sizes.map((size) => (
-          <Case key={size} label={size}>
+          <Case key={size} label={size} className="self-end">
             <Spinner size={size} />
           </Case>
         ))}
-        <Case label="aria-label">
+        <Case label="aria-label" className="self-end">
           <Spinner aria-label="Loading invoices" />
         </Case>
-        <Case label="color from the text">
+        <Case label="color from the text" className="self-end">
           <span className="text-muted-foreground">
             <Spinner />
           </span>
