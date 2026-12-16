@@ -30,7 +30,11 @@ function ScrollArea({
   onScroll?: React.UIEventHandler<HTMLDivElement>
   /** The element that scrolls, for virtualizers and scroll restoration. `ref` is the root. */
   viewportRef?: React.Ref<HTMLDivElement>
-  /** The scrollbars. Pass your own (a fragment for both axes), or `null` for the browser's. */
+  /**
+   * The scrollbars. Pass your own (a fragment for both axes), or `null` for
+   * the browser's. Without a horizontal bar, a long link or file name wraps;
+   * with one, the content grows as wide as it needs.
+   */
   scrollbar?: React.ReactElement | null
 }) {
   return (
@@ -43,7 +47,9 @@ function ScrollArea({
         aria-labelledby={ariaLabelledBy}
         className="size-full rounded-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <ScrollAreaContent>{children}</ScrollAreaContent>
+        <ScrollAreaContent className="wrap-break-word">
+          {children}
+        </ScrollAreaContent>
       </ScrollAreaViewport>
       {scrollbar}
       <ScrollAreaCorner />

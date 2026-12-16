@@ -38,6 +38,8 @@ export default function InvitePeople({
   const [invites, setInvites] = React.useState(initialInvites)
   const input = React.useRef<HTMLInputElement>(null)
   const pending = React.useId()
+  const roleLabel = (role: string) =>
+    roles.find(({ value }) => value === role)?.label
 
   return (
     <Card>
@@ -113,31 +115,41 @@ export default function InvitePeople({
             {invites.length > 0 ? (
               <ul aria-labelledby={pending} className="flex flex-col gap-1">
                 {invites.map((invite) => (
-                  <li key={invite.email} className="flex items-center gap-2">
-                    <span
-                      className="min-w-0 flex-1 truncate"
-                      title={invite.email}
-                    >
+                  <li
+                    key={invite.email}
+                    className="flex flex-wrap items-center gap-x-2"
+                  >
+                    {/* The address wraps, since two often differ only past a cut,
+                        and takes a line of its own when the role and button
+                        don't fit beside it. The role truncates rather than
+                        leave its button. */}
+                    <span className="min-w-0 grow wrap-anywhere">
                       {invite.email}
                     </span>
-                    <span className="max-w-2/5 shrink-0 truncate text-muted-foreground">
-                      {roles.find(({ value }) => value === invite.role)?.label}
-                    </span>
-                    <Button
-                      size="xs"
-                      variant="ghost"
-                      aria-label={`Cancel invite to ${invite.email}`}
-                      onClick={(event) => {
-                        const row = event.currentTarget.closest("li")
-                        const next =
-                          row?.nextElementSibling ?? row?.previousElementSibling
-                        const target = next?.querySelector("button")
-                        ;(target ?? input.current)?.focus()
-                        setInvites(invites.filter((item) => item !== invite))
-                      }}
-                    >
-                      Cancel
-                    </Button>
+                    <div className="ms-auto flex min-w-0 items-center gap-2">
+                      <span
+                        className="truncate text-muted-foreground"
+                        title={roleLabel(invite.role)}
+                      >
+                        {roleLabel(invite.role)}
+                      </span>
+                      <Button
+                        size="xs"
+                        variant="ghost"
+                        aria-label={`Cancel invite to ${invite.email}`}
+                        onClick={(event) => {
+                          const row = event.currentTarget.closest("li")
+                          const next =
+                            row?.nextElementSibling ??
+                            row?.previousElementSibling
+                          const target = next?.querySelector("button")
+                          ;(target ?? input.current)?.focus()
+                          setInvites(invites.filter((item) => item !== invite))
+                        }}
+                      >
+                        Cancel
+                      </Button>
+                    </div>
                   </li>
                 ))}
               </ul>

@@ -3,8 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { ArrowUpRightIcon } from "lucide-react"
 import { cn } from "cn"
 
+// A URL or an email as the text breaks where it has to, inline or in a flex row.
 const linkVariants = cva(
-  "group/link rounded-sm transition-[color] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+  "group/link rounded-sm wrap-anywhere transition-[color] outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
   {
     variants: {
       variant: {

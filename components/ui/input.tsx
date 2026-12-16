@@ -3,7 +3,7 @@ import { Input as InputPrimitive } from "@ui-sdk/react/input"
 import { cn } from "cn"
 
 const inputClassName =
-  "h-9 w-full min-w-0 pointer-coarse:min-h-11 rounded-lg border border-input bg-transparent px-3 py-1 text-base outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:text-foreground placeholder:text-muted-foreground user-invalid:not-in-data-[slot=field]:border-destructive user-invalid:not-in-data-[slot=field]:ring-3 user-invalid:not-in-data-[slot=field]:ring-destructive/20 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 user-invalid:not-in-data-[slot=field]:focus-visible:border-destructive user-invalid:not-in-data-[slot=field]:focus-visible:ring-destructive/60 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 dark:bg-input/30 dark:user-invalid:not-in-data-[slot=field]:ring-destructive/40 dark:user-invalid:not-in-data-[slot=field]:focus-visible:ring-destructive/70 dark:disabled:bg-input/80 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 pointer-fine:text-sm [[readonly]]:bg-muted/50"
+  "h-9 w-full min-w-0 pointer-coarse:min-h-11 rounded-lg border border-input bg-transparent px-3 py-1 text-base text-ellipsis outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:text-foreground placeholder:text-muted-foreground user-invalid:not-in-data-[slot=field]:border-destructive user-invalid:not-in-data-[slot=field]:ring-3 user-invalid:not-in-data-[slot=field]:ring-destructive/20 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 user-invalid:not-in-data-[slot=field]:focus-visible:border-destructive user-invalid:not-in-data-[slot=field]:focus-visible:ring-destructive/60 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 dark:bg-input/30 dark:user-invalid:not-in-data-[slot=field]:ring-destructive/40 dark:user-invalid:not-in-data-[slot=field]:focus-visible:ring-destructive/70 dark:disabled:bg-input/80 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 pointer-fine:text-sm [[readonly]]:bg-muted/50"
 
 /**
  * The same box, for a control made of several parts: the box draws the border
@@ -16,7 +16,7 @@ const inputGroupClassName =
 
 /** The bare input inside an `inputGroupClassName` box. */
 const inputGroupControlClassName =
-  "h-full w-full min-w-0 flex-1 rounded-[inherit] bg-transparent px-3 text-base outline-none placeholder:text-muted-foreground autofill:bg-clip-text autofill:[-webkit-text-fill-color:var(--foreground)] disabled:cursor-not-allowed pointer-fine:text-sm"
+  "h-full w-full min-w-0 flex-1 rounded-[inherit] bg-transparent px-3 text-base text-ellipsis outline-none placeholder:text-muted-foreground autofill:bg-clip-text autofill:[-webkit-text-fill-color:var(--foreground)] disabled:cursor-not-allowed pointer-fine:text-sm"
 
 /** A 28px icon button. On touch its width reserves a separate 44px target. */
 const inputGroupButtonClassName =
@@ -31,7 +31,19 @@ function Input({
 > & {
   className?: string
 }) {
-  return <InputPrimitive className={cn(inputClassName, className)} {...props} />
+  return (
+    <InputPrimitive
+      // A value lays out in the direction of its first letter, so an email in
+      // a right-to-left form keeps its start in view. Empty, it follows the
+      // page. So does a password, whose alignment would hint at its first letter.
+      className={cn(
+        inputClassName,
+        "not-[[type=password]]:[unicode-bidi:plaintext]",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 export {

@@ -15,13 +15,15 @@ import {
   ResponsiveContainer,
   Scatter,
   Tooltip,
+  usePlotArea,
   type LegendPayload,
   type TooltipPayloadEntry,
 } from "recharts"
 
 /**
  * Each series by its data key: the name people read, and its color. Leave
- * `color` out to take the next of `--chart-1` to `--chart-5`.
+ * `color` out to take the next of `--chart-1` to `--chart-5`. Past five they
+ * repeat, so give a sixth series its own `color` or group the rest as "Other".
  */
 type ChartConfig = Record<
   string,
@@ -159,7 +161,9 @@ function ChartContainer({
       className: cn(
         // The initial 320px plot can exceed its column before hydration.
         // Use the chart container because Recharts gives the immediate parent zero width.
-        "@container flex aspect-video w-full min-w-0 justify-center text-xs [&_.recharts-active-dot_.recharts-dot]:stroke-background [&_.recharts-cartesian-axis-line]:stroke-border [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-line]:stroke-border [&_.recharts-cartesian-grid_line]:stroke-border [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-layer]:outline-none [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground [&_.recharts-polar-grid_line]:stroke-border [&_.recharts-polar-grid_path]:stroke-border [&_.recharts-polar-radius-axis-tick_text]:fill-muted-foreground [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_line]:stroke-border [&_.recharts-sector]:stroke-background [&_.recharts-sector]:outline-none [&_.recharts-surface]:rounded-md [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:ring-3 [&_.recharts-surface:focus-visible]:ring-ring/50 [&_.recharts-wrapper]:max-w-[100cqi]",
+        // Recharts places tick labels for left-to-right text, so the plot keeps
+        // that direction on a right-to-left page; the tooltip and legend follow the page.
+        "@container flex aspect-video w-full min-w-0 justify-center text-xs [&_.recharts-active-dot_.recharts-dot]:stroke-background [&_.recharts-cartesian-axis-line]:stroke-border [&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-axis-tick-line]:stroke-border [&_.recharts-cartesian-grid_line]:stroke-border [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-layer]:outline-none [&_.recharts-polar-angle-axis-tick_text]:fill-muted-foreground [&_.recharts-polar-grid_line]:stroke-border [&_.recharts-polar-grid_path]:stroke-border [&_.recharts-polar-radius-axis-tick_text]:fill-muted-foreground [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_line]:stroke-border [&_.recharts-sector]:stroke-background [&_.recharts-sector]:outline-none [&_.recharts-surface]:rounded-md [&_.recharts-surface]:outline-none [&_.recharts-surface]:[direction:ltr] [&_.recharts-surface:focus-visible]:ring-3 [&_.recharts-surface:focus-visible]:ring-ring/50 [&_.recharts-wrapper]:max-w-[100cqi]",
         className
       ),
       ...props,
@@ -237,6 +241,7 @@ function ChartTooltipContent({
   labelKey?: string
 }) {
   const { config } = useChart()
+  const plot = usePlotArea()
 
   if (!active || !payload?.length) return null
 
@@ -258,15 +263,24 @@ function ChartTooltipContent({
   const inline = payload.length === 1 && indicator !== "dot"
 
   return (
+    // Recharts never starts the tooltip left of the plot, so it leaves room
+    // for the y-axis: 64px, or more when the axis is wider.
     <div
       data-slot="chart-tooltip"
+      style={
+        plot
+          ? ({ "--chart-plot-x": `${plot.x}px` } as React.CSSProperties)
+          : undefined
+      }
       className={cn(
-        "grid max-w-[min(18rem,calc(100cqi-4rem))] min-w-32 items-start gap-1.5 rounded-lg bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-(--elevation-popup)",
+        "grid max-w-[min(18rem,calc(100cqi-max(64px,var(--chart-plot-x,0px))))] min-w-[min(8rem,calc(100cqi-max(64px,var(--chart-plot-x,0px))))] grid-cols-[minmax(0,1fr)] items-start gap-1.5 rounded-lg bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-(--elevation-popup)",
         className
       )}
     >
-      {heading != null && !inline ? <div>{heading}</div> : null}
-      <div className="grid gap-1.5">
+      {heading != null && !inline ? (
+        <div className="wrap-break-word">{heading}</div>
+      ) : null}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
         {payload
           .filter((item) => item.type !== "none")
           .map((item, index) => {
@@ -301,20 +315,25 @@ function ChartTooltipContent({
                         className="shrink-0 rounded-[2px] border-(--indicator) bg-(--indicator) data-[indicator=dashed]:my-0.5 data-[indicator=dashed]:w-0 data-[indicator=dashed]:border-[1.5px] data-[indicator=dashed]:border-dashed data-[indicator=dashed]:bg-transparent data-[indicator=dot]:size-2.5 data-[indicator=line]:w-1"
                       />
                     )}
+                    {/* The name wraps beside the value until its longest word
+                    no longer fits; then the value goes under it. */}
                     <div
                       className={cn(
-                        "flex flex-1 justify-between gap-4 leading-none",
+                        "flex min-w-0 flex-1 flex-wrap justify-between gap-x-4 gap-y-1 leading-none",
                         inline ? "items-end" : "items-center"
                       )}
                     >
-                      <div className="grid min-w-0 gap-1.5 leading-tight">
+                      <div className="flex min-w-0 grow basis-[min-content] flex-col gap-1.5 leading-tight wrap-break-word">
                         {inline ? <div>{heading}</div> : null}
                         <span className="text-muted-foreground">
                           {itemConfig?.label ?? item.name}
                         </span>
                       </div>
                       {item.value != null ? (
-                        <span className="font-mono text-foreground tabular-nums">
+                        // A minus sign stays before the number on a
+                        // right-to-left page. Not `dir`, which would turn
+                        // `ms-auto` around.
+                        <span className="ms-auto font-mono text-foreground tabular-nums [unicode-bidi:plaintext]">
                           {typeof item.value === "number"
                             ? item.value.toLocaleString()
                             : String(item.value)}
@@ -367,7 +386,7 @@ function ChartLegendContent({
           return (
             <li
               key={String(item.value)}
-              className="flex items-center gap-1.5 text-muted-foreground [&>svg]:size-3"
+              className="flex items-center gap-1.5 wrap-anywhere text-muted-foreground [&>svg]:size-3 [&>svg]:shrink-0"
             >
               {itemConfig?.icon && !hideIcon ? (
                 <itemConfig.icon />

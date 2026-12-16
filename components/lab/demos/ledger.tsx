@@ -97,7 +97,7 @@ export default function LedgerDemo() {
       <Demo title="Patterns" layout="patterns">
         <Pattern
           title="Values"
-          note="Numbers line up in columns. Anything inline can be a value."
+          note="Numbers line up in columns. Anything inline can be a value. Text keeps its own direction, so a refund keeps its minus in front on a right-to-left page."
           layout="stack"
         >
           <Case label="numbers" className="max-w-md items-stretch">
@@ -150,6 +150,27 @@ export default function LedgerDemo() {
                 </LedgerItem>
               </LedgerList>
             </Ledger>
+          </Case>
+          <Case label="dir=rtl" className="max-w-md items-stretch">
+            <div dir="rtl" lang="ar" className="w-full">
+              <Ledger>
+                <LedgerTitle>الملخص</LedgerTitle>
+                <LedgerList>
+                  <LedgerItem>
+                    <LedgerLabel>المجموع الفرعي</LedgerLabel>
+                    <LedgerValue>$110.00</LedgerValue>
+                  </LedgerItem>
+                  <LedgerItem>
+                    <LedgerLabel>استرداد</LedgerLabel>
+                    <LedgerValue>−$20.00</LedgerValue>
+                  </LedgerItem>
+                  <LedgerItem variant="total">
+                    <LedgerLabel>الإجمالي</LedgerLabel>
+                    <LedgerValue>$90.00</LedgerValue>
+                  </LedgerItem>
+                </LedgerList>
+              </Ledger>
+            </div>
           </Case>
         </Pattern>
         <Pattern

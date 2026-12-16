@@ -92,6 +92,26 @@ function CountryContent() {
   )
 }
 
+const zones = [
+  "(UTC−05:00) America/Indiana/Indianapolis",
+  "(UTC−05:00) America/Indiana/Vincennes",
+  "(UTC+14:00) Pacific/Kiritimati",
+]
+
+function ZoneContent() {
+  return (
+    <ComboboxContent>
+      <ComboboxList>
+        {zones.map((zone) => (
+          <ComboboxItem key={zone} value={zone}>
+            <ComboboxItemText>{zone}</ComboboxItemText>
+          </ComboboxItem>
+        ))}
+      </ComboboxList>
+    </ComboboxContent>
+  )
+}
+
 function Chips() {
   return (
     <ComboboxValue>
@@ -134,11 +154,9 @@ function PopupCombobox({
         aria-label={label}
         className="w-56"
       >
-        <span className="truncate">
-          <ComboboxValue>
-            {(state) => state.label || "Choose a country"}
-          </ComboboxValue>
-        </span>
+        <ComboboxValue>
+          {(state) => state.label || "Choose a country"}
+        </ComboboxValue>
       </ComboboxTrigger>
       <ComboboxContent {...popup.content}>
         <ComboboxSearch
@@ -492,6 +510,21 @@ export default function ComboboxDemo() {
               <CountryContent />
             </Combobox>
           </Case>
+          <Case label="every country · scrolls past 10rem" className="w-64">
+            <Combobox
+              multiple
+              defaultValue={countries
+                .filter((country) => country.value !== "dk")
+                .map((country) => country.value)}
+              itemToLabel={toLabel}
+            >
+              <ComboboxChips>
+                <Chips />
+                <ComboboxChipsInput aria-label="Every country" />
+              </ComboboxChips>
+              <CountryContent />
+            </Combobox>
+          </Case>
           <Case label="create" className="w-full max-w-sm">
             <CreateCombobox />
           </Case>
@@ -566,7 +599,7 @@ export default function ComboboxDemo() {
         </Pattern>
         <Pattern
           title="Long labels"
-          note="A long option wraps in the list, so options that differ at the end stay apart."
+          note="A long option wraps in the list, so options that differ at the end stay apart. On one line, a long chip truncates and leaves room for the count."
         >
           <Case
             label="ComboboxItemText · narrow"
@@ -574,19 +607,17 @@ export default function ComboboxDemo() {
           >
             <Combobox>
               <ComboboxInput aria-label="Time zone" placeholder="Time zone" />
-              <ComboboxContent>
-                <ComboboxList>
-                  {[
-                    "(UTC−05:00) America/Indiana/Indianapolis",
-                    "(UTC−05:00) America/Indiana/Vincennes",
-                    "(UTC+14:00) Pacific/Kiritimati",
-                  ].map((zone) => (
-                    <ComboboxItem key={zone} value={zone}>
-                      <ComboboxItemText>{zone}</ComboboxItemText>
-                    </ComboboxItem>
-                  ))}
-                </ComboboxList>
-              </ComboboxContent>
+              <ZoneContent />
+            </Combobox>
+          </Case>
+          <Case label="ComboboxChipsOverflow · long chip" className="w-72">
+            <Combobox multiple defaultValue={zones}>
+              <ComboboxChips>
+                <Chips />
+                <ComboboxChipsOverflow />
+                <ComboboxChipsInput aria-label="Time zones" />
+              </ComboboxChips>
+              <ZoneContent />
             </Combobox>
           </Case>
         </Pattern>

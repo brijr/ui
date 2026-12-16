@@ -22,7 +22,9 @@ function Lightbox(
 
 /**
  * The thumbnail, as a button. Put the `img` inside: its alt names the button,
- * so a screen reader hears what opens.
+ * so a screen reader hears what opens. It keeps the image's shape, but an
+ * image thinner than 44px, like a panorama, is cropped to 44px so it can be
+ * seen and pressed.
  */
 function LightboxTrigger({
   className,
@@ -34,7 +36,7 @@ function LightboxTrigger({
     <DialogTriggerPrimitive
       data-slot="lightbox-trigger"
       className={cn(
-        "relative block h-fit w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-black/10 focus-visible:ring-3 focus-visible:ring-ring/50 dark:after:outline-white/10 *:[img,picture]:block *:[img,picture]:h-auto *:[img,picture]:max-w-full *:[img,picture]:transition-opacity *:[img,picture]:duration-(--duration-state) *:[img,picture]:ease-(--easing-state) hover:*:[img,picture]:opacity-90",
+        "relative block h-fit w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-black/10 focus-visible:ring-3 focus-visible:ring-ring/50 dark:after:outline-white/10 *:[img]:min-h-11 *:[img]:min-w-11 *:[img]:object-cover *:[img,picture]:block *:[img,picture]:h-auto *:[img,picture]:max-w-full *:[img,picture]:transition-opacity *:[img,picture]:duration-(--duration-state) *:[img,picture]:ease-(--easing-state) hover:*:[img,picture]:opacity-90",
         className
       )}
       {...props}
@@ -90,7 +92,10 @@ function LightboxContent({
         data-slot="lightbox-content"
         className={cn(
           // Images keep their own shape inside the window, and can be pinched.
-          "fixed inset-0 m-auto flex h-fit w-fit max-w-[calc(100vw-2rem)] flex-col items-center gap-3 transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[0.98] motion-safe:data-starting-style:scale-[0.96] *:[img,picture,video]:h-auto *:[img,picture,video]:max-h-[calc(100dvh-6rem)] *:[img,picture,video]:w-auto *:[img,picture,video]:max-w-full *:[img,picture,video]:touch-pinch-zoom *:[img,picture,video]:rounded-lg *:[img,picture,video]:object-contain *:[img,picture,video]:shadow-(--elevation-overlay)",
+          // A sliver like a panorama keeps a 48px box, so the close button
+          // stays on the image instead of the caption. Text is light on the
+          // dark backdrop, including the alt text of an image that failed.
+          "fixed inset-0 m-auto flex h-fit w-fit max-w-[calc(100vw-2rem)] flex-col items-center gap-3 text-white/80 transition-[opacity,scale] duration-(--duration-overlay) ease-(--easing-enter) outline-none data-ending-style:opacity-0 data-ending-style:duration-(--duration-overlay-exit) data-starting-style:opacity-0 motion-safe:data-ending-style:scale-[0.98] motion-safe:data-starting-style:scale-[0.96] *:[img,picture,video]:h-auto *:[img,picture,video]:max-h-[calc(100dvh-6rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] *:[img,picture,video]:min-h-12 *:[img,picture,video]:w-auto *:[img,picture,video]:max-w-full *:[img,picture,video]:min-w-12 *:[img,picture,video]:touch-pinch-zoom *:[img,picture,video]:rounded-lg *:[img,picture,video]:object-contain *:[img,picture,video]:shadow-(--elevation-overlay)",
           className
         )}
         {...props}
@@ -106,7 +111,10 @@ function LightboxContent({
   )
 }
 
-/** A line under the full-size image. */
+/**
+ * A line under the full-size image. A long file name or link wraps inside the
+ * window.
+ */
 function LightboxCaption({
   className,
   render,
@@ -117,7 +125,7 @@ function LightboxCaption({
     {
       "data-slot": "lightbox-caption",
       className: cn(
-        "max-w-prose text-center text-sm text-pretty text-white/80",
+        "max-w-prose text-center text-sm text-pretty wrap-anywhere text-white/80",
         className
       ),
       ...props,

@@ -26,11 +26,11 @@ export default function Article({
   return (
     <article className="flex flex-col gap-6 rounded-xl border bg-background p-5 sm:p-6">
       <header className="flex flex-col gap-3">
-        <h3 className="text-2xl leading-tight tracking-tight text-balance">
+        <h3 className="text-2xl leading-tight tracking-tight text-balance wrap-break-word">
           {title}
         </h3>
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <p className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+          <p className="min-w-0 flex-1 basis-40">
             {author} ·{" "}
             <time dateTime={date} className="tabular-nums">
               {dateLabel}

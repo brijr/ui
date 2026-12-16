@@ -44,14 +44,17 @@ export default function SiteNav({
   return (
     <div className="@container overflow-hidden rounded-xl border bg-background">
       <SiteHeader>
-        <div className="flex h-14 items-center gap-6 px-4">
+        <div className="flex min-h-14 items-center gap-6 px-4 py-2">
           <a
             href="#top"
-            className="rounded-sm text-base tracking-tight whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="min-w-0 rounded-sm text-base tracking-tight wrap-break-word outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             {name}
           </a>
-          <nav aria-label="Main" className="hidden items-center gap-5 @lg:flex">
+          <nav
+            aria-label="Main"
+            className="hidden flex-wrap items-center gap-x-5 gap-y-1 @lg:flex"
+          >
             {links.map((link) => (
               <a
                 key={link.label}
@@ -63,7 +66,7 @@ export default function SiteNav({
               </a>
             ))}
           </nav>
-          <div className="ms-auto flex items-center gap-1">
+          <div className="ms-auto flex shrink-0 items-center gap-1">
             <ThemeToggle
               value={theme ?? localTheme}
               resolvedValue={resolvedTheme}

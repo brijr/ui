@@ -303,7 +303,7 @@ function PromptInputTextarea({
         if (!event.defaultPrevented) onHistoryKey(event)
       }}
       className={cn(
-        "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-fine:text-sm",
+        "max-h-64 min-h-11 w-full resize-none overflow-y-auto bg-transparent px-4 pt-3 pb-1 text-base leading-relaxed outline-none [unicode-bidi:plaintext] placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-fine:text-sm",
         className
       )}
       {...mergeProps({ ref: resizeText }, props)}

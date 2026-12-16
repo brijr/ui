@@ -15,6 +15,33 @@ import { layoutMotion } from "@/lib/layout-motion"
 
 const moveTabs = layoutMotion("tabs-panel")
 
+const revealed = new WeakSet<HTMLElement>()
+
+function scrollToSelectedTab(list: HTMLElement) {
+  const tab = list.querySelector('[role="tab"][aria-selected="true"]')
+  if (!tab || list.scrollWidth <= list.clientWidth) return
+  const edge = list.getBoundingClientRect()
+  const box = tab.getBoundingClientRect()
+  if (box.left < edge.left) list.scrollLeft -= edge.left - box.left
+  else if (box.right > edge.right) list.scrollLeft += box.right - edge.right
+}
+
+/**
+ * UI SDK scrolls a tab into view when it becomes selected. This does the same
+ * for the tab selected when the list first lays out, and again once web fonts
+ * have loaded and resized the tabs, unless someone has scrolled the list.
+ */
+function revealSelectedTab(list: HTMLElement | null) {
+  if (!list || !list.clientWidth || revealed.has(list)) return
+  revealed.add(list)
+  scrollToSelectedTab(list)
+  const left = list.scrollLeft
+  if (!("fonts" in document)) return
+  document.fonts.ready.then(() => {
+    if (list.isConnected && list.scrollLeft === left) scrollToSelectedTab(list)
+  })
+}
+
 function Tabs<T extends string = string>({
   className,
   ...props
@@ -54,7 +81,7 @@ function TabsList({
         "group/tabs-list relative isolate inline-flex h-9 w-fit max-w-full items-center justify-center-safe rounded-lg bg-muted p-0.5 text-muted-foreground data-[orientation=horizontal]:[scrollbar-width:none] data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch pointer-coarse:data-[orientation=horizontal]:h-11",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: revealSelectedTab }, props)}
     >
       {children}
       {indicator}

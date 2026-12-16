@@ -48,7 +48,12 @@ function InputGroupInput({
 }) {
   return (
     <InputPrimitive
-      className={cn(inputGroupControlClassName, "min-h-8.5", className)}
+      // A value lays out in the direction of its first letter, as in Input.
+      className={cn(
+        inputGroupControlClassName,
+        "min-h-8.5 not-[[type=password]]:[unicode-bidi:plaintext]",
+        className
+      )}
       {...props}
     />
   )
@@ -67,7 +72,7 @@ function InputGroupTextarea({
     <TextareaPrimitive
       className={cn(
         inputGroupControlClassName,
-        "h-auto min-h-16 resize-none py-2 not-[[rows]]:field-sizing-content not-[[rows]]:max-h-64",
+        "h-auto min-h-16 resize-none py-2 [unicode-bidi:plaintext] not-[[rows]]:field-sizing-content not-[[rows]]:max-h-64",
         className
       )}
       {...mergeProps({ ref: resizeText }, props)}
@@ -133,7 +138,8 @@ function InputGroupText({
       "data-slot": "input-group-text",
       title: typeof props.children === "string" ? props.children : undefined,
       className: cn(
-        "min-w-0 text-base text-muted-foreground in-[[data-align^=inline]]:truncate pointer-fine:text-sm",
+        // Its own direction too, so a cut-off URL keeps its start in a right-to-left form.
+        "min-w-0 text-base text-muted-foreground [unicode-bidi:plaintext] in-[[data-align^=inline]]:truncate pointer-fine:text-sm",
         className
       ),
       ...props,

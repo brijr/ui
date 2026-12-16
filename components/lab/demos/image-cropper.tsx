@@ -42,12 +42,14 @@ function BoxCropper({
   disabled,
   src = photo,
   imageAspectRatio = src === photo ? 3 / 2 : undefined,
+  fallback,
 }: {
   label: string
   aspectRatio?: number
   disabled?: boolean
   src?: string
   imageAspectRatio?: number
+  fallback?: React.ReactNode
 }) {
   return (
     <ImageCropper
@@ -59,7 +61,7 @@ function BoxCropper({
       minHeight={64}
       disabled={disabled}
     >
-      <ImageCropperViewport>
+      <ImageCropperViewport fallback={fallback}>
         <ImageCropperImage alt={art.ice.alt} />
         <ImageCropperSelection>
           <ImageCropperGrid />
@@ -191,6 +193,13 @@ export default function ImageCropperDemo() {
           </Case>
           <Case label="error · image failed" className="w-full max-w-xs">
             <BoxCropper label="Broken photo" src="data:image/png;base64,AAAA" />
+          </Case>
+          <Case label="error · own fallback" className="w-full max-w-xs">
+            <BoxCropper
+              label="Removed photo"
+              src="data:image/png;base64,AAAA"
+              fallback="This photo was removed. Pick another."
+            />
           </Case>
         </Pattern>
       </Demo>

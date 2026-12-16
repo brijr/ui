@@ -109,11 +109,25 @@ export default function ApiKeys({ start = issued }: { start?: Key[] }) {
                           <Badge variant="info">New</Badge>
                         ) : null}
                       </p>
-                      <p className="flex flex-wrap items-baseline gap-x-1 text-muted-foreground">
-                        <code className="min-w-0 truncate font-mono text-xs">
+                      {/* The prefix is what tells keys apart, so it wraps
+                        instead of losing its end. The dot sits in the gap
+                        and is clipped when the date wraps to a new line. */}
+                      <p className="flex flex-wrap items-baseline gap-x-3 overflow-hidden text-muted-foreground">
+                        <code
+                          dir="ltr"
+                          className="min-w-0 font-mono text-xs wrap-anywhere"
+                        >
                           {key.prefix}…
                         </code>
-                        <span>· {key.used}</span>
+                        <span className="relative">
+                          <span
+                            aria-hidden="true"
+                            className="absolute -start-2"
+                          >
+                            ·
+                          </span>
+                          {key.used}
+                        </span>
                       </p>
                     </div>
                     <AlertDialogTrigger

@@ -51,6 +51,26 @@ const files: TreeItemData[] = [
   { value: "README.md", label: "README.md" },
 ]
 
+const longNames: TreeItemData[] = [
+  {
+    value: "decks",
+    label: "Board decks and quarterly planning",
+    children: [
+      {
+        value: "decks/q3.pptx",
+        label: "Q3 Board Deck — FINAL (revised) v12.pptx",
+      },
+      { value: "decks/q4.pptx", label: "Q4 Board Deck — draft.pptx" },
+    ],
+  },
+  { value: ".env.production.local", label: ".env.production.local" },
+]
+
+const attachments: TreeItemData[] = [
+  { value: "invoice", label: "Invoice INV-2026-000123 for Northwind.pdf" },
+  { value: "contract", label: "Master services agreement, signed.docx" },
+]
+
 const folders: TreeItemData[] = [
   {
     value: "inbox",
@@ -359,6 +379,21 @@ export default function TreeDemo() {
               items={files}
               defaultExpanded={["app", "app/settings"]}
             />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Long names"
+          note="A name too long for the row ends in an ellipsis before its extension, so the kind of file stays in view, and shows in full on hover. With no branch in the tree, rows start at the edge."
+        >
+          <Case label="cut before the extension" className="w-56">
+            <Tree
+              aria-label="Decks"
+              items={longNames}
+              defaultExpanded={["decks"]}
+            />
+          </Case>
+          <Case label="leaves only" className="w-56">
+            <Tree aria-label="Attachments" items={attachments} />
           </Case>
         </Pattern>
         <Pattern

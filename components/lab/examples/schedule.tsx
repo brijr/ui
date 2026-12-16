@@ -67,22 +67,28 @@ export default function Schedule({
                   setTime(null)
                 }}
               />
-              <ToggleGroup
-                aria-label={date ? `Time on ${longDate(date)}` : "Time"}
-                variant="outline"
-                size="sm"
-                spacing={1}
-                disabled={date === null}
-                value={time ? [time] : []}
-                onValueChange={(next) => setTime(next[0] ?? null)}
-                className="flex-wrap"
-              >
-                {times.map((item) => (
-                  <ToggleGroupItem key={item} value={item}>
-                    {item}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
+              {times.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No times are left on this day.
+                </p>
+              ) : (
+                <ToggleGroup
+                  aria-label={date ? `Time on ${longDate(date)}` : "Time"}
+                  variant="outline"
+                  size="sm"
+                  spacing={1}
+                  disabled={date === null}
+                  value={time ? [time] : []}
+                  onValueChange={(next) => setTime(next[0] ?? null)}
+                  className="flex-wrap"
+                >
+                  {times.map((item) => (
+                    <ToggleGroupItem key={item} value={item}>
+                      {item}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              )}
             </div>
           )}
           <Button

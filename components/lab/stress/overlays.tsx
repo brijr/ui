@@ -15,6 +15,7 @@ import {
 
 import type { ToastOptions } from "@ui-sdk/react/toast"
 
+import { art } from "@/components/lab/example-image"
 import AccountMenu from "@/components/lab/examples/account-menu"
 import BulkActions from "@/components/lab/examples/bulk-actions"
 import DeleteProject from "@/components/lab/examples/delete-project"
@@ -107,6 +108,12 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card"
 import {
+  Lightbox,
+  LightboxCaption,
+  LightboxContent,
+  LightboxTrigger,
+} from "@/components/ui/lightbox"
+import {
   Menubar,
   MenubarContent,
   MenubarItem,
@@ -174,12 +181,15 @@ import {
 
 import type { Dataset, StressFixture } from "./types"
 
-/** Picks the value for a dataset. `huge` and `empty` fall back to `worst`. */
+/**
+ * Picks the value for a dataset. A dataset left out falls back to `worst`;
+ * one given as `undefined` or `null` keeps it, for a component's defaults.
+ */
 function pick<T>(
   data: Dataset,
   values: { demo: T; worst: T; empty?: T; one?: T; huge?: T }
 ): T {
-  return values[data] ?? values.worst
+  return data in values ? (values[data] as T) : values.worst
 }
 
 const count = (n: number, one: string, many: string) =>
@@ -556,6 +566,24 @@ const toastCases = (data: Dataset): ToastCase[] =>
           cancel: { label: "Schließen" },
         },
       },
+      // More long toasts than the region shows at once.
+      {
+        title:
+          "Đặng Thị Ngọc Hân and 46 others commented on “Northwind Industries Holdings — Customer Success (EMEA) onboarding checklist”",
+        options: {
+          duration: Infinity,
+          action: { label: "View all 47 comments" },
+        },
+      },
+      {
+        title: "Export ready",
+        options: {
+          duration: Infinity,
+          description:
+            "https://example.com/workspaces/northwind/exports/2025-09-14/northwind-industries-holdings-customer-success-emea-members.csv",
+          action: { label: "Download" },
+        },
+      },
     ],
     empty: [{ title: "Saved", options: { duration: Infinity } }],
     one: [
@@ -826,6 +854,117 @@ function DrawerFixture({ data }: { data: Dataset }) {
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
+  )
+}
+
+/* ----------------------------------------------------------- lightbox -- */
+
+type Picture = {
+  src: string
+  /** The smaller file the thumbnail shows. */
+  thumb: string
+  alt: string
+  width: number
+  height: number
+  caption?: string
+}
+
+const painting = (
+  image: { src: string; alt: string; width: number; height: number },
+  caption?: string
+): Picture => ({
+  ...image,
+  thumb: image.src.replace(".jpg", "-small.webp"),
+  caption,
+})
+
+const pictures = (data: Dataset) =>
+  pick<Picture[]>(data, {
+    demo: [
+      painting(art.dusk),
+      painting(art.thistle),
+      painting(art.ice, "A sailing ship among icebergs, oil on canvas."),
+    ],
+    worst: [
+      {
+        ...art.marshStrip,
+        thumb: art.marshStrip.src,
+        alt: "A panorama of a salt marsh at low tide, reeds and still channels under a pale sky",
+        caption:
+          "Salt marsh at low tide, stitched from 14 frames by Aleksandra Wiśniewska-Kowalczyk for Northwind Industries Holdings — Customer Success (EMEA), and approved for the Q3 Board Deck — FINAL (revised) v12 [approved by legal]. Licensed for internal use only: ask bartholomew.fitzgerald@northwind-industries-holdings.example.com before you share it outside the company.",
+      },
+      {
+        ...art.alleyStrip,
+        thumb: art.alleyStrip.src,
+        alt: "A tall, narrow painting of a lane between high stone walls",
+        caption: "IMG_20250914_183022_HDR_portrait_edited_edited.HEIC",
+      },
+      {
+        // The file is gone: both the thumbnail and the full size 404.
+        src: "/lab/art/harbour.jpg",
+        thumb: "/lab/art/harbour-small.webp",
+        alt: "A painted harbour at dawn, fishing boats drawn up on the shingle",
+        width: 1600,
+        height: 1067,
+        caption: "Đặng Thị Ngọc Hân, Harbour at Dawn",
+      },
+      {
+        src: art.avatars.bird,
+        thumb: art.avatars.bird,
+        alt: "A small painted bird on a branch",
+        width: 256,
+        height: 256,
+      },
+    ],
+    empty: [],
+    one: [painting(art.dusk)],
+    huge: Array.from({ length: 60 }, (_, i) => {
+      const image = [art.dusk, art.lake, art.thistle, art.hudson, art.ice][
+        i % 5
+      ]
+      return painting({ ...image, alt: `${image.alt}, ${i + 1} of 60` })
+    }),
+  })
+
+function LightboxFixture({ data }: { data: Dataset }) {
+  const list = pictures(data)
+  if (list.length === 0) {
+    return <p className="text-sm text-muted-foreground">No images yet.</p>
+  }
+  return (
+    <div className="flex flex-wrap items-start gap-3">
+      {list.map((image) => {
+        // Thumbnails keep the image's shape at a fixed width, as the lab page shows them.
+        const width = 540
+        const height = Math.round((width * image.height) / image.width)
+        return (
+          <Lightbox key={image.alt}>
+            <LightboxTrigger>
+              {/* eslint-disable-next-line @next/next/no-img-element -- a plain image, as an app would pass */}
+              <img
+                src={image.thumb}
+                alt={image.alt}
+                width={width}
+                height={height}
+                className="w-40"
+              />
+            </LightboxTrigger>
+            <LightboxContent title={image.alt}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- a plain image, as an app would pass */}
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+              />
+              {image.caption ? (
+                <LightboxCaption>{image.caption}</LightboxCaption>
+              ) : null}
+            </LightboxContent>
+          </Lightbox>
+        )
+      })}
+    </div>
   )
 }
 
@@ -1287,6 +1426,7 @@ export const fixtures: StressFixture[] = [
   { name: "confirm", title: "confirm() / OverlayHost", Render: ConfirmFixture },
   { name: "sheet", title: "Sheet", Render: SheetFixture },
   { name: "drawer", title: "Drawer", Render: DrawerFixture },
+  { name: "lightbox", title: "Lightbox", Render: LightboxFixture },
   { name: "scroll-area", title: "ScrollArea", Render: ScrollAreaFixture },
   { name: "resizable", title: "Resizable", Render: ResizableFixture },
   {

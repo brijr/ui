@@ -100,7 +100,7 @@ function AutocompleteInput({
       )}
     >
       <AutocompleteInputPrimitive
-        className={inputGroupControlClassName}
+        className={cn(inputGroupControlClassName, "[unicode-bidi:plaintext]")}
         {...props}
       />
       {clear}
@@ -174,7 +174,7 @@ function AutocompleteContent({
       className={cn(
         // Suggestions opened by typing, or closed from the keyboard, skip the
         // animation.
-        "flex max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-[modality=keyboard]:transition-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] motion-safe:data-[presentation=popover]:data-ending-style:scale-97 motion-safe:data-[presentation=popover]:data-starting-style:scale-95",
+        "flex max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[min(--spacing(40),var(--available-width))] origin-(--transform-origin) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-[modality=keyboard]:transition-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] motion-safe:data-[presentation=popover]:data-ending-style:scale-97 motion-safe:data-[presentation=popover]:data-starting-style:scale-95",
         className
       )}
       {...props}
@@ -286,7 +286,8 @@ function AutocompleteItem({
   return (
     <AutocompleteItemPrimitive
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground in-data-[modality=keyboard]:data-highlighted:inset-ring-2 in-data-[modality=keyboard]:data-highlighted:inset-ring-ring/50 pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        // Bare text in an item reads in the direction of its own text.
+        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none [unicode-bidi:plaintext] data-highlighted:bg-accent data-highlighted:text-accent-foreground in-data-[modality=keyboard]:data-highlighted:inset-ring-2 in-data-[modality=keyboard]:data-highlighted:inset-ring-ring/50 pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
@@ -316,7 +317,8 @@ function AutocompleteItemIcon({
 
 /**
  * The suggestion's label, with what the text matched marked. A long label
- * wraps; a virtualized list with a fixed row height can pass `truncate`.
+ * wraps; a virtualized list with a fixed row height can pass `truncate`. It
+ * reads in the direction of its own text.
  */
 function AutocompleteItemText({
   className,
@@ -330,7 +332,7 @@ function AutocompleteItemText({
   return (
     <AutocompleteItemTextPrimitive
       className={cn(
-        "min-w-0 [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 [unicode-bidi:plaintext] [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
         className
       )}
       {...props}

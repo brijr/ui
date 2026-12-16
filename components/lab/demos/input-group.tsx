@@ -143,7 +143,7 @@ export default function InputGroupDemo() {
                   variant="default"
                   size="icon-xs"
                   aria-label="Post"
-                  className="ml-auto"
+                  className="ms-auto"
                 >
                   <ArrowUpIcon />
                 </InputGroupButton>

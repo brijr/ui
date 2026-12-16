@@ -40,10 +40,13 @@ function Preferences() {
         </div>
         <div className="flex flex-col gap-4 py-1 pointer-coarse:gap-8">
           {channels.map(({ name, icon: Icon }) => (
-            <Label key={name} className="items-start">
+            <Label key={name}>
               <Checkbox value={name} />
               <span className="flex-1">{name}</span>
-              <Icon aria-hidden className="size-4 text-muted-foreground" />
+              <Icon
+                aria-hidden
+                className="mt-px size-4 shrink-0 text-muted-foreground"
+              />
             </Label>
           ))}
         </div>

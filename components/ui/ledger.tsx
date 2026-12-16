@@ -1,3 +1,4 @@
+import * as React from "react"
 import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -121,6 +122,7 @@ function LedgerLabel({
 function LedgerValue({
   className,
   render,
+  children,
   ...props
 }: Omit<PartProps<"dd">, "className"> & { className?: string }) {
   return renderElement(
@@ -133,6 +135,18 @@ function LedgerValue({
         className
       ),
       ...props,
+      // Text keeps its own direction, so "−$1,284.50" or an address still
+      // reads left to right on a right-to-left page, and the reverse.
+      children:
+        typeof children === "function"
+          ? children
+          : React.Children.map(children, (child) =>
+              typeof child === "string" || typeof child === "number" ? (
+                <span dir="auto">{child}</span>
+              ) : (
+                child
+              )
+            ),
     },
     render
   )

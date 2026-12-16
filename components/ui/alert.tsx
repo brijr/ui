@@ -52,7 +52,8 @@ function AlertTitle({
     "div",
     {
       "data-slot": "alert-title",
-      className: cn("col-start-2 min-h-4 text-balance", className),
+      // An empty title collapses instead of leaving a blank line.
+      className: cn("col-start-2 min-h-4 text-balance empty:hidden", className),
       ...props,
     },
     render

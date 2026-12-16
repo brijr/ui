@@ -81,9 +81,11 @@ function layoutMotion(
         scroll = 0
       })
     }
+    // A button outside the box can shrink it too, such as Clear above a list.
+    const listener: EventTarget = area ? box : box.ownerDocument
     const events = area ? ["beforeinput"] : ["click", "keydown"]
     for (const event of events)
-      box.addEventListener(event, rememberScroll, true)
+      listener.addEventListener(event, rememberScroll, true)
 
     function update(box: HTMLElement) {
       if (!previous || !box.isConnected) return
@@ -215,7 +217,7 @@ function layoutMotion(
     return () => {
       cancelAnimationFrame(frame)
       for (const event of events)
-        box.removeEventListener(event, rememberScroll, true)
+        listener.removeEventListener(event, rememberScroll, true)
       area?.removeEventListener("input", edit)
       observer.disconnect()
       changes.disconnect()

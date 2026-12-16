@@ -110,8 +110,10 @@ function MessageHeader({
     "div",
     {
       "data-slot": "message-header",
+      // The time drops below a long name instead of folding word by word,
+      // and an address with no spaces breaks before it leaves the column.
       className: cn(
-        "flex min-w-0 items-center gap-2 text-sm [&_time]:text-xs [&_time]:text-muted-foreground",
+        "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm wrap-anywhere [&_time]:text-xs [&_time]:text-muted-foreground",
         className
       ),
       ...props,
@@ -168,13 +170,17 @@ function MessagePending({
     {
       "data-slot": "message-pending",
       className: cn(
-        "flex items-center gap-2 text-sm leading-relaxed text-muted-foreground",
+        "flex items-start gap-2 text-sm leading-relaxed text-muted-foreground",
         className
       ),
       ...props,
       children: (
         <>
-          <Spinner aria-hidden size="sm" />
+          <Spinner
+            aria-hidden
+            size="sm"
+            className="mt-[calc((1lh-0.875rem)/2)]"
+          />
           {children}
         </>
       ),

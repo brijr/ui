@@ -41,7 +41,7 @@ export default function ShareButtonDemo() {
     <>
       <Demo title="Example" preview="card">
         <div className="flex w-full flex-wrap items-center justify-between gap-3">
-          <div className="grid gap-1">
+          <div className="grid min-w-0 gap-1 wrap-anywhere">
             <span className="text-sm">Share Button</span>
             <span className="text-xs text-muted-foreground">ui.bridger.to</span>
           </div>

@@ -31,8 +31,9 @@ function Markdown({
       "data-streaming": streaming || undefined,
       className: cn(
         proseVariants({ size: "sm" }),
-        // Chat replies cap their line length and rank headings by weight.
-        "[&>:is(h1,h2,h3,h4,h5,h6)]:font-medium [&>:is(p,ol,ul,blockquote)]:max-w-[36em]",
+        // Chat replies cap their line length, rank headings by weight and keep
+        // a tall image, like a full-page screenshot, within the window.
+        "[&_img:not([data-slot])]:max-h-[min(70svh,40rem)] [&_img:not([data-slot])]:object-contain [&>:is(h1,h2,h3,h4,h5,h6)]:font-medium [&>:is(p,ol,ul,blockquote)]:max-w-[36em]",
         // A link a parser renders without MarkdownLink.
         "[&_a:not([data-slot])]:underline [&_a:not([data-slot])]:underline-offset-4",
         // The caret, after the last line of text. It blinks, and holds still under reduced motion.

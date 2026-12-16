@@ -102,7 +102,9 @@ function ToggleGroup<T extends string = string>({
         } as React.CSSProperties
       }
       className={cn(
-        "group/toggle-group isolate flex w-fit max-w-full items-center gap-(--toggle-group-gap) rounded-lg aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[spacing=0]:items-stretch data-[spacing=0]:data-[variant=outline]:shadow-(--elevation-control) dark:aria-invalid:ring-destructive/40",
+        // A joined row is a grid, so as room runs out the long labels wrap
+        // first and the short ones last.
+        "group/toggle-group isolate flex w-fit max-w-full items-center gap-(--toggle-group-gap) rounded-lg aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[spacing=0]:items-stretch data-[spacing=0]:data-[orientation=horizontal]:grid data-[spacing=0]:data-[orientation=horizontal]:grid-flow-col data-[spacing=0]:data-[variant=outline]:shadow-(--elevation-control) dark:aria-invalid:ring-destructive/40",
         className
       )}
       value={submits ? current : value}

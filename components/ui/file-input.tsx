@@ -198,7 +198,10 @@ function FileName({ name }: { name: string }) {
       <span aria-hidden="true" className="truncate whitespace-pre">
         {head}
       </span>
-      <span aria-hidden="true" className="shrink-0 whitespace-pre">
+      <span
+        aria-hidden="true"
+        className="max-w-full shrink-0 truncate whitespace-pre"
+      >
         {tail}
       </span>
     </span>

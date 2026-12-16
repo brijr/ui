@@ -10,8 +10,8 @@ type ThemedImageProps = Omit<
 > & {
   /** The image for a light page. */
   light: string
-  /** The image for a page inside `.dark`. */
-  dark: string
+  /** The image for a page inside `.dark`. Without one, the light image shows there too. */
+  dark?: string
   alt: string
   width: number | `${number}`
   height: number | `${number}`
@@ -47,7 +47,8 @@ function ThemedImage({
       />
       <ThemedImageVariant
         scheme="dark"
-        src={dark}
+        // A CMS leaves an optional field empty rather than out.
+        src={dark || light}
         outline={outline}
         {...props}
       />
@@ -62,6 +63,7 @@ function ThemedImage({
  */
 function ThemedImageVariant({
   scheme,
+  src,
   outline,
   className,
   loading = "lazy",
@@ -91,6 +93,8 @@ function ThemedImageVariant({
       "data-fade": status !== "ready" || undefined,
       "data-loading": status === "loading" || undefined,
       ref: catchLate,
+      // An empty src would fetch the page again; none shows the alt text.
+      src: src || undefined,
       loading,
       onLoad: (event: React.SyntheticEvent<HTMLImageElement>) => {
         arrive()
@@ -102,6 +106,9 @@ function ThemedImageVariant({
       },
       className: cn(
         "data-fade:transition-opacity data-fade:duration-(--duration-overlay) data-fade:ease-(--easing-enter) data-loading:opacity-0 data-outline:rounded-lg data-outline:outline-1 data-outline:-outline-offset-1 data-outline:outline-black/10 dark:data-outline:outline-white/10",
+        // In a box of another shape a photo fills it and a logo fits inside,
+        // never stretched. `className` can choose otherwise.
+        outline ? "object-cover" : "object-contain",
         scheme === "light" ? "dark:hidden" : "not-dark:hidden",
         className
       ),

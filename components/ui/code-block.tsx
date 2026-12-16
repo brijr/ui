@@ -111,9 +111,16 @@ function CodeBlockTitle({
 }) {
   const { filename, language } = useCodeBlock()
   const title = children ?? filename ?? language
-  // A long path gives up its folders first, so the file's own name shows.
+  // A long path gives up its folders first, so the file's own name shows,
+  // and a long name loses its middle, not its extension.
   const path = children == null ? filename : undefined
   const slash = path ? path.lastIndexOf("/") + 1 : 0
+  const folder = path ? path.slice(0, slash) : ""
+  const name = path ? path.slice(slash) : ""
+  const dot = name.lastIndexOf(".")
+  const extension =
+    dot > 0 && name.length - dot <= 6 ? name.slice(dot) : undefined
+  const split = folder !== "" || extension !== undefined
 
   return renderElement(
     "span",
@@ -123,21 +130,23 @@ function CodeBlockTitle({
       dir: path ? "auto" : undefined,
       className: cn(
         "min-w-0 flex-1 truncate font-mono",
-        slash > 0 && "flex",
+        split && "flex",
         className
       ),
       ...props,
-      children:
-        path && slash > 0 ? (
-          <>
-            <span className="truncate">{path.slice(0, slash)}</span>
-            <span className="max-w-full shrink-0 truncate">
-              {path.slice(slash)}
+      children: split ? (
+        <>
+          {folder ? <span className="truncate">{folder}</span> : null}
+          <span className="flex max-w-full shrink-0">
+            <span className="truncate">
+              {extension ? name.slice(0, dot) : name}
             </span>
-          </>
-        ) : (
-          title
-        ),
+            {extension ? <span className="shrink-0">{extension}</span> : null}
+          </span>
+        </>
+      ) : (
+        title
+      ),
     },
     render
   )

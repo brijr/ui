@@ -12,6 +12,7 @@ import {
   PaginationNext as PaginationNextPrimitive,
   PaginationPrevious as PaginationPreviousPrimitive,
   createPaginationController,
+  paginationRange,
 } from "@ui-sdk/react/pagination"
 import { type VariantProps } from "class-variance-authority"
 import {
@@ -27,6 +28,51 @@ import { buttonVariants } from "@/components/ui/button"
 // Keep adjacent hit boxes disjoint. A six-digit page can still grow past 44px.
 const touchTarget =
   "pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:after:hidden"
+
+type RangeItem = ReturnType<typeof paginationRange>[number]
+
+/**
+ * Nine 44px touch targets don't fit across a phone, so below `sm` the
+ * default row drops the pages beside the current one. Merges that shorter
+ * range into `items`: each item comes once, in order, marked with the only
+ * width it shows at, so neither row shifts as the page changes.
+ */
+type RangeEntry = { item: RangeItem; at: number; only?: "wide" | "phone" }
+
+function phoneRange(
+  items: RangeItem[],
+  page: number,
+  pageCount: number
+): RangeEntry[] {
+  const start = items.indexOf("ellipsis-start")
+  const end = items.indexOf("ellipsis-end")
+  const boundaries = Math.min(
+    1,
+    start >= 0 ? start : end >= 0 ? items.length - 1 - end : 1
+  )
+  const phone = paginationRange({ page, pageCount, siblings: 0, boundaries })
+  if (phone.length >= items.length) {
+    return items.map((item, index) => ({ item, at: index }))
+  }
+
+  // A gap sorts just after the page before it.
+  const at = (range: RangeItem[], index: number) => {
+    const item = range[index]
+    if (typeof item === "number") return item
+    const before = range[index - 1]
+    return (typeof before === "number" ? before : 0) + 0.5
+  }
+  const merged = new Map<RangeItem, RangeEntry>()
+  items.forEach((item, index) =>
+    merged.set(item, { item, at: at(items, index), only: "wide" })
+  )
+  phone.forEach((item, index) => {
+    const entry = merged.get(item)
+    if (entry) entry.only = undefined
+    else merged.set(item, { item, at: at(phone, index), only: "phone" })
+  })
+  return [...merged.values()].sort((a, b) => a.at - b.at)
+}
 
 // The current page's link takes the outline look; the rest stay ghost.
 const currentClassName =
@@ -68,13 +114,19 @@ function PaginationContent({
       {...props}
     >
       {children ??
-        (({ items }) => (
+        (({ items, page, pageCount }) => (
           <>
             <PaginationItem>
               <PaginationPrevious />
             </PaginationItem>
-            {items.map((item) => (
-              <PaginationItem key={item}>
+            {phoneRange(items, page, pageCount).map(({ item, only }) => (
+              <PaginationItem
+                key={item}
+                className={cn(
+                  only === "wide" && "max-sm:hidden",
+                  only === "phone" && "sm:hidden"
+                )}
+              >
                 {typeof item === "number" ? (
                   <PaginationLink page={item} />
                 ) : (
@@ -231,7 +283,11 @@ function PaginationEllipsis({
 }) {
   return (
     <PaginationEllipsisPrimitive
-      className={cn("flex size-9 items-center justify-center", className)}
+      // Nothing presses it, so on a phone it gives its width to the links.
+      className={cn(
+        "flex size-9 items-center justify-center max-sm:w-6",
+        className
+      )}
       {...props}
     >
       {children ?? <MoreHorizontalIcon className="size-4" />}

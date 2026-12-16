@@ -133,7 +133,10 @@ function TimelineTime({
 }) {
   return (
     <TimelineTimePrimitive
-      className={cn("text-xs text-muted-foreground tabular-nums", className)}
+      className={cn(
+        "text-xs wrap-break-word text-muted-foreground tabular-nums",
+        className
+      )}
       {...props}
     />
   )

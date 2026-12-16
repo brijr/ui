@@ -9,7 +9,8 @@ type CopyStatus = "idle" | "copied" | "failed"
 
 /**
  * Copies `value`. The icon shows the result, and screen readers hear it.
- * With children it is a text button; without, it is an icon named by `label`.
+ * With children it is a text button; without, or with blank text, it is an
+ * icon named by `label`.
  */
 function CopyButton({
   value,
@@ -43,6 +44,12 @@ function CopyButton({
   children?: React.ReactNode
 }) {
   const [status, finish] = useCopyStatus()
+  // Children with no text, such as an empty label from a translation file,
+  // still leave a button that is named and sized.
+  const iconOnly =
+    children == null ||
+    typeof children === "boolean" ||
+    (typeof children === "string" && children.trim() === "")
   // Each request still reports its result to the caller. Only the latest
   // press may update the icon, the announcement and the reset timer.
   const latest = React.useRef(0)
@@ -65,10 +72,10 @@ function CopyButton({
   return (
     <Button
       variant={variant}
-      size={size ?? (children == null ? "icon-sm" : "sm")}
+      size={size ?? (iconOnly ? "icon-sm" : "sm")}
       data-status={status}
       data-show-status={showStatus || undefined}
-      aria-label={children == null ? label : undefined}
+      aria-label={iconOnly ? label : undefined}
       onClick={(event, details) => {
         onClick?.(event, details)
         if (!event.defaultPrevented) void copy()
@@ -77,9 +84,9 @@ function CopyButton({
     >
       <CopyStatusIcon
         status={status}
-        data-icon={children == null ? undefined : "inline-start"}
+        data-icon={iconOnly ? undefined : "inline-start"}
       />
-      {showStatus && children != null ? (
+      {iconOnly ? null : showStatus ? (
         <span className="grid min-w-0 place-items-center">
           {(["idle", "copied", "failed"] as const).map((state) => (
             <span

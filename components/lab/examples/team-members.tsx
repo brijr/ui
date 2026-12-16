@@ -97,8 +97,12 @@ export default function TeamMembers({ people = team }: { people?: Member[] }) {
                     </Badge>
                   </p>
                   {name === email ? null : (
-                    <p className="truncate text-muted-foreground" title={email}>
-                      {email}
+                    // An address reads left to right on any page, so a long
+                    // one loses its domain, never the name before the @.
+                    <p className="flex text-muted-foreground" title={email}>
+                      <span dir="ltr" className="truncate">
+                        {email}
+                      </span>
                     </p>
                   )}
                 </div>

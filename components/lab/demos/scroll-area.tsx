@@ -245,6 +245,25 @@ export default function ScrollAreaDemo() {
               </ScrollArea>
             </div>
           </Case>
+          <Case label="long link · no horizontal bar" className="w-80">
+            <div className="w-full rounded-lg border">
+              <ScrollArea
+                role="region"
+                aria-label="Shared files"
+                type="auto"
+                className="h-56 w-full"
+              >
+                <div className="flex flex-col p-4 text-sm">
+                  <p className="py-1.5">
+                    https://example.com/workspaces/northwind/projects/q3-launch/docs/9f8e7d6c5b4a?tab=comments&filter=unresolved
+                  </p>
+                  <p className="border-t py-1.5">
+                    IMG_20250914_183022_HDR_portrait_edited_edited.HEIC
+                  </p>
+                </div>
+              </ScrollArea>
+            </div>
+          </Case>
         </Pattern>
       </Demo>
     </>

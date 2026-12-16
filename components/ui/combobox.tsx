@@ -80,7 +80,7 @@ function ComboboxInput({
       <ComboboxInputPrimitive
         className={cn(
           inputClassName,
-          "data-readonly:bg-muted/50",
+          "[unicode-bidi:plaintext] data-readonly:bg-muted/50",
           clear && trigger
             ? "pe-17 pointer-coarse:pe-25"
             : clear || trigger
@@ -139,6 +139,7 @@ function ComboboxClear({
  * A button that shows the value and opens the list, for a combobox whose input
  * is a `ComboboxSearch` in the popup. Wire it with `useComboboxPopup` and name
  * it with `aria-label` or a Field's label. The name is read before the value.
+ * A `ComboboxValue` placed straight inside truncates to fit.
  */
 function ComboboxTrigger({
   className,
@@ -169,13 +170,23 @@ function ComboboxTrigger({
       aria-labelledby={named ? `${named} ${triggerId}` : undefined}
       data-size={size}
       className={cn(
-        "relative flex w-fit max-w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-transparent py-1 ps-3 pe-2.5 text-base whitespace-nowrap transition-colors outline-none select-none not-data-disabled:not-data-readonly:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:not-data-readonly:active:bg-muted aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-readonly:bg-muted/50 data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:ps-2.5 data-[size=sm]:pe-2 *:data-[slot=combobox-value]:min-w-0 *:data-[slot=combobox-value]:flex-1 *:data-[slot=combobox-value]:truncate *:data-[slot=combobox-value]:text-start dark:bg-input/30 dark:not-data-disabled:not-data-readonly:hover:bg-input/50 dark:not-data-disabled:not-data-readonly:active:bg-input/50 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.25 pointer-coarse:data-[size=sm]:after:-inset-y-1.75 pointer-fine:text-sm data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        // The value reads in the direction of its own text, so a long value
+        // in the other direction still shows its start. It still sits at the
+        // page's start, which `text-start` would turn around with the text.
+        "relative flex w-fit max-w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-transparent py-1 ps-3 pe-2.5 text-base whitespace-nowrap transition-colors outline-none select-none not-data-disabled:not-data-readonly:hover:bg-muted/50 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:not-data-readonly:active:bg-muted aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-destructive/60 data-readonly:bg-muted/50 data-[size=default]:h-9 data-[size=sm]:h-8 data-[size=sm]:ps-2.5 data-[size=sm]:pe-2 *:data-[slot=combobox-value]:min-w-0 *:data-[slot=combobox-value]:flex-1 *:data-[slot=combobox-value]:truncate *:data-[slot=combobox-value]:[unicode-bidi:plaintext] *:data-[slot=combobox-value]:ltr:text-left *:data-[slot=combobox-value]:rtl:text-right dark:bg-input/30 dark:not-data-disabled:not-data-readonly:hover:bg-input/50 dark:not-data-disabled:not-data-readonly:active:bg-input/50 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.25 pointer-coarse:data-[size=sm]:after:-inset-y-1.75 pointer-fine:text-sm data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}
     >
       {label && !named ? <span className="sr-only">{label}, </span> : null}
-      {children}
+      {React.Children.map(children, (child) =>
+        // The value renders bare text, so it gets a box to truncate in.
+        React.isValidElement(child) && child.type === ComboboxValue ? (
+          <span data-slot="combobox-value">{child}</span>
+        ) : (
+          child
+        )
+      )}
       <ChevronDownIcon aria-hidden="true" className="size-4" />
     </ComboboxTriggerPrimitive>
   )
@@ -274,7 +285,10 @@ const moveComboboxChips = layoutMotion("combobox-chip", {
   moving: ":scope > [data-slot=combobox-chip]",
 })
 
-/** The box for a multiple combobox: its chips and a `ComboboxChipsInput`. */
+/**
+ * The box for a multiple combobox: its chips and a `ComboboxChipsInput`. It
+ * grows with its chips, up to a height that then scrolls.
+ */
 function ComboboxChips({
   className,
   ...props
@@ -285,7 +299,10 @@ function ComboboxChips({
     <ComboboxChipsPrimitive
       className={cn(
         inputGroupClassName,
-        "h-auto min-h-9 flex-wrap gap-1 px-1.25 py-1 has-data-[slot=combobox-chips-overflow]:flex-nowrap has-data-[slot=combobox-chips-overflow]:overflow-hidden has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:shrink-0 pointer-coarse:gap-2",
+        // On one line, a chip leaves room for the input's min width, the
+        // count and the gaps on either side of it. Where that would leave a
+        // sliver of chip, the count includes it instead.
+        "h-auto max-h-40 min-h-9 flex-wrap gap-1 overflow-y-auto overscroll-contain px-1.25 py-1 has-data-[slot=combobox-chips-overflow]:flex-nowrap has-data-[slot=combobox-chips-overflow]:overflow-hidden has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:max-w-[max(--spacing(16),calc(100%-(--spacing(36))))] has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:shrink-0 pointer-coarse:gap-2",
         className
       )}
       {...mergeProps({ ref: moveComboboxChips }, props)}
@@ -339,7 +356,7 @@ function ComboboxChip({
       {...props}
     >
       <span
-        className="truncate"
+        className="truncate [unicode-bidi:plaintext]"
         title={typeof children === "string" ? children : undefined}
       >
         {children}
@@ -372,7 +389,10 @@ function ComboboxChipRemove({
   )
 }
 
-/** Keeps the chips on one line, and counts the ones that don't fit. */
+/**
+ * Keeps the chips on one line, and counts the ones that don't fit. A chip too
+ * long for the line truncates, leaving room for the count and the input.
+ */
 function ComboboxChipsOverflow({
   className,
   children,
@@ -409,7 +429,7 @@ function ComboboxContent({
       className={cn(
         // A list opened by typing, or closed from the keyboard, skips the
         // animation.
-        "flex max-h-(--available-height) w-(--anchor-width) min-w-40 origin-(--transform-origin) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-[modality=keyboard]:transition-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] motion-safe:data-[presentation=popover]:data-ending-style:scale-97 motion-safe:data-[presentation=popover]:data-starting-style:scale-95",
+        "flex max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[min(--spacing(40),var(--available-width))] origin-(--transform-origin) flex-col overflow-hidden rounded-xl bg-popover text-popover-foreground shadow-(--elevation-popup) outline-none data-[presentation=popover]:transition-[opacity,scale] data-[presentation=popover]:duration-(--duration-popup) data-[presentation=popover]:ease-(--easing-enter) data-[presentation=popover]:data-ending-style:opacity-0 data-[presentation=popover]:data-ending-style:duration-(--duration-popup-exit) data-[presentation=popover]:data-starting-style:opacity-0 data-[presentation=popover]:data-[modality=keyboard]:transition-none data-[presentation=sheet]:max-h-[85dvh] data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:pb-[env(safe-area-inset-bottom)] motion-safe:data-[presentation=popover]:data-ending-style:scale-97 motion-safe:data-[presentation=popover]:data-starting-style:scale-95",
         className
       )}
       {...props}
@@ -485,8 +505,9 @@ function ComboboxLabel({
   )
 }
 
+// Bare text in an item reads in the direction of its own text.
 const itemClassName =
-  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-none select-none in-data-[modality=keyboard]:data-[highlighted]:inset-ring-2 in-data-[modality=keyboard]:data-[highlighted]:inset-ring-ring/50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
+  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-none select-none in-data-[modality=keyboard]:data-[highlighted]:inset-ring-2 in-data-[modality=keyboard]:data-[highlighted]:inset-ring-ring/50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [unicode-bidi:plaintext] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
 
 function ComboboxItem<T = string>({
   className,
@@ -515,7 +536,7 @@ function ComboboxItem<T = string>({
 /**
  * The item's label, with what the text matched marked. A long label wraps, so
  * options that differ at the end stay apart; a virtualized list with a fixed
- * row height can pass `truncate`.
+ * row height can pass `truncate`. It reads in the direction of its own text.
  */
 function ComboboxItemText({
   className,
@@ -526,7 +547,7 @@ function ComboboxItemText({
   return (
     <ComboboxItemTextPrimitive
       className={cn(
-        "min-w-0 [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 [unicode-bidi:plaintext] [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
         className
       )}
       {...props}

@@ -86,18 +86,18 @@ export default function SiteHeaderDemo() {
         <Pattern
           title="Composed"
           layout="stack"
-          note="A header with desktop links and a MobileNav below 768px. render={<div />} swaps the element when the page already has a banner landmark."
+          note="A header with desktop links and a MobileNav below 768px. Links that run out of room wrap, so the button stays in reach. render={<div />} swaps the element when the page already has a banner landmark."
         >
           <Case label="links · actions · MobileNav" className="items-stretch">
             <div className="overflow-hidden rounded-xl border">
               <SiteHeader>
-                <div className="flex h-14 items-center gap-6 px-4">
+                <div className="flex min-h-14 items-center gap-6 px-4 py-2">
                   <a href="#composed" className="text-base tracking-tight">
                     Acme
                   </a>
                   <nav
                     aria-label="Main"
-                    className="hidden items-center gap-5 md:flex"
+                    className="hidden flex-wrap items-center gap-x-5 gap-y-1 md:flex"
                   >
                     {links.map((label) => (
                       <a
@@ -109,7 +109,7 @@ export default function SiteHeaderDemo() {
                       </a>
                     ))}
                   </nav>
-                  <div className="ms-auto flex items-center gap-2">
+                  <div className="ms-auto flex shrink-0 items-center gap-2">
                     <Button size="sm" className="hidden md:inline-flex">
                       Contact
                     </Button>

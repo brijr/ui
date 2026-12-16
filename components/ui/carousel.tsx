@@ -90,8 +90,9 @@ function CarouselItem({
     <CarouselItemPrimitive
       className={cn(
         // Half the gap on each side, so `basis-1/2` or `basis-1/3` fits that
-        // many in view.
-        "min-w-0 shrink-0 grow-0 basis-full data-horizontal:px-2 data-vertical:py-2",
+        // many in view. A caption with no spaces, like a camera file name,
+        // breaks inside its slide instead of running into the next.
+        "min-w-0 shrink-0 grow-0 basis-full wrap-break-word data-horizontal:px-2 data-vertical:py-2",
         className
       )}
       {...props}

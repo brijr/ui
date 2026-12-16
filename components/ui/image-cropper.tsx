@@ -17,6 +17,7 @@ import { cn } from "cn"
 import {
   FlipHorizontal2Icon,
   FlipVertical2Icon,
+  ImageOffIcon,
   RotateCwIcon,
 } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
@@ -51,14 +52,28 @@ function ImageCropper({
   )
 }
 
+type ViewportProps = React.ComponentProps<typeof ImageCropperViewportPrimitive>
+type ViewportState = Parameters<
+  Extract<ViewportProps["children"], (state: never) => unknown>
+>[0]
+
+/**
+ * Holds the image and the selection. If the image fails to load, `fallback`
+ * shows in its place; pass `null` to show nothing.
+ */
 function ImageCropperViewport({
   className,
+  fallback = (
+    <>
+      <ImageOffIcon aria-hidden="true" />
+      The image didn’t load
+    </>
+  ),
+  children,
   ...props
-}: Omit<
-  React.ComponentProps<typeof ImageCropperViewportPrimitive>,
-  "className"
-> & {
+}: Omit<ViewportProps, "className"> & {
   className?: string
+  fallback?: React.ReactNode
 }) {
   return (
     <ImageCropperViewportPrimitive
@@ -67,7 +82,21 @@ function ImageCropperViewport({
         className
       )}
       {...props}
-    />
+    >
+      {(state: ViewportState) => (
+        <>
+          {typeof children === "function" ? children(state) : children}
+          {state.error && fallback != null && (
+            <div
+              data-slot="image-cropper-fallback"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-sm text-balance text-muted-foreground [&_svg]:size-5 [&_svg]:shrink-0"
+            >
+              {fallback}
+            </div>
+          )}
+        </>
+      )}
+    </ImageCropperViewportPrimitive>
   )
 }
 
@@ -168,7 +197,7 @@ function ImageCropperZoom({
   return (
     <ImageCropperZoomPrimitive
       className={cn(
-        "relative h-4 w-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-not-allowed pointer-coarse:h-11 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-(--elevation-control) focus-visible:[&::-moz-range-thumb]:ring-4 focus-visible:[&::-moz-range-thumb]:ring-ring/50 [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-foreground/10 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-foreground/10 [&::-webkit-slider-thumb]:-mt-1.25 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-(--elevation-control) focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-ring/50",
+        "relative h-4 w-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent transition-opacity duration-(--duration-state) ease-(--easing-state) outline-none disabled:cursor-not-allowed data-error:opacity-50 pointer-coarse:h-11 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-(--elevation-control) focus-visible:[&::-moz-range-thumb]:ring-4 focus-visible:[&::-moz-range-thumb]:ring-ring/50 [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-foreground/10 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-foreground/10 [&::-webkit-slider-thumb]:-mt-1.25 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-(--elevation-control) focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-ring/50",
         className
       )}
       {...props}
@@ -210,6 +239,7 @@ function ImageCropperRotate({
           variant,
           size: size ?? (iconOnly ? "icon" : "default"),
         }),
+        "data-error:opacity-50",
         className
       )}
       {...props}
@@ -257,6 +287,7 @@ function ImageCropperFlip({
           variant,
           size: size ?? (iconOnly ? "icon" : "default"),
         }),
+        "data-error:opacity-50",
         className
       )}
       {...props}

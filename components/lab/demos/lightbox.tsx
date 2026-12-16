@@ -15,10 +15,13 @@ function Picture({
   image,
   caption,
   thumb = "w-60",
+  small = image.src.replace(".jpg", "-small.webp"),
 }: {
   image: Art
   caption?: string
   thumb?: string
+  /** The thumbnail's file, when it has a smaller copy. */
+  small?: string
 }) {
   // Reserve the thumbnail's rounded pixel ratio before it decodes. Using the
   // original's dimensions here can move the following rows by a pixel.
@@ -28,7 +31,7 @@ function Picture({
     <Lightbox>
       <LightboxTrigger>
         <img
-          src={image.src.replace(".jpg", "-small.webp")}
+          src={small}
           alt={image.alt}
           width={width}
           height={height}
@@ -89,6 +92,26 @@ export default function LightboxDemo() {
             <Picture
               image={art.lake}
               caption="A mountain lake in hazy blue and gold light. The far shore dissolves into the sky, and the water holds the same yellow as the clouds above it."
+            />
+          </Case>
+          <Case label="file name">
+            <Picture
+              image={art.hudson}
+              caption="IMG_20250914_183022_HDR_portrait_edited_edited.HEIC"
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="Panorama"
+          note="A thumbnail thinner than 44px is cropped to 44px, so it can be seen and pressed. The view shows the whole image."
+        >
+          <Case label="4000 × 200">
+            <Picture
+              image={{
+                ...art.marshStrip,
+                alt: "A panorama of a salt marsh at low tide, reeds and still channels under a pale sky",
+              }}
+              small={art.marshStrip.src}
             />
           </Case>
         </Pattern>

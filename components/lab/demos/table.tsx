@@ -215,7 +215,7 @@ export default function TableDemo() {
         </Pattern>
         <Pattern
           title="Overflow"
-          note="A wide table in a max-w-lg container scrolls horizontally inside the table container."
+          note="A wide table in a max-w-lg container scrolls horizontally inside the table container. The side that hides columns fades out, and keyboard focus swaps the fade for the ring."
           layout="stack"
         >
           <Case label="wide · overflow-x-auto" className="w-full max-w-lg">

@@ -53,6 +53,7 @@ export default function PlanPicker({
       ? "Free"
       : dollars.format(period === "month" ? month : month * 10)
   const chosen = plans.find((item) => item.value === plan)
+  const isCurrent = chosen?.value === current && period === "month"
 
   return (
     <Card>
@@ -72,41 +73,44 @@ export default function PlanPicker({
               Yearly, 2 months free
             </SegmentedControlItem>
           </SegmentedControl>
-          <RadioGroup
-            aria-label="Plan"
-            value={plan}
-            onValueChange={(next) => next && setPlan(next)}
-          >
-            {plans.map((item) => (
-              <FieldLabel key={item.value}>
-                <Field orientation="horizontal" className="w-full">
-                  <RadioGroupItem value={item.value} />
-                  <FieldContent>
-                    <span className="flex justify-between gap-2">
-                      {item.label}
-                      <span className="tabular-nums">{price(item.month)}</span>
-                    </span>
-                    <FieldDescription>{item.seats}</FieldDescription>
-                  </FieldContent>
-                </Field>
-              </FieldLabel>
-            ))}
-          </RadioGroup>
+          {plans.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              No plans are available right now.
+            </p>
+          ) : (
+            <RadioGroup
+              aria-label="Plan"
+              value={plan}
+              onValueChange={(next) => next && setPlan(next)}
+            >
+              {plans.map((item) => (
+                <FieldLabel key={item.value}>
+                  <Field orientation="horizontal" className="w-full">
+                    <RadioGroupItem value={item.value} />
+                    <FieldContent>
+                      <span className="flex justify-between gap-2">
+                        {item.label}
+                        {/* A price never wraps; the name beside it does. */}
+                        <span className="shrink-0 tabular-nums">
+                          {price(item.month)}
+                        </span>
+                      </span>
+                      <FieldDescription>{item.seats}</FieldDescription>
+                    </FieldContent>
+                  </Field>
+                </FieldLabel>
+              ))}
+            </RadioGroup>
+          )}
         </div>
       </CardContent>
       <CardFooter className="justify-between gap-2">
         <span className="text-muted-foreground tabular-nums">
-          {price(chosen?.month ?? 0)}
+          {chosen ? price(chosen.month) : null}
           {chosen?.month ? ` a ${period}` : null}
         </span>
-        <Button
-          size="sm"
-          disabled={plan === current && period === "month"}
-          focusableWhenDisabled
-        >
-          {plan === current && period === "month"
-            ? "Current plan"
-            : "Change plan"}
+        <Button size="sm" disabled={!chosen || isCurrent} focusableWhenDisabled>
+          {isCurrent ? "Current plan" : "Change plan"}
         </Button>
       </CardFooter>
     </Card>

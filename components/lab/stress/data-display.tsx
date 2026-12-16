@@ -52,6 +52,14 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import {
+  Ledger,
+  LedgerItem,
+  LedgerLabel,
+  LedgerList,
+  LedgerTitle,
+  LedgerValue,
+} from "@/components/ui/ledger"
 import { Meter, MeterLabel, MeterValue } from "@/components/ui/meter"
 import {
   Pagination,
@@ -254,8 +262,10 @@ function limits(data: Dataset): Limits {
       { label: "Seats", used: 1, of: 1, unit: "" },
       { label: "Projects", used: 0, of: 10, unit: "" },
       { label: "Bandwidth", used: 0.1 + 0.2, of: 100, unit: " GB" },
+      { label: "Custom domains", used: 0, of: 0, unit: "" },
     ]
-  if (data === "empty") return [{ label: "Projects", used: 0, of: 0, unit: "" }]
+  // A plan with nothing metered.
+  if (data === "empty") return []
   if (data === "one") return [{ label: "Seats", used: 1, of: 1, unit: "" }]
   return undefined
 }
@@ -387,6 +397,28 @@ function AvatarFixture({ data }: { data: Dataset }) {
           <AvatarFallback>王</AvatarFallback>
         </Avatar>
       </div>
+      {data === "demo" ? null : (
+        // Uploads at any shape: a panorama, a tall phone shot, and a company
+        // logo drawn in black on a transparent background.
+        <div className="flex flex-wrap items-center gap-3">
+          <Avatar>
+            <AvatarImage src={panorama} alt="Panorama" />
+            <AvatarFallback>P</AvatarFallback>
+          </Avatar>
+          <Avatar>
+            <AvatarImage src={tall} alt="Tall" />
+            <AvatarFallback>T</AvatarFallback>
+          </Avatar>
+          <Avatar>
+            <AvatarImage src={logo} alt="Northwind" />
+            <AvatarFallback>N</AvatarFallback>
+          </Avatar>
+          <Avatar className="size-16">
+            <AvatarImage src={logo} alt="Northwind" />
+            <AvatarFallback>N</AvatarFallback>
+          </Avatar>
+        </div>
+      )}
       <div className="flex w-48 items-center gap-2 rounded-md border p-2">
         <Avatar>
           <AvatarFallback>AW</AvatarFallback>
@@ -429,9 +461,42 @@ function BadgeFixture({ data }: { data: Dataset }) {
       <div className="w-40 rounded-md border p-2">
         <Badge variant="secondary">{labels[0]}</Badge>
       </div>
+      {data === "demo" ? null : (
+        <>
+          <div className="flex w-64 flex-wrap gap-1.5 rounded-md border p-2">
+            {tags.map((tag) => (
+              <Badge key={tag} variant="outline">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+          <div className="w-40 rounded-md border p-2">
+            <Badge variant="info">
+              <InfoIcon />
+              {labels[3]}
+            </Badge>
+          </div>
+        </>
+      )}
     </div>
   )
 }
+
+// A wall of user tags: long, short, numeric, emoji and other scripts.
+const tags = [
+  "design",
+  "Benachrichtigungseinstellungen",
+  "Q3",
+  "customer-feedback-from-enterprise-onboarding",
+  "🦊",
+  "王秀英",
+  "v2.10.0-rc.1",
+  "needs review",
+  "a",
+  "1,284",
+  "نور الهدى",
+  "ops",
+]
 
 function CardFixture({ data }: { data: Dataset }) {
   const worst = data !== "demo"
@@ -569,11 +634,13 @@ function events(data: Dataset): Event[] {
     },
     { title: "Đặng Thị Ngọc Hân", time: "Tomorrow", status: "upcoming" },
   ]
-  if (data === "huge")
+  if (data === "huge") {
+    const ago = new Intl.RelativeTimeFormat("en-US", { numeric: "auto" })
     return Array.from({ length: 200 }, (_, i) => ({
       title: `Deployed version 2.${i}.0`,
-      time: `${i + 1} days ago`,
+      time: ago.format(-(i + 1), "day"),
     }))
+  }
   return worst
 }
 
@@ -681,35 +748,48 @@ function crumbs(data: Dataset): string[] {
   return worst
 }
 
+// Collapsed, as apps show a deep path: the root, an ellipsis, then the last
+// two levels. The full trail renders too, to test wrapping.
+function Trail({ list, collapse }: { list: string[]; collapse?: boolean }) {
+  const last = list.length - 1
+  const shown =
+    collapse && list.length > 4 ? [0, last - 1, last] : list.map((_, i) => i)
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        {shown.map((i, n) => (
+          <React.Fragment key={i}>
+            {n === 1 && i !== 1 ? (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbEllipsis />
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+              </>
+            ) : null}
+            <BreadcrumbItem>
+              {i === last ? (
+                <BreadcrumbPage>{list[i]}</BreadcrumbPage>
+              ) : (
+                <BreadcrumbLink href="#">{list[i]}</BreadcrumbLink>
+              )}
+            </BreadcrumbItem>
+            {i === last ? null : <BreadcrumbSeparator />}
+          </React.Fragment>
+        ))}
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+
 function BreadcrumbFixture({ data }: { data: Dataset }) {
   const list = crumbs(data)
-  const last = list.length - 1
   return (
     <Widths>
-      <Breadcrumb>
-        <BreadcrumbList>
-          {list.map((label, i) => (
-            <React.Fragment key={i}>
-              {i === 1 && list.length > 4 ? (
-                <>
-                  <BreadcrumbItem>
-                    <BreadcrumbEllipsis />
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator />
-                </>
-              ) : null}
-              <BreadcrumbItem>
-                {i === last ? (
-                  <BreadcrumbPage>{label}</BreadcrumbPage>
-                ) : (
-                  <BreadcrumbLink href="#">{label}</BreadcrumbLink>
-                )}
-              </BreadcrumbItem>
-              {i === last ? null : <BreadcrumbSeparator />}
-            </React.Fragment>
-          ))}
-        </BreadcrumbList>
-      </Breadcrumb>
+      <div className="flex flex-col gap-4">
+        {list.length > 4 ? <Trail list={list} collapse /> : null}
+        <Trail list={list} />
+      </div>
     </Widths>
   )
 }
@@ -971,6 +1051,12 @@ function SkeletonFixture() {
 // A 4000×200 panorama, cropped into a 16:9 box.
 const panorama =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4000' height='200'><rect width='4000' height='200' fill='%2393c5fd'/><circle cx='2000' cy='100' r='90' fill='%231e3a8a'/></svg>"
+// A 200×4000 phone screenshot.
+const tall =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='4000'><rect width='200' height='4000' fill='%23fde68a'/><circle cx='100' cy='2000' r='90' fill='%2378350f'/></svg>"
+// A black mark on a transparent background, as logos often come.
+const logo =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><path d='M12 52 32 12l20 40z' fill='%23000'/></svg>"
 const landscape =
   "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'><rect width='1600' height='900' fill='%2393c5fd'/></svg>"
 
@@ -1075,6 +1161,197 @@ function SeparatorFixture({ data }: { data: Dataset }) {
   )
 }
 
+/* -------------------------------------------------------------------------- */
+/* Ledger                                                                      */
+/* -------------------------------------------------------------------------- */
+
+type Line = { label: string; value: React.ReactNode }
+
+const money = (value: number) =>
+  value.toLocaleString("en-US", { style: "currency", currency: "USD" })
+
+function ledgerLines(data: Dataset): Line[] {
+  if (data === "empty") return []
+  if (data === "one") return [{ label: "Paid", value: "Nov 12, 2026" }]
+  if (data === "demo")
+    return [
+      { label: "Paid", value: "Nov 12, 2026" },
+      { label: "Method", value: "Visa ending 4242" },
+      { label: "Pro plan", value: "$20.00" },
+    ]
+  if (data === "huge")
+    return Array.from({ length: 200 }, (_, i) => ({
+      label: `Extra seat ${i + 1}`,
+      value: money(8 + i * 0.25),
+    }))
+  return [
+    {
+      label: "Email",
+      value: "bartholomew.fitzgerald@northwind-industries-holdings.example.com",
+    },
+    {
+      label: "Billing address",
+      value:
+        "Northwind Industries Holdings GmbH & Co. KG, Friedrichstraße 123, 10117 Berlin, Deutschland",
+    },
+    { label: "Benachrichtigungseinstellungen", value: "Aus" },
+    {
+      label: "Average time to first response across all regional queues",
+      value: "2h",
+    },
+    { label: "Request ID", value: "9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f" },
+    { label: "Refund", value: "−$1,284.50" },
+    { label: "Seats", value: "0" },
+    {
+      label: "Status",
+      value: <Badge variant="warning">Invitation expired 12 days ago</Badge>,
+    },
+    {
+      label: "Docs",
+      value: (
+        <a href="#" className="underline decoration-brand underline-offset-4">
+          https://example.com/workspaces/acme/settings/billing/contacts?tab=email
+        </a>
+      ),
+    },
+    { label: "نور الهدى عبد الرحمن", value: "Owner" },
+    { label: "Note", value: "" },
+  ]
+}
+
+function LedgerFixture({ data }: { data: Dataset }) {
+  const lines = ledgerLines(data)
+  const worst = data === "worst" || data === "huge"
+  return (
+    <Widths>
+      <div className="flex flex-col gap-6">
+        <Ledger>
+          <LedgerTitle render={<h4 />}>
+            {worst
+              ? "Payment details for Northwind Industries Holdings GmbH & Co. KG"
+              : "Payment"}
+          </LedgerTitle>
+          <LedgerList>
+            {lines.map((line, i) => (
+              <LedgerItem key={i}>
+                <LedgerLabel>{line.label}</LedgerLabel>
+                <LedgerValue>{line.value}</LedgerValue>
+              </LedgerItem>
+            ))}
+            {lines.length > 0 ? (
+              <LedgerItem variant="total">
+                <LedgerLabel>
+                  {worst ? "Total due today, including VAT" : "Total"}
+                </LedgerLabel>
+                <LedgerValue>
+                  {worst ? money(1_284_000_000) : money(20)}
+                </LedgerValue>
+              </LedgerItem>
+            ) : null}
+          </LedgerList>
+        </Ledger>
+        {worst ? (
+          <Ledger>
+            <LedgerList>
+              <LedgerItem>
+                <LedgerLabel>Plan</LedgerLabel>
+                <LedgerValue>
+                  Enterprise (annual, invoiced, net 60), 1,284 seats
+                </LedgerValue>
+              </LedgerItem>
+            </LedgerList>
+          </Ledger>
+        ) : null}
+      </div>
+    </Widths>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
+/* Table container                                                             */
+/* -------------------------------------------------------------------------- */
+
+const regions = [
+  "North America",
+  "Latin America",
+  "Western Europe",
+  "Central & Eastern Europe",
+  "Middle East & Africa",
+  "South Asia",
+  "Southeast Asia",
+  "East Asia",
+  "Oceania",
+  "Nordics",
+  "DACH",
+  "Benelux",
+]
+
+function RevenueTable({ data }: { data: Dataset }) {
+  const id = React.useId()
+  const columns =
+    data === "demo" || data === "empty"
+      ? regions.slice(0, 3)
+      : data === "one"
+        ? regions.slice(0, 1)
+        : data === "huge"
+          ? Array.from({ length: 40 }, (_, i) => `${regions[i % 12]} ${i + 1}`)
+          : regions
+  const rows =
+    data === "empty"
+      ? []
+      : data === "one"
+        ? ["Q1"]
+        : data === "huge"
+          ? Array.from({ length: 200 }, (_, i) => `Week ${i + 1}`)
+          : ["Q1", "Q2", "Q3", "Q4"]
+  return (
+    <div className="flex flex-col gap-2">
+      <h4 id={id} className="text-sm">
+        Revenue by region
+      </h4>
+      <Table aria-labelledby={id}>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Period</TableHead>
+            {columns.map((column) => (
+              <TableHead key={column} className="text-end">
+                {column}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {rows.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={columns.length + 1}>
+                <span className="text-muted-foreground">No revenue yet.</span>
+              </TableCell>
+            </TableRow>
+          ) : null}
+          {rows.map((row, r) => (
+            <TableRow key={row}>
+              <TableCell>{row}</TableCell>
+              {columns.map((column, c) => (
+                <TableCell key={column} className="text-end">
+                  {money(((r + 1) * (c + 3) * 7919) % 1_284_000)}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  )
+}
+
+function TableContainerFixture({ data }: { data: Dataset }) {
+  return (
+    <Widths>
+      <RevenueTable data={data} />
+    </Widths>
+  )
+}
+
 export const fixtures: StressFixture[] = [
   {
     name: "team-members",
@@ -1134,6 +1411,12 @@ export const fixtures: StressFixture[] = [
   { name: "badge", title: "ui/badge", Render: BadgeFixture },
   { name: "card", title: "ui/card", Render: CardFixture },
   { name: "table", title: "ui/table", Render: TableFixture },
+  {
+    name: "table-container",
+    title: "ui/table-container",
+    Render: TableContainerFixture,
+  },
+  { name: "ledger", title: "ui/ledger", Render: LedgerFixture },
   { name: "timeline", title: "ui/timeline", Render: TimelineFixture },
   { name: "tree", title: "ui/tree", Render: TreeFixture },
   { name: "breadcrumb", title: "ui/breadcrumb", Render: BreadcrumbFixture },

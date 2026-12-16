@@ -52,6 +52,17 @@ export default function ThemedImageDemo() {
           <ThemedImage {...detail} outline={false} className="size-8" />
         </Case>
       </Demo>
+      <Demo
+        title="Box of another shape"
+        note="A photo fills the box and a logo fits inside it, so neither stretches. Pass object-cover or object-contain to choose."
+      >
+        <Case label="aspect-square w-32 · fills">
+          <ThemedImage {...scene} className="aspect-square w-32" />
+        </Case>
+        <Case label="outline={false} · h-16 w-40 · fits">
+          <ThemedImage {...detail} outline={false} className="h-16 w-40" />
+        </Case>
+      </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern
           title="Photo"
@@ -72,6 +83,20 @@ export default function ThemedImageDemo() {
               render={(props) => (
                 <Image {...props} src={props.src} alt={props.alt} unoptimized />
               )}
+            />
+          </Case>
+        </Pattern>
+        <Pattern
+          title="One image"
+          note="Leave dark out, or empty as a CMS sends it, and the light image shows in both themes."
+        >
+          <Case label="no dark" className="w-64">
+            <ThemedImage
+              light={scene.light}
+              alt="A painted landscape: a pale sky over a plain"
+              width={scene.width}
+              height={scene.height}
+              className="h-auto w-full"
             />
           </Case>
         </Pattern>

@@ -103,7 +103,9 @@ function Video({
         style={
           {
             "--video-ratio":
-              ratio ?? (width && height ? width / height : 16 / 9),
+              shapeOf(ratio) ??
+              (width && height ? shapeOf(width / height) : undefined) ??
+              16 / 9,
             ...style,
           } as React.CSSProperties
         }
@@ -135,6 +137,16 @@ function Video({
       </div>
     </VideoContext.Provider>
   )
+}
+
+/**
+ * A ratio worked out from missing sizes, like `1920 / 0` or `0 / 0`, would
+ * collapse the box to no height. Only a finite, positive one shapes it.
+ */
+function shapeOf(ratio: number | undefined) {
+  return ratio !== undefined && Number.isFinite(ratio) && ratio > 0
+    ? ratio
+    : undefined
 }
 
 function play(video: HTMLVideoElement) {
@@ -239,7 +251,12 @@ function YouTubeEmbed({
     <div
       data-slot="youtube-embed"
       data-active={active || undefined}
-      style={{ "--video-ratio": ratio, ...style } as React.CSSProperties}
+      style={
+        {
+          "--video-ratio": shapeOf(ratio) ?? 16 / 9,
+          ...style,
+        } as React.CSSProperties
+      }
       className={cn(
         "relative aspect-(--video-ratio) w-full rounded-lg bg-muted",
         className

@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts"
 
+import { AutoHeight } from "@/components/ui/auto-height"
 import { Button } from "@/components/ui/button"
 import {
   Carousel,
@@ -66,6 +67,7 @@ import {
 import { PromptInput } from "@/components/ui/prompt-input"
 import { Spinner } from "@/components/ui/spinner"
 
+import { art } from "../example-image"
 import Comments, { type Comment } from "../examples/comments"
 import Feedback from "../examples/feedback"
 import Rewrite from "../examples/rewrite"
@@ -84,6 +86,24 @@ const longFile = "Q3 Board Deck — FINAL (revised) v12 [approved by legal].pdf"
 const cameraFile = "IMG_20250914_183022_HDR_portrait_edited_edited.HEIC"
 const rtl =
   "مرحبا، هل يمكنك مراجعة الفاتورة رقم 1042؟ العميل نور الهدى عبد الرحمن يقول إنه دفعها في 3 أكتوبر 🙏"
+// English that quotes Arabic, so the line holds runs in both directions.
+const mixed = `Please send نور الهدى عبد الرحمن the PDF (فاتورة رقم 1042) before Friday, and copy ${longEmail}.`
+const emoji = "👩🏽‍💻👨‍👩‍👧‍👦🏳️‍🌈🇵🇱 🎉🎉🎉"
+// What one person attaches to a single message or prompt.
+const manyFiles = [
+  longFile,
+  cameraFile,
+  "invoice-1042.pdf",
+  "a.csv",
+  "Benachrichtigungseinstellungen-Exportdatei-2025.xlsx",
+  "نور الهدى - عقد الخدمة.docx",
+  "🦊 fox.png",
+  "Screenshot 2025-10-14 at 09.41.27 (2).png",
+  "northwind-industries-holdings-q3-2025-revenue-recognition-workpapers.xlsx",
+  "README",
+  ".env.example",
+  "王秀英的发票.pdf",
+]
 
 const wideTable = `| Invoice | Customer | Billing contact | Payment link | Due | Status | Amount (USD) | Notes |
 | --- | --- | --- | --- | --- | --- | ---: | --- |
@@ -128,7 +148,13 @@ function md(text: string, streaming = false) {
 // Message
 
 type Turn =
-  | { from: "user"; text: string; files?: string[]; author?: string }
+  | {
+      from: "user"
+      text: string
+      files?: string[]
+      author?: string
+      time?: string
+    }
   | {
       from: "assistant"
       text: string
@@ -146,20 +172,29 @@ const worstTurns: Turn[] = [
   {
     from: "user",
     author: "Aleksandra Wiśniewska-Kowalczyk",
+    time: "Edited 11 months ago",
     text: `Can you check why this link 404s for ${longEmail}? ${longUrl}`,
-    files: [longFile, cameraFile, "invoice-1042.pdf", "a.csv"],
+    files: manyFiles,
   },
   { from: "assistant", text: worstReply, branches: 12 },
-  { from: "user", text: rtl },
+  // No name on file, only an email.
+  { from: "user", author: longEmail, time: "3 years ago", text: rtl },
+  { from: "user", text: mixed },
   {
     from: "user",
     text: "Rechtsschutzversicherungsgesellschaften Benachrichtigungseinstellungen 👩🏽‍💻🎉🎉\n\nSecond paragraph after a blank line.",
   },
+  { from: "user", text: emoji },
   {
     from: "assistant",
     text: "Checking the invoice",
     status: "error",
     error: `Request failed: 413 Payload Too Large. ${cameraFile} is over the 20 MB limit for ${longEmail}.`,
+  },
+  {
+    from: "assistant",
+    text: `Reading ${cameraFile} and the 11 other files. The first, ${longFile}, starts with`,
+    status: "streaming",
   },
   { from: "assistant", text: "", status: "pending" },
 ]
@@ -190,8 +225,7 @@ function TurnView({ turn, last }: { turn: Turn; last?: boolean }) {
       <Message from="user">
         {turn.author ? (
           <MessageHeader>
-            <span>{turn.author}</span>
-            <time>3 years ago</time>
+            {turn.author} <time>{turn.time ?? "3 years ago"}</time>
           </MessageHeader>
         ) : null}
         {turn.files?.length ? (
@@ -327,17 +361,13 @@ function PromptFixture({ data }: { data: Dataset }) {
         ? []
         : data === "one"
           ? [file("a", 1)]
-          : [
-              file(longFile, 18_874_368),
-              file(cameraFile, 4_812_331),
+          : // Twelve files, or forty dropped from a folder.
+            Array.from({ length: data === "huge" ? 40 : 12 }, (_, index) =>
               file(
-                "Benachrichtigungseinstellungen-Exportdatei-2025.xlsx",
-                1_284
-              ),
-              file("نور الهدى - عقد الخدمة.docx", 92_100),
-              file("🦊 fox.png", 0),
-              file("a.csv", 1),
-            ]
+                manyFiles[index % manyFiles.length],
+                [18_874_368, 4_812_331, 1_284, 1, 0, 92_100][index % 6]
+              )
+            )
   )
   const value =
     data === "demo"
@@ -367,6 +397,33 @@ function PromptFixture({ data }: { data: Dataset }) {
 // ---------------------------------------------------------------------------
 // Markdown
 
+// A document rather than a chat reply: deep lists, numbers past 999,
+// pictures of every shape, and a heading with no spaces.
+const worstDocument = `${worstReply}
+
+# src/features/billing/invoices/components/__tests__/InvoiceReminderScheduler.integration.test.tsx
+
+${mixed} ${emoji}
+
+998. Reconcile the refunds that were counted twice
+999. Ask ${longEmail} to confirm
+1000. Close the quarter
+
+- Billing
+  - Invoices
+    - Overdue
+      - ${longUrl}
+
+![${art.alleyStrip.width}×${art.alleyStrip.height} alley](${art.alleyStrip.src})
+
+![${art.marshStrip.width}×${art.marshStrip.height} marsh](${art.marshStrip.src})
+
+![A photo that no longer exists](/lab/art/does-not-exist.jpg)
+
+---
+
+Last line.`
+
 function MarkdownFixture({ data }: { data: Dataset }) {
   const text =
     data === "demo"
@@ -377,7 +434,7 @@ function MarkdownFixture({ data }: { data: Dataset }) {
           ? "1"
           : data === "huge"
             ? Array.from({ length: 40 }, () => worstReply).join("\n\n")
-            : worstReply
+            : worstDocument
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       {md(text)}
@@ -400,7 +457,7 @@ function codeFor(data: Dataset) {
   if (data === "one") return "1"
   if (data === "huge")
     return Array.from(
-      { length: 2000 },
+      { length: 5000 },
       (_, index) => `${index % 7 === 0 ? longLine : `  line(${index + 1})`}`
     ).join("\n")
   return [
@@ -409,6 +466,8 @@ function codeFor(data: Dataset) {
     "\tconst indented = true // a tab",
     "",
     "const rtl = 'مرحبا' // and emoji 👩🏽‍💻",
+    "// A minified bundle, pasted whole",
+    `!function(e){${"var t=e.invoiceReminderSchedule||{};".repeat(100)}}(window)`,
   ].join("\n")
 }
 
@@ -429,7 +488,8 @@ function CodeBlockFixture({ data }: { data: Dataset }) {
       <CodeBlock code={code} language="ts">
         <CodeBlockContentWithHeader lineNumbers wrap />
       </CodeBlock>
-      <CodeBlock code={code} />
+      {/* Capped, as a chat reply would show it: the code scrolls inside. */}
+      <CodeBlock code={code} className="max-h-96" />
     </div>
   )
 }
@@ -479,7 +539,30 @@ const worstRows = [
     refunds: 0,
   },
   { segment: "王秀英", revenue: 1_000_000, refunds: -3 },
+  // A month the API has no figures for.
+  { segment: "Partner referrals", revenue: null, refunds: null },
 ]
+
+// Seven plans stacked in one bar, two more than there are chart colors.
+const plans = [
+  "starter",
+  "growth",
+  "scale",
+  "enterprise",
+  "addons",
+  "services",
+  "marketplace",
+] as const
+
+const plansConfig = {
+  starter: { label: "Starter" },
+  growth: { label: "Growth" },
+  scale: { label: "Scale" },
+  enterprise: { label: "Enterprise" },
+  addons: { label: "Add-ons" },
+  services: { label: "Professional services" },
+  marketplace: { label: "Marketplace apps and integrations" },
+} satisfies ChartConfig
 
 function rowsFor(data: Dataset) {
   if (data === "demo") return demoRows
@@ -537,6 +620,39 @@ function ChartFixture({ data }: { data: Dataset }) {
           />
         </LineChart>
       </ChartContainer>
+      {data === "demo" ? null : (
+        <ChartContainer
+          config={plansConfig}
+          aria-label="Revenue by plan"
+          className="h-72"
+        >
+          <BarChart
+            data={rows.map((row, index) => ({
+              segment: row.segment,
+              ...Object.fromEntries(
+                plans.map((plan, step) => [
+                  plan,
+                  ((index + 3) * (step + 5) * 7_919) % 90_000,
+                ])
+              ),
+            }))}
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis dataKey="segment" tickLine={false} axisLine={false} />
+            <YAxis tickLine={false} axisLine={false} width="auto" />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <ChartLegend content={<ChartLegendContent />} />
+            {plans.map((plan) => (
+              <Bar
+                key={plan}
+                dataKey={plan}
+                stackId="plans"
+                fill={`var(--color-${plan})`}
+              />
+            ))}
+          </BarChart>
+        </ChartContainer>
+      )}
     </div>
   )
 }
@@ -551,6 +667,19 @@ const captions = [
   "J",
   cameraFile,
   "نور الهدى عبد الرحمن",
+  "The whole team on the last night of the offsite in Lisbon, after the ferry ran two hours late and the restaurant gave our table away. From left: Ines, Theo, Hollis, Aleksandra and Jo.",
+]
+
+// Photos of every shape: wide, portrait, a 20:1 strip, a 1:20 strip, one
+// that 404s, and a slide with no photo at all.
+const photos: ({ src: string; width: number; height: number } | null)[] = [
+  art.dusk,
+  art.thistle,
+  art.marshStrip,
+  art.alleyStrip,
+  { src: "/lab/art/does-not-exist.jpg", width: 1600, height: 900 },
+  art.hudson,
+  null,
 ]
 
 function CarouselFixture({ data }: { data: Dataset }) {
@@ -563,7 +692,7 @@ function CarouselFixture({ data }: { data: Dataset }) {
           ? 1
           : data === "huge"
             ? 60
-            : 24
+            : 30
   const slides = Array.from({ length: count }, (_, index) =>
     data === "demo"
       ? ["Dunes", "Forest", "Glacier", "Canyon", "Meadow", "Harbor"][index]
@@ -575,16 +704,42 @@ function CarouselFixture({ data }: { data: Dataset }) {
       <Carousel aria-label="Photos">
         <CarouselViewport>
           <CarouselContent>
-            {slides.map((name, index) => (
-              <CarouselItem key={index}>
-                <div className="flex h-40 flex-col justify-end rounded-lg border bg-muted p-4">
-                  <span className="text-xs text-muted-foreground tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-lg">{name}</span>
-                </div>
-              </CarouselItem>
-            ))}
+            {slides.map((name, index) => {
+              const photo = photos[index % photos.length]
+              return (
+                <CarouselItem key={index}>
+                  {data === "demo" ? (
+                    <div className="flex h-40 flex-col justify-end rounded-lg border bg-muted p-4">
+                      <span className="text-xs text-muted-foreground tabular-nums">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-lg">{name}</span>
+                    </div>
+                  ) : (
+                    <figure className="flex flex-col gap-2">
+                      <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
+                        {photo ? (
+                          // eslint-disable-next-line @next/next/no-img-element -- includes a URL that 404s
+                          <img
+                            src={photo.src}
+                            alt=""
+                            width={photo.width}
+                            height={photo.height}
+                            className="size-full object-cover"
+                          />
+                        ) : null}
+                      </div>
+                      <figcaption dir="auto" className="text-sm">
+                        <span className="text-muted-foreground tabular-nums">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>{" "}
+                        {name}
+                      </figcaption>
+                    </figure>
+                  )}
+                </CarouselItem>
+              )
+            })}
           </CarouselContent>
         </CarouselViewport>
         <div className="flex items-center justify-between gap-4">
@@ -618,17 +773,41 @@ function svg(width: number, height: number) {
 
 const handles = ["nw", "n", "ne", "e", "se", "s", "sw", "w"] as const
 
-function Cropper({ src, label }: { src: string; label: string }) {
+function Cropper({
+  src,
+  label,
+  frame,
+}: {
+  src: string
+  label: string
+  /** An avatar editor: a round frame over an image that pans and zooms. */
+  frame?: boolean
+}) {
   return (
-    <ImageCropper aria-label={label} src={src} minWidth={64} minHeight={64}>
+    <ImageCropper
+      aria-label={label}
+      src={src}
+      minWidth={64}
+      minHeight={64}
+      {...(frame
+        ? ({
+            mode: "frame",
+            aspectRatio: 1,
+            shape: "circle",
+            maxZoom: 4,
+          } as const)
+        : null)}
+    >
       <ImageCropperViewport>
         <ImageCropperImage alt={label} />
         <ImageCropperSelection>
           <ImageCropperGrid />
         </ImageCropperSelection>
-        {handles.map((position) => (
-          <ImageCropperHandle key={position} position={position} />
-        ))}
+        {frame
+          ? null
+          : handles.map((position) => (
+              <ImageCropperHandle key={position} position={position} />
+            ))}
       </ImageCropperViewport>
       <div className="flex items-center gap-2">
         <ImageCropperZoom />
@@ -654,6 +833,12 @@ function ImageCropperFixture({ data }: { data: Dataset }) {
       <Cropper src={svg(4000, 200)} label="Panorama 4000×200" />
       <Cropper src={svg(200, 4000)} label="Tall 200×4000" />
       <Cropper src={svg(1, 1)} label="One pixel" />
+      <Cropper src={art.marshStrip.src} label="Avatar from a panorama" frame />
+      <Cropper
+        src={art.alleyStrip.src}
+        label="Avatar from a tall strip"
+        frame
+      />
     </div>
   )
 }
@@ -682,6 +867,181 @@ function SpinnerFixture({ data }: { data: Dataset }) {
           ? "Thinking…"
           : "Searching 1,284 invoices across 12 workspaces for Aleksandra Wiśniewska-Kowalczyk…"}
       </MessagePending>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Copy button
+
+function CopyButtonFixture({ data }: { data: Dataset }) {
+  const demo = data === "demo"
+  const value =
+    data === "demo"
+      ? "https://ui.bridger.to"
+      : data === "empty"
+        ? ""
+        : data === "one"
+          ? "1"
+          : data === "huge"
+            ? codeFor("huge")
+            : longUrl
+  // A translation that came back empty leaves a text button with no text.
+  const label =
+    data === "demo"
+      ? "Copy link"
+      : data === "empty"
+        ? ""
+        : data === "one"
+          ? "C"
+          : "Copier le lien de paiement d’Aleksandra Wiśniewska-Kowalczyk"
+
+  return (
+    <div className="flex w-full max-w-xs flex-col items-start gap-4">
+      <div className="flex w-full flex-wrap items-center justify-between gap-3">
+        <code className="min-w-0 font-mono text-xs wrap-anywhere text-muted-foreground">
+          {demo ? "ui.bridger.to" : value.slice(0, 160)}
+        </code>
+        <CopyButton
+          value={value}
+          variant="outline"
+          showStatus
+          size="sm"
+          copiedLabel={demo ? undefined : "Lien copié dans le presse-papiers"}
+          failedLabel={
+            demo
+              ? undefined
+              : "Impossible de copier : le navigateur a refusé l’accès au presse-papiers"
+          }
+        >
+          {label}
+        </CopyButton>
+      </div>
+      <CopyButton value={value} variant="outline">
+        {demo
+          ? "Copy key"
+          : data === "empty"
+            ? ""
+            : "نسخ رابط الدفع للفاتورة 1042"}
+      </CopyButton>
+      <CopyButton
+        value={value}
+        size="icon-xs"
+        label={
+          demo
+            ? "Copy"
+            : "Copy the payment link for invoice 1042 to the clipboard"
+        }
+      />
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Auto height
+
+const demoPlaces = ["Salt flats", "Dolomites", "Oceanside"]
+
+const worstPlaces = [
+  `Shared by ${longEmail}`,
+  "Rechtsschutzversicherungsgesellschaften",
+  rtl,
+  longUrl,
+  "J",
+  `${emoji} ${mixed}`,
+]
+
+function AutoHeightFixture({ data }: { data: Dataset }) {
+  const rows =
+    data === "demo"
+      ? demoPlaces
+      : Array.from(
+          // Sixty rows run past the window; a thousand, far past it.
+          { length: data === "huge" ? 1000 : 60 },
+          (_, index) => worstPlaces[index % worstPlaces.length]
+        )
+  const story = data === "demo" ? demoReply : pasted
+  const [count, setCount] = React.useState(
+    data === "demo" ? 2 : data === "empty" ? 0 : data === "one" ? 1 : 6
+  )
+  const [shown, setShown] = React.useState(data === "demo" ? story.length : 0)
+  const timers = React.useRef<number[]>([])
+
+  React.useEffect(() => {
+    const pending = timers.current
+    return () => pending.forEach((timer) => clearTimeout(timer))
+  }, [])
+
+  function later(index: number, step: number, run: () => void) {
+    timers.current.push(window.setTimeout(run, index * step))
+  }
+
+  // A filter typed fast: the list changes length nine times in a third of a second.
+  function burst() {
+    const half = Math.ceil(rows.length / 2)
+    ;[rows.length, 3, rows.length, 0, half, 1, rows.length, 0, 2].forEach(
+      (next, index) => later(index, 40, () => setCount(next))
+    )
+  }
+
+  // A reply that streams in twelve characters at a time.
+  function stream() {
+    setShown(0)
+    for (let index = 1; index <= Math.ceil(story.length / 12); index++) {
+      later(index, 20, () => setShown(index * 12))
+    }
+  }
+
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-4">
+      <div className="flex flex-wrap gap-2">
+        <Button size="sm" variant="outline" onClick={() => setCount(0)}>
+          Clear
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setCount((n) => Math.max(0, n - 1))}
+        >
+          Remove row
+        </Button>
+        <Button
+          size="sm"
+          onClick={() => setCount((n) => Math.min(rows.length, n + 1))}
+        >
+          Add row
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setCount(rows.length)}
+        >
+          Show all {rows.length.toLocaleString("en-US")}
+        </Button>
+        <Button size="sm" variant="outline" onClick={burst}>
+          Burst
+        </Button>
+        <Button size="sm" variant="outline" onClick={stream}>
+          Stream
+        </Button>
+      </div>
+      <AutoHeight data-stress-part="rows">
+        <ul className="divide-y text-sm">
+          {rows.slice(0, count).map((name, index) => (
+            <li key={index} dir="auto" className="py-3 wrap-break-word">
+              {name}
+            </li>
+          ))}
+        </ul>
+      </AutoHeight>
+      <p className="border-t pt-3 text-sm tabular-nums">
+        {count.toLocaleString("en-US")} {count === 1 ? "row" : "rows"}
+      </p>
+      <AutoHeight data-stress-part="text">
+        <p className="text-sm wrap-break-word whitespace-pre-wrap">
+          {story.slice(0, shown)}
+        </p>
+      </AutoHeight>
     </div>
   )
 }
@@ -810,6 +1170,8 @@ export const fixtures: StressFixture[] = [
     Render: ImageCropperFixture,
   },
   { name: "spinner", title: "Spinner", Render: SpinnerFixture },
+  { name: "copy-button", title: "Copy button", Render: CopyButtonFixture },
+  { name: "auto-height", title: "Auto height", Render: AutoHeightFixture },
   {
     name: "example-comments",
     title: "Example: comments",

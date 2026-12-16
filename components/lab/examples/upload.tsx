@@ -93,7 +93,8 @@ export default function UploadFiles({
                 <li key={upload.id} className="flex items-center gap-3">
                   <Progress value={upload.done} className="min-w-0 flex-1">
                     <ProgressLabel className="min-w-0 flex-1">
-                      <span className="block truncate" title={upload.name}>
+                      {/* Wraps, so two names that differ near the end stay apart. */}
+                      <span className="block wrap-anywhere" dir="auto">
                         {upload.name}
                       </span>
                     </ProgressLabel>

@@ -110,7 +110,7 @@ export default function PaginationDemo() {
         <Pattern
           title="Default content"
           layout="stack"
-          note="PaginationContent adds Previous, numbered links, gaps and Next. Pass children to choose the order."
+          note="PaginationContent adds Previous, numbered links, gaps and Next. Below sm it leaves out the pages beside the current one, so the row fits a phone. Pass children to choose the order."
         >
           <Case label="<PaginationContent /> · getHref · defaultPage={5}">
             <Pagination

@@ -35,7 +35,12 @@ function Tree<Mode extends TreeMode = "single">({
       items={items}
       paths={paths}
       checkable={checkable}
-      className={cn("flex w-full min-w-0 flex-col gap-px text-sm", className)}
+      className={cn(
+        // With no branch anywhere, leaves drop the gutter that lines them up
+        // under a branch's chevron.
+        "flex w-full min-w-0 flex-col gap-px text-sm [&:not(:has([data-slot=tree-label][data-branch]))_[data-slot=tree-label]]:ps-2",
+        className
+      )}
       {...props}
     >
       {children ??
@@ -159,6 +164,19 @@ function TreeGroup({
   )
 }
 
+/**
+ * Splits a file name before its extension, so a name cut short still shows
+ * what kind of file it is. Dotfiles, names without an extension and tails
+ * that hold a space or run past five letters stay whole.
+ */
+function splitExtension(label: string) {
+  const dot = label.lastIndexOf(".")
+  if (dot < 1 || label.length - dot > 6 || /\s/.test(label.slice(dot))) {
+    return [label, ""]
+  }
+  return [label.slice(0, dot), label.slice(dot)]
+}
+
 /** Renders data items as styled rows. `Tree` uses it when it has no children. */
 function TreeItems({
   items,
@@ -169,22 +187,37 @@ function TreeItems({
 }) {
   return (
     <>
-      {items.map((item) => (
-        <TreeItem key={item.value} value={item.value} disabled={item.disabled}>
-          <TreeItemLabel
-            render={item.href ? <a href={item.href} /> : undefined}
+      {items.map((item) => {
+        const [stem, extension] = splitExtension(item.label)
+        return (
+          <TreeItem
+            key={item.value}
+            value={item.value}
+            label={item.label}
+            disabled={item.disabled}
           >
-            {item.children ? <TreeItemIndicator /> : null}
-            {checkable ? <TreeItemCheckbox /> : null}
-            <span title={item.label}>{item.label}</span>
-          </TreeItemLabel>
-          {item.children ? (
-            <TreeGroup>
-              <TreeItems items={item.children} checkable={checkable} />
-            </TreeGroup>
-          ) : null}
-        </TreeItem>
-      ))}
+            <TreeItemLabel
+              render={item.href ? <a href={item.href} /> : undefined}
+            >
+              {item.children ? <TreeItemIndicator /> : null}
+              {checkable ? <TreeItemCheckbox /> : null}
+              {/* The name keeps its own direction, so a Latin file name on
+                a right-to-left page still loses its end, not its start. */}
+              <span title={item.label} dir="auto" className="flex">
+                <span className="truncate">{stem}</span>
+                {extension ? (
+                  <span className="shrink-0">{extension}</span>
+                ) : null}
+              </span>
+            </TreeItemLabel>
+            {item.children ? (
+              <TreeGroup>
+                <TreeItems items={item.children} checkable={checkable} />
+              </TreeGroup>
+            ) : null}
+          </TreeItem>
+        )
+      })}
     </>
   )
 }

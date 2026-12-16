@@ -47,13 +47,14 @@ function Badge({
       className: cn(badgeVariants({ variant }), className),
       ...props,
       // Text goes in a span, so a label too long for the space ends in an
-      // ellipsis instead of being cut off.
+      // ellipsis instead of being cut off. `dir="auto"` keeps the start of
+      // a Latin label visible on a right-to-left page, and the reverse.
       children:
         typeof children === "function"
           ? children
           : React.Children.map(children, (child) =>
               typeof child === "string" || typeof child === "number" ? (
-                <span>{child}</span>
+                <span dir="auto">{child}</span>
               ) : (
                 child
               )

@@ -74,7 +74,7 @@ export default function Invoices({
               <TableRow>
                 <TableHead>Date</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
+                <TableHead className="text-end">Amount</TableHead>
                 <TableHead>
                   <span className="sr-only">Download</span>
                 </TableHead>
@@ -87,10 +87,14 @@ export default function Invoices({
                   <TableCell>
                     <Badge variant={invoice.variant}>{invoice.status}</Badge>
                   </TableCell>
-                  <TableCell className="text-right">
-                    <span className="tabular-nums">{invoice.amount}</span>
+                  <TableCell className="text-end">
+                    {/* Keeps a refund's minus before the amount on a
+                      right-to-left page. */}
+                    <span dir="auto" className="tabular-nums">
+                      {invoice.amount}
+                    </span>
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-end">
                     <Button
                       variant="ghost"
                       size="icon-xs"

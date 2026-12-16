@@ -79,7 +79,7 @@ function TokenInputEditor({
   return (
     <TokenInputEditorPrimitive
       className={cn(
-        "relative block max-h-40 min-h-9 w-full min-w-0 overflow-y-auto rounded-lg border border-input bg-transparent px-3 py-1.5 text-base/6 break-words whitespace-pre-wrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/60 data-empty:before:pointer-events-none data-empty:before:absolute data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] data-readonly:bg-muted/50 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-fine:text-sm/6 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_[data-token-index]>span:first-child]:mx-px [&_[data-token-index]>span:first-child]:inline-flex [&_[data-token-index]>span:first-child]:h-5.5 [&_[data-token-index]>span:first-child]:max-w-60 [&_[data-token-index]>span:first-child]:items-center [&_[data-token-index]>span:first-child]:truncate [&_[data-token-index]>span:first-child]:rounded-4xl [&_[data-token-index]>span:first-child]:border [&_[data-token-index]>span:first-child]:border-transparent [&_[data-token-index]>span:first-child]:bg-secondary [&_[data-token-index]>span:first-child]:ps-2 [&_[data-token-index]>span:first-child]:pe-5.5 [&_[data-token-index]>span:first-child]:align-middle [&_[data-token-index]>span:first-child]:text-xs [&_[data-token-index]>span:first-child]:text-secondary-foreground data-readonly:[&_[data-token-index]>span:first-child]:pe-2 data-token-icons:[&_[data-token-index]>span:first-child]:ps-6 pointer-coarse:[&_[data-token-index]>span:first-child]:pe-7.5 data-disabled:[&_[data-token-index]>span:first-child]:pe-2",
+        "relative block max-h-40 min-h-9 w-full min-w-0 overflow-y-auto rounded-lg border border-input bg-transparent px-3 py-1.5 text-base/6 break-words whitespace-pre-wrap transition-colors outline-none [unicode-bidi:plaintext] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:border-destructive aria-invalid:focus-visible:ring-destructive/60 data-empty:before:pointer-events-none data-empty:before:absolute data-empty:before:text-muted-foreground data-empty:before:content-[attr(aria-placeholder)] data-readonly:bg-muted/50 dark:bg-input/30 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:focus-visible:ring-destructive/70 dark:data-readonly:bg-muted/50 pointer-fine:text-sm/6 data-disabled:cursor-not-allowed data-disabled:bg-input/50 data-disabled:opacity-50 dark:data-disabled:bg-input/80 [&_[data-token-index]>span:first-child]:mx-px [&_[data-token-index]>span:first-child]:inline-flex [&_[data-token-index]>span:first-child]:h-5.5 [&_[data-token-index]>span:first-child]:max-w-[min(--spacing(60),calc(100%-2px))] [&_[data-token-index]>span:first-child]:items-center [&_[data-token-index]>span:first-child]:truncate [&_[data-token-index]>span:first-child]:rounded-4xl [&_[data-token-index]>span:first-child]:border [&_[data-token-index]>span:first-child]:border-transparent [&_[data-token-index]>span:first-child]:bg-secondary [&_[data-token-index]>span:first-child]:ps-2 [&_[data-token-index]>span:first-child]:pe-5.5 [&_[data-token-index]>span:first-child]:align-middle [&_[data-token-index]>span:first-child]:text-xs [&_[data-token-index]>span:first-child]:text-secondary-foreground data-readonly:[&_[data-token-index]>span:first-child]:pe-2 data-token-icons:[&_[data-token-index]>span:first-child]:ps-6 pointer-coarse:[&_[data-token-index]>span:first-child]:pe-7.5 data-disabled:[&_[data-token-index]>span:first-child]:pe-2",
         className
       )}
       {...mergeProps({ ref: moveTokenInputEditor }, props)}
@@ -90,7 +90,9 @@ function TokenInputEditor({
 /**
  * A token's chip, inside `renderToken`. Takes a Badge's `variant`. It shows
  * `data-selected` while selected, `data-pending` while it loads and
- * `data-unresolved` while it needs someone to choose.
+ * `data-unresolved` while it needs someone to choose. Its label span reads in
+ * the direction of its own text, so a long name in the other direction still
+ * shows its start.
  */
 function TokenInputToken({
   className,
@@ -103,7 +105,7 @@ function TokenInputToken({
       data-variant={variant}
       className={cn(
         badgeVariants({ variant }),
-        "mx-px inline-flex h-5.5 max-w-60 cursor-default align-middle select-none has-[[data-slot=token-input-token-remove]:not([data-readonly],[data-disabled])]:pe-0.5 data-pending:cursor-progress data-pending:bg-muted data-pending:text-muted-foreground data-unresolved:bg-warning/10 data-unresolved:text-warning data-[selected]:ring-2 data-[selected]:ring-ring/50 dark:data-unresolved:bg-warning/20 forced-colors:data-[selected]:outline-2 forced-colors:data-[selected]:outline-[Highlight] forced-colors:data-[selected]:outline-solid",
+        "mx-px inline-flex h-5.5 max-w-[min(--spacing(60),calc(100%-2px))] cursor-default align-middle select-none has-[[data-slot=token-input-token-remove]:not([data-readonly],[data-disabled])]:pe-0.5 data-pending:cursor-progress data-pending:bg-muted data-pending:text-muted-foreground data-unresolved:bg-warning/10 data-unresolved:text-warning data-[selected]:ring-2 data-[selected]:ring-ring/50 dark:data-unresolved:bg-warning/20 forced-colors:data-[selected]:outline-2 forced-colors:data-[selected]:outline-[Highlight] forced-colors:data-[selected]:outline-solid [&>span]:[unicode-bidi:plaintext]",
         className
       )}
       {...props}
@@ -247,7 +249,8 @@ function TokenInputMenuItem<T = string>({
   return (
     <TriggerMenuItemPrimitive<T>
       className={cn(
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        // The label reads in the direction of its own text.
+        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none [unicode-bidi:plaintext] data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}

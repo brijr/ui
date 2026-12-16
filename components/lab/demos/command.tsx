@@ -233,6 +233,37 @@ export default function CommandDemo() {
               </CommandList>
             </Command>
           </Case>
+          <Case label="long labels" className="w-full max-w-xs">
+            <Command variant="outline">
+              <CommandInput
+                aria-label="Search sharing commands"
+                placeholder="Search sharing"
+              />
+              <CommandEmpty>No results found.</CommandEmpty>
+              <CommandList>
+                <CommandItem value="invite">
+                  <CommandItemIcon>
+                    <UsersIcon />
+                  </CommandItemIcon>
+                  <CommandItemText>
+                    Invite bartholomew.fitzgerald@northwind.example.com to
+                    Customer Success
+                  </CommandItemText>
+                  {/* Shown only, so the page's own shortcuts stay free. */}
+                  <CommandShortcut shortcut="mod+shift+i" />
+                </CommandItem>
+                <CommandItem value="transfer">
+                  <CommandItemIcon>
+                    <UserIcon />
+                  </CommandItemIcon>
+                  <CommandItemText>
+                    Transfer ownership of Northwind Industries Holdings to
+                    Hollis Grant
+                  </CommandItemText>
+                </CommandItem>
+              </CommandList>
+            </Command>
+          </Case>
           <Case label="empty" className="w-full max-w-md">
             <Command variant="outline" query={query} onQueryChange={setQuery}>
               <CommandInput aria-label="Search with no results" />

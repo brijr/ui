@@ -119,7 +119,9 @@ function ColorPickerAreaThumb({
 }) {
   return (
     <ColorPickerAreaThumbPrimitive
-      className={cn(thumbClassName, "size-4.5", className)}
+      // Placed from the inline start, which is the right edge in right-to-left,
+      // so it centers by moving right there.
+      className={cn(thumbClassName, "size-4.5 rtl:translate-x-1/2", className)}
       {...props}
     />
   )
@@ -163,7 +165,7 @@ function ColorPickerSliderThumb({
     <ColorPickerSliderThumbPrimitive
       className={cn(
         thumbClassName,
-        "data-[orientation=horizontal]:top-1/2 data-[orientation=vertical]:left-1/2",
+        "data-[orientation=horizontal]:top-1/2 data-[orientation=vertical]:left-1/2 rtl:data-[orientation=horizontal]:translate-x-1/2",
         className
       )}
       {...props}
@@ -206,7 +208,13 @@ function ColorPickerInput({
     <ColorPickerInputPrimitive
       autoComplete="off"
       spellCheck={false}
-      className={cn(inputClassName, "tabular-nums", className)}
+      // A color reads left to right, so in a right-to-left form a long one
+      // keeps its start, like `oklch(`, in view.
+      className={cn(
+        inputClassName,
+        "tabular-nums [unicode-bidi:plaintext]",
+        className
+      )}
       {...props}
     />
   )
@@ -223,7 +231,13 @@ function ColorPickerChannelInput({
 }) {
   return (
     <ColorPickerChannelInputPrimitive
-      className={cn(inputClassName, "px-2 tabular-nums", className)}
+      // No spin buttons: they take 15px of a narrow cell, enough to hide a
+      // value like 0.148. The arrow keys still step it.
+      className={cn(
+        inputClassName,
+        "[appearance:textfield] px-2 tabular-nums [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+        className
+      )}
       {...props}
     />
   )

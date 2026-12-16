@@ -140,7 +140,7 @@ function CommandList({
   return (
     <CommandListPrimitive
       className={cn(
-        "max-h-80 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain p-1 outline-none",
+        "max-h-80 min-h-0 scroll-py-1 overflow-x-hidden overflow-y-auto overscroll-contain p-1 wrap-anywhere outline-none",
         className
       )}
       {...props}
@@ -208,7 +208,8 @@ function CommandItem({
   return (
     <CommandItemPrimitive
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-pending:cursor-progress data-pending:opacity-70 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        // A label that wraps keeps its icon and shortcut beside its first line.
+        "relative flex cursor-default items-start gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-pending:cursor-progress data-pending:opacity-70 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&>svg]:mt-[calc((1lh-1rem)/2)]",
         className
       )}
       {...props}
@@ -216,7 +217,11 @@ function CommandItem({
   )
 }
 
-/** The item's label, with what the search matched marked. */
+/**
+ * The item's label, with what the search matched marked. A long label wraps,
+ * so the match and commands that differ at the end stay in view; a
+ * virtualized list with a fixed row height can pass `truncate`.
+ */
 function CommandItemText({
   className,
   ...props
@@ -226,7 +231,7 @@ function CommandItemText({
   return (
     <CommandItemTextPrimitive
       className={cn(
-        "min-w-0 truncate [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
         className
       )}
       {...props}
@@ -242,7 +247,10 @@ function CommandShortcut({
 }) {
   return (
     <CommandShortcutPrimitive
-      className={cn("ms-auto text-xs text-muted-foreground", className)}
+      className={cn(
+        "ms-auto text-xs/5 whitespace-nowrap text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

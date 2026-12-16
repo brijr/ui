@@ -44,7 +44,7 @@ function FieldLegend({
     <FieldLegendPrimitive
       className={cn(
         // A legend is not a flex item, so the set's gap never reaches it.
-        "mb-2 text-sm data-disabled:opacity-50",
+        "mb-2 text-sm wrap-anywhere data-disabled:opacity-50",
         className
       )}
       {...props}

@@ -1,4 +1,7 @@
+"use client"
+
 import * as React from "react"
+import { mergeProps } from "@ui-sdk/react/primitive"
 import {
   SegmentedControl as SegmentedControlPrimitive,
   SegmentedControlIndicator as SegmentedControlIndicatorPrimitive,
@@ -6,6 +9,33 @@ import {
   createSegmentedControlController,
 } from "@ui-sdk/react/segmented-control"
 import { cn } from "cn"
+
+const revealed = new WeakSet<HTMLElement>()
+
+function scrollToCheckedItem(root: HTMLElement) {
+  const item = root.querySelector('[role="radio"][aria-checked="true"]')
+  if (!item || root.scrollWidth <= root.clientWidth) return
+  const edge = root.getBoundingClientRect()
+  const box = item.getBoundingClientRect()
+  if (box.left < edge.left) root.scrollLeft -= edge.left - box.left
+  else if (box.right > edge.right) root.scrollLeft += box.right - edge.right
+}
+
+/**
+ * A row that scrolls shows its checked item when it first lays out, so a
+ * value past the edge isn't hidden. It checks again once web fonts have loaded
+ * and resized the items, unless someone has scrolled the row.
+ */
+function revealCheckedItem(root: HTMLElement | null) {
+  if (!root || !root.clientWidth || revealed.has(root)) return
+  revealed.add(root)
+  scrollToCheckedItem(root)
+  const left = root.scrollLeft
+  if (!("fonts" in document)) return
+  document.fonts.ready.then(() => {
+    if (root.isConnected && root.scrollLeft === left) scrollToCheckedItem(root)
+  })
+}
 
 function SegmentedControl<T extends string = string>({
   className,
@@ -32,7 +62,7 @@ function SegmentedControl<T extends string = string>({
         "group/segmented-control relative isolate inline-flex h-9 w-fit max-w-full items-center rounded-lg bg-muted p-0.5 text-muted-foreground aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-[orientation=horizontal]:[scrollbar-width:none] data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain data-[orientation=vertical]:h-auto data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[orientation=horizontal]:data-[size=sm]:h-8 dark:aria-invalid:ring-destructive/40 pointer-coarse:data-[orientation=horizontal]:h-11 pointer-coarse:data-[orientation=horizontal]:data-[size=sm]:h-11",
         className
       )}
-      {...props}
+      {...mergeProps({ ref: revealCheckedItem }, props)}
     >
       {indicator}
       {children}

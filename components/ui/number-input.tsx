@@ -83,7 +83,10 @@ function NumberInputControl({
     <NumberInputControlPrimitive
       className={cn(
         inputGroupControlClassName,
-        "px-1 text-center tabular-nums first:ps-2.25 first:text-start last:pe-2.25",
+        // Centered, it takes its own direction, so a minus sign or currency
+        // stays on its side of the number in a right-to-left page. At the
+        // start it keeps the page's, so the number stays at the start.
+        "px-1 text-center tabular-nums not-first:[unicode-bidi:plaintext] first:ps-2.25 first:text-start last:pe-2.25",
         className
       )}
       {...props}
