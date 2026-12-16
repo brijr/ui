@@ -15,9 +15,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-  /* The lead starts 12px below the action row, so it never runs into the
-     outlined install button. */
-  padding-block: 1.25rem 0.75rem;
+  /* The lead sits close under the title but 4px clear of the action row,
+     so it never touches the outlined install button. */
+  padding-block: 1.25rem 0.25rem;
   background: var(--background);
 }
 
@@ -83,7 +83,7 @@
   }
 
   .header {
-    padding-block: 2rem 0.75rem;
+    padding-block: 2rem 0.25rem;
   }
 
   .section + .section {
@@ -112,6 +112,12 @@
     z-index: 5;
   }
 
+  /* A wall of tiles has no actions to keep in reach, and its white tiles
+     would show the header's fill as a band as they pass under it. */
+  .wide .header {
+    position: static;
+  }
+
   /* Clear the sticky header by the same margin as before it grew. */
   .section {
     scroll-margin-top: calc(3.5rem + env(safe-area-inset-top));
@@ -131,7 +137,7 @@
   }
 
   /* The first link sits level with the first section's heading row: the
-     header's 2rem and 0.75rem padding around its 2rem action row, a one-line
+     header's 2rem and 0.25rem padding around its 2rem action row, a one-line
      lead (1.5rem) and the section's 2rem top padding. A lead that wraps
      starts its heading a line lower. */
   .contents {
@@ -140,32 +146,8 @@
     top: 0;
     align-self: start;
     max-height: 100svh;
-    padding-block: 8.25rem 2rem;
+    padding-block: 7.75rem 2rem;
     overflow: hidden auto;
-  }
-}
-
-/* Below that width the install button shows one word and keeps its full
-   name for assistive technology. */
-.shortLabel {
-  display: none;
-}
-
-@media (width < 85rem) {
-  .fullLabel {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  .shortLabel {
-    display: inline;
   }
 }
 

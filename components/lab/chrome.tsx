@@ -4,6 +4,7 @@ import { ChevronRightIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+import { ComponentTiles } from "./component-tiles"
 import { EarlyPress } from "./early-press"
 import { labExamples, labGroups, type LabEntry } from "./entries"
 import { LabNav } from "./nav"
@@ -213,7 +214,7 @@ export function LabIndex() {
       id="components"
       title="Components"
       action={`All ${directory.length} components`}
-      preview={<Directory items={highlights} />}
+      preview={<ComponentTiles items={highlights} />}
     >
       <Directory
         items={directory
