@@ -1,8 +1,13 @@
-/* Only the selected leaf opens. Arrow keys move through the same radio group. */
+/* Only the selected leaf opens. It resizes in place, so it takes the move
+   curve. Arrow keys move through the same radio group, and a key press
+   switches leaves at once: keyboard motion repeats too often to animate. */
 @media (prefers-reduced-motion: no-preference) {
   .leaf {
     transition-property: flex-grow;
     transition-duration: var(--duration-layout);
-    transition-timing-function: var(--easing-enter);
+    transition-timing-function: var(--easing-move);
+  }
+  :has(> .leaf :focus-visible) > .leaf {
+    transition-duration: 0s;
   }
 }

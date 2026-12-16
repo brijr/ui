@@ -191,7 +191,8 @@ function VideoControl({
         if (!event.defaultPrevented) toggle()
       }}
       className={cn(
-        "absolute end-3 bottom-3 inline-flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-background motion-safe:active:scale-97 pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5",
+        // Like Button, it presses at once and eases back on release.
+        "absolute end-3 bottom-3 inline-flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-background motion-safe:active:scale-97 motion-safe:active:transition-[background-color] pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5",
         className
       )}
       {...props}
@@ -201,7 +202,7 @@ function VideoControl({
           <Icon
             key={name}
             data-shown={name === shown || undefined}
-            className="col-start-1 row-start-1 size-3.5 fill-current opacity-0 transition-[opacity,scale] duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 motion-safe:not-data-shown:scale-50"
+            className="col-start-1 row-start-1 size-3.5 fill-current opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 motion-safe:blur-[3px] motion-safe:transition-[opacity,scale,filter] motion-safe:not-data-shown:scale-30 motion-safe:data-shown:blur-none"
           />
         ))}
       </span>
@@ -294,7 +295,7 @@ function YouTubeEmbed({
             decoding="async"
             className="absolute inset-0 size-full rounded-[inherit] object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
           />
-          <span className="relative flex size-12 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) group-hover/play:bg-background group-active/play:bg-background motion-safe:group-active/play:scale-97">
+          <span className="relative flex size-12 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) group-hover/play:bg-background group-active/play:bg-background motion-safe:group-active/play:scale-97 motion-safe:group-active/play:transition-[background-color]">
             <PlayIcon aria-hidden="true" className="size-5 fill-current" />
           </span>
         </ButtonPrimitive>

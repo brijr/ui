@@ -156,7 +156,7 @@ function TreeGroup({
   return (
     <TreeGroupPrimitive
       className={cn(
-        "flex h-(--tree-group-height) flex-col gap-px overflow-hidden pt-px transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move)",
+        "flex h-(--tree-group-height) flex-col gap-px overflow-hidden pt-px transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-enter)",
         className
       )}
       {...props}

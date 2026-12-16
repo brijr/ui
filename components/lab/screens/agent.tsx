@@ -161,7 +161,7 @@ export default function Agent() {
                               <ChevronDownIcon
                                 aria-hidden
                                 data-icon="inline-end"
-                                className="text-muted-foreground motion-safe:transition-transform motion-safe:group-aria-expanded/button:rotate-180"
+                                className="text-muted-foreground motion-safe:transition-transform motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) motion-safe:group-aria-expanded/button:rotate-180"
                               />
                             </CollapsibleTrigger>
                           </div>

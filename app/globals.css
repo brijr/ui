@@ -185,7 +185,7 @@
     --duration-loop: 1500ms;
     --easing-state: cubic-bezier(0.25, 0.46, 0.45, 0.94);
     --easing-enter: cubic-bezier(0.32, 0.72, 0, 1);
-    --easing-move: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --easing-move: cubic-bezier(0.77, 0, 0.175, 1);
 
     /*
      * Elevation. Cards, popups and overlays draw their own edge as a 1px ring

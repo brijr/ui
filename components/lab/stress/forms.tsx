@@ -1102,7 +1102,7 @@ function ButtonFixture({ data }: { data: Dataset }) {
               <LoaderCircleIcon
                 data-show="pending"
                 data-icon="inline-start"
-                className="animate-spin motion-reduce:animate-none"
+                className="motion-safe:animate-spin motion-reduce:animate-pulse"
                 aria-hidden="true"
               />
               {labels.primary}
