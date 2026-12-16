@@ -237,6 +237,11 @@ let count = 0
 for (const file of readdirSync(root + "/demos").filter((f) =>
   f.endsWith(".tsx")
 )) {
+  // A page that fills the window, like chat, has no specimens to copy.
+  if (!read("demos/" + file).includes("<Demo")) {
+    writeFileSync(dir + "/" + file.replace(/\.tsx$/, ".json"), "[]")
+    continue
+  }
   const samples = examples(prepare(file))
   assert.equal(samples[0]?.title, "Example", file)
   for (const sample of samples) {
