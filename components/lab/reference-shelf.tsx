@@ -77,12 +77,15 @@ export function ReferenceShelf({
           </div>
         ) : (
           <h2>
+            {/* A full-width row presses with its fill alone, as Accordion
+                does. Button's 97% press suits a button, but across this row
+                it pulls each edge in by up to 13px. */}
             <CollapsibleTrigger
               render={
                 <Button
                   variant="ghost"
                   data-lab-press="header"
-                  className="group/shelf min-h-11 w-full justify-between pointer-coarse:after:inset-y-0"
+                  className="group/shelf min-h-11 w-full justify-between active:scale-none! pointer-coarse:after:inset-y-0"
                 />
               }
             >

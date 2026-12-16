@@ -255,12 +255,14 @@ export function ComponentGroups({
             key={group.title + (active ? pathname : "")}
             defaultOpen={active}
           >
+            {/* Like the home page shelves, a full-width row presses with its
+                fill alone instead of Button's 97% scale. */}
             <CollapsibleTrigger
               render={
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="group/section w-full justify-between pointer-coarse:min-h-11 pointer-coarse:after:inset-y-0"
+                  className="group/section w-full justify-between active:scale-none! pointer-coarse:min-h-11 pointer-coarse:after:inset-y-0"
                 />
               }
             >
