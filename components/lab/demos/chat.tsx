@@ -95,6 +95,43 @@ const suggestions = [
   "Make it fail",
 ]
 
+/** Characters a second, about what a fast model streams. */
+const pace = 280
+
+/**
+ * Splits an answer into the pieces a reply grows by: a word and its space, a
+ * bold or code span, a link, a list marker with its first word, or a whole
+ * table row, the header arriving with its divider. Half-written Markdown, like
+ * `**3` or a row of bare pipes, never shows. A long run, like a URL in code,
+ * arrives a few characters at a time instead of all at once.
+ */
+function chunk(answer: string) {
+  const lines = answer.split(/(?<=\n)/)
+  const pieces: string[] = []
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    if (line.startsWith("|")) {
+      const divider = /^\|\s*:?-+/.test(lines[i + 1] ?? "")
+      pieces.push(divider ? line + lines[++i] : line)
+    } else if (line.startsWith("```")) {
+      pieces.push(line)
+    } else {
+      pieces.push(
+        ...(
+          line.match(
+            /^\s*(?:[-*]|\d+\.)\s+\S+\s*|\*\*[^*]+\*\*\S*\s*|`[^`]+`\S*\s*|\[[^\]]*\]\([^)]*\)\S*\s*|\S+\s*|\s+/g
+          ) ?? []
+        ).flatMap((piece) =>
+          piece.length > 16 && /^[^*`[]/.test(piece)
+            ? (piece.match(/[^]{1,8}/g) ?? [])
+            : [piece]
+        )
+      )
+    }
+  }
+  return pieces
+}
+
 let nextId = 1
 
 export default function ChatDemo() {
@@ -128,10 +165,10 @@ export default function ChatDemo() {
   const [editing, setEditing] = React.useState<number | null>(null)
   const [rejected, setRejected] = React.useState("")
   const [controller] = React.useState(createConversationController)
-  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  const cancel = React.useRef<() => void>(undefined)
   const asked = React.useRef(0)
 
-  React.useEffect(() => () => clearTimeout(timer.current), [])
+  React.useEffect(() => () => cancel.current?.(), [])
 
   const last = turns[turns.length - 1]
   const status: PromptInputStatus =
@@ -150,30 +187,57 @@ export default function ChatDemo() {
     )
   }
 
-  /** Types an answer into the newest reply of a turn. */
+  /** Types an answer into the newest reply of a turn, a piece at a time. */
   function stream(id: number, prompt: string) {
     // Only one reply streams at a time.
-    clearTimeout(timer.current)
+    cancel.current?.()
     const known = suggestions.indexOf(prompt)
     const answer =
       answers[(known === -1 ? asked.current++ : known) % answers.length]
     const fails = /fail/i.test(prompt)
-    let at = 0
+    const pieces = chunk(answer)
+    let frame = 0
+    let last = 0
+    let budget = 0
+    let shown = 0
+    let length = 0
 
-    const step = () => {
-      at = Math.min(at + 6, answer.length)
-      const done = at === answer.length
-      const failed = fails && at > 60
+    // Each frame adds the characters its time allows, so the pace holds
+    // whatever the frame rate. A slow frame counts as 100ms at most, so the
+    // reply slows down instead of jumping ahead in a burst.
+    const step = (now: number) => {
+      budget += (Math.min(now - (last || now), 100) / 1000) * pace
+      last = now
+      let next = shown
+      let reach = length
+      while (next < pieces.length && reach + pieces[next].length <= budget) {
+        reach += pieces[next++].length
+      }
+      if (next === shown) {
+        frame = requestAnimationFrame(step)
+        return
+      }
+      shown = next
+      length = reach
+      const done = shown === pieces.length
+      const failed = fails && length > 60
+      const text = pieces.slice(0, shown).join("")
       update(id, (turn) => ({
         ...turn,
         status: failed ? "error" : done ? "done" : "streaming",
         replies: turn.replies.map((reply, index) =>
-          index === turn.replies.length - 1 ? answer.slice(0, at) : reply
+          index === turn.replies.length - 1 ? text : reply
         ),
       }))
-      if (!done && !failed) timer.current = setTimeout(step, 24)
+      if (!done && !failed) frame = requestAnimationFrame(step)
     }
-    timer.current = setTimeout(step, 900)
+    const timer = setTimeout(() => {
+      frame = requestAnimationFrame(step)
+    }, 900)
+    cancel.current = () => {
+      clearTimeout(timer)
+      cancelAnimationFrame(frame)
+    }
   }
 
   function send(text: string, files: string[] = [], before = turns) {
@@ -209,7 +273,7 @@ export default function ChatDemo() {
   }
 
   function stop() {
-    clearTimeout(timer.current)
+    cancel.current?.()
     if (!last || last.from !== "assistant") return
     if (last.replies[last.replies.length - 1] !== "") {
       update(last.id, (turn) => ({ ...turn, status: "done" }))
@@ -228,7 +292,7 @@ export default function ChatDemo() {
 
   return (
     <Demo title="Example" anchor="chat" preview="wide">
-      <div className="flex h-160 w-full flex-col overflow-hidden rounded-xl border bg-background">
+      <div className="flex h-160 w-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground">
         <Conversation controller={controller}>
           <ConversationContent>
             {turns.length === 0 ? (

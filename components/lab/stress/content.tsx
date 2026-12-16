@@ -322,7 +322,7 @@ function ConversationFixture({ data }: { data: Dataset }) {
           ? oneTurns.slice(0, 1)
           : turnsFor(data)
   return (
-    <div className="flex h-128 w-full flex-col overflow-hidden rounded-xl border bg-background">
+    <div className="flex h-128 w-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground">
       <Conversation>
         <ConversationContent>
           {turns.map((turn, index) => (
