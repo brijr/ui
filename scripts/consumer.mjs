@@ -164,6 +164,8 @@ export default function Demo(){
         new URL(snippets).pathname.replace(/^\//, site + "/")
       )
       const list = await response.json()
+      // A page that fills the window, like chat, has no specimens to copy.
+      if (!list.length) continue
       assert.equal(list[0].title, "Example")
       for (const [i, s] of list.entries()) {
         assert(s.parts.length && s.parts.every((n) => names.includes(n)), name)
