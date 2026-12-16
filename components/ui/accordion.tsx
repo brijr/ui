@@ -61,7 +61,7 @@ function AccordionTrigger({
         {children}
         <ChevronDownIcon
           aria-hidden="true"
-          className="pointer-events-none mt-[calc((1lh-1rem)/2)] size-4 shrink-0 self-start text-muted-foreground duration-(--duration-layout) ease-(--easing-move) group-data-[open]/accordion-trigger:rotate-180 motion-safe:transition-[rotate]"
+          className="pointer-events-none mt-[calc((1lh-1rem)/2)] size-4 shrink-0 self-start text-muted-foreground duration-(--duration-layout-exit) ease-(--easing-move) group-data-[open]/accordion-trigger:rotate-180 group-data-[open]/accordion-trigger:duration-(--duration-layout) motion-safe:transition-[rotate]"
         />
       </AccordionTriggerPrimitive>
     </AccordionHeaderPrimitive>
@@ -85,7 +85,7 @@ function AccordionContent({
       // The height opens on the enter curve, in step with the chevron, so the
       // panel answers the click at once. Under reduced motion it snaps and only
       // the fade is left.
-      className="-mx-1 -mt-1 h-(--accordion-panel-height) overflow-hidden px-1 pt-1 text-sm transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-enter)"
+      className="-mx-1 -mt-1 h-(--accordion-panel-height) overflow-hidden px-1 pt-1 text-sm transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-enter) motion-safe:data-ending-style:duration-(--duration-layout-exit)"
       {...props}
     >
       <div className={cn("pt-0 pb-3.5 wrap-break-word", className)}>

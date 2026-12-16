@@ -259,7 +259,7 @@ Components read their timing and shadows from variables in `app/globals.css`, so
 | `--duration-state`, `--easing-state` | Hover, press and checked changes: 150ms on a soft ease-out. Focus rings appear at once. Every bare `transition-*` utility uses these by default. |
 | `--duration-popup`, `--duration-popup-exit` | Menus, popovers, tooltips, selects: 150ms in, 120ms out. A menu or list opened from the keyboard skips it. |
 | `--duration-overlay`, `--duration-overlay-exit` | Dialogs, alert dialogs, toasts and their backdrops: 200ms in, 150ms out |
-| `--duration-layout` | Things already on screen that resize or travel: accordion panels, the tabs indicator. 200ms. |
+| `--duration-layout`, `--duration-layout-exit` | Things already on screen that resize or travel: accordion panels, the tabs indicator. 200ms in. A panel closes faster, in 150ms. |
 | `--duration-loop` | One cycle of an indeterminate loader, like the progress sweep, at constant speed. 1500ms. |
 | `--easing-enter` | Anything entering or leaving, including the content an accordion or collapsible reveals, so the panel answers the click at once. Exits use it too, made quieter by their shorter duration. |
 | `--easing-move` | Anything moving or resizing in place, like the tabs indicator or a switch thumb: a strong ease-in-out |

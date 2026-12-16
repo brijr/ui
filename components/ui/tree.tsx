@@ -106,7 +106,7 @@ function TreeItemIndicator({
   return (
     <TreeItemIndicatorPrimitive
       className={cn(
-        "relative flex size-4 shrink-0 items-center justify-center text-muted-foreground duration-(--duration-layout) ease-(--easing-move) data-[expanded]:rotate-90 motion-safe:transition-[rotate] rtl:rotate-180 pointer-coarse:me-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5",
+        "relative flex size-4 shrink-0 items-center justify-center text-muted-foreground duration-(--duration-layout-exit) ease-(--easing-move) data-[expanded]:rotate-90 data-[expanded]:duration-(--duration-layout) motion-safe:transition-[rotate] rtl:rotate-180 pointer-coarse:me-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5",
         className
       )}
       {...props}
@@ -156,7 +156,7 @@ function TreeGroup({
   return (
     <TreeGroupPrimitive
       className={cn(
-        "flex h-(--tree-group-height) flex-col gap-px overflow-hidden pt-px transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-enter)",
+        "flex h-(--tree-group-height) flex-col gap-px overflow-hidden pt-px transition-[opacity] duration-(--duration-state) ease-(--easing-state) data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-enter) motion-safe:data-ending-style:duration-(--duration-layout-exit)",
         className
       )}
       {...props}
