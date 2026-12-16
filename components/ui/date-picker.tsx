@@ -65,6 +65,7 @@ function DatePicker<Mode extends DatePickerMode = "single">({
   className,
   children,
   mode,
+  fixedWeeks = true,
   onValueChange,
   ...props
 }: DatePickerProps<Mode>) {
@@ -83,6 +84,8 @@ function DatePicker<Mode extends DatePickerMode = "single">({
     <DatePickerContext.Provider value={context}>
       <DatePickerPrimitive
         mode={mode}
+        // Six weeks in every month, so paging never moves the popup's edge or, in a sheet, its buttons.
+        fixedWeeks={fixedWeeks}
         className={cn("flex w-full min-w-0 flex-col gap-1.5", className)}
         // The value's shape follows the mode, which the library can't express.
         onValueChange={onValueChange as DatePickerOptions["onValueChange"]}

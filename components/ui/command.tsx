@@ -54,8 +54,9 @@ function Command({
 
 /**
  * A `DialogContent` sized for a Command, inside a `Dialog`. Its top edge stays
- * where it is as the list filters. The title names it and is not shown. It
- * opens and closes at once, because a shortcut opens it.
+ * where it is as the list filters. The title names it and is not shown. A
+ * shortcut opens it, so it takes popup timing, quicker than a dialog, and grows
+ * from its top edge.
  */
 function CommandDialogContent({
   className,
@@ -64,7 +65,9 @@ function CommandDialogContent({
   description,
   showCloseButton = false,
   closeLabel = "Close",
-  overlay = <DialogOverlay className="transition-none" />,
+  overlay = (
+    <DialogOverlay className="duration-(--duration-popup) data-ending-style:duration-(--duration-popup-exit)" />
+  ),
   ...props
 }: Omit<React.ComponentProps<typeof DialogContent>, "children" | "title"> & {
   children?: React.ReactNode
@@ -78,7 +81,7 @@ function CommandDialogContent({
       closeLabel={closeLabel}
       overlay={overlay}
       className={cn(
-        "top-[12dvh] flex max-h-[min(76dvh,86dvh-var(--keyboard-inset,0px))] translate-y-0 flex-col gap-0 overflow-hidden p-0 transition-none sm:max-w-xl",
+        "top-[12dvh] flex max-h-[min(76dvh,86dvh-var(--keyboard-inset,0px))] origin-top translate-y-0 flex-col gap-0 overflow-hidden p-0 duration-(--duration-popup) data-ending-style:duration-(--duration-popup-exit) sm:max-w-xl",
         className
       )}
       {...props}

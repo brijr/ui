@@ -28,6 +28,9 @@ function measure(box: HTMLElement, moving: string) {
   if (moving) {
     const origin = box.getBoundingClientRect()
     for (const part of box.querySelectorAll<HTMLElement>(moving)) {
+      // A hidden part, like a chip folded into the count, has no place to
+      // move from or to. Measured, it would sit at the window's corner.
+      if (!part.getClientRects().length) continue
       const rect = part.getBoundingClientRect()
       positions.set(part, {
         x: rect.left - origin.left,

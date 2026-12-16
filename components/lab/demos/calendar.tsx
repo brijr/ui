@@ -67,9 +67,9 @@ export default function CalendarDemo() {
               defaultValue={["2026-10-26", "2026-11-05"]}
             />
           </Case>
-          <Case label="fixedWeeks · weekStartsOn 1 · no outside days">
+          <Case label="fixedWeeks false · weekStartsOn 1 · no outside days">
             <Calendar
-              fixedWeeks
+              fixedWeeks={false}
               showOutsideDays={false}
               weekStartsOn={1}
               today={today}

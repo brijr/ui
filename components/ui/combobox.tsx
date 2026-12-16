@@ -284,9 +284,22 @@ function useComboboxPopup({
   }
 }
 
+// The input and the count follow the chips, so nothing after a chip jumps.
 const moveComboboxChips = layoutMotion("combobox-chip", {
-  moving: ":scope > [data-slot=combobox-chip]",
+  moving:
+    ":scope > [data-slot=combobox-chip], :scope > [data-slot=combobox-input], :scope > [data-slot=combobox-chips-overflow]",
 })
+
+/**
+ * Runs as a chip is attached, before it is painted. Only a chip added while
+ * focus is in the box grows in, so the chips a page loads with stay still.
+ */
+function enterChip(element: HTMLElement | null) {
+  const box = element?.closest("[data-slot=combobox-chips]")
+  if (element && box?.contains(element.ownerDocument.activeElement)) {
+    element.setAttribute("data-enter", "")
+  }
+}
 
 /**
  * The box for a multiple combobox: its chips and a `ComboboxChipsInput`. It
@@ -304,8 +317,9 @@ function ComboboxChips({
         inputGroupClassName,
         // On one line, a chip leaves room for the input's min width, the
         // count and the gaps on either side of it. Where that would leave a
-        // sliver of chip, the count includes it instead.
-        "h-auto max-h-40 min-h-9 flex-wrap gap-1 overflow-y-auto overscroll-contain px-1.25 py-1 has-data-[slot=combobox-chips-overflow]:flex-nowrap has-data-[slot=combobox-chips-overflow]:overflow-hidden has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:max-w-[max(--spacing(16),calc(100%-(--spacing(36))))] has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:shrink-0 pointer-coarse:gap-2",
+        // sliver of chip, the count includes it instead. A new chip sits above
+        // the input, which slides out from under it.
+        "isolate h-auto max-h-40 min-h-9 flex-wrap gap-1 overflow-y-auto overscroll-contain px-1.25 py-1 has-data-[slot=combobox-chips-overflow]:flex-nowrap has-data-[slot=combobox-chips-overflow]:overflow-hidden has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:max-w-[max(--spacing(16),calc(100%-(--spacing(36))))] has-data-[slot=combobox-chips-overflow]:*:data-[slot=combobox-chip]:shrink-0 pointer-coarse:gap-2",
         className
       )}
       {...mergeProps({ ref: moveComboboxChips }, props)}
@@ -354,10 +368,10 @@ function ComboboxChip({
   return (
     <ComboboxChipPrimitive
       className={cn(
-        "flex h-6.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-secondary ps-2 text-xs text-secondary-foreground outline-none select-none not-has-data-[slot=combobox-chip-remove]:pe-2 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-9",
+        "flex h-6.5 max-w-full min-w-0 items-center gap-0.5 rounded-sm bg-secondary ps-2 text-xs text-secondary-foreground outline-none select-none not-has-data-[slot=combobox-chip-remove]:pe-2 focus-visible:ring-3 focus-visible:ring-ring/50 data-enter:z-1 data-enter:animate-in data-enter:ease-(--easing-enter) data-enter:animation-duration-(--duration-popup) data-enter:fade-in motion-safe:data-enter:zoom-in-90 pointer-coarse:h-9",
         className
       )}
-      {...props}
+      {...(mergeProps({ ref: enterChip }, props) as typeof props)}
     >
       <span
         className="truncate [unicode-bidi:plaintext]"

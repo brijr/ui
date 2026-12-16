@@ -52,6 +52,7 @@ type CalendarProps<Mode extends CalendarMode> = Omit<
 function Calendar<Mode extends CalendarMode = "single">({
   className,
   children,
+  fixedWeeks = true,
   onValueChange,
   ...props
 }: CalendarProps<Mode>) {
@@ -62,6 +63,8 @@ function Calendar<Mode extends CalendarMode = "single">({
         "isolate flex w-fit max-w-full flex-col gap-2 text-sm data-disabled:opacity-50 data-disabled:**:data-disabled:opacity-100!",
         className
       )}
+      // Six weeks in every month, so paging never moves what sits below the grid.
+      fixedWeeks={fixedWeeks}
       // The value's shape follows the mode, which the library can't express.
       onValueChange={onValueChange as CalendarOptions["onValueChange"]}
       {...props}

@@ -38,7 +38,8 @@ const toastRegionClassName =
 function renderToast(item: ToastData<React.ReactNode>) {
   return (
     <Toast>
-      <ToastIcon type={item.type} />
+      {/* A new type mounts a new icon, so a promise's spinner morphs into its result. */}
+      <ToastIcon key={item.type} type={item.type} />
       {/* The buttons move under the text when they would leave it less than 8rem. */}
       <div className="flex min-w-0 flex-1 flex-wrap items-start gap-x-2.5 gap-y-3">
         <div className="flex min-w-0 flex-[1_1_8rem] flex-col gap-0.5">
@@ -131,8 +132,9 @@ function ToastIcon({
       "data-slot": "toast-icon",
       "data-type": type,
       "aria-hidden": true,
+      // Enters like the copy button's icon swap: a fade, and under full motion a grow out of a blur.
       className: cn(
-        "flex h-5 shrink-0 items-center [&_svg:not([class*='size-'])]:size-4",
+        "flex h-5 shrink-0 animate-in items-center ease-(--easing-enter) animation-duration-(--duration-state) fade-in motion-safe:zoom-in-30 motion-safe:blur-in-[3px] [&_svg:not([class*='size-'])]:size-4",
         className
       ),
       ...props,
