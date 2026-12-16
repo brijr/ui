@@ -123,6 +123,9 @@ function CommandInput({
     >
       {icon}
       <CommandInputPrimitive
+        // A filter, not prose, and Enter runs the highlighted command.
+        autoCorrect="off"
+        enterKeyHint="go"
         // It fills the row, so a press beside its text or on the icon keeps focus in it.
         className="h-full min-w-0 flex-1 bg-transparent px-3 text-base text-foreground outline-none not-first:ps-9 placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 pointer-fine:text-sm"
         {...props}
@@ -209,7 +212,7 @@ function CommandItem({
     <CommandItemPrimitive
       className={cn(
         // A label that wraps keeps its icon and shortcut beside its first line.
-        "relative flex cursor-default items-start gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none data-pending:cursor-progress data-pending:opacity-70 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&>svg]:mt-[calc((1lh-1rem)/2)]",
+        "relative flex cursor-default items-start gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none not-data-[highlighted]:active:bg-accent not-data-[highlighted]:active:text-accent-foreground data-pending:cursor-progress data-pending:opacity-70 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground [&>svg]:mt-[calc((1lh-1rem)/2)]",
         className
       )}
       {...props}

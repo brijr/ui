@@ -36,7 +36,7 @@ function LightboxTrigger({
     <DialogTriggerPrimitive
       data-slot="lightbox-trigger"
       className={cn(
-        "relative block h-fit w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-black/10 focus-visible:ring-3 focus-visible:ring-ring/50 dark:after:outline-white/10 *:[img]:min-h-11 *:[img]:min-w-11 *:[img]:object-cover *:[img,picture]:block *:[img,picture]:h-auto *:[img,picture]:max-w-full *:[img,picture]:transition-opacity *:[img,picture]:duration-(--duration-state) *:[img,picture]:ease-(--easing-state) hover:*:[img,picture]:opacity-90",
+        "relative block h-fit w-fit max-w-full cursor-zoom-in overflow-hidden rounded-lg outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:outline-1 after:-outline-offset-1 after:outline-black/10 focus-visible:ring-3 focus-visible:ring-ring/50 dark:after:outline-white/10 *:[img]:min-h-11 *:[img]:min-w-11 *:[img]:object-cover *:[img,picture]:block *:[img,picture]:h-auto *:[img,picture]:max-w-full *:[img,picture]:transition-opacity *:[img,picture]:duration-(--duration-state) *:[img,picture]:ease-(--easing-state) hover:*:[img,picture]:opacity-90 active:*:[img,picture]:opacity-90",
         className
       )}
       {...props}
@@ -102,7 +102,7 @@ function LightboxContent({
       >
         <DialogTitlePrimitive className="sr-only">{title}</DialogTitlePrimitive>
         {children}
-        <DialogClose className="absolute end-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 [&_svg:not([class*='size-'])]:size-4">
+        <DialogClose className="absolute end-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-background pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5 [&_svg:not([class*='size-'])]:size-4">
           <XIcon aria-hidden="true" />
           <span className="sr-only">{closeLabel}</span>
         </DialogClose>

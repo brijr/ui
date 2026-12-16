@@ -21,8 +21,9 @@ const badgeVariants = cva(
         info: "bg-info/10 text-info dark:bg-info/20 [a]:hover:bg-info/15 [a]:active:bg-info/15 dark:[a]:hover:bg-info/25 dark:[a]:active:bg-info/25",
         outline:
           "border-border text-foreground [a]:hover:bg-muted [a]:active:bg-muted",
-        ghost: "hover:bg-muted hover:text-foreground dark:hover:bg-muted/50",
-        link: "text-primary decoration-brand underline-offset-4 hover:underline",
+        ghost:
+          "hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground dark:hover:bg-muted/50 dark:active:bg-muted/50",
+        link: "text-primary decoration-brand underline-offset-4 hover:underline active:underline",
       },
     },
     defaultVariants: {

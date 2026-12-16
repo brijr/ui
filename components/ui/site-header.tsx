@@ -7,7 +7,8 @@ import { cn } from "cn"
 /**
  * A bar that sticks to the top of the page and draws its bottom edge once the
  * page scrolls past `threshold`, setting `data-scrolled`. Its height and
- * layout are yours. Children can follow the state with
+ * layout are yours; it only pads itself clear of the notch and the status bar,
+ * so its background still reaches the edge. Children can follow the state with
  * `group-data-scrolled/site-header:`.
  */
 function SiteHeader({
@@ -36,7 +37,7 @@ function SiteHeader({
       "data-scrolled": scrolled || undefined,
       className: cn(
         // The edge is always there, transparent until scrolled, so it never moves the page.
-        "group/site-header sticky top-0 z-40 border-b border-transparent bg-background transition-[border-color] duration-(--duration-state) ease-(--easing-state) data-scrolled:border-border",
+        "group/site-header sticky top-0 z-40 border-b border-transparent bg-background pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] transition-[border-color] duration-(--duration-state) ease-(--easing-state) data-scrolled:border-border",
         className
       ),
       ...props,

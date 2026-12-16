@@ -100,6 +100,8 @@ function AutocompleteInput({
       )}
     >
       <AutocompleteInputPrimitive
+        // Typing picks from suggestions, so autocorrect would fight it.
+        autoCorrect="off"
         className={cn(inputGroupControlClassName, "[unicode-bidi:plaintext]")}
         {...props}
       />
@@ -287,7 +289,7 @@ function AutocompleteItem({
     <AutocompleteItemPrimitive
       className={cn(
         // Bare text in an item reads in the direction of its own text.
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none [unicode-bidi:plaintext] data-highlighted:bg-accent data-highlighted:text-accent-foreground in-data-[modality=keyboard]:data-highlighted:inset-ring-2 in-data-[modality=keyboard]:data-highlighted:inset-ring-ring/50 pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none [unicode-bidi:plaintext] not-data-highlighted:active:bg-accent not-data-highlighted:active:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground in-data-[modality=keyboard]:data-highlighted:inset-ring-2 in-data-[modality=keyboard]:data-highlighted:inset-ring-ring/50 pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}

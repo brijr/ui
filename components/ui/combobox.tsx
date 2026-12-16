@@ -78,6 +78,8 @@ function ComboboxInput({
       className={cn("relative flex w-full min-w-0 items-center", className)}
     >
       <ComboboxInputPrimitive
+        // A filter, not prose: autocorrect would swap a half-typed name for a dictionary word.
+        autoCorrect="off"
         className={cn(
           inputClassName,
           "[unicode-bidi:plaintext] data-readonly:bg-muted/50",
@@ -214,6 +216,7 @@ function ComboboxSearch({
       {icon}
       <ComboboxInputPrimitive
         autoFocus
+        autoCorrect="off"
         aria-label={label}
         className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground pointer-fine:text-sm"
         {...props}
@@ -318,6 +321,7 @@ function ComboboxChipsInput({
 }) {
   return (
     <ComboboxInputPrimitive
+      autoCorrect="off"
       className={cn(
         "h-6.5 min-w-20 flex-1 bg-transparent px-1.75 text-base outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed pointer-coarse:h-9 pointer-fine:text-sm",
         className
@@ -379,7 +383,7 @@ function ComboboxChipRemove({
   return (
     <ComboboxChipRemovePrimitive
       className={cn(
-        "relative inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:size-9 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1 pointer-coarse:after:-start-2 pointer-coarse:after:end-0 data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
+        "relative inline-flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors outline-none not-data-disabled:hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 not-data-disabled:active:text-foreground pointer-coarse:size-9 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-1 pointer-coarse:after:-start-2 pointer-coarse:after:end-0 data-disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         className
       )}
       {...props}
@@ -507,7 +511,7 @@ function ComboboxLabel({
 
 // Bare text in an item reads in the direction of its own text.
 const itemClassName =
-  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-none select-none in-data-[modality=keyboard]:data-[highlighted]:inset-ring-2 in-data-[modality=keyboard]:data-[highlighted]:inset-ring-ring/50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [unicode-bidi:plaintext] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
+  "relative flex w-full cursor-default items-center gap-2 rounded-lg py-1.5 ps-2 pe-8 text-sm outline-none select-none in-data-[modality=keyboard]:data-[highlighted]:inset-ring-2 in-data-[modality=keyboard]:data-[highlighted]:inset-ring-ring/50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground not-data-[highlighted]:active:bg-accent not-data-[highlighted]:active:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:pointer-events-none data-disabled:opacity-50 [unicode-bidi:plaintext] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
 
 function ComboboxItem<T = string>({
   className,

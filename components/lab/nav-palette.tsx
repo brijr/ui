@@ -91,6 +91,9 @@ export function LabNavSearch() {
 
   return (
     <DialogTrigger
+      // UI SDK names the trigger only in the browser, so the server's HTML and
+      // the first client render disagree; a fixed id keeps them the same.
+      id="lab-nav-search"
       shortcut={shortcut ? "mod+k" : undefined}
       render={<Button variant="outline" className="w-full justify-start" />}
     >

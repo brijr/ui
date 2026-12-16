@@ -227,6 +227,8 @@ export default function Integrations({
                             required
                             pattern=".*\S.*"
                             autoComplete="off"
+                            autoCapitalize="none"
+                            autoCorrect="off"
                             spellCheck={false}
                             defaultValue={item.target.value}
                           />

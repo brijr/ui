@@ -45,7 +45,10 @@ function ScrollArea({
         role={role}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
-        className="size-full rounded-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        // Reaching the end stops there instead of scrolling the page, but only
+        // on an axis that scrolls: a box that can't scroll would still catch
+        // the wheel, and a sideways swipe meant to go back.
+        className="size-full rounded-[inherit] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-overflow-y:overscroll-y-contain [[data-overflow-x]>&]:overscroll-x-contain"
       >
         <ScrollAreaContent className="wrap-break-word">
           {children}

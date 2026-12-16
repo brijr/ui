@@ -8,6 +8,8 @@ import { cn } from "cn"
 // and they cross-fade. Other pending content fades in; idle content returns at
 // once, so nothing fades in on page load.
 // Press immediately and ease back on release. Pending labels start at full size.
+// A press also shows the hover fill, because hover needs a mouse and a finger
+// would otherwise see only the scale, or nothing with reduced motion.
 // The face scales to 97% and its after: grows so edge presses still land.
 // Menu triggers stay still because their popups measure them.
 // A label wider than its container wraps, and the button grows taller. Its
@@ -18,16 +20,16 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary bg-(image:--gradient-primary) bg-clip-border text-primary-foreground [background-blend-mode:overlay,normal] shadow-(--elevation-primary) not-data-disabled:hover:bg-[color-mix(in_oklch,var(--primary),var(--background)_12%)]",
+          "bg-primary bg-(image:--gradient-primary) bg-clip-border text-primary-foreground [background-blend-mode:overlay,normal] shadow-(--elevation-primary) not-data-disabled:hover:bg-[color-mix(in_oklch,var(--primary),var(--background)_12%)] not-data-disabled:active:bg-[color-mix(in_oklch,var(--primary),var(--background)_12%)]",
         outline:
-          "border-border bg-card shadow-(--elevation-control) not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:not-data-disabled:hover:bg-input/50 dark:focus-visible:border-ring dark:aria-expanded:bg-input/50",
+          "border-border bg-card shadow-(--elevation-control) not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground not-data-disabled:active:bg-muted not-data-disabled:active:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:not-data-disabled:hover:bg-input/50 dark:focus-visible:border-ring dark:not-data-disabled:active:bg-input/50 dark:aria-expanded:bg-input/50",
         secondary:
-          "bg-secondary text-secondary-foreground not-data-disabled:hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-secondary-foreground not-data-disabled:hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] not-data-disabled:active:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
-          "not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:not-data-disabled:hover:bg-muted/50",
+          "not-data-disabled:hover:bg-muted not-data-disabled:hover:text-foreground not-data-disabled:active:bg-muted not-data-disabled:active:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:not-data-disabled:hover:bg-muted/50 dark:not-data-disabled:active:bg-muted/50",
         destructive:
-          "bg-destructive/10 text-destructive not-data-disabled:hover:bg-destructive/15 focus-visible:border-destructive focus-visible:ring-destructive/60 data-pending:opacity-100 dark:bg-destructive/20 dark:not-data-disabled:hover:bg-destructive/25 dark:focus-visible:ring-destructive/70",
-        link: "text-primary decoration-brand underline-offset-4 not-data-disabled:hover:underline",
+          "bg-destructive/10 text-destructive not-data-disabled:hover:bg-destructive/15 focus-visible:border-destructive focus-visible:ring-destructive/60 not-data-disabled:active:bg-destructive/15 data-pending:opacity-100 dark:bg-destructive/20 dark:not-data-disabled:hover:bg-destructive/25 dark:focus-visible:ring-destructive/70 dark:not-data-disabled:active:bg-destructive/25",
+        link: "text-primary decoration-brand underline-offset-4 not-data-disabled:hover:underline not-data-disabled:active:underline",
       },
       size: {
         default:

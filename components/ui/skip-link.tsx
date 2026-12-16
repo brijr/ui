@@ -29,8 +29,9 @@ function SkipLink({
         // A pill as wide as its label, inside both edges of the window, or of
         // the box when `absolute`. A label that wraps, as at 200% text, keeps
         // its words clear of the corners, and stays one box when `static`
-        // keeps it in the flow.
-        "fixed start-2 end-2 top-2 z-50 inline-block w-fit rounded-4xl bg-popover px-3 py-1.5 text-sm text-foreground shadow-(--elevation-popup) outline-none not-focus:sr-only focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
+        // keeps it in the flow. The insets are physical, like the notch they clear;
+        // with both set, the page's direction picks the side, as start and end did.
+        "fixed top-[calc(--spacing(2)+env(safe-area-inset-top))] right-[calc(--spacing(2)+env(safe-area-inset-right))] left-[calc(--spacing(2)+env(safe-area-inset-left))] z-50 inline-block w-fit rounded-4xl bg-popover px-3 py-1.5 text-sm text-foreground shadow-(--elevation-popup) outline-none not-focus:sr-only focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
         className
       ),
       // The browser follows the hash; focus goes along too, so the next Tab

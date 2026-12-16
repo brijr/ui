@@ -190,7 +190,10 @@ function Sidebar({
       className: cn(
         // Clip rather than hide the overflow, so the panel inside stays sticky.
         // The panel is pinned to the edge facing the page and slides out past the other.
-        "group/sidebar flex w-(--sidebar-width) shrink-0 overflow-clip text-sidebar-foreground duration-(--duration-layout) ease-(--easing-move) data-[collapsible=icon]:w-(--sidebar-width-icon) data-[collapsible=offcanvas]:w-0 data-[side=left]:justify-end data-[side=right]:order-last motion-safe:transition-[width]",
+        // On a phone turned sideways the window's edge can be under the notch:
+        // --sidebar-edge is the safe-area inset on the side it sits on, and
+        // the panel grows by it so its items stay clear and its fill reaches the edge.
+        "group/sidebar flex w-[calc(var(--sidebar-width)+var(--sidebar-edge,0px))] shrink-0 overflow-clip text-sidebar-foreground duration-(--duration-layout) ease-(--easing-move) data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+var(--sidebar-edge,0px))] data-[collapsible=offcanvas]:w-0 data-[side=left]:justify-end data-[side=right]:order-last motion-safe:transition-[width] data-[side=left]:ltr:[--sidebar-edge:env(safe-area-inset-left)] data-[side=right]:ltr:[--sidebar-edge:env(safe-area-inset-right)] data-[side=left]:rtl:[--sidebar-edge:env(safe-area-inset-right)] data-[side=right]:rtl:[--sidebar-edge:env(safe-area-inset-left)]",
         followsWindow && "max-md:hidden",
         className
       ),
@@ -199,7 +202,7 @@ function Sidebar({
         <div
           data-slot="sidebar-panel"
           inert={collapsed && collapsible === "offcanvas"}
-          className="sticky top-0 flex h-svh max-h-full w-(--sidebar-width) shrink-0 flex-col border-sidebar-border bg-sidebar duration-(--duration-layout) ease-(--easing-move) group-data-[collapsible=icon]/sidebar:w-(--sidebar-width-icon) group-data-[side=left]/sidebar:border-e group-data-[side=right]/sidebar:border-s motion-safe:transition-[width]"
+          className="sticky top-0 flex h-svh max-h-full w-[calc(var(--sidebar-width)+var(--sidebar-edge,0px))] shrink-0 flex-col border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] duration-(--duration-layout) ease-(--easing-move) group-data-[collapsible=icon]/sidebar:w-[calc(var(--sidebar-width-icon)+var(--sidebar-edge,0px))] group-data-[side=left]/sidebar:border-e group-data-[side=left]/sidebar:ps-(--sidebar-edge) group-data-[side=right]/sidebar:border-s group-data-[side=right]/sidebar:pe-(--sidebar-edge) motion-safe:transition-[width]"
         >
           {children}
         </div>
@@ -353,7 +356,7 @@ function SidebarGroupLabel({
               )
             ),
       className: cn(
-        "relative flex h-8 w-full min-w-0 shrink-0 items-center gap-2 rounded-md px-2 text-start text-xs whitespace-nowrap text-sidebar-foreground/70 transition-[opacity,visibility] duration-(--duration-state) ease-(--easing-state) outline-none group-data-[collapsible=icon]/sidebar:invisible group-data-[collapsible=icon]/sidebar:-mt-8 group-data-[collapsible=icon]/sidebar:opacity-0 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-[margin,opacity,visibility] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) [button]:hover:bg-sidebar-accent [button]:hover:text-sidebar-accent-foreground [button]:pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:shrink-0 aria-expanded:[&>svg:last-child]:rotate-90 rtl:aria-[expanded=false]:[&>svg:last-child]:rotate-180 [&[aria-expanded]>svg:last-child]:ms-auto [&[aria-expanded]>svg:last-child]:duration-(--duration-layout) [&[aria-expanded]>svg:last-child]:ease-(--easing-move) motion-safe:[&[aria-expanded]>svg:last-child]:transition-[rotate]",
+        "relative flex h-8 w-full min-w-0 shrink-0 items-center gap-2 rounded-md px-2 text-start text-xs whitespace-nowrap text-sidebar-foreground/70 transition-[opacity,visibility] duration-(--duration-state) ease-(--easing-state) outline-none group-data-[collapsible=icon]/sidebar:invisible group-data-[collapsible=icon]/sidebar:-mt-8 group-data-[collapsible=icon]/sidebar:opacity-0 focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:transition-[margin,opacity,visibility] motion-safe:duration-(--duration-layout) motion-safe:ease-(--easing-move) [button]:hover:bg-sidebar-accent [button]:hover:text-sidebar-accent-foreground [button]:active:bg-sidebar-accent [button]:active:text-sidebar-accent-foreground [button]:pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:shrink-0 aria-expanded:[&>svg:last-child]:rotate-90 rtl:aria-[expanded=false]:[&>svg:last-child]:rotate-180 [&[aria-expanded]>svg:last-child]:ms-auto [&[aria-expanded]>svg:last-child]:duration-(--duration-layout) [&[aria-expanded]>svg:last-child]:ease-(--easing-move) motion-safe:[&[aria-expanded]>svg:last-child]:transition-[rotate]",
         className
       ),
       ...props,

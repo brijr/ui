@@ -713,7 +713,7 @@ export default function Photos() {
       />
       <div className="relative min-h-18 lg:flex-1">
         <div
-          className="grid grid-cols-3 gap-2 p-1 md:flex md:h-18 md:overflow-x-auto lg:absolute lg:inset-0 lg:h-auto lg:flex-col lg:overflow-y-auto"
+          className="grid grid-cols-3 gap-2 p-1 md:flex md:h-18 md:overflow-x-auto md:overscroll-x-contain lg:absolute lg:inset-0 lg:h-auto lg:flex-col lg:overflow-y-auto lg:overscroll-contain"
           onKeyDown={(e) => {
             const delta = ["ArrowRight", "ArrowDown"].includes(e.key)
               ? 1

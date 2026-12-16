@@ -78,6 +78,7 @@ export default function DeleteProject({
                   data-autofocus=""
                   autoComplete="off"
                   autoCapitalize="none"
+                  autoCorrect="off"
                   spellCheck={false}
                   value={typed}
                   onValueChange={(next) => setTyped(next)}

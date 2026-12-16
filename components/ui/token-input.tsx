@@ -130,7 +130,7 @@ function TokenInputTokenRemove({
   return (
     <TokenInputTokenRemovePrimitive
       className={cn(
-        "relative inline-flex size-4 shrink-0 cursor-default items-center justify-center rounded-full opacity-70 transition-[opacity,background-color] not-data-disabled:not-data-readonly:hover:bg-foreground/10 not-data-disabled:not-data-readonly:hover:opacity-100 data-readonly:hidden pointer-coarse:size-6 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:-start-5 pointer-coarse:after:end-0 data-disabled:hidden [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
+        "relative inline-flex size-4 shrink-0 cursor-default items-center justify-center rounded-full opacity-70 transition-[opacity,background-color] not-data-disabled:not-data-readonly:hover:bg-foreground/10 not-data-disabled:not-data-readonly:hover:opacity-100 not-data-disabled:not-data-readonly:active:bg-foreground/10 not-data-disabled:not-data-readonly:active:opacity-100 data-readonly:hidden pointer-coarse:size-6 pointer-coarse:after:absolute pointer-coarse:after:-inset-y-2.5 pointer-coarse:after:-start-5 pointer-coarse:after:end-0 data-disabled:hidden [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3",
         className
       )}
       {...props}
@@ -250,7 +250,7 @@ function TokenInputMenuItem<T = string>({
     <TriggerMenuItemPrimitive<T>
       className={cn(
         // The label reads in the direction of its own text.
-        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none [unicode-bidi:plaintext] data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "relative flex w-full cursor-default items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none select-none [unicode-bidi:plaintext] not-data-disabled:not-data-highlighted:active:bg-accent not-data-disabled:not-data-highlighted:active:text-accent-foreground data-highlighted:bg-accent data-highlighted:text-accent-foreground pointer-coarse:min-h-11 pointer-coarse:py-3 data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       )}
       {...props}

@@ -40,6 +40,8 @@ function useScrolls() {
   return { scrolls, ref }
 }
 
+// Only a table that scrolls keeps a sideways swipe at its end from paging
+// back: a box that can't scroll still stops the gesture in Chrome.
 // A table cut off at an edge fades out there, so it reads as one that
 // scrolls even where scrollbars stay hidden. Keyboard focus drops the fade,
 // which would clip the ring.
@@ -62,7 +64,7 @@ function TableContainer({
       ref={ref}
       data-slot="table-container"
       className={cn(
-        "relative w-full overflow-x-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative w-full overflow-x-auto outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-overflow-x:overscroll-x-contain",
         edgeFade
       )}
       {...(scrolls && {

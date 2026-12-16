@@ -109,6 +109,7 @@ export default function PromoCode({
                     required
                     autoComplete="off"
                     autoCapitalize="characters"
+                    autoCorrect="off"
                     spellCheck={false}
                     // After a removal, focus comes back here.
                     autoFocus={removed}

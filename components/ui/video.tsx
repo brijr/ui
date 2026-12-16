@@ -17,6 +17,9 @@ const VideoContext = React.createContext<VideoContextValue | null>(null)
  * container's width. `className` and `style` go to that box; everything else
  * goes to the `<video>`, including `ref`.
  *
+ * It plays inside its box on a phone too, under its own control; pass
+ * `playsInline={false}` to let iOS open it full screen when it starts.
+ *
  * With `autoPlay` it plays muted and inline once it scrolls into view, unless
  * the visitor prefers reduced motion, where it waits on its poster for a press.
  * Any video pauses when it leaves the screen and resumes when it comes back,
@@ -31,7 +34,7 @@ function Video({
   height,
   autoPlay = false,
   muted,
-  playsInline,
+  playsInline = true,
   poster,
   preload = poster ? "none" : "metadata",
   control = <VideoControl />,
@@ -188,7 +191,7 @@ function VideoControl({
         if (!event.defaultPrevented) toggle()
       }}
       className={cn(
-        "absolute end-3 bottom-3 inline-flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 motion-safe:active:scale-97 pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5",
+        "absolute end-3 bottom-3 inline-flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-background focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-background motion-safe:active:scale-97 pointer-coarse:after:absolute pointer-coarse:after:-inset-1.5",
         className
       )}
       {...props}
@@ -242,7 +245,8 @@ function YouTubeEmbed({
     if (active) frameRef.current?.focus()
   }, [active])
 
-  const query = new URLSearchParams({ autoplay: "1" })
+  // Without playsinline, YouTube's player on an iPhone leaves the page for full screen.
+  const query = new URLSearchParams({ autoplay: "1", playsinline: "1" })
   for (const [key, value] of Object.entries(params ?? {})) {
     query.set(key, String(value))
   }
@@ -290,7 +294,7 @@ function YouTubeEmbed({
             decoding="async"
             className="absolute inset-0 size-full rounded-[inherit] object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
           />
-          <span className="relative flex size-12 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) group-hover/play:bg-background motion-safe:group-active/play:scale-97">
+          <span className="relative flex size-12 items-center justify-center rounded-full bg-background/80 text-foreground transition-[background-color,scale] duration-(--duration-state) ease-(--easing-state) group-hover/play:bg-background group-active/play:bg-background motion-safe:group-active/play:scale-97">
             <PlayIcon aria-hidden="true" className="size-5 fill-current" />
           </span>
         </ButtonPrimitive>

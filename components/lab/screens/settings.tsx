@@ -119,6 +119,7 @@ export default function Settings() {
           <Input
             ref={nameInput}
             required
+            autoComplete="organization"
             maxLength={64}
             pattern=".*\S.*"
             value={draft.name}
@@ -132,6 +133,7 @@ export default function Settings() {
             required
             ref={emailInput}
             type="email"
+            autoComplete="email"
             value={draft.email}
             onValueChange={(value) => change("email", value)}
           />

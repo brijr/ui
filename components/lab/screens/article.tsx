@@ -59,7 +59,7 @@ function Plate({
             />
             <span
               aria-hidden
-              className="absolute end-3 bottom-3 rounded-full bg-card p-2 text-foreground opacity-0 shadow-(--elevation-popup) transition-opacity duration-(--duration-state) group-hover:opacity-100 group-focus-visible:opacity-100"
+              className="absolute end-3 bottom-3 rounded-full bg-card p-2 text-foreground opacity-0 shadow-(--elevation-popup) transition-opacity duration-(--duration-state) group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100"
             >
               <ExpandIcon strokeWidth={1.5} className="size-4" />
             </span>

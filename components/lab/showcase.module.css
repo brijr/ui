@@ -80,9 +80,12 @@
   flex-shrink: 0;
 }
 
-.disclosure:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+/* A tap on a touch screen would leave the underline behind. */
+@media (hover: hover) and (pointer: fine) {
+  .disclosure:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
 }
 
 .pattern:target:not([data-closed]) .disclosure svg,

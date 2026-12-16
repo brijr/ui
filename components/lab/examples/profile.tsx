@@ -134,6 +134,7 @@ export default function Profile({
                 pattern="[A-Za-z0-9_]+"
                 autoComplete="off"
                 autoCapitalize="none"
+                autoCorrect="off"
                 spellCheck={false}
                 value={draft.username}
                 onValueChange={(value) => change("username", value)}

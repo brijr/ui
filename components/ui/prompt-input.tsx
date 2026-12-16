@@ -298,6 +298,8 @@ function PromptInputTextarea({
       onValueChange={(next) => setValue(next)}
       controller={controller}
       submitShortcut={touch ? "mod+enter" : "enter"}
+      // The return key on a touch keyboard says Send only when it sends.
+      enterKeyHint={touch ? undefined : "send"}
       onKeyDown={(event) => {
         onKeyDown?.(event)
         if (!event.defaultPrevented) onHistoryKey(event)

@@ -12,6 +12,21 @@ function asScheme(value: string | undefined): ColorScheme | undefined {
   return value === "light" || value === "dark" ? value : undefined
 }
 
+const noSubscription = () => () => {}
+
+/**
+ * False on the server and while hydrating, then true. A stored theme, as
+ * next-themes reads it, is known in the browser's first render but not on the
+ * server, and React keeps the server's attributes when the two disagree.
+ */
+function useHydrated() {
+  return React.useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false
+  )
+}
+
 function systemScheme(): ColorScheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
@@ -24,7 +39,8 @@ function systemScheme(): ColorScheme {
  * `resolvedValue` and `onValueChange`. A press shows the other scheme, and
  * chooses "system" instead when that is the scheme the system uses.
  *
- * Before the app knows the scheme, the icon follows the `.dark` class.
+ * Before the app knows the scheme, and until the page hydrates, the icon
+ * follows the `.dark` class.
  */
 function ThemeToggle({
   value,
@@ -49,7 +65,10 @@ function ThemeToggle({
   label?: string
   children?: React.ReactNode
 }) {
-  const shown = asScheme(resolvedValue) ?? asScheme(value)
+  const hydrated = useHydrated()
+  const shown = hydrated
+    ? (asScheme(resolvedValue) ?? asScheme(value))
+    : undefined
 
   function toggle() {
     const system = systemScheme()
@@ -61,7 +80,7 @@ function ThemeToggle({
     <Button
       variant={variant}
       size={size ?? (children == null ? "icon-sm" : "sm")}
-      data-value={value}
+      data-value={hydrated ? value : undefined}
       aria-label={children == null ? label : undefined}
       aria-pressed={shown === "dark"}
       onClick={(event, details) => {
