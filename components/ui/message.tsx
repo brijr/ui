@@ -36,14 +36,46 @@ function enterOnce(element: HTMLElement | null) {
   entered.add(element)
   if (element.closest("[data-slot=scroll-area][data-ready]")) {
     element.setAttribute("data-enter", "")
+    grow(element)
   }
+}
+
+/**
+ * Opens a new message from no height, and the gap before it from nothing, so
+ * a conversation that keeps its end in view glides up to make room instead of
+ * jumping. Timed by the layout tokens, which are 0ms under reduced motion.
+ */
+function grow(element: HTMLElement) {
+  const style = getComputedStyle(element)
+  // The minifier may write the token in seconds.
+  const time = style.getPropertyValue("--duration-layout").trim()
+  const duration = parseFloat(time) * (time.endsWith("ms") ? 1 : 1000)
+  const easing = style.getPropertyValue("--easing-move").trim()
+  if (!duration || !easing || !element.animate) return
+  const list = element.parentElement
+  const gap =
+    list && element.previousElementSibling
+      ? parseFloat(getComputedStyle(list).rowGap) || 0
+      : 0
+  element.animate(
+    [
+      { height: "0px", marginBlockStart: -gap + "px", overflow: "clip" },
+      {
+        height: element.offsetHeight + "px",
+        marginBlockStart: "0px",
+        overflow: "clip",
+      },
+    ],
+    { duration, easing }
+  )
 }
 
 /**
  * One turn. The person's own messages sit at the end of the line, the
  * assistant's at the start. When an assistant message goes from `streaming` to
  * `done`, screen readers hear its content once. Added to a `Conversation` that is already on
- * the page, it fades and rises in; the ones it mounted with stay still.
+ * the page, it opens to its height as it fades and rises in, so the thread
+ * glides up to make room; the ones it mounted with stay still.
  */
 function Message({
   className,

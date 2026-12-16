@@ -9,16 +9,13 @@ export const screens = [
     details: [
       [
         "Grid",
-        "Line up the imprint with the print and the instructions with the controls. Split the page 8 and 4 on desktop, 7 and 5 on tablets, then stack on phones.",
+        "Split the page 8 and 4 on desktop, 7 and 5 on tablets, then stack on phones.",
       ],
       [
         "Preview",
-        "The press mark and the JPEG use the same strip count and offsets. The crop stays fixed. The ticks mark two strips or five percentage points. Arrow keys move one unit.",
+        "The press mark and the JPEG share strip count and offsets. Arrow keys move one tick.",
       ],
-      [
-        "Try it",
-        "Set Shift to zero and watch the mark flatten. Rename the print, then reset the sliders. The title stays. Press the same button to undo the reset. A long caption wraps under its first letter, clear of the plate number. Save the JPEG and its Markdown note in the same folder.",
-      ],
+      ["Try it", "Set Shift to zero, reset the sliders, then undo the reset."],
     ],
   },
   {
@@ -31,15 +28,15 @@ export const screens = [
     details: [
       [
         "Framing",
-        "Use a square crop to recognize a file. In the inspector, contain the entire image in a fixed 3:2 frame. The actions below stay put as the orientation changes. On phones the download icon keeps its accessible name.",
+        "Square crops in the list. The inspector shows the whole image in a fixed 3:2 frame.",
       ],
       [
         "Navigation",
-        "One tab stop enters the list. Arrow keys change the selection and preview together. The inspector moves below the list on narrow screens.",
+        "One tab stop enters the list. Arrow keys move the selection and preview together.",
       ],
       [
         "Try it",
-        "Move from ice.jpg to thistle.jpg. Enlarge the portrait, then press Escape to return to the preview.",
+        "Move from ice.jpg to thistle.jpg, enlarge the portrait, then press Escape.",
       ],
     ],
   },
@@ -53,15 +50,12 @@ export const screens = [
     details: [
       [
         "Reading order",
-        "Keep the prompt, search activity and finished work on the same start edge. Give the brief more space than the filenames. Put the cover thumbnail at the far edge so all section titles line up.",
+        "The prompt, search activity and brief share one start edge.",
       ],
-      [
-        "Scrolling",
-        "Give the thread the remaining height. Keep the composer outside the scroll area so a long answer cannot push it away.",
-      ],
+      ["Scrolling", "The thread scrolls. The composer stays put below it."],
       [
         "Try it",
-        "Search for “cover”, inspect the files and copy the result. Stop a search and type a new question. Retry the stopped search and the draft stays in place.",
+        "Search for “cover”, stop the search, then retry it. Your draft stays.",
       ],
     ],
   },
@@ -75,15 +69,15 @@ export const screens = [
     details: [
       [
         "Measure",
-        "Use a 36rem container with 24px desktop gutters. Keep the studio image beside the title when the name wraps. Stack the delivery address below its label on phones.",
+        "A 36rem column with 24px gutters. The address stacks under its label on phones.",
       ],
       [
         "Commit",
-        "Group edits behind one Save button. Keep immediate switches outside the form and line them up with the first line of each label.",
+        "One Save button for edits. Switches apply at once, outside the form.",
       ],
       [
         "Try it",
-        "Edit the name, change a notification, then discard the edit. Focus returns to the name field and the switch keeps its new value. Save a new name with ⌘ Enter or Ctrl Enter, then undo the save.",
+        "Edit the name and discard it. Save with ⌘ Enter or Ctrl Enter, then undo.",
       ],
     ],
   },
@@ -97,15 +91,15 @@ export const screens = [
     details: [
       [
         "Alignment",
-        "Line up the amount header, last digits and total. Use tabular numerals and two decimal places so values stay comparable.",
+        "Amounts use tabular numerals and line up with their header and total.",
       ],
       [
         "Reflow",
-        "Move invoice and due date below the client on phones. Below 24rem of table width, place status under the amount. Keep the full amount visible.",
+        "On phones, invoice and due date move under the client. Amounts stay whole.",
       ],
       [
         "Try it",
-        "Select a single invoice. Compare the total and export label, then filter to Open. The new set starts with a clean selection. Press Amount three times to return to the original order.",
+        "Filter to Open, then press Amount three times to restore the order.",
       ],
     ],
   },
@@ -119,15 +113,15 @@ export const screens = [
     details: [
       [
         "Measure",
-        "Keep the introduction and essay in a 33rem column. Give the introduction 24px leading for multi-line reading. Let the first painting extend beyond both edges. Apply Prose to the essay and its inline figure. Give the byline and Share button their own type and spacing.",
+        "The essay runs in a 33rem column. The first painting breaks out past both edges.",
       ],
       [
         "Captions",
-        "Keep the title and plate number on one baseline, 8px below the image. The caption belongs to the picture even when the text wraps.",
+        "Title and plate number share a baseline, 8px under the image.",
       ],
       [
         "Try it",
-        "Open either painting at full size. Escape returns you to the same place in the essay.",
+        "Open a painting full size. Escape returns you to the same place.",
       ],
     ],
   },
@@ -142,16 +136,10 @@ export const screens = [
     details: [
       [
         "Library",
-        "Start with Bridger’s photographs and the print archive. Imported images stay in this tab.",
+        "Bridger’s photographs and the print archive. Imports stay in this tab.",
       ],
-      [
-        "Proof",
-        "The histogram samples the edited pixels. The preview and export use the same rotation, center crop and color adjustments.",
-      ],
-      [
-        "Try it",
-        "Use Photo details to put Salt Flats in a new album and filter by it. Crop to a square, compare the original, then export.",
-      ],
+      ["Proof", "The preview, histogram and export all use the same edit."],
+      ["Try it", "Crop to a square, compare with the original, then export."],
     ],
   },
   {
@@ -165,44 +153,29 @@ export const screens = [
     details: [
       [
         "Queue",
-        "Keep status and agent assignment visible while scanning the work. Use the arrow keys to move through the queue. On narrow screens, press Enter to open the focused issue.",
+        "Status and agent stay visible. Arrow keys move through the queue.",
       ],
-      [
-        "Handoff",
-        "Each issue owns a short brief and a local activity record. Copy the brief for an agent or download the filtered queue.",
-      ],
-      [
-        "Try it",
-        "Create an issue, assign an agent, then move it into review. Find it by ID.",
-      ],
+      ["Handoff", "Each issue has a short brief and its own activity log."],
+      ["Try it", "Create an issue, assign an agent and move it into review."],
     ],
   },
   {
     name: "kit",
-    art: "dolomite-small.webp",
+    art: "alps-small.webp",
     featured: true,
     label: "Kit",
     title: "Kit landing page",
     profile: "Editorial",
     note: "Explore brijr/ui through a live component example and copy the installation command.",
     details: [
-      [
-        "Proof",
-        "Use the real controls and source as the product illustration.",
-      ],
-      [
-        "Density",
-        "Keep both headline lines at the same size and weight. Mute the second line and keep the working example within reach.",
-      ],
-      [
-        "Try it",
-        "Switch examples and copy the matching command. Open the related lab for the rest of its states.",
-      ],
+      ["Proof", "The real controls and source are the product illustration."],
+      ["Density", "Both headline lines share a size. The second is muted."],
+      ["Try it", "Switch examples and copy the matching command."],
     ],
   },
   {
     name: "docs",
-    art: "beach-small.webp",
+    art: "harbor-small.webp",
     featured: true,
     label: "Docs",
     title: "Framework docs",
@@ -211,16 +184,10 @@ export const screens = [
     details: [
       [
         "Navigation",
-        "Link each chapter directly and let search filter the chapter index.",
+        "Each chapter has its own link. Search filters the index.",
       ],
-      [
-        "Examples",
-        "The examples use a small local implementation. No package installation, remote model or credentials are required.",
-      ],
-      [
-        "Try it",
-        "Run the example with an urgent message, inspect the result and copy the implementation.",
-      ],
+      ["Examples", "Runs locally. No packages, model or credentials needed."],
+      ["Try it", "Run the example with an urgent message and copy the code."],
     ],
   },
 ] as const

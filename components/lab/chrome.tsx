@@ -23,6 +23,7 @@ const toLink = (entry: LabEntry): PageLink => ({
 
 const navPages = [
   { href: "/", title: "Overview" },
+  { href: "/foundations", title: "Foundations" },
   { href: "/examples", title: "Examples" },
   { href: "/screens", title: "Screens" },
   ...labExamples.map(toLink),

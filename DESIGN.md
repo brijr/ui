@@ -78,7 +78,7 @@ The shared choice is proportion. At a 1440px viewport, bridger.to gives a name a
 
 ### Set the width by content
 
-Try the [layout study](/screens#layout) and copy the responsive grid. Place the grid inside the host's page gutters. With a 1344px canvas and 24px gutters between columns, six columns give text a maximum width of 660px.
+Try the [layout study](/foundations#layout) and copy the responsive grid. Place the grid inside the host's page gutters. With a 1344px canvas and 24px gutters between columns, six columns give text a maximum width of 660px.
 
 | Content | Below 768px | From 768px | From 1280px |
 | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Use the full canvas for two things people work with together. On the product scr
 
 | Try this | Check this |
 | --- | --- |
-| Turn on [density guides](/screens#density). | Single-line faces measure 28, 32, 36 or 40px at the default text size. The center of the icon sits on the center line. Check the 44px touch area separately. Let longer labels grow. |
+| Turn on [density guides](/foundations#density). | Single-line faces measure 28, 32, 36 or 40px at the default text size. The center of the icon sits on the center line. Check the 44px touch area separately. Let longer labels grow. |
 | Press [Copy code](/lab/copy-button#status-labels) twice. Deny clipboard access once. | With `showStatus`, all three labels share a grid cell. The button keeps its width and focus. Keep the action name stable and announce each result once. |
 | Use a [ruler](/lab/slider#ruler) with the keyboard. | Set `step` for precision and `divisions` for orientation. In the print editor 20 divisions mark every 5% while arrows move 1%. Pass units through `format` so the visible and spoken values agree. |
 | Move through [the plates](/screens?screen=files), open a screen, then return. | Keep the selected object in the URL. Replace the current entry when arrowing through choices, so one Back press leaves the gallery. |
@@ -120,7 +120,7 @@ Remember a reading position or unsent note by chapter or issue ID while the scre
 
 ## Type
 
-The kit uses Inter Regular. The body uses `tracking-ui` (−0.02em). Let each text size set its own tracking. A 12px timestamp needs more air between letters than a 36px headline. Use `tracking-tight` (−0.035em) on titles and `tracking-tighter` (−0.05em) on large display lines. Code keeps its natural spacing. The [type specimen](/screens#typography) shows each setting with a copy action. Preserve the host’s typeface in existing products and check the fit before transferring these values.
+The kit uses Inter Regular. The body uses `tracking-ui` (−0.02em). Let each text size set its own tracking. A 12px timestamp needs more air between letters than a 36px headline. Use `tracking-tight` (−0.035em) on titles and `tracking-tighter` (−0.05em) on large display lines. Code keeps its natural spacing. The [type specimen](/foundations#typography) shows each setting with a copy action. Preserve the host’s typeface in existing products and check the fit before transferring these values.
 
 Choose one size for the task and begin with regular weight. Put the main thought in the foreground and supporting context in muted foreground. Align their first letters and leave more space between ideas than within a pair. Change scale when the task changes, such as moving from a list to an article. Keep heading levels semantic. Reserve bold for meaningful emphasis in prose.
 
@@ -135,7 +135,7 @@ When a second line completes the first, set the type once on their parent. Keep 
 </h1>
 ```
 
-In [the type specimen](/screens#typography), the section label and first line start on the same baseline. Both lines keep their size when the columns stack. Leave a larger gap before supporting paragraphs. In a compact row, give the name and explanation the same `text-sm` and a small gap. Keep essential instructions, editable values and the main reading column in the foreground.
+In [the type specimen](/foundations#typography), the section label and first line start on the same baseline. Both lines keep their size when the columns stack. Leave a larger gap before supporting paragraphs. In a compact row, give the name and explanation the same `text-sm` and a small gap. Keep essential instructions, editable values and the main reading column in the foreground.
 
 Use the muted text token directly. Check 4.5:1 on the actual surface in both themes. In forced colors, the words and their order should still make sense when both lines have the same color.
 

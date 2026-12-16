@@ -31,6 +31,7 @@ for (const theme of ["light", "dark"] as const) {
       const paths = [
         ...labEntries.map((entry) => "/lab/" + entry.name),
         ...screens.map((screen) => "/screens/" + screen.name),
+        "/foundations",
       ]
       for (const path of paths) {
         await test.step(path, async () => {
@@ -364,7 +365,7 @@ for (const [name, trigger] of [
 test("type specimens preserve Inter metrics and natural code spacing", async ({
   page,
 }) => {
-  await visit(page, "/screens")
+  await visit(page, "/foundations")
   const type = await page.locator("#typography dd p").evaluateAll((nodes) =>
     nodes.map((el) => {
       const css = getComputedStyle(el)
@@ -461,7 +462,7 @@ for (const theme of ["light", "dark"] as const) {
       width: theme === "dark" ? 320 : 1280,
       height: 760,
     })
-    await visit(page, "/screens#typography")
+    await visit(page, "/foundations#typography")
     const specimen = page
       .locator("#typography section")
       .filter({ has: page.getByRole("heading", { name: "Process" }) })

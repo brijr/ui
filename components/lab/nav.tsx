@@ -8,6 +8,7 @@ import {
   LayoutGridIcon,
   MessageCircleIcon,
   ArrowUpRightIcon,
+  RulerIcon,
 } from "lucide-react"
 import { screens } from "./screens/catalog"
 import { usePathname } from "next/navigation"
@@ -32,6 +33,10 @@ const studies = screens.map(({ name, title }) => ({
 const icons = new Map([
   ["/", <BookOpenIcon key="/" className="size-4" aria-hidden />],
   [
+    "/foundations",
+    <RulerIcon key="/foundations" className="size-4" aria-hidden />,
+  ],
+  [
     "/screens",
     <PanelsTopLeftIcon key="/screens" className="size-4" aria-hidden />,
   ],
@@ -52,7 +57,7 @@ function RailLink({ item, current }: { item: LabNavItem; current: boolean }) {
       prefetch={false}
       aria-current={current ? "page" : undefined}
       className={cn(
-        "flex min-h-8 scroll-mt-10 scroll-mb-4 items-center gap-2.5 rounded-md px-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset pointer-coarse:min-h-11",
+        "flex min-h-8 scroll-mt-10 scroll-mb-4 items-center gap-2.5 rounded-md py-1 ps-2.75 pe-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset pointer-coarse:min-h-11",
         current
           ? "bg-accent text-foreground"
           : "text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted active:text-foreground"

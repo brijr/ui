@@ -22,7 +22,7 @@ import { Case, Demo } from "../demo"
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-80 w-full flex-col overflow-hidden rounded-xl border">
+    <div className="flex h-80 w-full flex-col overflow-hidden rounded-xl border bg-card text-card-foreground">
       {children}
     </div>
   )
@@ -52,7 +52,7 @@ export default function ConversationDemo() {
         note="Add messages, then scroll up and add more. The button goes back to the newest."
         preview="wide"
       >
-        <div className="w-full max-w-xl">
+        <div className="flex w-full max-w-xl flex-col gap-3">
           <Frame>
             <Conversation controller={controller}>
               <ConversationContent>

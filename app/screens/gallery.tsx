@@ -155,6 +155,14 @@ function Plates({
               Copy code
             </CopyButton>
           </div>
+          <dl className="mt-2 flex max-w-96 flex-col gap-4 border-t pt-6 text-sm">
+            {active.details.map(([term, detail]) => (
+              <div key={term} className="flex flex-col gap-1">
+                <dt>{term}</dt>
+                <dd className="text-pretty text-muted-foreground">{detail}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <Link
           href={href}
