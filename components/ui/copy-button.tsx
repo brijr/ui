@@ -82,29 +82,51 @@ function CopyButton({
       }}
       {...props}
     >
-      <CopyStatusIcon
-        status={status}
-        data-icon={iconOnly ? undefined : "inline-start"}
-      />
-      {iconOnly ? null : showStatus ? (
-        <span className="grid min-w-0 items-center justify-items-start">
-          {(["idle", "copied", "failed"] as const).map((state) => (
-            <span
-              key={state}
-              aria-hidden={state !== "idle"}
-              data-current={state === status || undefined}
-              className="col-start-1 row-start-1 opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-state) data-current:opacity-100"
-            >
-              {state === "idle"
-                ? children
+      {iconOnly ? (
+        <CopyStatusIcon status={status} />
+      ) : showStatus ? (
+        // Each result keeps its icon beside its label. The three share one
+        // grid cell, so the button keeps the widest one's width and centers
+        // whichever is showing.
+        <span className="grid min-w-0 items-center justify-items-center gap-[inherit]">
+          {(["idle", "copied", "failed"] as const).map((state) => {
+            const Icon =
+              state === "idle"
+                ? CopyIcon
                 : state === "copied"
-                  ? copiedLabel
-                  : failedLabel}
-            </span>
-          ))}
+                  ? CheckIcon
+                  : XIcon
+            return (
+              <span
+                key={state}
+                aria-hidden={state !== "idle"}
+                className="col-start-1 row-start-1 inline-flex min-w-0 items-center gap-[inherit]"
+              >
+                <Icon
+                  aria-hidden
+                  data-icon="inline-start"
+                  data-shown={state === status || undefined}
+                  className={statusIconClassName}
+                />
+                <span
+                  data-current={state === status || undefined}
+                  className="min-w-0 opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-state) data-current:opacity-100"
+                >
+                  {state === "idle"
+                    ? children
+                    : state === "copied"
+                      ? copiedLabel
+                      : failedLabel}
+                </span>
+              </span>
+            )
+          })}
         </span>
       ) : (
-        children
+        <>
+          <CopyStatusIcon status={status} data-icon="inline-start" />
+          {children}
+        </>
       )}
     </Button>
   )
@@ -134,6 +156,11 @@ function useCopyStatus() {
   return [status, finish] as const
 }
 
+// A result icon fades in. With motion it also grows and sharpens, so the swap
+// reads as one icon changing.
+const statusIconClassName =
+  "opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 motion-safe:blur-[3px] motion-safe:transition-[opacity,scale,filter] motion-safe:not-data-shown:scale-30 motion-safe:data-shown:blur-none"
+
 /** Swaps `icon` for a check or an X to show the result. */
 function CopyStatusIcon({
   status,
@@ -157,7 +184,7 @@ function CopyStatusIcon({
         <Icon
           key={name}
           data-shown={name === status || undefined}
-          className="col-start-1 row-start-1 opacity-0 transition-opacity duration-(--duration-state) ease-(--easing-enter) data-shown:opacity-100 motion-safe:blur-[3px] motion-safe:transition-[opacity,scale,filter] motion-safe:not-data-shown:scale-30 motion-safe:data-shown:blur-none"
+          className={"col-start-1 row-start-1 " + statusIconClassName}
         />
       ))}
     </span>
