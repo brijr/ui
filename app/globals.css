@@ -21,6 +21,34 @@
   }
 }
 
+/* A panel that opens or closes in place (Accordion, Collapsible) takes longer
+   the farther it travels, so a tall one glides instead of jumping. Up to
+   1000px it takes --duration-layout, then 1ms per 5px, up to 400ms; closing
+   takes three quarters of that. Pass the panel's height variable, as in
+   duration-panel-(--accordion-panel-height). Browsers without typed
+   arithmetic keep the layout tokens. */
+@utility duration-panel-* {
+  transition-duration: var(--duration-layout);
+  @supports (opacity: calc(1px / 1px)) {
+    transition-duration: clamp(
+      var(--duration-layout),
+      calc(--value([*]) / 5px * 1ms),
+      400ms
+    );
+  }
+}
+
+@utility duration-panel-exit-* {
+  transition-duration: var(--duration-layout-exit);
+  @supports (opacity: calc(1px / 1px)) {
+    transition-duration: clamp(
+      var(--duration-layout-exit),
+      calc(--value([*]) / 20px * 3ms),
+      300ms
+    );
+  }
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);

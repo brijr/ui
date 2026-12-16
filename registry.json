@@ -206,6 +206,18 @@
             }
           }
         },
+        "@utility duration-panel-*": {
+          "transition-duration": "var(--duration-layout)",
+          "@supports (opacity: calc(1px / 1px))": {
+            "transition-duration": "clamp(var(--duration-layout), calc(--value([*]) / 5px * 1ms), 400ms)"
+          }
+        },
+        "@utility duration-panel-exit-*": {
+          "transition-duration": "var(--duration-layout-exit)",
+          "@supports (opacity: calc(1px / 1px))": {
+            "transition-duration": "clamp(var(--duration-layout-exit), calc(--value([*]) / 20px * 3ms), 300ms)"
+          }
+        },
         ":root": {
           "color-scheme": "light"
         },

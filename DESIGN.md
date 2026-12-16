@@ -196,7 +196,7 @@ Use foreground for the main thought and muted foreground for context at the same
 
 Use state timing for hover and press, popup timing for floating controls, overlay timing for modal surfaces and layout timing for resizing. Keep focus immediate. Name transitioned properties, put movement behind `motion-safe:` and retain short fades. A state should survive forced colors without depending on a shadow.
 
-When content grows or shrinks after an action, keep the top edge in place. Move the remaining rows and the content below them together, including the gap that disappears with the last row. Use `--duration-layout` with `--easing-move` on the smallest enclosing control. Move focus immediately and skip the travel under reduced motion.
+When content grows or shrinks after an action, keep the top edge in place. Move the remaining rows and the content below them together, including the gap that disappears with the last row. Use `--duration-layout` with `--easing-move` on the smallest enclosing control. For a panel whose height can run long, use `duration-panel-(<height variable>)` and `duration-panel-exit-(…)` instead, so the time grows with the distance and nothing jumps. Accordion and Collapsible already do. Move focus immediately and skip the travel under reduced motion.
 
 ## Finish the interaction
 
