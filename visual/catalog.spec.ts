@@ -24,7 +24,7 @@ for (const width of [375, 1280]) {
       })
       test("catalog", async ({ page }) => {
         await observeDemo(page)
-        for (const { name } of labEntries) {
+        for (const { name, fill } of labEntries) {
           await test.step(name, async () => {
             // Chromium can scroll a looping track during a full-page capture.
             // Give it room before mounting and capture without resizing it.
@@ -69,8 +69,10 @@ for (const width of [375, 1280]) {
             }
             // Capture every default section, including the state rows and closed
             // pattern labels. Leave the sticky site chrome outside the crop.
-            const clip = await page.evaluate(async () => {
-              const sections = document.querySelectorAll("main section[id]")
+            // A page that fills the window, like chat, has no sections.
+            const content = fill ? "main" : "main section[id]"
+            const clip = await page.evaluate(async (content) => {
+              const sections = document.querySelectorAll(content)
               const first = sections[0]
               const last = sections[sections.length - 1]
               await document.fonts.ready
@@ -101,7 +103,7 @@ for (const width of [375, 1280]) {
                 width,
                 height: last.getBoundingClientRect().bottom - top + 6,
               }
-            })
+            }, content)
             const pixels = await page.screenshot({
               fullPage: !loop,
               clip,
