@@ -49,6 +49,9 @@ function ResizablePanel({
         // stays under the pointer, except for the snap when it crosses into a
         // collapse. Nor do the arrow keys or Enter on a focused handle.
         "min-h-0 min-w-0 overflow-auto transition-none duration-(--duration-layout) ease-(--easing-move) in-data-dragging:duration-0 [:has(>[data-slot=resizable-handle]:focus-visible)>&]:duration-0 [[data-dragging]:has(>[data-collapsed]+[data-dragging],>[data-dragging]+[data-collapsed])>&]:duration-(--duration-layout) motion-safe:[[data-settled]>&]:transition-[flex-basis]",
+        // A scroll area that fills the panel keeps its focus ring inside, where
+        // the panel's edge can't cut it off.
+        "[&>[data-slot=scroll-area]>[data-slot=scroll-area-viewport]]:focus-visible:ring-inset",
         className
       )}
       {...props}

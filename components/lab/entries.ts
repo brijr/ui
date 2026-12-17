@@ -173,7 +173,6 @@ export const labExamples: LabEntry[] = [
       "markdown",
       "prompt-input",
       "copy-button",
-      "empty",
       "input-group",
     ],
   },

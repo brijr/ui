@@ -56,6 +56,12 @@
   align-items: start;
 }
 
+/* An empty readout gives back the gap above it, so its label sits where its
+   neighbours' do. The gap opens with the height demo.tsx eases. */
+.case > output:empty {
+  margin-block-start: -0.5rem;
+}
+
 .pattern {
   border-top: 1px solid var(--border);
   scroll-margin-top: 6rem;
@@ -216,6 +222,9 @@
   }
   .disclosure svg {
     transition: rotate var(--duration-layout) var(--easing-move);
+  }
+  .case > output {
+    transition: margin-block-start var(--duration-layout) var(--easing-move);
   }
 }
 

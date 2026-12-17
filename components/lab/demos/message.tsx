@@ -98,7 +98,7 @@ export default function MessageDemo() {
               Hollis Grant <time dateTime="2026-10-16T09:41">9:41 AM</time>
             </MessageHeader>
             <MessageContent>
-              {"Line breaks\nare kept in a user's turn."}
+              {"Line breaks\nare kept in a user’s turn."}
             </MessageContent>
           </Message>
         </Case>

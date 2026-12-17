@@ -167,7 +167,8 @@ export function LabPage({
       actions={
         <>
           {pin ? <PinToggle /> : null}
-          {href.startsWith("/lab/") && (
+          {/* A page that fills the window has no samples to copy. */}
+          {href.startsWith("/lab/") && !fill && (
             <SampleCode name={href.slice(5)} title={title} />
           )}
         </>

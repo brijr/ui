@@ -32,7 +32,13 @@ export function SampleCode({ name, title }: { name: string; title: string }) {
         <DialogHeader>
           <DialogTitle>{title} code</DialogTitle>
         </DialogHeader>
-        <React.Suspense fallback={<p role="status">Loading code…</p>}>
+        <React.Suspense
+          fallback={
+            <p role="status" className="min-h-64 text-sm text-muted-foreground">
+              Loading code…
+            </p>
+          }
+        >
           <Source key={name} name={name} />
         </React.Suspense>
       </DialogContent>

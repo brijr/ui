@@ -296,7 +296,7 @@ export default function CarouselDemo() {
         </Pattern>
         <Pattern
           title="Controls"
-          note="Previous, Next and the play toggle take Button's variant and size."
+          note="Previous, Next and the play toggle take Button’s variant and size."
         >
           <Case label='variant="ghost" · size="icon"'>
             <Carousel aria-label="Photos, ghost controls" className="w-72">

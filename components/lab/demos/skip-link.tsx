@@ -11,11 +11,15 @@ export default function SkipLinkDemo() {
       <Demo
         title="Example"
         anchor="in-a-page"
-        note="Click the heading, then press Tab (Option-Tab in Safari) to reveal the link. Press Enter, then Tab to reach the main content."
+        note="Click the box, then press Tab (Option-Tab in Safari) to reveal the link. Press Enter, then Tab to reach the main content."
         preview="wide"
       >
         <div className="w-full max-w-lg">
-          <div className="relative w-full overflow-hidden rounded-xl border bg-card">
+          {/* Takes focus from a click, so the next Tab starts at the link. */}
+          <div
+            tabIndex={-1}
+            className="relative w-full overflow-hidden rounded-xl border bg-card outline-none"
+          >
             <SkipLink href="#skip-link-demo-main" className="absolute" />
             <header className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
               <p className="text-sm font-medium">Acme</p>
@@ -50,7 +54,8 @@ export default function SkipLinkDemo() {
           <div className="relative">
             <SkipLink
               href="#skip-link-demo-main"
-              className="static not-focus:not-sr-only"
+              // eslint-disable-next-line shadcn/no-restyle -- the pill’s own padding, which not-sr-only removes
+              className="static not-focus:not-sr-only not-focus:px-3 not-focus:py-1.5"
             />
           </div>
         </Case>
@@ -58,7 +63,8 @@ export default function SkipLinkDemo() {
           <div className="relative">
             <SkipLink
               href="#skip-link-demo-main"
-              className="static not-focus:not-sr-only"
+              // eslint-disable-next-line shadcn/no-restyle -- the pill’s own padding, which not-sr-only removes
+              className="static not-focus:not-sr-only not-focus:px-3 not-focus:py-1.5"
             >
               Skip to the article
             </SkipLink>

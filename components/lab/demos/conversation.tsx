@@ -28,13 +28,19 @@ function Frame({ children }: { children: React.ReactNode }) {
   )
 }
 
-function Turns({ count }: { count: number }) {
+function Turns({
+  count,
+  answer = "The view follows the newest message until you scroll up.",
+}: {
+  count: number
+  answer?: string
+}) {
   return Array.from({ length: count }, (_, index) => (
     <Message key={index} from={index % 2 === 0 ? "user" : "assistant"}>
       <MessageContent>
         {index % 2 === 0
           ? `Question ${index / 2 + 1}`
-          : `Answer ${(index + 1) / 2}. The view follows the newest message until you scroll up.`}
+          : `Answer ${(index + 1) / 2}. ${answer}`}
       </MessageContent>
     </Message>
   ))
@@ -104,10 +110,14 @@ export default function ConversationDemo() {
             </Conversation>
           </Frame>
         </Case>
-        <Case label="own ConversationScrollButton" className="w-full max-w-xl">
+        <Case
+          label="stickToEnd false · own ConversationScrollButton"
+          className="w-full max-w-xl"
+        >
           <Frame>
             <Conversation
               aria-label="Conversation with its own button"
+              stickToEnd={false}
               scrollButton={
                 <ConversationScrollButton aria-label="Newest message">
                   <ChevronsDownIcon aria-hidden="true" />
@@ -115,7 +125,10 @@ export default function ConversationDemo() {
               }
             >
               <ConversationContent>
-                <Turns count={8} />
+                <Turns
+                  count={8}
+                  answer="This view opens at the top and stays where you leave it."
+                />
               </ConversationContent>
             </Conversation>
           </Frame>
@@ -132,7 +145,10 @@ export default function ConversationDemo() {
               scrollbar={null}
             >
               <ConversationContent>
-                <Turns count={8} />
+                <Turns
+                  count={8}
+                  answer="This view opens at the top and stays where you leave it."
+                />
               </ConversationContent>
             </Conversation>
           </Frame>

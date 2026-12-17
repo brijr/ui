@@ -95,7 +95,7 @@ export default function RatingDemo() {
       <Demo
         title="Example"
         anchor="in-a-form"
-        note="The score submits under the Field's name, required blocks an empty submit, and a reset returns to defaultValue."
+        note="The score submits under the Field’s name, required blocks an empty submit, and a reset returns to defaultValue."
         preview="card"
       >
         <FormExample />

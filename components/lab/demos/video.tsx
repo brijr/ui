@@ -56,17 +56,17 @@ export default function VideoDemo() {
         title="Shape"
         note="The box keeps its shape before the file loads. The clip is 16 / 9; other ratios crop it."
       >
-        <Case label="ratio={1}" className="w-48">
+        <Case label="ratio={1}" className="w-48 self-end">
           <Video poster={poster} ratio={1}>
             <Sources />
           </Video>
         </Case>
-        <Case label="ratio={4 / 5}" className="w-48">
+        <Case label="ratio={4 / 5}" className="w-48 self-end">
           <Video poster={poster} ratio={4 / 5}>
             <Sources />
           </Video>
         </Case>
-        <Case label="control at the top" className="w-48">
+        <Case label="control at the top" className="w-48 self-end">
           <Video
             poster={poster}
             ratio={4 / 5}
@@ -79,7 +79,7 @@ export default function VideoDemo() {
       <Demo title="Patterns" layout="patterns">
         <Pattern
           title="Autoplay"
-          note="The frame keeps its ratio as the poster gives way to video. Plays muted and inline in view and pauses offscreen. Pause it, scroll away and back: it stays paused."
+          note="The frame keeps its ratio as the poster gives way to video. Plays muted and inline in view and pauses offscreen. Pause the example above, scroll away and back: it stays paused."
         >
           <Case label="control={null} · decorative" className="w-80">
             <Video autoPlay loop poster={poster} control={null}>
@@ -89,7 +89,7 @@ export default function VideoDemo() {
         </Pattern>
         <Pattern
           title="Reduced motion"
-          note="With Reduce motion on in the system settings, the autoplay clips above don't start. They wait on the poster with Play in the corner, and play when pressed."
+          note="With Reduce motion on in the system settings, the autoplay clips above don’t start. They wait on the poster with Play in the corner, and play when pressed."
         >
           <Case label="poster · no autoplay" className="w-80">
             <Video poster={poster} ratio={16 / 9}>

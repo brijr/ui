@@ -170,7 +170,7 @@ export default function TokenInputDemo() {
         </Pattern>
         <Pattern
           title="Tokens"
-          note="Chips take a Badge's variant. A pending token loads; an unresolved one needs someone to choose."
+          note="Chips take a Badge’s variant. A pending token loads; an unresolved one needs someone to choose."
         >
           <Case
             label="variants · pending · unresolved"

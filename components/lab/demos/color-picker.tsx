@@ -197,7 +197,7 @@ export default function ColorPickerDemo() {
         </Pattern>
         <Pattern
           title="Form"
-          note="The picker submits under its name and resets with the form. A Field's label names it."
+          note="The picker submits under its name and resets with the form. A Field’s label names it."
         >
           <Case label="Field · name · reset">
             <form

@@ -9,7 +9,10 @@ import {
 import { Case, Demo, Pattern } from "../demo"
 
 const short = `export function total(items: Item[]) {
-  return items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  return items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  )
 }`
 
 const wide = `const response = await fetch("https://api.example.com/v1/projects/acme/invoices?status=open&limit=100&expand=customer,lines", { headers })`

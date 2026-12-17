@@ -39,7 +39,11 @@ function Conversation({
       role="region"
       aria-label={label}
       stickToEnd={stickToEnd}
-      className={cn("min-h-0 flex-1", className)}
+      // Its frame clips an outer ring.
+      className={cn(
+        "min-h-0 flex-1 first:rounded-t-[inherit] last:rounded-b-[inherit] *:data-[slot=scroll-area-viewport]:focus-visible:ring-inset",
+        className
+      )}
       scrollbar={
         <>
           {scrollbar}

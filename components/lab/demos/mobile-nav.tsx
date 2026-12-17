@@ -102,10 +102,10 @@ export default function MobileNavDemo() {
       </Demo>
       <Demo
         title="Parts"
-        note="Follow a link or press Escape to close the sheet and return focus to the trigger. Opening a link in a new tab keeps the sheet open."
+        note="These set breakpoint to null, so they open at any width. Follow a link or press Escape to close the sheet and return focus to the trigger. Opening a link in a new tab keeps the sheet open."
       >
         <Case label="groups · aria-current · icons · long labels · footer">
-          <MobileNav>
+          <MobileNav breakpoint={null}>
             <MobileNavTrigger />
             <MobileNavContent title={<MobileNavTitle>Acme</MobileNavTitle>}>
               <MobileNavGroup>
@@ -164,7 +164,7 @@ export default function MobileNavDemo() {
         </Case>
 
         <Case label="flat links · hidden title">
-          <MobileNav>
+          <MobileNav breakpoint={null}>
             <MobileNavTrigger />
             <MobileNavContent>
               {primary.map((label, i) => (
@@ -181,7 +181,7 @@ export default function MobileNavDemo() {
         </Case>
 
         <Case label="30 links · scrolls">
-          <MobileNav>
+          <MobileNav breakpoint={null}>
             <MobileNavTrigger />
             <MobileNavContent title={<MobileNavTitle>Archive</MobileNavTitle>}>
               <MobileNavGroup>
@@ -200,7 +200,7 @@ export default function MobileNavDemo() {
         </Case>
 
         <Case label="new-tab link stays open">
-          <MobileNav>
+          <MobileNav breakpoint={null}>
             <MobileNavTrigger />
             <MobileNavContent>
               <MobileNavLink render={here}>Closes the menu</MobileNavLink>
@@ -220,7 +220,7 @@ export default function MobileNavDemo() {
           title="Trigger"
           note="With no children it shows the menu icon, named “Menu” by label. It takes Button’s variant and size; every size reaches 44px on touch."
         >
-          <Case label="default · label=“Menu”">
+          <Case label="default · label=“Menu”" className="self-end">
             <MobileNav>
               <MobileNavTrigger />
               <MobileNavContent>
@@ -228,7 +228,7 @@ export default function MobileNavDemo() {
               </MobileNavContent>
             </MobileNav>
           </Case>
-          <Case label="variant=outline">
+          <Case label="variant=outline" className="self-end">
             <MobileNav>
               <MobileNavTrigger variant="outline" />
               <MobileNavContent>
@@ -236,7 +236,7 @@ export default function MobileNavDemo() {
               </MobileNavContent>
             </MobileNav>
           </Case>
-          <Case label="size=icon-sm">
+          <Case label="size=icon-sm" className="self-end">
             <MobileNav>
               <MobileNavTrigger size="icon-sm" />
               <MobileNavContent>
@@ -244,7 +244,7 @@ export default function MobileNavDemo() {
               </MobileNavContent>
             </MobileNav>
           </Case>
-          <Case label="text children · size=sm">
+          <Case label="text children · size=sm" className="self-end">
             <MobileNav>
               <MobileNavTrigger variant="outline" size="sm">
                 Menu

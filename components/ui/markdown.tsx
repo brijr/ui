@@ -118,7 +118,7 @@ function MarkdownTable({
         {
           "data-slot": "markdown-table",
           className: cn(
-            "w-full text-sm tabular-nums [&_:is(td,th)]:border-b [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:text-start [&_:is(td,th)]:align-top [&_:is(td,th):first-child]:ps-0 [&_:is(td,th)[align=center]]:text-center [&_:is(td,th)[align=right]]:text-right [&_td]:min-w-24 [&_th]:font-medium [&_th]:whitespace-nowrap",
+            "w-full text-sm tabular-nums [&_:is(td,th)]:border-b [&_:is(td,th)]:px-3 [&_:is(td,th)]:py-2 [&_:is(td,th)]:text-start [&_:is(td,th)]:align-top [&_:is(td,th):first-child]:ps-0 [&_:is(td,th):last-child]:pe-0 [&_:is(td,th)[align=center]]:text-center [&_:is(td,th)[align=right]]:text-right [&_td]:min-w-24 [&_th]:font-medium [&_th]:whitespace-nowrap",
             className
           ),
           ...withoutNode(props),

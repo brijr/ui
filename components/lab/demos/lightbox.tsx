@@ -15,11 +15,14 @@ function Picture({
   image,
   caption,
   thumb = "w-60",
+  fill = false,
   small = image.src.replace(".jpg", "-small.webp"),
 }: {
   image: Art
   caption?: string
   thumb?: string
+  /** For a `w-full` thumbnail: the button takes the width before it loads. */
+  fill?: boolean
   /** The thumbnail's file, when it has a smaller copy. */
   small?: string
 }) {
@@ -29,7 +32,7 @@ function Picture({
   const height = Math.round((width * image.height) / image.width)
   return (
     <Lightbox>
-      <LightboxTrigger>
+      <LightboxTrigger className={fill ? "w-full" : undefined}>
         <img
           src={small}
           alt={image.alt}
@@ -57,12 +60,17 @@ export default function LightboxDemo() {
       <Demo
         title="Example"
         anchor="in-a-row"
-        note="Each thumbnail opens its own view. Thumbnails keep their size from width and height, so nothing shifts as they load."
+        note="Each thumbnail opens its own view. Their size is set before they load, so nothing shifts."
         preview="wide"
       >
-        <div className="flex flex-wrap gap-3">
+        <div className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
           {[art.dusk, art.ice, art.lake, art.hudson].map((image) => (
-            <Picture key={image.src} image={image} thumb="w-40" />
+            <Picture
+              key={image.src}
+              image={image}
+              thumb="aspect-4/3 w-full"
+              fill
+            />
           ))}
         </div>
       </Demo>
@@ -70,13 +78,13 @@ export default function LightboxDemo() {
         title="Images"
         note="Press a thumbnail. Escape, the close button, or a press anywhere around the image closes it, and focus goes back to the thumbnail."
       >
-        <Case label="landscape">
+        <Case label="landscape" className="self-end">
           <Picture image={art.dusk} />
         </Case>
-        <Case label="portrait">
+        <Case label="portrait" className="self-end">
           <Picture image={art.thistle} thumb="w-35" />
         </Case>
-        <Case label="caption">
+        <Case label="caption" className="self-end">
           <Picture
             image={art.ice}
             caption="A sailing ship among icebergs, oil on canvas."
@@ -88,13 +96,13 @@ export default function LightboxDemo() {
           title="Long caption"
           note="The caption keeps a readable line under the image."
         >
-          <Case label="wraps">
+          <Case label="wraps" className="self-end">
             <Picture
               image={art.lake}
               caption="A mountain lake in hazy blue and gold light. The far shore dissolves into the sky, and the water holds the same yellow as the clouds above it."
             />
           </Case>
-          <Case label="file name">
+          <Case label="file name" className="self-end">
             <Picture
               image={art.hudson}
               caption="IMG_20250914_183022_HDR_portrait_edited_edited.HEIC"

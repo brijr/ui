@@ -104,7 +104,7 @@ export default function SeparatorDemo() {
               </Button>
               <Separator
                 orientation="vertical"
-                className="mx-1 h-4 self-center"
+                className="mx-1 h-4 data-vertical:self-center"
               />
               <Button variant="ghost" size="icon-sm" aria-label="Align left">
                 <AlignLeftIcon />

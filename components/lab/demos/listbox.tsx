@@ -478,7 +478,7 @@ export default function ListboxDemo() {
               <ListboxItem value="none">Nothing</ListboxItem>
             </Listbox>
           </Case>
-          <Case label="no items · keeps a field's height" className="w-56">
+          <Case label="no items · keeps a field’s height" className="w-56">
             <Listbox aria-label="Saved filters" />
           </Case>
         </Pattern>

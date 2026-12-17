@@ -20,7 +20,7 @@ function Pane({ children }: { children: React.ReactNode }) {
 
 function Frame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="h-48 w-full overflow-hidden rounded-xl border">
+    <div className="h-48 w-full overflow-hidden rounded-xl border bg-card">
       {children}
     </div>
   )

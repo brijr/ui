@@ -458,7 +458,7 @@ export default function ToggleGroupDemo() {
         <Pattern
           title="Spacing"
           layout="stack"
-          note="At spacing 0 the items join into one bar, which can't wrap. Above it each item is its own button, so a group with flex-wrap breaks onto more rows."
+          note="At spacing 0 the items join into one bar, which can’t wrap. Above it each item is its own button, so a group with flex-wrap breaks onto more rows."
         >
           <Case label="spacing 1 · flex-wrap · narrow" className="w-64">
             <ToggleGroup

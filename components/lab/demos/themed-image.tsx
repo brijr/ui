@@ -45,10 +45,10 @@ export default function ThemedImageDemo() {
         title="No outline"
         note="For a logo or anything with its own edge: no outline or rounding."
       >
-        <Case label="outline={false} · size-16">
+        <Case label="outline={false} · size-16" className="self-end">
           <ThemedImage {...detail} outline={false} className="size-16" />
         </Case>
-        <Case label="outline={false} · size-8">
+        <Case label="outline={false} · size-8" className="self-end">
           <ThemedImage {...detail} outline={false} className="size-8" />
         </Case>
       </Demo>
@@ -56,17 +56,20 @@ export default function ThemedImageDemo() {
         title="Box of another shape"
         note="A photo fills the box and a logo fits inside it, so neither stretches. Pass object-cover or object-contain to choose."
       >
-        <Case label="aspect-square w-32 · fills">
+        <Case label="aspect-square w-32 · fills" className="self-end">
           <ThemedImage {...scene} className="aspect-square w-32" />
         </Case>
-        <Case label="outline={false} · h-16 w-40 · fits">
-          <ThemedImage {...detail} outline={false} className="h-16 w-40" />
+        <Case label="outline={false} · h-16 w-40 · fits" className="self-end">
+          {/* The tint shows the box the logo fits inside. */}
+          <div className="bg-muted">
+            <ThemedImage {...detail} outline={false} className="h-16 w-40" />
+          </div>
         </Case>
       </Demo>
       <Demo title="Patterns" layout="patterns">
         <Pattern
           title="Photo"
-          note="Switch the theme: the other image downloads then, and fades in. Until then it isn't fetched at all."
+          note="Switch the theme: the other image downloads then, and fades in. Until then it isn’t fetched at all."
         >
           <Case label='loading="eager" · both download' className="w-64">
             <ThemedImage {...scene} loading="eager" className="h-auto w-full" />

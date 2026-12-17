@@ -348,7 +348,7 @@ export default function TabsDemo() {
         </Pattern>
         <Pattern
           title="Long labels"
-          note="A horizontal list scrolls. A vertical tab's label wraps, so a narrow list keeps its panel in view."
+          note="A horizontal list scrolls. A vertical tab’s label wraps, so a narrow list keeps its panel in view."
         >
           <Case label="horizontal · narrow" className="w-64">
             <Tabs defaultValue="notifications">

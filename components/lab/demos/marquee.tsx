@@ -70,7 +70,7 @@ function Quotes() {
   return quotes.map((quote) => (
     <figure
       key={quote.by}
-      className="flex w-72 flex-col gap-3 rounded-xl bg-muted/50 p-4 text-sm wrap-break-word"
+      className="flex w-72 flex-col gap-3 self-stretch rounded-xl bg-muted/50 p-4 text-sm wrap-break-word"
     >
       <blockquote className="text-pretty">{quote.text}</blockquote>
       <figcaption className="text-muted-foreground">{quote.by}</figcaption>

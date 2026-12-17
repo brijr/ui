@@ -85,7 +85,7 @@ export default function LinkDemo() {
         <Pattern
           title="In text"
           layout="stack"
-          note="Links sit in a sentence, so they keep the line's size. In the narrow column the arrow wraps with the last word instead of starting a line alone."
+          note="Links sit in a sentence, so they keep the line’s size. In the narrow column the arrow wraps with the last word instead of starting a line alone."
         >
           <Case label="narrow · long text" className="w-40">
             <p className="text-sm">

@@ -213,6 +213,7 @@ export function Case({
   return (
     <div
       className={cn(
+        styles.case,
         "flex max-w-full min-w-0 flex-col items-start gap-2",
         className
       )}

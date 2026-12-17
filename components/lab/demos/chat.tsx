@@ -56,7 +56,7 @@ const answers = [
 | 1043 | Acme | Oct 24 | $600.00 |
 | 1045 | Northwind | Nov 2 | $400.00 |
 
-Invoice 1042 is due first. I can write a reminder if you'd like one.`,
+Invoice 1042 is due first. I can write a reminder if you’d like one.`,
   `Here is the request, using the \`invoices\` endpoint:
 
 \`\`\`ts
@@ -75,7 +75,7 @@ A few things to know:
   `Start with the oldest invoice.
 
 1. Open **Invoices** and sort by due date
-2. Choose the first one that isn't paid
+2. Choose the first one that isn’t paid
 3. Press **Send reminder**
 
 The customer gets an email with a link to pay.`,
@@ -157,6 +157,7 @@ export default function ChatDemo() {
 
   const [turns, setTurns] = React.useState<Turn[]>([])
   const [editing, setEditing] = React.useState<number | null>(null)
+  const [edited, setEdited] = React.useState<number | null>(null)
   const [rejected, setRejected] = React.useState("")
   const [controller] = React.useState(createConversationController)
   const cancel = React.useRef<() => void>(undefined)
@@ -342,7 +343,12 @@ export default function ChatDemo() {
                           aria-label="Edit message"
                           disabled={busy}
                           focusableWhenDisabled
-                          onClick={() => setEditing(turn.id)}
+                          // Sent or cancelled, focus comes back here.
+                          autoFocus={index === edited}
+                          onClick={() => {
+                            setEditing(turn.id)
+                            setEdited(index)
+                          }}
                         >
                           <PencilIcon />
                         </MessageAction>
@@ -465,6 +471,13 @@ function EditTurn({
   onSave: (text: string) => void
 }) {
   const [value, setValue] = React.useState(text)
+  const field = React.useRef<HTMLTextAreaElement>(null)
+
+  // Typing carries on after the text. A textarea starts before it.
+  React.useEffect(() => {
+    const end = field.current?.value.length ?? 0
+    field.current?.setSelectionRange(end, end)
+  }, [])
 
   return (
     <form
@@ -476,6 +489,7 @@ function EditTurn({
     >
       <InputGroup>
         <InputGroupTextarea
+          ref={field}
           aria-label="Edit message"
           autoFocus
           submitShortcut="enter"

@@ -99,7 +99,7 @@ function Article() {
       <p>
         Pages are MDX. A plain fence keeps the CodeBlock look without any
         wiring. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search, or <Kbd>/</Kbd>{" "}
-        with the kit&apos;s own Kbd.
+        with the kit’s own Kbd.
       </p>
       <pre>
         <code>{"npm run build\nnpm run start"}</code>
@@ -180,7 +180,7 @@ export default function ProseDemo() {
         <Pattern title="Edges" layout="stack">
           <Case
             label="wide table scrolls · narrow column"
-            className="w-full max-w-xs"
+            className="w-full max-w-3xs"
           >
             <Prose size="sm">
               <table>
@@ -206,7 +206,7 @@ export default function ProseDemo() {
               </table>
             </Prose>
           </Case>
-          <Case label="wrapped table" className="w-full max-w-xs">
+          <Case label="wrapped table" className="w-full max-w-3xs">
             <Prose size="sm">
               <div>
                 <table>

@@ -62,7 +62,7 @@ function ScrollPosition() {
 
   return (
     <div className="flex flex-col items-start gap-2">
-      <div className="rounded-lg border">
+      <div className="rounded-lg border bg-card">
         <ScrollArea
           role="region"
           aria-label="Tags, scroll position"
@@ -112,12 +112,12 @@ export default function ScrollAreaDemo() {
       >
         {types.map((type) => (
           <Case key={type} label={`type="${type}"`}>
-            <div className="rounded-lg border">
+            <div className="rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label={`Tags, ${type}`}
                 type={type}
-                className="h-56 w-48"
+                className="h-56 w-44"
               >
                 <Tags />
               </ScrollArea>
@@ -135,7 +135,7 @@ export default function ScrollAreaDemo() {
             label='ScrollBar orientation="horizontal"'
             className="w-full max-w-lg"
           >
-            <div className="w-full rounded-lg border">
+            <div className="w-full rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Albums"
@@ -148,7 +148,7 @@ export default function ScrollAreaDemo() {
             </div>
           </Case>
           <Case label="both axes" className="w-full max-w-lg">
-            <div className="w-full rounded-lg border">
+            <div className="w-full rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Albums, both axes"
@@ -174,7 +174,7 @@ export default function ScrollAreaDemo() {
             label='scrollbar={<ScrollBar orientation="horizontal" />}'
             className="w-full max-w-lg"
           >
-            <div className="w-full rounded-lg border">
+            <div className="w-full rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Albums, horizontal bar only"
@@ -187,7 +187,7 @@ export default function ScrollAreaDemo() {
             </div>
           </Case>
           <Case label="scrollbar={null} · browser scrollbar">
-            <div className="rounded-lg border">
+            <div className="rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Tags, browser scrollbar"
@@ -201,7 +201,7 @@ export default function ScrollAreaDemo() {
         </Pattern>
         <Pattern title="Content">
           <Case label='fits · type="auto" · no bar'>
-            <div className="rounded-lg border">
+            <div className="rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Short content, auto"
@@ -212,8 +212,8 @@ export default function ScrollAreaDemo() {
               </ScrollArea>
             </div>
           </Case>
-          <Case label='fits · type="always" · empty track'>
-            <div className="rounded-lg border">
+          <Case label='fits · type="always" · no thumb'>
+            <div className="rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Short content, always"
@@ -225,7 +225,7 @@ export default function ScrollAreaDemo() {
             </div>
           </Case>
           <Case label="long prose" className="w-80">
-            <div className="w-full rounded-lg border">
+            <div className="w-full rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Release notes"
@@ -246,7 +246,7 @@ export default function ScrollAreaDemo() {
             </div>
           </Case>
           <Case label="long link · no horizontal bar" className="w-80">
-            <div className="w-full rounded-lg border">
+            <div className="w-full rounded-lg border bg-card">
               <ScrollArea
                 role="region"
                 aria-label="Shared files"
