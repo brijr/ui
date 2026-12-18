@@ -430,9 +430,19 @@ for (const c of bodyCases) {
     const stop = await page.evaluate(readStop, "[data-test-root]")
     expect(stop.problems, "its ring").toEqual([])
     const top = () => body.evaluate((el) => el.scrollTop)
+    // Chromium drops a key that lands just as a smooth scroll comes to rest,
+    // so PageDown waits for the ArrowDown scroll to end.
+    await body.evaluate((el) => {
+      const ended = new Promise((done) => {
+        el.addEventListener("scrollend", done, { once: true })
+        setTimeout(done, 2000)
+      })
+      Object.assign(el, { ended })
+    })
     await page.keyboard.press("ArrowDown")
-    await expect.poll(top).toBeGreaterThan(0)
+    await body.evaluate((el) => Reflect.get(el, "ended"))
     const down = await top()
+    expect(down, "ArrowDown scrolls the body").toBeGreaterThan(0)
     await page.keyboard.press("PageDown")
     await expect.poll(top).toBeGreaterThan(down)
   })
