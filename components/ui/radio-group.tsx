@@ -16,7 +16,7 @@ function RadioGroup<T extends string = string>({
   return (
     <RadioGroupPrimitive<T>
       className={cn(
-        "group/radio-group grid gap-3 pointer-coarse:not-has-[>[data-slot=field-label]]:gap-6",
+        "group/radio-group grid gap-3 pointer-coarse:not-has-[>[data-slot=field-label]]:gap-7",
         className
       )}
       {...props}

@@ -14,12 +14,18 @@ import {
   DrawerTrigger as SheetTrigger,
   createDrawerController as createSheetController,
 } from "@ui-sdk/react/drawer"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import { XIcon } from "lucide-react"
 import { cn } from "cn"
+import { useScrollStop } from "@/lib/scroll-stop"
 
+// `end` is the right edge, or the left one in right-to-left text.
 function Sheet({
-  side = "right",
+  side = "end",
   ...props
 }: React.ComponentProps<typeof Drawer>) {
   return <Drawer side={side} {...props} />
@@ -103,7 +109,7 @@ function SheetHandle({
   return (
     <DrawerHandlePrimitive
       className={cn(
-        "relative mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-control outline-none after:absolute after:inset-x-0 after:-top-4 after:-bottom-5.5 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative mx-auto mt-4 h-1.5 w-12 shrink-0 rounded-full bg-control outline-none after:absolute after:inset-x-0 after:-top-4 after:-bottom-5.5 focus-visible:ring-3 focus-visible:ring-ring/50 forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
         className
       )}
       {...props}
@@ -127,22 +133,34 @@ function SheetHeader({
   )
 }
 
-/** The part that scrolls, so the header and footer stay put. */
+/**
+ * The part that scrolls, so the header and footer stay put. While it scrolls
+ * with nothing focusable in it, it takes a tab stop, so the keyboard can
+ * scroll it too.
+ */
 function SheetBody({
   className,
   render,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
   ...props
 }: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  // A name goes only to a body that takes the stop: a plain div has no role
+  // to carry one.
+  const stop = useScrollStop({
+    "aria-label": label,
+    "aria-labelledby": labelledBy,
+  })
   return renderElement(
     "div",
-    {
+    mergeProps(stop, {
       "data-slot": "sheet-body",
       className: cn(
-        "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4",
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className
       ),
       ...props,
-    },
+    }),
     render
   )
 }

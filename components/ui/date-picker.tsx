@@ -13,6 +13,7 @@ import {
   type DatePickerMode,
   type DatePickerOptions,
 } from "@ui-sdk/react/date-picker"
+import { useFieldControl } from "@ui-sdk/react/field"
 import {
   mergeProps,
   renderElement,
@@ -121,6 +122,13 @@ function DatePickerGroup({
   endLabel?: string
 }) {
   const { mode, setBox } = useDatePicker()
+  // A range's inputs keep their own names, so a Field names, describes and
+  // marks the box around them, as it does a range slider's thumbs.
+  const field = useFieldControl()
+  const wired: Record<string, string | undefined> | undefined =
+    mode === "range"
+      ? field?.props({ "aria-label": props["aria-label"] })
+      : undefined
 
   return renderElement(
     "div",
@@ -128,6 +136,12 @@ function DatePickerGroup({
       { ref: setBox },
       {
         "data-slot": "date-picker-group",
+        ...(mode === "range" && {
+          role: "group",
+          "aria-labelledby": wired?.["aria-labelledby"],
+          "aria-describedby": wired?.["aria-describedby"],
+          "aria-invalid": wired?.["aria-invalid"],
+        }),
         className: cn(
           inputGroupClassName,
           "pe-0.75 has-[input[data-disabled]]:cursor-not-allowed has-[input[data-disabled]]:bg-input/50 has-[input[data-disabled]]:opacity-50 has-[input[readonly]]:bg-muted/50",

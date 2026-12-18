@@ -130,7 +130,7 @@ function FileInputList({
     <FileInputListPrimitive
       aria-label={label}
       className={cn(
-        "flex w-full min-w-0 flex-col gap-1 not-has-data-[slot=file-input-item]:hidden",
+        "flex w-full min-w-0 flex-col gap-1 not-has-data-[slot=file-input-item]:hidden pointer-coarse:gap-2",
         className
       )}
       {...mergeProps({ ref: moveFileInputList }, props)}

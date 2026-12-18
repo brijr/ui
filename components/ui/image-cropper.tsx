@@ -124,6 +124,7 @@ function ImageCropperImage({
 /**
  * The crop. A wide shadow dims the image outside it. Over a photo the dark
  * focus ring can vanish, so a white outline sits outside it, as on the handles.
+ * A frame fills the viewport, which would clip them, so there both sit inside.
  */
 function ImageCropperSelection({
   className,
@@ -137,7 +138,7 @@ function ImageCropperSelection({
   return (
     <ImageCropperSelectionPrimitive
       className={cn(
-        "border border-white/90 shadow-[0_0_0_9999px] shadow-black/50 transition-[box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white focus-visible:transition-none data-[mode=box]:cursor-move data-[shape=circle]:rounded-full data-disabled:pointer-events-none",
+        "border border-white/90 shadow-[0_0_0_9999px] shadow-black/50 transition-[box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white focus-visible:transition-none focus-visible:outline-solid data-[mode=box]:cursor-move data-[mode=frame]:focus-visible:-outline-offset-6 data-[mode=frame]:focus-visible:ring-inset data-[shape=circle]:rounded-full data-disabled:pointer-events-none",
         className
       )}
       {...props}
@@ -197,7 +198,8 @@ function ImageCropperZoom({
   return (
     <ImageCropperZoomPrimitive
       className={cn(
-        "relative h-4 w-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent transition-opacity duration-(--duration-state) ease-(--easing-state) outline-none disabled:cursor-not-allowed data-error:opacity-50 pointer-coarse:h-11 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-(--elevation-control) focus-visible:[&::-moz-range-thumb]:ring-4 focus-visible:[&::-moz-range-thumb]:ring-ring/50 [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-foreground/10 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-foreground/10 [&::-webkit-slider-thumb]:-mt-1.25 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-(--elevation-control) focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-ring/50",
+        // An auto basis keeps its height when it sits in the cropper's column.
+        "relative h-4 w-full min-w-0 flex-auto cursor-pointer appearance-none bg-transparent transition-opacity duration-(--duration-state) ease-(--easing-state) outline-none disabled:cursor-not-allowed data-error:opacity-50 pointer-coarse:h-11 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-(--elevation-control) focus-visible:[&::-moz-range-thumb]:ring-3 focus-visible:[&::-moz-range-thumb]:ring-ring/50 [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-foreground/10 [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-foreground/10 [&::-webkit-slider-thumb]:-mt-1.25 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-primary [&::-webkit-slider-thumb]:bg-background [&::-webkit-slider-thumb]:shadow-(--elevation-control) focus-visible:[&::-webkit-slider-thumb]:ring-3 focus-visible:[&::-webkit-slider-thumb]:ring-ring/50",
         className
       )}
       {...props}

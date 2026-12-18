@@ -133,7 +133,7 @@ export default function SwitchDemo() {
               {settings.map((setting) => (
                 <div
                   key={setting.id}
-                  className="flex items-center justify-between gap-4 px-3 py-2.5"
+                  className="flex items-center justify-between gap-4 px-3 py-2.5 pointer-coarse:py-3.5"
                 >
                   <Label htmlFor={`switch-demo-${setting.id}`}>
                     {setting.label}

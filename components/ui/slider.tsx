@@ -122,7 +122,7 @@ function Slider<Value extends number | number[] = number | number[]>({
         onPointerDown={glideOnTrackPress}
         className="flex w-full items-center px-2 py-2 group-data-[divisions]/slider:not-data-vertical:pb-4 pointer-coarse:not-data-vertical:min-h-11 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col group-data-[divisions]/slider:data-vertical:pe-4 pointer-coarse:data-vertical:min-w-11"
       >
-        <SliderTrack className="h-1.5 w-full grow rounded-full bg-foreground/10 group-has-aria-invalid/slider:bg-destructive/20 group-aria-invalid/slider:bg-destructive/20 data-vertical:h-full data-vertical:w-1.5">
+        <SliderTrack className="h-1.5 w-full grow rounded-full bg-foreground/10 group-has-aria-invalid/slider:bg-destructive/20 group-aria-invalid/slider:bg-destructive/20 forced-colors:outline forced-colors:outline-1 forced-colors:-outline-offset-1 data-vertical:h-full data-vertical:w-1.5">
           {intervals > 0 && (
             <span
               aria-hidden

@@ -26,8 +26,9 @@ const checkered =
   "[background:linear-gradient(var(--color-picker-color),var(--color-picker-color)),repeating-conic-gradient(var(--border)_0_25%,var(--background)_0_50%)_50%/0.5rem_0.5rem]"
 
 // A light ring inside a dark one, so the thumb stands out from any color at 3:1.
+// The touch area reaches 44px from inside the border.
 const thumbClassName =
-  "absolute z-10 size-4 -translate-1/2 rounded-full border-2 border-card bg-(--color-picker-color) shadow-(--elevation-control) ring-1 ring-foreground/60 transition-[box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-disabled:pointer-events-none data-out-of-gamut:border-dashed pointer-coarse:after:absolute pointer-coarse:after:-inset-3.5"
+  "absolute z-10 size-4 -translate-1/2 rounded-full border-2 border-card bg-(--color-picker-color) shadow-(--elevation-control) ring-1 ring-foreground/60 transition-[box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-disabled:pointer-events-none data-out-of-gamut:border-dashed pointer-coarse:after:absolute pointer-coarse:after:-inset-4"
 
 function ColorPicker({
   className,
@@ -78,7 +79,7 @@ function ColorPickerArea({
   return (
     <ColorPickerAreaPrimitive
       className={cn(
-        "relative isolate h-40 w-full shrink-0 touch-none rounded-lg [background:var(--color-area-background)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-foreground/10 data-disabled:pointer-events-none",
+        "relative isolate h-40 w-full shrink-0 touch-none rounded-lg [background:var(--color-area-background)] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-foreground/10 forced-colors:forced-color-adjust-none data-disabled:pointer-events-none",
         className
       )}
       {...props}
@@ -142,7 +143,7 @@ function ColorPickerSlider({
   return (
     <ColorPickerSliderPrimitive
       className={cn(
-        "relative h-3 w-full touch-none rounded-full inset-ring inset-ring-foreground/10 [background:var(--color-slider-background),repeating-conic-gradient(var(--border)_0_25%,var(--background)_0_50%)_50%/0.5rem_0.5rem] data-[orientation=vertical]:h-auto data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-3 data-disabled:pointer-events-none",
+        "relative h-3 w-full touch-none rounded-full inset-ring inset-ring-foreground/10 [background:var(--color-slider-background),repeating-conic-gradient(var(--border)_0_25%,var(--background)_0_50%)_50%/0.5rem_0.5rem] data-[orientation=vertical]:h-auto data-[orientation=vertical]:min-h-40 data-[orientation=vertical]:w-3 forced-colors:forced-color-adjust-none pointer-coarse:data-[orientation=horizontal]:my-2.5 pointer-coarse:data-[orientation=vertical]:mx-2.5 data-disabled:pointer-events-none",
         className
       )}
       {...props}
@@ -189,7 +190,7 @@ function ColorPickerSwatch({
     <ColorPickerSwatchPrimitive
       data-size={size}
       className={cn(
-        "size-9 shrink-0 rounded-lg inset-ring inset-ring-foreground/10 data-[size=sm]:size-4 data-[size=sm]:rounded-sm",
+        "size-9 shrink-0 rounded-lg inset-ring inset-ring-foreground/10 data-[size=sm]:size-4 data-[size=sm]:rounded-sm forced-colors:forced-color-adjust-none",
         checkered,
         className
       )}
@@ -311,7 +312,7 @@ function ColorPickerSwatchItem({
   return (
     <ColorPickerSwatchItemPrimitive
       className={cn(
-        "relative size-6 shrink-0 rounded-md inset-ring inset-ring-control outline-offset-2 outline-foreground transition-[box-shadow] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-[selected]:outline-2 pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 data-disabled:pointer-events-none",
+        "relative size-6 shrink-0 rounded-md inset-ring inset-ring-control outline-offset-2 outline-foreground transition-[box-shadow] focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:transition-none data-[selected]:outline-2 forced-colors:forced-color-adjust-none forced-colors:data-[selected]:outline-[CanvasText] pointer-coarse:after:absolute pointer-coarse:after:-inset-2.5 data-disabled:pointer-events-none",
         checkered,
         className
       )}

@@ -38,8 +38,9 @@ const contentClassName =
 
 /**
  * A row that scrolls its children on a loop. It pauses on hover, while
- * anything in it has focus, and from its control. Under reduced motion it
- * holds still and wraps the items instead.
+ * anything in it has focus, and from its control. Keyboard focus also brings
+ * it back to its start, so every item can scroll into view. Under reduced
+ * motion it holds still and wraps the items instead.
  */
 function Marquee({
   className,
@@ -121,6 +122,9 @@ function Marquee({
 
   const [hovered, setHovered] = React.useState(false)
   const [focused, setFocused] = React.useState(false)
+  // Keyboard focus holds the row at its start. Moving, it can carry the
+  // focused item past the start, where scrolling can't bring it back.
+  const [held, setHeld] = React.useState(false)
   const running = !paused && !hovered && !focused
   const runningRef = React.useRef(running)
   const animationRef = React.useRef<Animation | null>(null)
@@ -145,6 +149,7 @@ function Marquee({
     if (
       !track ||
       !loop.width ||
+      held ||
       reducedMotion ||
       window.matchMedia(reducedMotionQuery).matches
     ) {
@@ -175,7 +180,7 @@ function Marquee({
       animation.cancel()
       animationRef.current = null
     }
-  }, [loop.width, speed, reverse, reducedMotion])
+  }, [loop.width, speed, reverse, reducedMotion, held])
 
   return (
     <MarqueeContext.Provider value={context}>
@@ -197,18 +202,28 @@ function Marquee({
               <div
                 ref={viewportRef}
                 data-slot="marquee-viewport"
-                // The padding leaves room for an item's focus ring.
-                className="-my-1 min-w-0 flex-1 overflow-hidden py-1 motion-safe:group-data-fade/marquee:[mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
+                // The padding leaves room for an item's focus ring, and keyboard
+                // focus drops the fade, which would hide it.
+                className="-m-1 min-w-0 flex-1 scroll-px-1 overflow-hidden p-1 motion-safe:group-data-fade/marquee:not-has-focus-visible:[mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
                 onPointerEnter={(event) => {
                   if (event.pointerType !== "touch") setHovered(true)
                 }}
                 onPointerLeave={() => setHovered(false)}
-                onFocus={() => setFocused(true)}
+                onFocus={(event) => {
+                  setFocused(true)
+                  if (event.target.matches(":focus-visible")) {
+                    // Stop now, before the browser scrolls to the item. The
+                    // row starts over once focus leaves.
+                    animationRef.current?.cancel()
+                    setHeld(true)
+                  }
+                }}
                 onBlur={(event) => {
                   // Focus scrolls an item into view. Leaving puts the row back.
                   if (!event.currentTarget.contains(event.relatedTarget)) {
                     event.currentTarget.scrollLeft = 0
                     setFocused(false)
+                    setHeld(false)
                   }
                 }}
               >

@@ -334,7 +334,7 @@ function AutocompleteItemText({
   return (
     <AutocompleteItemTextPrimitive
       className={cn(
-        "min-w-0 [unicode-bidi:plaintext] [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2",
+        "min-w-0 [unicode-bidi:plaintext] [&_mark]:bg-transparent [&_mark]:text-inherit [&_mark]:underline [&_mark]:underline-offset-2 forced-colors:[&_mark]:forced-color-adjust-none",
         className
       )}
       {...props}
@@ -353,7 +353,10 @@ function AutocompleteSeparator({
 }) {
   return (
     <AutocompleteSeparatorPrimitive
-      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      className={cn(
+        "pointer-events-none -mx-1 my-1 h-px bg-border forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
+        className
+      )}
       {...props}
     />
   )

@@ -136,7 +136,10 @@ function SelectSeparator({
 }) {
   return (
     <SelectSeparatorPrimitive
-      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      className={cn(
+        "pointer-events-none -mx-1 my-1 h-px bg-border forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
+        className
+      )}
       {...props}
     />
   )

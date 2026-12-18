@@ -214,7 +214,7 @@ function MobileNavLink({
       // One line sits centered in the 44px row; a label that wraps keeps its
       // icon on the first line.
       className: cn(
-        "flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 text-start text-base text-pretty wrap-anywhere transition-[color,background-color] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-[current=page]:bg-muted forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText] forced-colors:aria-[current=page]:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:mt-[calc((1lh-1rem)/2)] [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
+        "flex min-h-11 items-start gap-3 rounded-lg px-3 py-2.5 text-start text-base text-pretty wrap-anywhere transition-[color,background-color] duration-(--duration-state) ease-(--easing-state) outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-[current=page]:bg-muted forced-colors:aria-[current=page]:bg-[Highlight] forced-colors:aria-[current=page]:text-[HighlightText] forced-colors:aria-[current=page]:outline-[HighlightText]! forced-colors:aria-[current=page]:forced-color-adjust-none [&_svg]:pointer-events-none [&_svg]:mt-[calc((1lh-1rem)/2)] [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground",
         className
       ),
       ...props,

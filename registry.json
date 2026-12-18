@@ -316,11 +316,11 @@
           }
         },
         "@media (forced-colors: active)": {
-          ":focus-visible, [data-slot=\"slider-thumb\"]:has(:focus-visible), [data-slot=\"otp-input-slot\"][data-active], [data-highlighted]": {
+          ":focus-visible, [data-slot=\"slider-thumb\"]:has(:focus-visible), [data-slot=\"otp-input-slot\"][data-active], [data-highlighted], [aria-haspopup][data-open]": {
             "outline": "2px solid Highlight !important",
             "outline-offset": "-2px !important"
           },
-          "[popover], [role=\"dialog\"], [role=\"alertdialog\"], [data-slot=\"toast\"]": {
+          "[popover], [data-slot=\"card\"], [role=\"dialog\"], [role=\"alertdialog\"], [data-slot=\"toast\"]": {
             "border": "1px solid CanvasText"
           },
           "[data-slot=\"radio-indicator\"]::after, [data-slot=\"switch-thumb\"], [data-slot=\"progress-indicator\"], [data-slot=\"slider-indicator\"]": {
@@ -330,7 +330,8 @@
           "[data-slot=\"calendar-day\"][data-selected], [data-slot=\"toggle\"][data-pressed], [data-slot=\"tabs-tab\"][data-selected], [data-slot=\"segmented-control-item\"][data-checked]": {
             "forced-color-adjust": "none",
             "background": "Highlight",
-            "color": "HighlightText"
+            "color": "HighlightText",
+            "outline-color": "HighlightText !important"
           }
         }
       }

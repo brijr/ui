@@ -14,7 +14,10 @@ function Skeleton({
     "div",
     {
       "data-slot": "skeleton",
-      className: cn("animate-pulse rounded-md bg-foreground/10", className),
+      className: cn(
+        "animate-pulse rounded-md bg-foreground/10 forced-colors:bg-[GrayText] forced-colors:forced-color-adjust-none",
+        className
+      ),
       ...props,
     },
     render

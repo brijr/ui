@@ -12,9 +12,14 @@ import {
   DialogTrigger,
   createDialogController,
 } from "@ui-sdk/react/dialog"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import { XIcon } from "lucide-react"
 import { cn } from "cn"
+import { useScrollStop } from "@/lib/scroll-stop"
 
 function DialogOverlay({
   className,
@@ -102,22 +107,34 @@ function DialogHeader({
   )
 }
 
-/** The part that scrolls, so the header and footer stay put. */
+/**
+ * The part that scrolls, so the header and footer stay put. While it scrolls
+ * with nothing focusable in it, it takes a tab stop, so the keyboard can
+ * scroll it too.
+ */
 function DialogBody({
   className,
   render,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
   ...props
 }: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  // A name goes only to a body that takes the stop: a plain div has no role
+  // to carry one.
+  const stop = useScrollStop({
+    "aria-label": label,
+    "aria-labelledby": labelledBy,
+  })
   return renderElement(
     "div",
-    {
+    mergeProps(stop, {
       "data-slot": "dialog-body",
       className: cn(
-        "-mx-6 -my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-1",
+        "-mx-6 -my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-1 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className
       ),
       ...props,
-    },
+    }),
     render
   )
 }

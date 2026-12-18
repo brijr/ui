@@ -53,7 +53,7 @@ function ProgressTrack({
   return (
     <ProgressTrackPrimitive
       className={cn(
-        "relative h-2 w-full overflow-hidden rounded-full bg-foreground/10",
+        "relative h-2 w-full overflow-hidden rounded-full bg-foreground/10 forced-colors:outline forced-colors:outline-1 forced-colors:-outline-offset-1",
         className
       )}
       {...props}

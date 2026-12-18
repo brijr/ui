@@ -25,7 +25,8 @@ const sides = [
 
 const aligns = ["start", "center", "end"] as const
 
-const link = "underline underline-offset-4"
+const link =
+  "rounded-sm underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 
 function Profile() {
   return (

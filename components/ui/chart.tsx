@@ -273,7 +273,7 @@ function ChartTooltipContent({
           : undefined
       }
       className={cn(
-        "grid max-w-[min(18rem,calc(100cqi-max(64px,var(--chart-plot-x,0px))))] min-w-[min(8rem,calc(100cqi-max(64px,var(--chart-plot-x,0px))))] grid-cols-[minmax(0,1fr)] items-start gap-1.5 rounded-lg bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-(--elevation-popup)",
+        "grid max-w-[min(18rem,calc(100cqi-max(64px,var(--chart-plot-x,0px))))] min-w-[min(8rem,calc(100cqi-max(64px,var(--chart-plot-x,0px))))] grid-cols-[minmax(0,1fr)] items-start gap-1.5 rounded-lg bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-(--elevation-popup) forced-colors:border",
         className
       )}
     >
@@ -312,7 +312,7 @@ function ChartTooltipContent({
                         aria-hidden="true"
                         data-indicator={indicator}
                         style={{ "--indicator": color } as React.CSSProperties}
-                        className="shrink-0 rounded-[2px] border-(--indicator) bg-(--indicator) data-[indicator=dashed]:my-0.5 data-[indicator=dashed]:w-0 data-[indicator=dashed]:border-[1.5px] data-[indicator=dashed]:border-dashed data-[indicator=dashed]:bg-transparent data-[indicator=dot]:size-2.5 data-[indicator=line]:w-1"
+                        className="shrink-0 rounded-[2px] border-(--indicator) bg-(--indicator) data-[indicator=dashed]:my-0.5 data-[indicator=dashed]:w-0 data-[indicator=dashed]:border-[1.5px] data-[indicator=dashed]:border-dashed data-[indicator=dashed]:bg-transparent data-[indicator=dot]:size-2.5 data-[indicator=line]:w-1 forced-colors:forced-color-adjust-none"
                       />
                     )}
                     {/* The name wraps beside the value until its longest word
@@ -394,7 +394,7 @@ function ChartLegendContent({
                 <span
                   aria-hidden="true"
                   style={{ "--indicator": item.color } as React.CSSProperties}
-                  className="size-2.5 shrink-0 rounded-[2px] bg-(--indicator)"
+                  className="size-2.5 shrink-0 rounded-[2px] bg-(--indicator) forced-colors:forced-color-adjust-none"
                 />
               )}
               {itemConfig?.label ?? item.value}

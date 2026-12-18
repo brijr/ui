@@ -210,7 +210,7 @@ function NativeValidationForm() {
   return (
     <form
       id="field-demo-native"
-      className="flex w-full max-w-sm flex-col gap-4"
+      className="flex w-full max-w-sm flex-col gap-4 pointer-coarse:gap-7"
       onSubmit={(event) => {
         event.preventDefault()
         setSubmitted(
@@ -495,7 +495,7 @@ export default function FieldDemo() {
               <FieldLabel>Department</FieldLabel>
               <FieldControl
                 render={
-                  <select className="h-9 rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:pointer-fine:text-sm" />
+                  <select className="h-9 rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:h-11 md:pointer-fine:text-sm" />
                 }
                 defaultValue="design"
               >
@@ -507,7 +507,10 @@ export default function FieldDemo() {
           <Case label="useFieldControl">
             <Field>
               <FieldLabel>Accent color</FieldLabel>
-              <ColorInput defaultValue="#2563eb" />
+              <ColorInput
+                defaultValue="#2563eb"
+                className="outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11"
+              />
             </Field>
           </Case>
         </Pattern>

@@ -44,7 +44,7 @@ function Note({ children }: { children: React.ReactNode }) {
     <p
       className={cn(
         s.spanAll,
-        "max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground"
+        "max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground [&_a]:rounded-sm [&_a]:outline-none [&_a]:focus-visible:ring-3 [&_a]:focus-visible:ring-ring/50"
       )}
     >
       {children}
@@ -157,8 +157,11 @@ export function Pattern({
         <span className={styles.compactTitle}>{title}</span>
       </h3>
       <div id={id + "-body"} className={styles.panel}>
-        <div className="overflow-hidden">
-          <div className="grid min-w-0 grid-cols-1 gap-4 px-1 pt-3 pb-6">
+        {/* The clip hides the panel while it folds. Parts that bleed past
+            their column, like a carousel or a timeline, keep their focus
+            ring inside its side margin. */}
+        <div className="-mx-3 overflow-hidden">
+          <div className="grid min-w-0 grid-cols-1 gap-4 px-4 pt-3 pb-6">
             {note && <Note>{note}</Note>}
             <div className={arrange(layout)}>{children}</div>
           </div>

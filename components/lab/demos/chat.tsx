@@ -444,7 +444,7 @@ export default function ChatDemo() {
         />
       </div>
       {empty ? (
-        <div className="mx-auto flex w-full max-w-3xl flex-wrap justify-center gap-2 px-4">
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap justify-center gap-2 px-4 pointer-coarse:gap-y-3">
           {suggestions.map((text) => (
             <Button
               key={text}

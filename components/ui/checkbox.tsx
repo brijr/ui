@@ -43,7 +43,7 @@ function CheckboxGroup<T extends string = string>({
   return (
     <CheckboxGroupPrimitive<T>
       className={cn(
-        "group/checkbox-group flex flex-col gap-3 pointer-coarse:not-has-[>[data-slot=field-label]]:gap-6",
+        "group/checkbox-group flex flex-col gap-3 pointer-coarse:not-has-[>[data-slot=field-label]]:gap-7",
         className
       )}
       {...props}

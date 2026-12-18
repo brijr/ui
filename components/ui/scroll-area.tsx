@@ -77,7 +77,7 @@ function ScrollBar({
       )}
       {...props}
     >
-      <ScrollAreaThumb className="relative flex-1 rounded-full bg-foreground/20" />
+      <ScrollAreaThumb className="relative flex-1 rounded-full bg-foreground/20 forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none" />
     </ScrollAreaScrollbarPrimitive>
   )
 }

@@ -102,7 +102,7 @@ function EmptyDescription({
     {
       "data-slot": "empty-description",
       className: cn(
-        "text-pretty wrap-anywhere text-muted-foreground [&_a]:text-foreground [&_a]:underline [&_a]:decoration-brand [&_a]:underline-offset-4",
+        "text-pretty wrap-anywhere text-muted-foreground [&_a]:rounded-sm [&_a]:text-foreground [&_a]:underline [&_a]:decoration-brand [&_a]:underline-offset-4 [&_a]:outline-none [&_a]:focus-visible:ring-3 [&_a]:focus-visible:ring-ring/50",
         className
       ),
       ...props,

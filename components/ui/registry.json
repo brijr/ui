@@ -208,7 +208,7 @@
         "class-variance-authority",
         "cn"
       ],
-      "registryDependencies": ["brijr/ui/button"],
+      "registryDependencies": ["brijr/ui/button", "brijr/ui/scroll-stop"],
       "files": [
         {
           "path": "alert-dialog.tsx",
@@ -293,6 +293,7 @@
       "description": "Focus on one task, then return to the control that opened it.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/scroll-stop"],
       "files": [
         {
           "path": "dialog.tsx",
@@ -536,6 +537,7 @@
       "description": "Work in a panel that slides in from the edge of the screen.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/scroll-stop"],
       "files": [
         {
           "path": "sheet.tsx",
@@ -765,6 +767,7 @@
       "description": "Drag a panel between snap points or swipe it away.",
       "author": "brijr",
       "dependencies": ["@ui-sdk/react", "@ui-sdk/core", "cn", "lucide-react"],
+      "registryDependencies": ["brijr/ui/scroll-stop"],
       "files": [
         {
           "path": "drawer.tsx",

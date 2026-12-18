@@ -48,7 +48,10 @@ export default function MobileNavDemo() {
           <div className="overflow-hidden rounded-xl border">
             <SiteHeader>
               <div className="flex h-14 items-center gap-6 px-4">
-                <a href="#in-a-header" className="text-base tracking-tight">
+                <a
+                  href="#in-a-header"
+                  className="rounded-sm text-base tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
                   Acme
                 </a>
                 <nav
@@ -60,7 +63,7 @@ export default function MobileNavDemo() {
                       key={label}
                       href="#in-a-header"
                       aria-current={i === 1 ? "page" : undefined}
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+                      className="rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:text-foreground"
                     >
                       {label}
                     </a>

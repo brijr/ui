@@ -100,7 +100,7 @@ function ConversationScrollButton({
       aria-label={label}
       className={cn(
         buttonVariants({ variant: "outline", size: "icon-sm" }),
-        "absolute bottom-3 left-1/2 origin-bottom -translate-x-1/2 rounded-full border-0 bg-popover text-popover-foreground opacity-0 shadow-(--elevation-popup) transition-[opacity,background-color] duration-(--duration-popup-exit) ease-(--easing-enter) active:bg-muted not-data-disabled:active:not-aria-[haspopup]:translate-y-0 data-visible:opacity-100 data-visible:duration-(--duration-popup) motion-safe:transition-[opacity,background-color,scale] motion-safe:not-data-visible:scale-95 dark:bg-popover dark:not-data-disabled:hover:bg-muted dark:active:bg-muted",
+        "absolute bottom-3 left-1/2 origin-bottom -translate-x-1/2 rounded-full border-0 bg-popover text-popover-foreground opacity-0 shadow-(--elevation-popup) transition-[opacity,background-color] duration-(--duration-popup-exit) ease-(--easing-enter) active:bg-muted not-data-disabled:active:not-aria-[haspopup]:translate-y-0 data-visible:opacity-100 data-visible:duration-(--duration-popup) motion-safe:transition-[opacity,background-color,scale] motion-safe:not-data-visible:scale-95 dark:bg-popover dark:not-data-disabled:hover:bg-muted dark:active:bg-muted forced-colors:border",
         className
       )}
       {...props}

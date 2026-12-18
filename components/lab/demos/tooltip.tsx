@@ -35,7 +35,6 @@ export default function TooltipDemo() {
               <Button
                 variant="outline"
                 className="min-w-20"
-                aria-pressed={saved}
                 onClick={() => setSaved((current) => !current)}
               />
             }
@@ -138,7 +137,7 @@ export default function TooltipDemo() {
           title="Toolbar"
           note="Once one tooltip is open, its neighbors open without a delay or animation."
         >
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 pointer-coarse:gap-2">
             {toolbar.map(({ label, shortcut, Icon }) => (
               <Tooltip key={label} delay={400} shortcut={shortcut}>
                 <TooltipTrigger

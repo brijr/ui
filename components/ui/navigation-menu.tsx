@@ -65,7 +65,7 @@ function NavigationMenuList({
   return (
     <NavigationMenuListPrimitive
       className={cn(
-        "group flex min-w-0 flex-1 list-none flex-wrap items-center justify-center gap-1",
+        "group flex min-w-0 flex-1 list-none flex-wrap items-center justify-center gap-1 pointer-coarse:gap-y-2",
         className
       )}
       {...props}
@@ -186,7 +186,7 @@ function NavigationMenuLink({
   return (
     <NavigationMenuLinkPrimitive
       className={cn(
-        "flex flex-col gap-1 rounded-sm p-2 text-sm wrap-anywhere outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted active:text-foreground data-[current]:bg-muted/50 data-[current]:text-foreground pointer-coarse:min-h-11 pointer-coarse:justify-center pointer-coarse:py-3 [&_svg:not([class*='size-'])]:size-4",
+        "flex flex-col gap-1 rounded-sm p-2 text-sm wrap-anywhere outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted active:text-foreground data-[current]:bg-muted/50 data-[current]:text-foreground forced-colors:data-[current]:outline-1 forced-colors:data-[current]:-outline-offset-1 forced-colors:data-[current]:outline-solid pointer-coarse:min-h-11 pointer-coarse:justify-center pointer-coarse:py-3 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

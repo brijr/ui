@@ -24,7 +24,7 @@ function Controlled() {
   const [value, setValue] = React.useState<number | null>(4)
 
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div className="flex flex-col items-start gap-3 pointer-coarse:gap-5">
       <Rating
         aria-label="Rating, controlled"
         value={value}

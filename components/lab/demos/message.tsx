@@ -83,7 +83,10 @@ export default function MessageDemo() {
           <Message from="assistant">
             <MessageContent>
               Open the{" "}
-              <a className="underline underline-offset-4" href="#message">
+              <a
+                className="rounded-sm underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                href="#message"
+              >
                 invoice list
               </a>{" "}
               to see them.

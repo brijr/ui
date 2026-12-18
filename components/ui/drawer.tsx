@@ -14,9 +14,14 @@ import {
   DrawerTrigger,
   createDrawerController,
 } from "@ui-sdk/react/drawer"
-import { renderElement, type PartProps } from "@ui-sdk/react/primitive"
+import {
+  mergeProps,
+  renderElement,
+  type PartProps,
+} from "@ui-sdk/react/primitive"
 import { XIcon } from "lucide-react"
 import { cn } from "cn"
+import { useScrollStop } from "@/lib/scroll-stop"
 
 function DrawerOverlay({
   className,
@@ -115,7 +120,7 @@ function DrawerGrip({
       "data-slot": "drawer-grip",
       "aria-hidden": true,
       className: cn(
-        "mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-foreground/15",
+        "mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-foreground/15 forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
         className
       ),
       ...props,
@@ -134,7 +139,7 @@ function DrawerHandle({
   return (
     <DrawerHandlePrimitive
       className={cn(
-        "relative mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-control outline-none after:absolute after:-inset-x-1 after:-top-3 after:-bottom-7 group-data-[side=top]/drawer:after:-top-7 group-data-[side=top]/drawer:after:-bottom-3 focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative mx-auto my-3 h-1 w-10 shrink-0 rounded-full bg-control outline-none after:absolute after:-inset-x-1 after:-top-3 after:-bottom-7 group-data-[side=top]/drawer:after:-top-7 group-data-[side=top]/drawer:after:-bottom-3 focus-visible:ring-3 focus-visible:ring-ring/50 forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
         className
       )}
       {...props}
@@ -162,22 +167,34 @@ function DrawerHeader({
   )
 }
 
-/** The part that scrolls, so the header and footer stay put. */
+/**
+ * The part that scrolls, so the header and footer stay put. While it scrolls
+ * with nothing focusable in it, it takes a tab stop, so the keyboard can
+ * scroll it too.
+ */
 function DrawerBody({
   className,
   render,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
   ...props
 }: Omit<PartProps<"div">, "className"> & { className?: string }) {
+  // A name goes only to a body that takes the stop: a plain div has no role
+  // to carry one.
+  const stop = useScrollStop({
+    "aria-label": label,
+    "aria-labelledby": labelledBy,
+  })
   return renderElement(
     "div",
-    {
+    mergeProps(stop, {
       "data-slot": "drawer-body",
       className: cn(
-        "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4",
+        "min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className
       ),
       ...props,
-    },
+    }),
     render
   )
 }

@@ -75,8 +75,10 @@ function phoneRange(
 }
 
 // The current page's link takes the outline look; the rest stay ghost.
+// Forced colors draws every link's border, so the current one fills instead,
+// over the tints above in either theme.
 const currentClassName =
-  "data-current:border-border data-current:bg-card data-current:focus-visible:border-ring data-current:hover:bg-muted data-current:hover:text-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50 dark:data-current:focus-visible:border-ring"
+  "data-current:border-border data-current:bg-card data-current:focus-visible:border-ring data-current:hover:bg-muted data-current:hover:text-foreground dark:data-current:border-input dark:data-current:bg-input/30 dark:data-current:hover:bg-input/50 dark:data-current:focus-visible:border-ring forced-colors:data-current:bg-[Highlight]! forced-colors:data-current:text-[HighlightText]! forced-colors:data-current:outline-[HighlightText]! forced-colors:data-current:forced-color-adjust-none"
 
 function Pagination({
   className,

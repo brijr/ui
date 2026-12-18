@@ -105,7 +105,7 @@ function TableHead({
     {
       "data-slot": "table-head",
       className: cn(
-        "h-10 px-2.5 text-start align-middle font-normal whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pe-0",
+        "h-10 px-2.5 text-start align-middle font-normal whitespace-nowrap text-muted-foreground [&:has([role=checkbox])]:pe-0 pointer-coarse:[&:has([role=checkbox])]:h-11",
         className
       ),
       ...props,
@@ -124,7 +124,7 @@ function TableCell({
     {
       "data-slot": "table-cell",
       className: cn(
-        "p-2.5 align-middle font-normal whitespace-nowrap [&:has([role=checkbox])]:pe-0",
+        "p-2.5 align-middle font-normal whitespace-nowrap [&:has([role=checkbox])]:pe-0 pointer-coarse:[&:has([role=checkbox])]:py-3.5",
         className
       ),
       ...props,

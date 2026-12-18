@@ -176,7 +176,7 @@ function ToolbarSeparator({
   return (
     <ToolbarSeparatorPrimitive
       className={cn(
-        "shrink-0 bg-border data-[orientation=horizontal]:mx-1 data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:h-px data-[orientation=vertical]:mx-0.5 data-[orientation=vertical]:my-1 data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch",
+        "shrink-0 bg-border data-[orientation=horizontal]:mx-1 data-[orientation=horizontal]:my-0.5 data-[orientation=horizontal]:h-px data-[orientation=vertical]:mx-0.5 data-[orientation=vertical]:my-1 data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
         className
       )}
       {...props}

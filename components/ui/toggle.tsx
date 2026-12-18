@@ -19,6 +19,25 @@ const toggleVariants = cva(
         lg: "min-h-10 min-w-10 px-3 py-2 pointer-coarse:after:-inset-0.75",
       },
     },
+    // The insets above reach 44px from inside the outline's border. Without
+    // it the area starts 1px further out, so it reaches 1px less far.
+    compoundVariants: [
+      {
+        variant: "default",
+        size: "default",
+        className: "pointer-coarse:after:-inset-1",
+      },
+      {
+        variant: "default",
+        size: "sm",
+        className: "pointer-coarse:after:-inset-1.5",
+      },
+      {
+        variant: "default",
+        size: "lg",
+        className: "pointer-coarse:after:-inset-0.5",
+      },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",

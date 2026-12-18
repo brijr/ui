@@ -138,12 +138,12 @@ export default function LedgerDemo() {
                   <LedgerValue>
                     <a
                       href="https://ui.bridger.to"
-                      className="inline-flex items-center gap-0.5 underline decoration-brand underline-offset-4"
+                      className="inline-flex items-center gap-0.5 rounded-sm underline decoration-brand underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                     >
                       ui.bridger.to
                       <ArrowUpRightIcon
                         aria-hidden="true"
-                        className="size-3.5"
+                        className="size-3.5 rtl:-scale-x-100"
                       />
                     </a>
                   </LedgerValue>

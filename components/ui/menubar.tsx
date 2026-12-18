@@ -98,7 +98,7 @@ function MenubarTrigger({
   return (
     <MenuTriggerPrimitive
       className={cn(
-        "relative flex shrink-0 items-center self-stretch rounded-sm px-2.5 py-1 text-sm whitespace-nowrap outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent aria-disabled:pointer-events-none aria-disabled:opacity-50 pointer-coarse:group-data-[orientation=vertical]/menubar:min-h-11 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 pointer-coarse:group-data-[orientation=vertical]/menubar:after:inset-y-0 data-open:bg-accent data-open:text-accent-foreground",
+        "relative flex shrink-0 items-center self-stretch rounded-sm px-2.5 py-1 text-sm whitespace-nowrap outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-accent aria-disabled:pointer-events-none aria-disabled:opacity-50 pointer-coarse:min-w-11 pointer-coarse:group-data-[orientation=vertical]/menubar:min-h-11 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1 pointer-coarse:group-data-[orientation=vertical]/menubar:after:inset-y-0 data-open:bg-accent data-open:text-accent-foreground",
         className
       )}
       {...props}
@@ -265,7 +265,10 @@ function MenubarSeparator({
 }) {
   return (
     <MenuSeparatorPrimitive
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn(
+        "-mx-1 my-1 h-px bg-border forced-colors:bg-[CanvasText] forced-colors:forced-color-adjust-none",
+        className
+      )}
       {...props}
     />
   )

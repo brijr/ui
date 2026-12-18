@@ -92,7 +92,10 @@ export default function SiteHeaderDemo() {
             <div className="overflow-hidden rounded-xl border">
               <SiteHeader>
                 <div className="flex min-h-14 items-center gap-6 px-4 py-2">
-                  <a href="#composed" className="text-base tracking-tight">
+                  <a
+                    href="#composed"
+                    className="rounded-sm text-base tracking-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
                     Acme
                   </a>
                   <nav
@@ -103,7 +106,7 @@ export default function SiteHeaderDemo() {
                       <a
                         key={label}
                         href="#composed"
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        className="rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         {label}
                       </a>

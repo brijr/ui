@@ -15,7 +15,16 @@ test.beforeEach(async ({ page }) => {
     if (!PerformanceObserver.supportedEntryTypes.includes("layout-shift"))
       return
     new PerformanceObserver((list) => {
+      // Chromium can paint a long page before the parser reaches its end, and
+      // a half-parsed element then grows as the rest of its HTML arrives. That
+      // is the document streaming in, not the page moving, so count from the
+      // end of parsing. Fonts, images and scripts are held until after it.
+      const [navigation] = performance.getEntriesByType(
+        "navigation"
+      ) as PerformanceNavigationTiming[]
+      const parsed = navigation?.domInteractive || Infinity
       for (const entry of list.getEntries()) {
+        if (entry.startTime < parsed) continue
         const { value, sources } = entry as PerformanceEntry & {
           value: number
           sources: { node?: Node }[]
@@ -99,6 +108,9 @@ for (const width of [1360, 390]) {
             await page.waitForFunction(
               () => getComputedStyle(document.body).margin === "0px"
             )
+            // Measure the whole document. Scripts are async, so the parser
+            // finishes while they're held.
+            await page.waitForFunction(() => document.readyState !== "loading")
             // WebKit waits for the blocked scripts before resolving fonts.ready.
             // Load the two faces directly there and compare media and hydration.
             if (browserName !== "chromium") {

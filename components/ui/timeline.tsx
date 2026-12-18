@@ -49,8 +49,10 @@ function TimelineItem({
   )
 }
 
+// Forced colors drops the fills that tell complete, current and upcoming
+// apart, so the marker paints them in system colors instead.
 const timelineMarkerVariants = cva(
-  "absolute start-2 top-2 z-1 flex size-4 items-center justify-center rounded-full empty:after:size-2 empty:after:rounded-full empty:after:bg-current data-[complete]:bg-current data-[complete]:after:hidden data-[current]:border-2 data-[current]:border-current data-[current]:bg-card data-[current]:empty:after:size-1.5 data-[upcoming]:border-2 data-[upcoming]:border-control data-[upcoming]:bg-card data-[upcoming]:after:hidden [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0 data-[complete]:[&>svg]:size-3 data-[complete]:[&>svg]:text-background",
+  "absolute start-2 top-2 z-1 flex size-4 items-center justify-center rounded-full empty:after:size-2 empty:after:rounded-full empty:after:bg-current data-[complete]:bg-current data-[complete]:after:hidden data-[current]:border-2 data-[current]:border-current data-[current]:bg-card data-[current]:empty:after:size-1.5 data-[upcoming]:border-2 data-[upcoming]:border-control data-[upcoming]:bg-card data-[upcoming]:after:hidden forced-colors:text-[CanvasText]! forced-colors:forced-color-adjust-none forced-colors:data-[current]:bg-[Canvas] forced-colors:data-[upcoming]:border-[GrayText] forced-colors:data-[upcoming]:bg-[Canvas] [&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0 data-[complete]:[&>svg]:size-3 data-[complete]:[&>svg]:text-background forced-colors:data-[complete]:[&>svg]:text-[Canvas]",
   {
     variants: {
       variant: {
@@ -100,7 +102,7 @@ function TimelineConnector({
     <TimelineConnectorPrimitive
       className={cn(
         // It runs from under its marker to just short of the next one.
-        "absolute bg-border group-last/timeline-item:hidden group-data-last/timeline-item:hidden data-[complete]:bg-foreground data-horizontal:start-7 data-horizontal:-end-1 data-horizontal:top-4 data-horizontal:h-px data-horizontal:-translate-y-1/2 data-vertical:start-4 data-vertical:top-7 data-vertical:-bottom-3 data-vertical:w-px data-vertical:-translate-x-1/2 data-vertical:rtl:translate-x-1/2",
+        "absolute bg-border group-last/timeline-item:hidden group-data-last/timeline-item:hidden data-[complete]:bg-foreground forced-colors:bg-[GrayText] forced-colors:forced-color-adjust-none forced-colors:data-[complete]:bg-[CanvasText] data-horizontal:start-7 data-horizontal:-end-1 data-horizontal:top-4 data-horizontal:h-px data-horizontal:-translate-y-1/2 data-vertical:start-4 data-vertical:top-7 data-vertical:-bottom-3 data-vertical:w-px data-vertical:-translate-x-1/2 data-vertical:rtl:translate-x-1/2",
         className
       )}
       {...props}

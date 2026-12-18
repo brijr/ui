@@ -52,7 +52,10 @@ export default function BadgeDemo() {
             <Case key={variant} label={`${variant} · end`}>
               <Badge variant={variant}>
                 Docs
-                <ArrowUpRightIcon data-icon="inline-end" />
+                <ArrowUpRightIcon
+                  data-icon="inline-end"
+                  className="rtl:-scale-x-100"
+                />
               </Badge>
             </Case>
           ))}
@@ -79,7 +82,10 @@ export default function BadgeDemo() {
             <Case key={variant} label={variant}>
               <Badge variant={variant} render={<a href="#badge" />}>
                 Changelog
-                <ArrowUpRightIcon data-icon="inline-end" />
+                <ArrowUpRightIcon
+                  data-icon="inline-end"
+                  className="rtl:-scale-x-100"
+                />
               </Badge>
             </Case>
           ))}

@@ -399,7 +399,8 @@
     :focus-visible,
     [data-slot="slider-thumb"]:has(:focus-visible),
     [data-slot="otp-input-slot"][data-active],
-    [data-highlighted] {
+    [data-highlighted],
+    [aria-haspopup][data-open] {
         outline: 2px solid Highlight !important;
         outline-offset: -2px !important;
     }
@@ -424,6 +425,8 @@
         forced-color-adjust: none;
         background: Highlight;
         color: HighlightText;
+        /* A Highlight ring would vanish on the Highlight fill. */
+        outline-color: HighlightText !important;
     }
 }
 

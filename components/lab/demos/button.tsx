@@ -117,7 +117,10 @@ export default function ButtonDemo() {
           <Case label="default · end">
             <Button variant="outline">
               Next
-              <ArrowRightIcon data-icon="inline-end" />
+              <ArrowRightIcon
+                data-icon="inline-end"
+                className="rtl:rotate-180"
+              />
             </Button>
           </Case>
           <Case label="destructive · start">
@@ -219,7 +222,10 @@ export default function ButtonDemo() {
             <Button variant="secondary" onClick={() => wait(1500)}>
               <span data-show="idle">Continue</span>
               <span data-show="pending">Loading…</span>
-              <ArrowRightIcon data-icon="inline-end" />
+              <ArrowRightIcon
+                data-icon="inline-end"
+                className="rtl:rotate-180"
+              />
             </Button>
           </Case>
           <Case label="no swap">

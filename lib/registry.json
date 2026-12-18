@@ -27,6 +27,19 @@
           "type": "registry:lib"
         }
       ]
+    },
+    {
+      "name": "scroll-stop",
+      "type": "registry:lib",
+      "title": "Scroll stop",
+      "description": "Give a scroller with nothing focusable in it a tab stop, so the keyboard can scroll it.",
+      "author": "brijr",
+      "files": [
+        {
+          "path": "scroll-stop.ts",
+          "type": "registry:lib"
+        }
+      ]
     }
   ]
 }

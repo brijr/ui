@@ -7,6 +7,7 @@ import {
 
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { Toolbar, ToolbarButton } from "@/components/ui/toolbar"
 
 import { Case, Demo, Pattern } from "../demo"
 
@@ -15,6 +16,9 @@ const details = [
   { term: "Seats", value: "8 of 10" },
   { term: "Renews", value: "December 1, 2026" },
 ]
+
+const link =
+  "rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 
 const stats = [
   { value: "24", label: "Projects" },
@@ -56,11 +60,17 @@ export default function SeparatorDemo() {
             aria-label="Legal"
             className="flex h-5 items-center gap-3 text-sm"
           >
-            <a href="#separator">Privacy</a>
+            <a href="#separator" className={link}>
+              Privacy
+            </a>
             <Separator orientation="vertical" />
-            <a href="#separator">Terms</a>
+            <a href="#separator" className={link}>
+              Terms
+            </a>
             <Separator orientation="vertical" />
-            <a href="#separator">Cookies</a>
+            <a href="#separator" className={link}>
+              Cookies
+            </a>
           </nav>
         </Case>
       </Demo>
@@ -70,49 +80,41 @@ export default function SeparatorDemo() {
           note="A vertical separator stretches to the row height; give it a height to shorten it."
         >
           <Case label="vertical · self-stretch">
-            <div
-              role="toolbar"
-              aria-label="Formatting"
-              className="flex items-center gap-1 rounded-lg border p-1"
-            >
-              <Button variant="ghost" size="icon-sm" aria-label="Bold">
+            <Toolbar aria-label="Formatting" variant="outline" size="sm">
+              <ToolbarButton aria-label="Bold">
                 <BoldIcon />
-              </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Italic">
+              </ToolbarButton>
+              <ToolbarButton aria-label="Italic">
                 <ItalicIcon />
-              </Button>
+              </ToolbarButton>
               <Separator orientation="vertical" />
-              <Button variant="ghost" size="icon-sm" aria-label="Align left">
+              <ToolbarButton aria-label="Align left">
                 <AlignLeftIcon />
-              </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Align center">
+              </ToolbarButton>
+              <ToolbarButton aria-label="Align center">
                 <AlignCenterIcon />
-              </Button>
-            </div>
+              </ToolbarButton>
+            </Toolbar>
           </Case>
           <Case label="vertical · h-4 · self-center">
-            <div
-              role="toolbar"
-              aria-label="Formatting short"
-              className="flex items-center gap-1 rounded-lg border p-1"
-            >
-              <Button variant="ghost" size="icon-sm" aria-label="Bold">
+            <Toolbar aria-label="Formatting short" variant="outline" size="sm">
+              <ToolbarButton aria-label="Bold">
                 <BoldIcon />
-              </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Italic">
+              </ToolbarButton>
+              <ToolbarButton aria-label="Italic">
                 <ItalicIcon />
-              </Button>
+              </ToolbarButton>
               <Separator
                 orientation="vertical"
                 className="mx-1 h-4 data-vertical:self-center"
               />
-              <Button variant="ghost" size="icon-sm" aria-label="Align left">
+              <ToolbarButton aria-label="Align left">
                 <AlignLeftIcon />
-              </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Align center">
+              </ToolbarButton>
+              <ToolbarButton aria-label="Align center">
                 <AlignCenterIcon />
-              </Button>
-            </div>
+              </ToolbarButton>
+            </Toolbar>
           </Case>
         </Pattern>
         <Pattern title="Composition">

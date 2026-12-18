@@ -196,7 +196,7 @@ export default function PaginationDemo() {
                   <>
                     <PaginationItem>
                       <PaginationPrevious>
-                        <ArrowLeftIcon />
+                        <ArrowLeftIcon className="rtl:rotate-180" />
                         Newer
                       </PaginationPrevious>
                     </PaginationItem>
@@ -208,7 +208,7 @@ export default function PaginationDemo() {
                     <PaginationItem>
                       <PaginationNext>
                         Older
-                        <ArrowRightIcon />
+                        <ArrowRightIcon className="rtl:rotate-180" />
                       </PaginationNext>
                     </PaginationItem>
                   </>
