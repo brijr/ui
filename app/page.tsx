@@ -66,7 +66,7 @@ export default async function Page() {
                   key={name}
                   className="group flex min-w-0 flex-col gap-2.5 rounded-sm text-sm outline-none hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
-                  <span className="relative aspect-3/2 overflow-hidden rounded-md bg-muted">
+                  <span className="relative aspect-3/2 overflow-hidden rounded-md border bg-muted">
                     <ThemedImage
                       light={"/lab/art/" + art}
                       dark={"/lab/art/" + art}

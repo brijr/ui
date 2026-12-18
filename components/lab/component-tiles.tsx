@@ -128,7 +128,7 @@ export function ComponentTiles({
           <div
             aria-hidden
             inert
-            className="flex aspect-3/2 items-center justify-center overflow-hidden rounded-md bg-muted select-none"
+            className="flex aspect-3/2 items-center justify-center overflow-hidden rounded-md border bg-muted select-none"
           >
             {/* Drawn at full size, then shrunk as a whole, so every
                 preview keeps the kit's proportions at one scale. */}
