@@ -204,7 +204,7 @@ function PromptInput({
     "data-disabled": disabled || undefined,
     className: cn(
       inputGroupClassName,
-      "h-auto cursor-text flex-col items-stretch rounded-2xl data-drag-accept:border-ring data-drag-accept:bg-muted/50 data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 dark:data-drag-accept:bg-muted/50 dark:data-drag-reject:bg-destructive/20 data-disabled:**:data-disabled:opacity-100"
+      "h-auto cursor-text flex-col items-stretch rounded-2xl bg-card data-drag-accept:border-ring data-drag-accept:bg-muted/50 data-drag-reject:border-destructive data-drag-reject:bg-destructive/10 dark:data-drag-accept:bg-muted/50 dark:data-drag-reject:bg-destructive/20 data-disabled:**:data-disabled:opacity-100"
     ),
     onMouseDown: (event: React.MouseEvent<HTMLDivElement>) => {
       // The box's own space, not a control in it.
