@@ -151,7 +151,7 @@
    (52.5rem at 85rem), so the column never narrows when the outline arrives. */
 @media (min-width: 85rem) {
   /* Keep a common reading width even on pages with a single section. */
-  .columns:not(.overview, .wide, .fill) {
+  .columns:not(.wide, .fill) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 11rem;
     gap: 3.5rem;

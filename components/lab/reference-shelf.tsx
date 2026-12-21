@@ -13,14 +13,10 @@ import {
 export function ReferenceShelf({
   title,
   id,
-  action,
-  preview,
   children,
 }: {
   title: string
   id: string
-  action?: string
-  preview?: React.ReactNode
   children: React.ReactNode
 }) {
   const [open, setOpen] = React.useState(false)
@@ -58,45 +54,25 @@ export function ReferenceShelf({
           destination.current = null
         }}
       >
-        {action ? (
-          <div className="flex items-center justify-between gap-2 pb-2">
-            <h2 className="text-sm leading-relaxed">{title}</h2>
-            <CollapsibleTrigger
-              render={
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="group/shelf -me-2.5"
-                  data-lab-press="header"
-                />
-              }
-            >
-              {action}
-              {chevron}
-            </CollapsibleTrigger>
-          </div>
-        ) : (
-          <h2>
-            {/* A full-width row presses with its fill alone, as Accordion
-                does. Button's 97% press suits a button, but across this row
-                it pulls each edge in by up to 13px. */}
-            <CollapsibleTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  data-lab-press="header"
-                  className="group/shelf min-h-11 w-full justify-between active:scale-none! pointer-coarse:after:inset-y-0"
-                />
-              }
-            >
-              {title}
-              {chevron}
-            </CollapsibleTrigger>
-          </h2>
-        )}
-        {preview}
-        <CollapsibleContent keepMounted className={action ? "-mx-3" : ""}>
-          <div className={action ? "px-2" : "px-3 pb-8"}>{children}</div>
+        <h2>
+          {/* A full-width row presses with its fill alone, as Accordion
+              does. Button's 97% press suits a button, but across this row
+              it pulls each edge in by up to 13px. */}
+          <CollapsibleTrigger
+            render={
+              <Button
+                variant="ghost"
+                data-lab-press="header"
+                className="group/shelf min-h-11 w-full justify-between active:scale-none! pointer-coarse:after:inset-y-0"
+              />
+            }
+          >
+            {title}
+            {chevron}
+          </CollapsibleTrigger>
+        </h2>
+        <CollapsibleContent keepMounted>
+          <div className="px-3 pb-8">{children}</div>
         </CollapsibleContent>
       </Collapsible>
     </section>

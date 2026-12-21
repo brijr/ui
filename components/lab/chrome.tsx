@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -8,11 +7,11 @@ import { ComponentTiles } from "./component-tiles"
 import { EarlyPress } from "./early-press"
 import { labExamples, labGroups, type LabEntry } from "./entries"
 import { LabNav } from "./nav"
-import { LabPageFrame } from "./page-frame"
+import { LabPageFrame, type PageHeading } from "./page-frame"
 import s from "./page.module.css"
 import { PinToggle } from "./pin"
 import { SampleCode } from "./sample-code"
-import { ReferenceShelf } from "./reference-shelf"
+import { sectionId } from "./section"
 
 type PageLink = { href: string; title: string }
 
@@ -33,21 +32,6 @@ const navGroups = labGroups.map((group) => ({
   title: group.title,
   items: group.entries.map(toLink),
 }))
-
-const featured = [
-  "button",
-  "input",
-  "select",
-  "dialog",
-  "file-input",
-  "table",
-  "auto-height",
-  "prompt-input",
-]
-const directory = navGroups.flatMap((group) => group.items)
-const highlights = featured.map((name) =>
-  directory.find((item) => item.href === "/lab/" + name)!
-)
 
 /** The pages before and after one, in the order the navigation lists them. */
 function getNeighbours(href: string): { previous?: PageLink; next?: PageLink } {
@@ -128,7 +112,7 @@ export function LabPage({
   href: string
   title: string
   command?: string
-  headings?: string[]
+  headings?: PageHeading[]
   lead?: React.ReactNode
   /** Shows the button that holds the page's popups open. */
   pin?: boolean
@@ -193,40 +177,28 @@ export function LabPage({
   )
 }
 
-function Directory({ items }: { items: PageLink[] }) {
-  return (
-    <div className="-mx-2 grid grid-cols-2 gap-x-2 sm:grid-cols-4">
-      {items.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          prefetch={false}
-          className="group flex min-h-9 min-w-0 items-center justify-between gap-1 rounded-md px-2 text-sm outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 active:bg-muted pointer-coarse:min-h-11"
-        >
-          {item.title}
-          <ChevronRightIcon
-            aria-hidden
-            className="size-3.5 shrink-0 text-muted-foreground rtl:rotate-180 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-visible:opacity-100"
-          />
-        </Link>
-      ))}
-    </div>
-  )
-}
+/** Prefixed, because the component gallery has sections of its own names. */
+const groupId = (title: string) => "components-" + sectionId(title)
 
+/** The index's groups, for the page's outline. */
+export const indexHeadings = labGroups.map(({ title }) => ({
+  id: groupId(title),
+  title,
+}))
+
+/** Every component as a tile, in the navigation's groups. */
 export function LabIndex() {
   return (
-    <ReferenceShelf
-      id="components"
-      title="Components"
-      action={`All ${directory.length} components`}
-      preview={<ComponentTiles items={highlights} />}
-    >
-      <Directory
-        items={directory
-          .filter((item) => !highlights.includes(item))
-          .toSorted((a, b) => a.title.localeCompare(b.title))}
-      />
-    </ReferenceShelf>
+    <section id="components" className="scroll-mt-16">
+      <h2 className="mb-3 text-sm leading-relaxed">Components</h2>
+      <div className="flex flex-col gap-8">
+        {labGroups.map(({ title, entries }) => (
+          <section key={title} id={groupId(title)} className="scroll-mt-16">
+            <h3 className="mb-3 text-sm text-muted-foreground">{title}</h3>
+            <ComponentTiles items={entries} />
+          </section>
+        ))}
+      </div>
+    </section>
   )
 }

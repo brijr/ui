@@ -28,6 +28,9 @@ import { usePressReady } from "./use-press-ready"
 // The title and lead share a size, so the introduction reads as one block.
 const introType = "text-lg leading-6"
 
+/** A section's title, with its id when that isn't the title in kebab case. */
+export type PageHeading = string | { id: string; title: string }
+
 /**
  * Every page: a header, a lead, sections in one column, links to each section
  * beside them, and a way back to the top.
@@ -52,7 +55,7 @@ export function LabPageFrame({
   title: string
   /** The command that installs what the page shows. */
   command?: string
-  headings?: string[]
+  headings?: PageHeading[]
   lead?: React.ReactNode
   source?: React.ReactNode
   actions?: React.ReactNode
@@ -65,12 +68,7 @@ export function LabPageFrame({
   return (
     <div
       data-room={pinned || undefined}
-      className={cn(
-        s.columns,
-        overview && s.overview,
-        wide && s.wide,
-        fill && s.fill
-      )}
+      className={cn(s.columns, wide && s.wide, fill && s.fill)}
     >
       <div ref={pageRef} className={s.page}>
         <header data-lab-press="header" className={s.header}>
@@ -214,9 +212,13 @@ function Contents({
   headings,
 }: {
   pageRef: React.RefObject<HTMLDivElement | null>
-  headings: string[]
+  headings: PageHeading[]
 }) {
-  const sections = headings.map((title) => ({ id: sectionId(title), title }))
+  const sections = headings.map((heading) =>
+    typeof heading === "string"
+      ? { id: sectionId(heading), title: heading }
+      : heading
+  )
   const [current, setCurrent] = React.useState(sections[0].id)
   const pinned = usePinned()
 
@@ -226,7 +228,14 @@ function Contents({
     let all: HTMLElement[] = []
 
     const read = () => {
-      all = [...root.querySelectorAll<HTMLElement>("section[id]")]
+      const listed = new Set(
+        headings.map((heading) =>
+          typeof heading === "string" ? sectionId(heading) : heading.id
+        )
+      )
+      all = [...root.querySelectorAll<HTMLElement>("section[id]")].filter(
+        (section) => listed.has(section.id)
+      )
       mark()
     }
 

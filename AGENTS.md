@@ -31,7 +31,7 @@ Status colors come from `success`, `warning`, `info` and `destructive`, never a 
 
 `lint/eslint.config.mjs` is the lint config `shadcn init` installs in apps that use the kit. When you change a `shadcn/*` rule in `eslint.config.mjs`, make the same change there.
 
-When you add or change a component, update its page in `components/lab/demos/<name>.tsx` so every variant, size and state is visible at `/lab/<name>`.
+When you add or change a component, update its page in `components/lab/demos/<name>.tsx` so every variant, size and state is visible at `/lab/<name>`. A new component also needs a tile in `components/lab/component-previews.tsx`, which the home page shows.
 Small examples live in `components/lab/examples/<name>.tsx` and are listed in `index.ts` there. People copy these files, so they import only React, `lucide-react` and `@/components/ui/*`, never lab code. No password fields: they set off password managers on the page.
 # Accessibility floor
 

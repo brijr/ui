@@ -2,11 +2,18 @@ import Link from "next/link"
 import { ArrowUpRightIcon } from "lucide-react"
 import { loadRegistry } from "shadcn/registry"
 
-import { LabIndex, LabPage } from "@/components/lab/chrome"
+import { indexHeadings, LabIndex, LabPage } from "@/components/lab/chrome"
 import { ReferenceShelf } from "@/components/lab/reference-shelf"
 import { screens } from "@/components/lab/screens/catalog"
 import { LabInstall, StyleLab } from "@/components/style-lab"
 import { ThemedImage } from "@/components/ui/themed-image"
+
+const headings = [
+  { id: "studies", title: "Screen studies" },
+  ...indexHeadings,
+  { id: "examples", title: "Component gallery" },
+  { id: "install", title: "Installation" },
+]
 
 export default async function Page() {
   const registry = await loadRegistry()
@@ -20,6 +27,7 @@ export default async function Page() {
       href="/"
       title="Overview"
       command="npx shadcn@latest init https://ui.bridger.to"
+      headings={headings}
       lead={
         <>
           React components built on UI SDK.

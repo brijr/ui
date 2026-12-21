@@ -1,28 +1,31 @@
 import { expect, test } from "@playwright/test"
 import { labGroups } from "../components/lab/entries"
 
-test("the overview fits the full directory behind one control", async ({
+test("the overview shows every component as a tile, in the sidebar's groups", async ({
   page,
 }) => {
   await page.goto("/")
-  const directory = page.locator("#components")
-  await expect(directory.getByRole("link")).toHaveCount(8)
-  const toggle = directory.getByRole("button")
-  await toggle.press("Enter")
-  await expect(toggle).toHaveAttribute("aria-expanded", "true")
-  const links = directory.getByRole("link")
-  const expected = labGroups
-    .flatMap((g) => g.entries.map((e) => "/lab/" + e.name))
-    .sort()
-  await expect(links).toHaveCount(expected.length)
+  const index = page.locator("#components")
+  for (const { title, entries } of labGroups) {
+    const group = index
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { name: title, exact: true }) })
+    expect(
+      await group
+        .getByRole("link")
+        .evaluateAll((links) => links.map((el) => el.getAttribute("href")))
+    ).toEqual(entries.map((entry) => "/lab/" + entry.name))
+  }
+  // Every tile draws something.
   expect(
-    await links.evaluateAll((list) =>
-      list.map((el) => el.getAttribute("href")).sort()
-    )
-  ).toEqual(expected)
-  await toggle.press("Space")
-  await expect(links).toHaveCount(8)
-  await expect(toggle).toBeFocused()
+    await index
+      .locator("[data-preview]")
+      .evaluateAll((tiles) =>
+        tiles
+          .filter((tile) => !tile.firstElementChild?.childElementCount)
+          .map((tile) => tile.getAttribute("data-preview"))
+      )
+  ).toEqual([])
 })
 
 test("a reference fragment opens the correct group even on the first visit", async ({
