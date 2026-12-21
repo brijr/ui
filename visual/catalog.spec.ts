@@ -29,7 +29,7 @@ for (const width of [375, 1280]) {
             // Chromium can scroll a looping track during a full-page capture.
             // Give it room before mounting and capture without resizing it.
             const loop = name === "carousel"
-            if (loop) await page.setViewportSize({ width, height: 2600 })
+            if (loop) await page.setViewportSize({ width, height: 4400 })
             await page.goto("/lab/" + name, { waitUntil: "domcontentloaded" })
             await waitForDemo(page)
             if (loop) {
@@ -64,11 +64,15 @@ for (const width of [375, 1280]) {
               )
               await expect(croppers).not.toHaveCount(0)
               await expect(
-                croppers.and(page.locator("[data-loading], [data-error]"))
+                croppers.and(page.locator("[data-loading]"))
               ).toHaveCount(0)
+              // The States pattern shows two broken photos on purpose.
+              await expect(
+                croppers.and(page.locator("[data-error]"))
+              ).toHaveCount(2)
             }
-            // Capture every default section, including the state rows and closed
-            // pattern labels. Leave the sticky site chrome outside the crop.
+            // Capture every section, including the state rows and the patterns.
+            // Leave the sticky site chrome outside the crop.
             // A page that fills the window, like chat, has no sections.
             const content = fill ? "main" : "main section[id]"
             const clip = await page.evaluate(async (content) => {
@@ -89,8 +93,11 @@ for (const width of [375, 1280]) {
                   )
                   .map(async (img) => {
                     img.loading = "eager"
-                    if (img.getAttribute("src") !== "/lab/missing-avatar.png")
-                      await img.decode()
+                    const src = img.getAttribute("src")
+                    const broken =
+                      src === "/lab/missing-avatar.png" ||
+                      src === "data:image/png;base64,AAAA"
+                    if (!broken) await img.decode()
                   })
               )
               await new Promise<void>((done) =>

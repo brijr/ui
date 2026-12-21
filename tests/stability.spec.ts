@@ -128,10 +128,13 @@ for (const width of [1360, 390]) {
             ) {
               const { sections, links } = await page.evaluate(() => ({
                 sections: Array.from(
-                  document.querySelectorAll("main section[id]"),
+                  // Each section, and each pattern inside it.
+                  document.querySelectorAll(
+                    "main section[id], main section[id] div[id]:has(> h3)"
+                  ),
                   (section) => [
                     "#" + section.id,
-                    section.querySelector("h2")?.textContent,
+                    section.querySelector("h2, h3")?.textContent,
                   ]
                 ),
                 links: Array.from(
@@ -197,7 +200,7 @@ test("pending labels, theme changes and modal scroll lock keep targets still", a
 }) => {
   await page.addInitScript(() => localStorage.setItem("lab-view", "compact"))
   await page.goto("/lab/button")
-  const row = page.locator("#pending-body")
+  const row = page.locator("#pending")
   const save = row.locator("button").first()
   await save.scrollIntoViewIfNeeded()
   const targets = () =>
@@ -219,7 +222,7 @@ test("pending labels, theme changes and modal scroll lock keep targets still", a
   await page.getByRole("button", { name: "Toggle dark mode" }).click()
   await expect(page.locator("html")).toHaveClass(/dark/)
   expect(await geometry(page)).toEqual(first)
-  const trigger = page.locator("#triggers-body button").first()
+  const trigger = page.locator("#triggers button").first()
   await trigger.scrollIntoViewIfNeeded()
   const beforeOpen = await geometry(page)
   await trigger.click()

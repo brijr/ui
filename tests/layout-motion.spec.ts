@@ -190,7 +190,7 @@ test("filters resize inline results, file lists and invoice tables", async ({
   )
   for (const [path, slot, label] of [
     ["files", "listbox", "Starred"],
-    ["records", "table-container", "Paid"],
+    ["records", "table-container", "Open"],
   ]) {
     await open(page, "/screens/" + path)
     await changesHeight(page.locator("[data-slot=" + slot + "]").first(), () =>
@@ -256,7 +256,8 @@ test("zero results move the count and total in one direction", async ({
     const search = page.getByLabel(label)
     const top = () =>
       page
-        .locator("[role=status]")
+        .locator("[role=status]:visible")
+        .filter({ hasText: /files|invoice/ })
         .last()
         .evaluate((el) => el.getBoundingClientRect().top + scrollY)
     const initial = await top()

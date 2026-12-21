@@ -8,8 +8,6 @@ import { screens } from "@/components/lab/screens/catalog"
 import { CopyButton } from "@/components/ui/copy-button"
 import { ThemedImage } from "@/components/ui/themed-image"
 
-import styles from "./gallery.module.css"
-
 type Name = (typeof screens)[number]["name"]
 
 type GalleryProps = { sources: Record<Name, string> }
@@ -78,12 +76,12 @@ function Plates({
           </div>
         ))}
       </div>
-      <fieldset className="mt-8 hidden min-w-0 grid-cols-5 gap-x-1 gap-y-4 md:grid xl:flex">
+      <fieldset className="mt-8 hidden min-w-0 grid-cols-5 gap-x-3 gap-y-5 md:grid">
         <legend className="sr-only">Choose a screen to preview</legend>
-        {screens.map((item, index) => (
+        {screens.map((item) => (
           <label
             key={item.name}
-            className={`${styles.leaf} group flex min-w-11 flex-1 cursor-pointer flex-col gap-2 text-muted-foreground hover:text-foreground has-checked:grow-3 has-checked:text-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50 sm:gap-3 forced-colors:has-checked:underline forced-colors:has-focus-visible:outline`}
+            className="group flex min-w-0 cursor-pointer flex-col gap-2 text-sm text-muted-foreground hover:text-foreground has-checked:text-foreground forced-colors:has-checked:underline"
           >
             <input
               type="radio"
@@ -92,32 +90,18 @@ function Plates({
               checked={item.name === name}
               onChange={() => select(item.name)}
               className="sr-only"
-              aria-label={item.title}
             />
-            <span className="relative h-24 overflow-hidden bg-muted sm:h-36 xl:h-76">
+            <span className="rounded-lg group-has-checked:ring-2 group-has-checked:ring-foreground group-has-focus-visible:ring-3 group-has-focus-visible:ring-ring/50 forced-colors:group-has-focus-visible:outline">
               <ThemedImage
-                light={`/lab/art/${item.art}`}
-                dark={`/lab/art/${item.art}`}
-                width={480}
-                height={320}
+                light={`/lab/screens/${item.name}-light.webp`}
+                dark={`/lab/screens/${item.name}-dark.webp`}
+                width={810}
+                height={540}
                 alt=""
-                outline={false}
-                className="absolute inset-0 size-full object-cover"
+                className="w-full"
               />
             </span>
-            <span className="flex items-center gap-1.5 text-xs group-has-checked:underline group-has-checked:underline-offset-4 sm:text-sm sm:group-has-checked:no-underline">
-              <span className="hidden tabular-nums md:inline">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span>{item.label}</span>
-              <svg
-                viewBox="0 0 12 10"
-                aria-hidden
-                className="hidden w-3 fill-current opacity-0 transition-opacity duration-(--duration-state) group-has-checked:opacity-100 sm:block lg:hidden"
-              >
-                <path d="M0 2h2v6H0zm3-2h2v6H3zm3 2h2v6H6zm3 2h2v6H9z" />
-              </svg>
-            </span>
+            {item.title}
           </label>
         ))}
       </fieldset>

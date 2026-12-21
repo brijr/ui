@@ -199,7 +199,14 @@ for (const [platform, chord] of [
       })
       const hydrated = await read()
       expect(hydrated.shortcut).toBe(chord)
-      expect(hydrated.headings).toEqual(["Example", "States", "Patterns"])
+      expect(hydrated.headings).toEqual([
+        "Example",
+        "States",
+        "Patterns",
+        "Labels, hints and errors",
+        "Select all and nested groups",
+        "Long labels and lists",
+      ])
       expect(hydrated.current).toBe("Example")
       const scripts = Promise.withResolvers<void>()
       await page.route("**/*", async (route) => {
@@ -249,7 +256,7 @@ test.describe("screen drawers", () => {
   }
 })
 
-test("the view switch and disclosures accept the first press before hydration", async ({
+test("the view switch accepts the first press before hydration and is remembered", async ({
   page,
 }) => {
   await coldLoad(page, "input", () =>
@@ -260,13 +267,8 @@ test("the view switch and disclosures accept the first press before hydration", 
   ).toBeVisible()
   await page.goto("/lab/slider")
   await waitForDemo(page)
-  await expect(page.locator("#ruler-body")).toBeVisible()
   await page.getByRole("button", { name: "Showcase view" }).click()
-  await expect(page.locator("#ruler-body")).toBeHidden()
-  await coldLoad(page, "slider", () =>
-    page.getByRole("button", { name: "Ruler", exact: true }).click()
-  )
-  await expect(page.locator("#ruler-body")).toBeVisible()
+  await expect(page.getByRole("button", { name: "Compact view" })).toBeVisible()
 })
 
 for (const [screen, role, name, initial] of [

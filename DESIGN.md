@@ -18,7 +18,7 @@ In the lab these links are relative to https://ui.bridger.to. Each screen has a 
 
 ## Give the work a recognizable shape
 
-Start with an object native to this product and a verb someone uses with it. In Horizon Press that object is a print. The gallery opens like a set of plates, the editor cuts a painting into strips and the same cut shapes the mark. The invoice table stays quiet so a person can compare figures. Keep the artwork specific to this example.
+Start with an object native to this product and a verb someone uses with it. In Horizon Press that object is a print. The editor cuts a painting into strips and the same cut shapes the mark. The invoice table stays quiet so a person can compare figures. Keep the artwork specific to this example.
 
 When working on a different product, look for its own equivalent. For a file browser, show the selected file at its real proportions. For an editor, put the first edit in reach and export the actual result. Remove the product name for a moment. Can you still tell what the person makes here?
 
@@ -102,7 +102,7 @@ Use the full canvas for two things people work with together. On the product scr
 | Turn on [density guides](/foundations#density). | Single-line faces measure 28, 32, 36 or 40px at the default text size. The center of the icon sits on the center line. Check the 44px touch area separately. Let longer labels grow. |
 | Press [Copy code](/lab/copy-button#status-labels) twice. Deny clipboard access once. | With `showStatus`, all three labels share a grid cell. The button keeps its width and focus. Keep the action name stable and announce each result once. |
 | Use a [ruler](/lab/slider#ruler) with the keyboard. | Set `step` for precision and `divisions` for orientation. In the print editor 20 divisions mark every 5% while arrows move 1%. Pass units through `format` so the visible and spoken values agree. |
-| Move through [the plates](/screens?screen=files), open a screen, then return. | Keep the selected object in the URL. Replace the current entry when arrowing through choices, so one Back press leaves the gallery. |
+| Move through [the screens](/screens?screen=files), open a screen, then return. | Keep the selected object in the URL. Replace the current entry when arrowing through choices, so one Back press leaves the gallery. |
 
 ### Keep the first layout
 

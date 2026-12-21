@@ -29,7 +29,8 @@ import { usePressReady } from "./use-press-ready"
 const introType = "text-lg leading-6"
 
 /** A section's title, with its id when that isn't the title in kebab case. */
-export type PageHeading = string | { id: string; title: string }
+export type PageHeading =
+  string | { id: string; title: string; nested?: boolean }
 
 /**
  * Every page: a header, a lead, sections in one column, links to each section
@@ -216,7 +217,7 @@ function Contents({
 }) {
   const sections = headings.map((heading) =>
     typeof heading === "string"
-      ? { id: sectionId(heading), title: heading }
+      ? { id: sectionId(heading), title: heading, nested: false }
       : heading
   )
   const [current, setCurrent] = React.useState(sections[0].id)
@@ -228,14 +229,10 @@ function Contents({
     let all: HTMLElement[] = []
 
     const read = () => {
-      const listed = new Set(
-        headings.map((heading) =>
-          typeof heading === "string" ? sectionId(heading) : heading.id
-        )
-      )
-      all = [...root.querySelectorAll<HTMLElement>("section[id]")].filter(
-        (section) => listed.has(section.id)
-      )
+      all = headings.flatMap((heading) => {
+        const id = typeof heading === "string" ? sectionId(heading) : heading.id
+        return root.querySelector<HTMLElement>("#" + CSS.escape(id)) ?? []
+      })
       mark()
     }
 
@@ -278,7 +275,8 @@ function Contents({
               }}
               aria-current={current === section.id ? "location" : undefined}
               className={cn(
-                "-ms-px flex min-h-8 items-center border-s-2 py-1 ps-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11",
+                "-ms-px flex min-h-8 items-center border-s-2 py-1 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:min-h-11",
+                section.nested ? "ps-6" : "ps-3",
                 current === section.id
                   ? "border-foreground text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"

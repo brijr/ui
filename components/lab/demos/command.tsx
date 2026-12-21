@@ -258,7 +258,10 @@ export default function CommandDemo() {
                     Customer Success
                   </CommandItemText>
                   {/* Shown only, so the page's own shortcuts stay free. */}
-                  <CommandShortcut shortcut="mod+shift+i" />
+                  <CommandShortcut
+                    shortcut="mod+shift+i"
+                    className="inline-flex min-w-20 justify-end"
+                  />
                 </CommandItem>
                 <CommandItem value="transfer">
                   <CommandItemIcon>

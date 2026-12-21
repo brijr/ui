@@ -183,7 +183,8 @@ export default function ProseDemo() {
             className="w-full max-w-3xs"
           >
             <Prose size="sm">
-              <table>
+              {/* Safari gives a scrolling table no tab stop of its own. */}
+              <table tabIndex={0}>
                 <thead>
                   <tr>
                     <th>Endpoint</th>
@@ -209,7 +210,7 @@ export default function ProseDemo() {
           <Case label="wrapped table" className="w-full max-w-3xs">
             <Prose size="sm">
               <div>
-                <table>
+                <table tabIndex={0}>
                   <tbody>
                     <tr>
                       <td>A table inside a wrapper</td>

@@ -10,6 +10,7 @@ import {
   type LabEntry,
 } from "@/components/lab/entries"
 import { LabDemo } from "@/components/lab/lab-demo"
+import { sectionId } from "@/components/lab/section"
 
 type Props = { params: Promise<{ name: string }> }
 
@@ -44,11 +45,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // Demo titles are static strings. Read them once at build time so the outline
 // ships with the HTML without importing the client demo into the server graph.
 // The cold-load suite compares each link with the actual rendered heading.
-async function demoTitles(name: string) {
+async function demoHeadings(name: string) {
   const source = await readFile(`components/lab/demos/${name}.tsx`, "utf8")
   return Array.from(
-    source.matchAll(/<Demo\s+[^>]*?\btitle="([^"]+)"/g),
-    (match) => match[1]
+    source.matchAll(
+      /<(Demo|Pattern)\s+(?:id="([^"]+)"\s+)?[^>]*?\btitle="([^"]+)"/g
+    ),
+    ([, tag, id, title]) => ({
+      id: id ?? sectionId(title),
+      title,
+      nested: tag === "Pattern",
+    })
   )
 }
 
@@ -61,7 +68,7 @@ export default async function Page({ params }: Props) {
     <LabPage
       href={`/lab/${name}`}
       title={entry.title}
-      headings={entry.fill ? undefined : await demoTitles(entry.name)}
+      headings={entry.fill ? undefined : await demoHeadings(entry.name)}
       command={installCommand(entry)}
       lead={await getDescription(entry)}
       pin={entry.pin}

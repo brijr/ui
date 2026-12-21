@@ -1,8 +1,6 @@
 export const screens = [
   {
     name: "product",
-    art: "dusk-small.webp",
-    label: "Print",
     title: "Print editor",
     profile: "Editorial",
     note: "Cut a landscape into strips. Shift the horizon and save the new print with its production notes.",
@@ -20,8 +18,6 @@ export const screens = [
   },
   {
     name: "files",
-    art: "lake-small.webp",
-    label: "Files",
     title: "File browser",
     profile: "Desktop",
     note: "Seven original paintings, two favorites. Use the arrow keys to inspect each painting at its full aspect ratio.",
@@ -42,8 +38,6 @@ export const screens = [
   },
   {
     name: "agent",
-    art: "ice-small.webp",
-    label: "Notes",
     title: "Studio assistant",
     profile: "Application",
     note: "Pull the paper stock, margins and cover choice out of the studio notes. Save the brief for the printer.",
@@ -61,8 +55,6 @@ export const screens = [
   },
   {
     name: "settings",
-    art: "sky-light-small.webp",
-    label: "Studio",
     title: "Workspace settings",
     profile: "Application",
     note: "Change the name on the studio’s proofs and choose which replies go to your inbox.",
@@ -83,11 +75,9 @@ export const screens = [
   },
   {
     name: "records",
-    art: "hudson-small.webp",
-    label: "Bills",
     title: "Invoice table",
     profile: "Application",
-    note: "Find the open invoices for December. Check the total and export just the ones you need.",
+    note: "Find the open invoices due this month, look inside one and mark it paid. Export just the ones you need.",
     details: [
       [
         "Alignment",
@@ -98,15 +88,17 @@ export const screens = [
         "On phones, invoice and due date move under the client. Amounts stay whole.",
       ],
       [
+        "States",
+        "Switch between full, empty, loading and error. Loading keeps the size of the real rows.",
+      ],
+      [
         "Try it",
-        "Filter to Open, then press Amount three times to restore the order.",
+        "Filter to Open, open an invoice, mark it as paid, then undo.",
       ],
     ],
   },
   {
     name: "article",
-    art: "valley-dark-small.webp",
-    label: "Essay",
     title: "Illustrated essay",
     profile: "Editorial",
     note: "A paper window, two paintings and a disagreement about where the sky ends.",
@@ -127,9 +119,8 @@ export const screens = [
   },
   {
     name: "photos",
-    art: "salt-small.webp",
     featured: true,
-    label: "Photos",
+    art: "salt-small.webp",
     title: "Photo library",
     profile: "Desktop",
     note: "Develop a photograph, compare the original and export a full-resolution JPEG.",
@@ -144,26 +135,31 @@ export const screens = [
   },
   {
     name: "issues",
-    art: "thistle-small.webp",
     featured: true,
-    label: "Issues",
+    art: "thistle-small.webp",
     title: "Agent issues",
     profile: "Application",
     note: "Assign a task, set its acceptance criteria and follow the handoff through review.",
     details: [
       [
         "Queue",
-        "Status and agent stay visible. Arrow keys move through the queue.",
+        "The sidebar filters by status and agent. Arrow keys move through the queue.",
       ],
       ["Handoff", "Each issue has a short brief and its own activity log."],
-      ["Try it", "Create an issue, assign an agent and move it into review."],
+      [
+        "States",
+        "Switch between full, empty, loading and error. The sidebar stays through all four.",
+      ],
+      [
+        "Try it",
+        "Press ⌘ K or Ctrl K to move an issue. Right-click a row to delete it, then undo.",
+      ],
     ],
   },
   {
     name: "kit",
-    art: "alps-small.webp",
     featured: true,
-    label: "Kit",
+    art: "alps-small.webp",
     title: "Kit landing page",
     profile: "Editorial",
     note: "Explore brijr/ui through a live component example and copy the installation command.",
@@ -175,9 +171,8 @@ export const screens = [
   },
   {
     name: "docs",
-    art: "harbor-small.webp",
     featured: true,
-    label: "Docs",
+    art: "harbor-small.webp",
     title: "Framework docs",
     profile: "Application",
     note: "Build a small agent with Relay, a sample TypeScript framework. Inspect a local run step by step.",

@@ -345,9 +345,6 @@ for (const [name, trigger] of [
     async ({ page }) => {
       await page.setViewportSize({ width: 820, height: 520 })
       await visit(page, "/lab/" + name)
-      if (name !== "drawer") {
-        await page.getByRole("button", { name: "Content", exact: true }).click()
-      }
       const opener = page
         .locator("main section")
         .getByText(trigger, { exact: true })
@@ -552,7 +549,7 @@ test.describe("narrow layouts", () => {
     page,
   }) => {
     await visit(page, "/screens/records")
-    const table = page.getByRole("table", { name: "December invoices" })
+    const table = page.getByRole("table", { name: "Invoices" })
     const amounts = table.locator("tbody td:last-child > div")
     await expect(amounts.first()).toBeVisible()
     const overflow = await table.evaluate((el) => {
@@ -602,7 +599,6 @@ test.describe("narrow layouts", () => {
     ]) {
       await visit(page, "/lab/" + name)
       await page.locator("html").evaluate((el) => el.setAttribute("dir", "rtl"))
-      if (name === "pagination") await page.locator("#range > h3 button").tap()
       const parts = page.locator(selector)
       await expect(parts.first()).toBeVisible()
       const overflow = await parts.evaluateAll((els) =>

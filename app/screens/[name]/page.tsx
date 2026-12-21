@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/dialog"
 
 import { readScreenSource } from "../source"
+import { StateMenu } from "./state"
 
 const views = {
   photos: Photos,
@@ -77,6 +78,7 @@ export default async function Screen(props: Props) {
   // These workspaces own their scroll areas. Editorial pages use the document.
   const workspace = screen.profile !== "Editorial"
   const View = views[name]
+  const stateful = name === "issues" || name === "records"
   const code = await readScreenSource(name)
 
   return (
@@ -105,7 +107,14 @@ export default async function Screen(props: Props) {
               data-icon="inline-start"
               className="rtl:rotate-180"
             />
-            <span className="hidden min-[20rem]:inline">Screens</span>
+            <span
+              className={cn(
+                "hidden",
+                stateful ? "min-[26rem]:inline" : "min-[20rem]:inline"
+              )}
+            >
+              Screens
+            </span>
           </Button>
           <span className="ms-1 me-3 hidden min-w-0 items-center gap-2 border-s ps-3 md:flex">
             <span className="text-muted-foreground tabular-nums">
@@ -115,6 +124,7 @@ export default async function Screen(props: Props) {
           </span>
         </div>
         <div className={s.referencePill}>
+          {stateful && <StateMenu />}
           <Dialog>
             <DialogTrigger render={<Button size="sm" variant="ghost" />}>
               Details

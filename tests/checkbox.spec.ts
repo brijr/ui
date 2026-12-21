@@ -34,14 +34,11 @@ test("the view preserves edits, keeps previous links and survives a cold reload"
 }) => {
   await page.goto("/lab/checkbox#with-label")
   await waitForDemo(page)
-  const trigger = page.getByRole("button", { name: "Labels, hints and errors" })
-  await expect(trigger).toHaveAttribute("aria-expanded", "true")
+  await expect(page.locator("#with-label")).toBeInViewport()
   const terms = page.getByRole("checkbox", {
     name: "Accept terms and conditions",
   })
   await terms.click()
-  await trigger.press("Enter")
-  await expect(terms).toBeHidden()
   await page.getByRole("button", { name: "Compact view" }).click()
   await expect(terms).toBeChecked()
   await expect(
@@ -65,7 +62,7 @@ test("the view preserves edits, keeps previous links and survives a cold reload"
   }
   await waitForDemo(page)
   await showcase.click()
-  await expect(terms).toBeHidden()
+  await expect(page.getByRole("button", { name: "Compact view" })).toBeVisible()
 })
 
 test.describe("small screens", () => {

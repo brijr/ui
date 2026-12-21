@@ -1,10 +1,5 @@
 import * as React from "react"
-import {
-  ChevronDownIcon,
-  PanelsTopLeftIcon,
-  RotateCcwIcon,
-  Rows3Icon,
-} from "lucide-react"
+import { PanelsTopLeftIcon, RotateCcwIcon, Rows3Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { resizeText } from "@/lib/layout-motion"
@@ -113,60 +108,19 @@ export function Demo({
   )
 }
 
+/** A supporting example under "Patterns", listed in the page's outline. */
 export function Pattern({
-  id: anchor,
+  id,
   title,
   children,
   layout,
   note,
 }: Specimen & { id?: string }) {
-  const id = anchor ?? sectionId(title)
-  // Before hydration the URL can reveal a panel via :target. An explicit
-  // close takes precedence, even if the fragment stays in the address bar.
-  const [open, setOpen] = React.useState<boolean>()
-  React.useEffect(() => {
-    function followLink() {
-      if (location.hash === "#" + id) setOpen(true)
-    }
-    followLink()
-    window.addEventListener("hashchange", followLink)
-    return () => window.removeEventListener("hashchange", followLink)
-  }, [id])
   return (
-    <div
-      id={id}
-      className={styles.pattern}
-      data-open={open || undefined}
-      data-closed={open === false || undefined}
-    >
-      <h3 className="text-sm font-medium">
-        <button
-          type="button"
-          className={styles.disclosure}
-          data-specimen-action=""
-          aria-expanded={open ?? false}
-          aria-controls={id + "-body"}
-          onClick={() => setOpen(!open)}
-        >
-          {title}
-          <ChevronDownIcon
-            aria-hidden
-            className="size-4 text-muted-foreground"
-          />
-        </button>
-        <span className={styles.compactTitle}>{title}</span>
-      </h3>
-      <div id={id + "-body"} className={styles.panel}>
-        {/* The clip hides the panel while it folds. Parts that bleed past
-            their column, like a carousel or a timeline, keep their focus
-            ring inside its side margin. */}
-        <div className="-mx-3 overflow-hidden">
-          <div className="grid min-w-0 grid-cols-1 gap-4 px-4 pt-3 pb-6">
-            {note && <Note>{note}</Note>}
-            <div className={arrange(layout)}>{children}</div>
-          </div>
-        </div>
-      </div>
+    <div id={id ?? sectionId(title)} className={styles.pattern}>
+      <h3 className="text-sm font-medium">{title}</h3>
+      {note && <Note>{note}</Note>}
+      <div className={arrange(layout)}>{children}</div>
     </div>
   )
 }

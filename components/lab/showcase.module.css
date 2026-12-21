@@ -63,68 +63,12 @@
 }
 
 .pattern {
-  border-top: 1px solid var(--border);
-  scroll-margin-top: 6rem;
-}
-
-.disclosure {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  text-align: start;
-  min-height: 3rem;
-  border-radius: var(--radius-sm);
-}
-
-.disclosure:focus-visible {
-  outline: 3px solid color-mix(in oklch, var(--ring) 50%, transparent);
-}
-
-.disclosure svg {
-  flex-shrink: 0;
-}
-
-/* A tap on a touch screen would leave the underline behind. */
-@media (hover: hover) and (pointer: fine) {
-  .disclosure:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-}
-
-.pattern:target:not([data-closed]) .disclosure svg,
-.disclosure[aria-expanded="true"] svg {
-  rotate: 180deg;
-}
-
-.panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 0fr;
-  pointer-events: none;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    opacity var(--duration-state) var(--easing-state),
-    visibility var(--duration-state);
-}
-
-.pattern:target:not([data-closed]) .panel,
-.pattern[data-open] .panel,
-:global([data-room]) .panel,
-:global([data-compact-specimens]) .panel {
-  grid-template-rows: 1fr;
-  pointer-events: auto;
-  visibility: visible;
-  opacity: 1;
-  /* Make Tab work immediately after the disclosure opens. Only defer
-     visibility on the way out, while the panel finishes its fade. */
-  transition-property: opacity;
-  @media (prefers-reduced-motion: no-preference) {
-    transition-property: grid-template-rows, opacity;
-  }
+  gap: 1rem;
+  padding-block: 1.25rem 2rem;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 6rem;
 }
 
 .viewLabels {
@@ -140,25 +84,12 @@
   gap: 0.375rem;
 }
 
-.compactTitle,
-:global([data-room]) .disclosure,
-:global([data-compact-specimens]) .disclosure {
-  display: none;
-}
-
 .toShowcase,
 :global([data-compact-specimens]) .toCompact {
   visibility: hidden;
 }
 :global([data-compact-specimens]) .toShowcase {
   visibility: visible;
-}
-
-:global([data-room]) .compactTitle,
-:global([data-compact-specimens]) .compactTitle {
-  display: flex;
-  min-height: 3rem;
-  align-items: center;
 }
 
 :global([data-compact-specimens]) .stage[data-preview] {
@@ -180,7 +111,7 @@
 
 @media (pointer: coarse) {
   .stage :is(input, textarea, [contenteditable="true"]),
-  .panel :is(input, textarea, [contenteditable="true"]) {
+  .pattern :is(input, textarea, [contenteditable="true"]) {
     scroll-margin-block: 5rem;
   }
 }
@@ -214,15 +145,6 @@
       padding var(--duration-layout) var(--easing-move),
       width var(--duration-layout) var(--easing-move);
   }
-  .panel {
-    transition:
-      grid-template-rows var(--duration-layout) var(--easing-move),
-      opacity var(--duration-state) var(--easing-state),
-      visibility var(--duration-layout);
-  }
-  .disclosure svg {
-    transition: rotate var(--duration-layout) var(--easing-move);
-  }
   .case > output {
     transition: margin-block-start var(--duration-layout) var(--easing-move);
   }
@@ -231,8 +153,5 @@
 @media (forced-colors: active) {
   .card {
     outline: 1px solid CanvasText;
-  }
-  .disclosure:focus-visible {
-    outline-color: Highlight;
   }
 }
